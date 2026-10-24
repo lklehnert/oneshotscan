@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flatscan-1shot"
+version = "0.1.0"
+description = "Indexed marker detection and explicit geometric document resampling"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24,<3",
+  "scipy>=1.10,<2",
+  "opencv-python-headless>=4.7,<5",
+  "Pillow>=9,<12",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.7,<3"]
+export = ["torch>=2.7,<3", "onnx>=1.18,<2", "onnxruntime>=1.22,<2"]
+tflite = ["tensorflow-cpu>=2.20,<2.22"]
+test = ["pytest>=7,<9", "black>=24,<26"]
+mat = ["h5py>=3.8,<4"]
+
+[project.scripts]
+flatscan = "flatscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]

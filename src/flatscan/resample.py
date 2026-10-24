@@ -1,0 +1,240 @@
+"""Original-pixel bilinear and mip-assisted anisotropic reference resampling."""
+
+from dataclasses import dataclass
+
+import cv2
+import numpy as np
+from numpy.typing import NDArray
+
+from flatscan.geometry import BackwardMap
+from flatscan.grid import resize_points
+
+
+@dataclass(frozen=True)
+class Resampled:
+    image: NDArray
+    valid: NDArray
+    diagnostics: dict
+
+
+def as_float_image(image: NDArray) -> NDArray:
+    image = np.asarray(image)
+
+    if image.ndim not in {2, 3} or min(image.shape[:2]) < 1:
+        raise ValueError("Expected a nonempty grayscale or channel-last image")
+
+    if image.dtype == np.uint8:
+        result = image.astype(np.float32) / 255.0
+    elif image.dtype == np.uint16:
+        result = image.astype(np.float32) / 65535.0
+    elif np.issubdtype(image.dtype, np.floating):
+        result = image.astype(np.float32)
+    else:
+        raise ValueError("Images must be uint8, uint16, or normalized floating point")
+
+    if not np.isfinite(result).all() or np.any((result < 0.0) | (result > 1.0)):
+        raise ValueError("Image values must be finite and lie in [0, 1]")
+
+    return result
+
+
+def bilinear_samples(image: NDArray, xy: NDArray) -> tuple[NDArray, NDArray]:
+    """Sample integer-centered pixels without OpenCV's interpolation-table rounding."""
+    image = np.asarray(image)
+    xy = np.asarray(xy, dtype=float)
+    height, width = image.shape[:2]
+    finite = np.isfinite(xy).all(axis=-1)
+    valid = (
+        finite
+        & (xy[..., 0] >= -1e-5)
+        & (xy[..., 0] <= width - 1 + 1e-5)
+        & (xy[..., 1] >= -1e-5)
+        & (xy[..., 1] <= height - 1 + 1e-5)
+    )
+    safe = np.nan_to_num(xy, nan=0.0, posinf=0.0, neginf=0.0)
+    x = np.clip(safe[..., 0], 0.0, width - 1)
+    y = np.clip(safe[..., 1], 0.0, height - 1)
+    left = np.floor(x).astype(np.int64)
+    top = np.floor(y).astype(np.int64)
+    right = np.minimum(left + 1, width - 1)
+    bottom = np.minimum(top + 1, height - 1)
+    horizontal = x - left
+    vertical = y - top
+
+    if image.ndim == 3:
+        horizontal = horizontal[..., None]
+        vertical = vertical[..., None]
+
+    sampled = (
+        (1.0 - vertical) * (1.0 - horizontal) * image[top, left]
+        + (1.0 - vertical) * horizontal * image[top, right]
+        + vertical * (1.0 - horizontal) * image[bottom, left]
+        + vertical * horizontal * image[bottom, right]
+    )
+    return sampled, valid
+
+
+def _pyramid(image: NDArray) -> list[NDArray]:
+    pyramid = [image]
+
+    while min(pyramid[-1].shape[:2]) > 1:
+        height, width = pyramid[-1].shape[:2]
+        size = (max(1, width // 2), max(1, height // 2))
+        level = cv2.resize(pyramid[-1], size, interpolation=cv2.INTER_AREA)
+
+        if image.ndim == 3 and level.ndim == 2:
+            level = level[..., None]
+
+        pyramid.append(level)
+
+    return pyramid
+
+
+def _anisotropic_samples(
+    source: NDArray,
+    backward: BackwardMap,
+    max_anisotropy: int,
+) -> tuple[NDArray, dict]:
+    height, width = backward.valid.shape
+    channels = 1 if source.ndim == 2 else source.shape[-1]
+    expanded_source = source[..., None] if source.ndim == 2 else source
+    safe_xy = np.nan_to_num(backward.xy, nan=0.0, posinf=0.0, neginf=0.0)
+    derivative_y, derivative_x = np.gradient(safe_xy, axis=(0, 1))
+    jacobian = np.stack((derivative_x, derivative_y), axis=-1)
+    _, singular_values, _ = np.linalg.svd(jacobian)
+    major = singular_values[..., 0]
+    minor = singular_values[..., 1]
+    minor_lod = np.floor(np.log2(np.maximum(minor, 1.0)))
+    anisotropy_lod = np.ceil(np.log2(np.maximum(major / max_anisotropy, 1.0)))
+    pyramid = _pyramid(expanded_source)
+    lod = np.clip(np.maximum(minor_lod, anisotropy_lod), 0, len(pyramid) - 1).astype(
+        int
+    )
+    direct, _ = bilinear_samples(expanded_source, backward.xy)
+    output = direct.reshape(-1, channels).copy()
+    filtered = (major > 1.05) & backward.valid
+    flattened_xy = backward.xy.reshape(-1, 2)
+    flattened_jacobian = jacobian.reshape(-1, 2, 2)
+    original_hw = source.shape[:2]
+    maximum_taps = 0
+
+    for level_index, level in enumerate(pyramid):
+        indices = np.flatnonzero(filtered.ravel() & (lod.ravel() == level_index))
+
+        if len(indices) == 0:
+            continue
+
+        coordinates = resize_points(flattened_xy[indices], original_hw, level.shape[:2])
+        scale = np.array(level.shape[1::-1]) / np.array(original_hw[::-1])
+        local_jacobian = flattened_jacobian[indices] * scale[None, :, None]
+        axes, footprint, _ = np.linalg.svd(local_jacobian)
+        footprint = np.maximum(footprint, 1.0)
+        tap_counts = np.clip(
+            np.ceil(2.0 * footprint).astype(int), 2, 2 * max_anisotropy
+        )
+        combinations = np.unique(tap_counts, axis=0)
+
+        for count_major, count_minor in combinations:
+            selected = np.flatnonzero(
+                (tap_counts[:, 0] == count_major) & (tap_counts[:, 1] == count_minor)
+            )
+            centers = coordinates[selected]
+            local_axes = axes[selected]
+            local_footprint = footprint[selected]
+            accumulated = np.zeros((len(selected), channels))
+            total_weight = np.zeros(len(selected))
+            taps = 0
+
+            for first in range(count_major):
+                along_major = 2.0 * (first + 0.5) / count_major - 1.0
+
+                for second in range(count_minor):
+                    along_minor = 2.0 * (second + 0.5) / count_minor - 1.0
+                    radius_squared = along_major**2 + along_minor**2
+
+                    if radius_squared > 1.0:
+                        continue
+
+                    offset = (
+                        local_axes[..., 0]
+                        * (local_footprint[:, 0] * along_major)[:, None]
+                        + local_axes[..., 1]
+                        * (local_footprint[:, 1] * along_minor)[:, None]
+                    )
+                    samples, inside = bilinear_samples(level, centers + offset)
+                    weight = np.exp(-2.0 * radius_squared) * inside
+                    accumulated += samples * weight[:, None]
+                    total_weight += weight
+                    taps += 1
+
+            destination = indices[selected]
+            has_samples = total_weight > 0.0
+            output[destination[has_samples]] = (
+                accumulated[has_samples] / total_weight[has_samples, None]
+            )
+            maximum_taps = max(maximum_taps, taps)
+
+    diagnostics = {
+        "filter": "mip-assisted-elliptical-quadrature",
+        "max_anisotropy": max_anisotropy,
+        "maximum_taps": maximum_taps,
+        "filtered_fraction": float(filtered.mean()),
+        "maximum_mip_level": (
+            int(lod[backward.valid].max()) if backward.valid.any() else 0
+        ),
+    }
+    output = output.reshape(height, width, channels)
+    return (output[..., 0] if source.ndim == 2 else output), diagnostics
+
+
+def resample(
+    source: NDArray,
+    backward: BackwardMap,
+    *,
+    filter_name: str = "bilinear",
+    max_anisotropy: int = 8,
+    invalid_value: float = 1.0,
+) -> Resampled:
+    source = as_float_image(source)
+
+    if filter_name not in {"bilinear", "anisotropic"}:
+        raise ValueError("Filter must be bilinear or anisotropic")
+
+    if max_anisotropy < 1 or not 0.0 <= invalid_value <= 1.0:
+        raise ValueError("Invalid filtering parameters")
+
+    sampled, inside = bilinear_samples(source, backward.xy)
+    valid = backward.valid & inside
+    diagnostics = {"filter": "bilinear"}
+
+    if filter_name == "anisotropic":
+        if min(backward.valid.shape) < 2:
+            raise ValueError("Anisotropic filtering needs at least a 2 by 2 output")
+
+        sampled, diagnostics = _anisotropic_samples(source, backward, max_anisotropy)
+
+    sampled[~valid] = invalid_value
+    diagnostics["valid_fraction"] = float(valid.mean())
+    return Resampled(sampled.astype(np.float32), valid, diagnostics)
+
+
+def interpolate_visible_dots(
+    source: NDArray, marker_mask: NDArray, *, radius_px: float = 3.0
+) -> tuple[NDArray, NDArray]:
+    """Classical local inpainting; covered characters cannot be recovered faithfully."""
+    source = as_float_image(source)
+    marker_mask = np.asarray(marker_mask, dtype=bool)
+
+    if marker_mask.shape != source.shape[:2] or radius_px <= 0.0:
+        raise ValueError("A source-sized mask and a positive radius are required")
+
+    encoded = np.rint(source * 255.0).astype(np.uint8)
+    interpolated = (
+        cv2.inpaint(
+            encoded, marker_mask.astype(np.uint8), radius_px, cv2.INPAINT_TELEA
+        ).astype(np.float32)
+        / 255.0
+    )
+    result = source.copy()
+    result[marker_mask] = interpolated[marker_mask]
+    return result, marker_mask.copy()
