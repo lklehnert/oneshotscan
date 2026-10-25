@@ -1,128 +1,120 @@
 # flatscan-1shot
 
-Research prototype for indexed document-marker detection and explicit geometric
-resampling. A compact detector predicts marker locations; the restoration stage
-samples the registered original RGB image through a geometric backward map.
+Indexed document-marker detection followed by explicit geometric resampling of
+registered original RGB pixels. The current research system combines a compact
+CNN with native-resolution marker centroids, coded references and a geometric
+lattice solver.
 
-The repository includes a synthetic renderer, training and evaluation commands,
-ONNX and full-integer TFLite export, two acquisition models, and a fragment-shader
-sketch. The measured experiments use small synthetic datasets. There has been no
-Doc3D/UVDoc training, official real-document benchmark, or Android hardware test.
+## Measured status
 
-## Current status
+The selected detector was trained on **774 UVDoc geometries**, with **126
+session-held-out validation captures**, using the remote RTX 3070. Its marker
+channel is a rendered hierarchical pattern on UVDoc geometry, using dot
+appearance estimated from training captures. No other training dataset was used.
 
-The default 9 × 7 detector has **47,344 parameters** and processes 512 × 512 RGB
-inputs. The material-grid smoke run produced a 238,908-byte ONNX file and a
-102,784-byte INT8 TFLite file. Both material and projected INT8 exports fail the
-held-out quantization quality gate because of rare, large coordinate changes.
-These artifacts are experimental, not deployment-qualified.
+Model, renderer, decoder, framing and evaluation settings were frozen before
+accessing the independent 50-geometry UVDoc benchmark. On this **derived-marker
+research track**, the INT8 hybrid system produced:
 
-The material-grid test has a 2.60 px accepted-node median error and a 20.61 px
-95th percentile, with 42.8% visible-node recall at a 3 px tolerance. The learned
-projected-grid path rejects all 16 test reconstructions. See the
-[results report](docs/results.md) for denominators, ablations, rejection rates,
-and the distinction between oracle and learned geometry.
+| Measurement | Frozen test result |
+| --- | --- |
+| Accepted document restorations | 50 / 50 |
+| Dense markers assigned | 217,697 / 222,750 |
+| Wrong dense indices among assignments | 0 |
+| Dense marker recall within 1 px, including missing markers | 97.7275% |
+| Mapping p95 error in native source pixels | 0.3104 px |
+| True-corner homography mapping p95, same source frame | 39.1973 px |
+| Float/INT8 final-map p95 / maximum drift, native pixels | 0.0021 / 1.1865 px |
 
-## Acquisition models
+Marker localization above uses the stored 512 × 512 sample frame; map errors
+explicitly labeled native use original source-image pixels. Map-error and drift
+statistics sample a 321 × 217 output grid; OCR and CLI output use 801 × 541.
+The result covers an interior material rectangle, not the whole page. See the
+[results report](docs/results.md) for all denominators, baselines, failures and
+OCR diagnostics, and [quality-results.json](docs/quality-results.json) for hashes
+and machine-readable evidence.
 
-- **Material grid:** printed or otherwise attached markers have known page
-  coordinates. Their indexed image locations define a 2D page-to-image map.
-  This path does not claim metric 3D recovery from a single view.
-- **Projected grid:** indices identify calibrated projector rays. Camera and
-  projector calibration permit triangulation, followed by intrinsic mesh
-  flattening. Projector indices are not page coordinates. This prototype
-  requires a complete, validated 3D grid and rejects missing depth.
+The **216,628-parameter** CNN takes 512 × 512 RGB and exports to a 1,014,771-byte
+ONNX file and a 336,320-byte full-integer TFLite file. Native image detail remains
+available to the centroid and graph stages. Controlled 1200 × 1200 experiments
+are reported in [the resolution ablation](docs/results.md#resolution-ablation).
 
-Both paths require externally identified reference anchors. Synthetic corner
-codes are rendered, but a real code decoder and a general grid-index solver are
-not implemented. The CLI checks supplied anchors against predictions.
+### Qualification boundaries
 
-An invisible marker channel and clean RGB must be spatially registered. Separate
-UV and visible exposures require a static scene; a simultaneous one-shot device
-needs suitable acquisition hardware. A conventional phone RGB photo does not
-supply those channels automatically.
+- The standalone heatmap detector still fails its rare-peak INT8 drift gate:
+  test maximum displacement is 101.31 px. The passing final-map gate applies to
+  the complete hybrid system. Substituting raw CNN coordinates is unsafe.
+- The 50 test marker exposures are rendered from held-out geometry. This is not
+  a test of newly captured UV/NIR hardware or the unmodified RGB-only benchmark.
+- OCR-reference disagreement remains substantial despite accurate maps. Human
+  transcript CER and official benchmark metrics were not measured.
+- Desktop processing takes about 902 ms median from resident input arrays to
+  an 801 × 541 output. Model-only TFLite invocation is about 7 ms. There are no
+  Android latency, thermal, delegate or memory measurements.
+- The demonstrated material-grid path estimates a 2D backward map. Calibrated
+  projected-grid triangulation and intrinsic 3D flattening remain separate APIs;
+  this result does not establish unique monocular 3D reconstruction.
 
 ## Install and validate
 
-Python 3.11 or later is required. The recorded environment used Python 3.13.5 on
-Linux x86-64; exact measured package versions are in
-[`docs/smoke-results.json`](docs/smoke-results.json).
+Python 3.11 or later is required. Exact measured package versions are recorded
+in `docs/quality-results.json`. Training used PyTorch 2.7.1 with CUDA 12.6;
+conversion used TensorFlow 2.20 and its TFLite interpreter.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[train,export,tflite,test,mat]'
-.venv/bin/python -m pytest -q
-.venv/bin/python -m black --check src tests scripts/summarize_results.py
-bash -n scripts/reproduce_smoke.sh
-glslangValidator -S frag shaders/bilinear_grid.frag
+PYTHONPATH=src .venv/bin/python -m pytest -q
+python3 -m black --check src tests scripts
 ```
 
-The base package installs geometric processing dependencies. The `train`,
-`export`, `tflite`, `mat`, and `test` extras enable their respective workflows.
-TensorFlow's tested TFLite interpreter emits a deprecation warning; production
-LiteRT migration still needs validation.
+Install a CUDA-compatible PyTorch build for GPU training. The recorded full
+suite has 336 passes and four CUDA-only skips in the CPU environment; three
+selected deterministic-backward regressions also passed on the real GPU.
+The TensorFlow interpreter emits a deprecation warning; LiteRT migration needs
+separate qualification.
 
-## Reproduce the smoke experiments
+## Restore a registered marker/RGB pair
 
-Run from the repository root, using new output directories:
-
-```bash
-PYTHON=.venv/bin/python RUN_ABLATIONS=1 \
-    bash scripts/reproduce_smoke.sh \
-    data/reproduction-01 artifacts/reproduction-01
-```
-
-The script runs foreground jobs with bounded training steps and two CPU threads.
-It generates geometry-disjoint datasets, trains and calibrates the detector,
-exports both formats, measures held-out detection, and runs geometric comparisons.
-`RUN_ABLATIONS=1` adds offset and topology ablations. Export reports retain a
-`quality_gate: fail` result; a successful conversion is not a quality pass.
-
-Existing dataset manifests and export artifacts are protected against accidental
-replacement. Do not rerun this script into an existing experiment directory.
-Training is deterministic within the tested setup; timings and numeric results
-can change with hardware and library versions.
-
-The recorded run directories are `artifacts/smoke-1000/`,
-`artifacts/ablation-no-offsets/`, `artifacts/ablation-no-topology/`,
-`artifacts/projected-500/`, and the geometry directories listed in the results
-report. Datasets and binary artifacts are ignored by Git. The JSON snapshot
-contains their hashes and summary evidence.
-
-## Restore a registered capture
-
-Supply anchors identified independently of the model, using the schema in
-[Data and capture contracts](docs/data.md). A material-grid checkpoint expects
-material indices; projected-grid weights cannot be substituted.
+The demonstrated profile expects the same hierarchical pattern, coded reference
+layout, camera pixel scale and externally known orientation as the UVDoc-derived
+captures. `uvdoc-canvas` pads a native-scale crop to the training camera canvas;
+it is camera-specific, not a general arbitrary-camera normalization.
 
 ```bash
-.venv/bin/flatscan infer \
-    --checkpoint artifacts/smoke-1000/calibrated.pt \
-    --mode material \
+PYTHONPATH=src .venv/bin/python -m flatscan infer-uvdoc \
+    --checkpoint artifacts/uvdoc-research-freeze-v2/detector.pt \
+    --tflite artifacts/uvdoc-research-freeze-v2/detector.int8.tflite \
     --image capture/markers.png --source capture/original-rgb.png \
-    --anchors capture/anchors.json \
-    --width 1024 --paper-width 210 --paper-height 297 \
-    --method bilinear --filter anisotropic \
+    --canonical-orientation --reference-mode coded --constrain-references \
+    --centroid-mode components --direction-mode macro-tps \
+    --input-frame uvdoc-canvas --width 541 --height 801 --filter bilinear \
     --output artifacts/capture-restoration
 ```
 
-This command uses PyTorch inference. The INT8 evaluation command is separate;
-there is no Android application or native TFLite restoration frontend yet.
+Both inputs must have registered dimensions and unchanged page pose. UVDoc uses
+separate marker and regular-light exposures. Simultaneous one-shot acquisition
+requires suitable spectral hardware; an ordinary phone RGB photo does not
+provide these channels automatically.
 
-Restoration writes `restored.png`, `valid.png`, `observation-support.png`,
-`detected-nodes.png`, `backward-map.npz`, and `diagnostics.json`. Interpolated
-geometry does not restore text hidden by a finger or recover characters covered
-by visible ink. The optional marker-inpainting helper exposes its changed mask;
-it is not used by the default restoration command.
+The CLI saves `restored.png`, `valid.png`, `observation-support.png`,
+`backward-map.npz`, `diagnostics.json` and `marker-graph.json`. A frozen benchmark
+CLI audit confirmed every output uint8 pixel equals independent resampling of
+the original source through the saved map. Occluded text remains unavailable.
+No content generator, marker inpainting or paper-grain synthesis is used.
 
-## Technical documentation
+## Reproduce and inspect
 
-- [Architecture and geometric assumptions](docs/architecture.md)
-- [Data, calibration, anchors, and dataset access](docs/data.md)
-- [Evaluation protocol and comparison boundaries](docs/evaluation.md)
-- [Measured smoke results](docs/results.md)
-- [Shader interface and integration requirements](docs/shader.md)
-- [Primary-source passages and instruction audit](docs/research-evidence.md)
+- [Reproduction steps and frozen artifacts](docs/reproduction.md)
+- [Data, split isolation and capture contracts](docs/data.md)
+- [CNN, marker graph and geometric assumptions](docs/architecture.md)
+- [Evaluation protocol and qualification gates](docs/evaluation.md)
+- [Measured results and negative ablations](docs/results.md)
+- [Bilinear-grid shader sketch](docs/shader.md)
+- [Primary-source evidence](docs/research-evidence.md)
 
-Primary dataset and method references are linked in the data and evaluation
-documents. No third-party datasets or pretrained baseline weights are bundled.
+Training and validation accept only Doc3D/UVDoc source declarations. Doc3D was
+not obtained or used in this run. The initial synthetic-strip smoke artifacts
+are historical; their training recipe is disabled under the current data
+restriction. Historical results remain in [results-smoke.md](docs/results-smoke.md).
+Datasets, original benchmark textures and experiment binaries are not committed.

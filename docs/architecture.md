@@ -1,137 +1,142 @@
 # Architecture and geometric assumptions
 
-## Coordinate and index contracts
+## Coordinate contract
 
-`GridSpec(rows, cols)` uses row-major nominal indices: `index = row * cols + col`.
-Page coordinates are `(u, v)` in `[0, 1]²`; columns increase rightward and rows
-increase downward. Image coordinates are `(x, y)` pixel centers, with `(0, 0)` at
-the top-left pixel center. Shapes use `(height, width)`. Resizing follows the
-half-pixel rule `(xy + 0.5) * scale - 0.5`.
+`GridSpec(rows, cols)` uses row-major index `row * cols + col`. Image points are
+pixel-center `(x, y)`; array shapes use `(height, width)`. The upper-left pixel
+center is `(0, 0)`. Resizing uses `(xy + 0.5) * scale - 0.5`. Displacement vectors
+scale without the origin shift.
 
-A regular grid has translation and orientation ambiguities. The detector's
-indexed channels do not remove those ambiguities as an information-theoretic
-matter. `verify_anchors` requires at least three distinct, noncollinear nominal
-and image anchors, verifies their positive-confidence predictions within a
-pixel tolerance, and records that reference check. This is not proof that every
-interior index is correct. The default inference tolerance is 5 px.
+A printed material index identifies a position on the sheet. A projected index
+identifies a projector ray. These require different reconstruction models.
+The selected UVDoc system uses material indices and a 2D backward map.
 
-The synthetic renderer includes differentiated corner appearances. The current
-runtime has no corner-code decoder; anchors must be supplied by an external
-measurement or identification process. Evaluation labels oracle anchor access
-explicitly.
+## Selected CNN
 
-## Detector
+`model.py` retains the original `legacy` architecture for checkpoint compatibility.
+The selected configuration is `pyramid`, width 128, 512 × 512 RGB and 9 × 7 indexed
+nodes. It has 216,628 parameters and 1,628,569,088 counted Conv/Linear MACs.
+Normalization, activation and interpolation operations are excluded from that
+MAC count.
 
-`src/flatscan/model.py` implements a stride-8 convolutional encoder with
-batch normalization, ReLU6, depthwise-separable blocks, and dilated context
-blocks with dilation rates 1, 2, 4, 8, 16, and 32. Two fixed coordinate channels
-are fused before the prediction heads. At the default input and grid sizes,
-outputs are:
+A stride-2 stem and two depthwise-separable downsampling blocks produce fine
+stride-4 and contextual stride-8 features. Dilated context blocks have rates
+1, 2, 4, 8, 16 and 32. Bilinear upsampling fuses context with the fine branch.
+Two fixed coordinate channels are added before the prediction heads.
 
-| Output | Shape, batch size 1 | Meaning |
+| Output | Shape, batch size 1 | Selected semantics |
 | --- | --- | --- |
-| Heatmap logits | `1 × 63 × 64 × 64` | One spatial field per nominal index |
-| Offsets | `1 × 126 × 64 × 64` | Two bounded subcell offsets per index |
-| Confidence logits | `1 × 63` | Probability of visible localization success |
-| Neighbors | `1 × 63 × 4` | Right/down displacement predictions |
+| Heatmaps | `1 × 63 × 128 × 128` | One field per nominal coarse index |
+| Shared offsets | `1 × 2 × 128 × 128` | Bounded subcell xy correction |
+| Confidence | `1 × 63` | Local confidence sampled at each heatmap peak |
+| Neighbors | `1 × 63 × 4` | Coarse right/down displacement vectors |
 
-Heatmap argmax selects a stride-8 cell. Offsets in `[-0.5, 0.5]` head pixels
-refine the location before conversion to input pixel centers. Confidence has a
-separate pooled-feature head; it is not the peak heatmap score. The neighbor head
-is an auxiliary supervised consistency mechanism, not a discrete graph solver.
-Its outputs do not repair indices at inference time.
+The selected calibrated artifact emits confidence probabilities. The historical
+wire name `confidence_logits` is retained; `DetectorConfig.confidence_output`
+defines the actual encoding. Heatmap argmax selects a stride-4 cell; offsets in
+`[-0.5, 0.5]` head pixels refine it. The selected export floors logits at −12;
+this encoding was checked before test access. Raw coordinate and final-map
+quantization gates are evaluated separately.
 
-`losses.py` combines a Gaussian-target focal heatmap loss, smooth-L1 subpixel
-loss, confidence BCE and Brier terms, and neighbor regression/consistency losses.
-Training confidence targets use visible localization within 4 px; post-training
-calibration fits temperature and bias on validation data at the requested
-3 px success tolerance. The smooth neighbor loss follows observed neighbor
-vectors; it does not independently detect crease locations.
+`losses.py` combines Gaussian-target focal heatmap loss, smooth-L1 offset loss,
+confidence BCE/Brier, neighbor regression and neighbor-consistency terms.
+Training confidence uses visible localization within 4 px; validation-only
+calibration uses a 3 px success tolerance. High-resolution training explicitly
+converts confidence errors back to the common metric frame.
 
-The default network has 47,344 parameters. Output storage scales with the number
-of indexed channels. Merely increasing the grid to UVDoc's 89 × 61 layout gives
-2,150,816 parameters and about 254.6 MiB of FP32 output tensors, calculated from
-shapes without a forward pass. Dense physical grids therefore need subsampling
-or a different indexing representation to retain the small-model budget.
+The trainer supports deterministic CUDA, sample-weighted gradient accumulation,
+native PNG loading and training-only photometric augmentation. Full geometric
+augmentation cannot silently transform dense-pitch targets. Source declarations
+outside Doc3D/UVDoc are rejected. Optional spatial-anchor, reference-token,
+local-pitch, dense-pitch, fake-quantization and 1200-pixel detail variants remain
+experimental; they are not part of the selected freeze.
 
-## Synthetic capture
+## Hierarchical marker measurement
 
-`render.py` provides triangle rasterization, pinhole projection, and explicit
-ray/mesh intersections. `synthetic.py` constructs developable strips with
-piecewise folds and known material coordinates, then renders markers either on
-the material or from projector rays. Occlusion and visibility are represented
-separately from coordinates. Texture, diffuse shading, blur, noise, glare, and
-marker appearance vary across samples.
+The selected material pattern has fine dots plus larger dots at the 9 × 7
+coarse-node locations and four coded references. Marker exposure synthesis uses
+UVDoc geometry and a median dot tile fitted from 16 training captures. Its clean
+RGB plane is separate and unmodified. The benchmark marker image is therefore a
+derived measurement channel, not a real newly captured UV exposure.
 
-Each sample retains registered marker RGB, original RGB, unshaded RGB, and flat
-texture, plus geometric labels. These paired planes simulate a registered
-marker channel; they are not evidence of simultaneous real-camera capture.
-The strip family is much narrower than general crumpled paper and does not
-establish broad real-world coverage.
+Inference follows these stages:
 
-## Material-grid restoration
+1. `framing.py` optionally centers a native-scale UVDoc crop in a 1920 × 1080
+   camera canvas using boundary-median padding. Point origins translate back;
+   displacement units remain unchanged. This profile assumes that camera scale
+   and externally known orientation. Dense-field outputs are unsupported.
+2. `marker_graph.py` extracts fluorescent difference-of-Gaussians components at
+   native resolution and integrates their contrast-weighted centroids. Size
+   checks reject broad glare and merged marks.
+3. `macro_directions.py` identifies observed larger-dot hypotheses supported by
+   CNN coarse predictions. At least twelve are needed for an inverse TPS from
+   image coordinates to nominal row/column coordinates. Its local derivatives
+   provide fine-grid directions. Insufficient evidence asserts no links.
+4. `coded_reference.py` decodes exact ArUco 4 × 4 reference bits and subpixel
+   corners. Quiet zones are excluded from dot candidates. Each code contributes
+   eight outside probes. A component requires at least two different code IDs,
+   at least three matched probes per supporting code, 75% origin agreement and
+   a consistent nominal window. An observed ambiguous code rejects the component.
+5. Integer graph components use mutually supported local links and reject
+   inconsistent cycles. Optional reference-constrained repair acts on originally
+   unverified components only. It requires strictly greater agreement with
+   original geometric edges and the unchanged reference proof. A separate
+   physical connectivity structure prevents code seeds from joining islands.
 
-`geometry.py` solves a confidence-weighted coordinate fit with a sparse
-second-difference bending penalty and robust residual reweighting. Confidence
-is a heuristic weight, not an inverse variance. Missing coordinates can be
-interpolated when the prior is constrained; imputed nodes keep zero effective
-observation confidence. Sparse observations on crease-separated patches can
-leave the system underconstrained and cause rejection.
+Larger-dot hypotheses establish directions, not absolute identity. Reference
+proof establishes an origin, not correctness of every interior edge. Dense-index
+scoring remains necessary. Geometric consensus weights are heuristic, not
+calibrated probabilities.
 
-An external `Creases` mask removes bending terms that cross marked links. It
-preserves supplied discontinuities in surface slope; it is not an estimated
-fold map. There is no B-spline implementation. Available maps are:
+The selected profile is `coded`, `constrain_references=true`, centroid mode
+`components`, direction mode `macro-tps` and input frame `uvdoc-canvas`.
+Experimental cycle optimization and observation-support filters are disabled.
+No labels, known node coordinates or 3D arrays enter this inference path.
 
-- **Bilinear cells:** continuous shared edges and an explicit coarse-grid map.
-- **Thin-plate spline:** a global RBF interpolation of fitted image coordinates.
-- **Per-cell homographies:** projective cell maps with shared-edge disagreement
-  checks. Sharing corners alone does not guarantee matching edge parameterization.
+## Material restoration and pixel provenance
 
-Local orientation/degeneracy checks and coarse cell-overlap checks reject unsafe
-regions. Dense-map Jacobian checks add local validation. These checks are not a
-complete physical visibility proof, especially for a globally interpolated TPS.
-The resulting 2D map is sufficient for resampling known material coordinates;
-image-plane smoothing is not a metric isometry constraint.
+The demonstrated region is dense rows 4..84 and columns 3..57: an 81 × 55 lattice
+inside the 89 × 61 UVDoc layout. `uv_pipeline.py` requires at least 90% independently
+referenced observations. Missing observations are fitted with robust weights and
+second-difference regularization; imputed nodes keep zero observation confidence.
 
-## Metric 3D paths
+`geometry.py` checks cell orientation, degeneracy and overlap. Shared bilinear
+cells give continuous edges. TPS and per-cell homographies are also available;
+independent homographies require shared-edge agreement checks. Externally
+supplied crease masks can remove cross-crease bending terms. No B-spline or
+learned fold detector is claimed. Image-plane smoothing is not intrinsic metric
+isometry.
 
-`camera.py` assumes undistorted pinhole images and calibrated world-to-camera
-extrinsics. Identified projector and camera rays triangulate by their closest
-points. Acceptance checks cover positive depth, ray angle, ray gap, and
-reprojection error. Defaults are at least 1 degree, at most 0.005 calibration
-units of gap, and at most 2 px reprojection error. Calibration and thresholds
-must use consistent units; synthetic data uses meters.
+`resample.py` reads original RGB through the backward map. Bilinear sampling is
+used in the frozen benchmark; a bounded Jacobian/SVD anisotropic reference filter
+is also available. Invalid pixels are white with explicit validity/support
+masks. Filtering cannot recover undersampled or occluded text. The selected
+pipeline performs no inpainting, lighting synthesis or paper-grain generation.
+The CLI saves its map, fitted grid and masks for independent pixel checks.
 
-`surface.py` provides two distinct operations:
+## Separate metric 3D APIs
 
-1. `refine_material_surface` fits measured 3D printed-grid nodes to known
-   material edge and diagonal lengths, with optional crease-aware bending.
-   It requires actual 3D observations and known page scale.
-2. `flatten_isometric_grid` fits planar triangle edge lengths from a complete
-   triangulated grid. A pinned first edge fixes the planar gauge. Reversed
-   triangles and relative edge RMSE above 5% are rejected.
+`camera.py` triangulates identified calibrated camera/projector rays with positive
+depth, ray-angle, ray-gap and reprojection checks. Inputs must be undistorted and
+share consistent extrinsic units. Projected nominal indices do not parameterize
+the material sheet.
 
-3D chords approximate material arc lengths only when the mesh resolves bends
-and folds. Fine-scale crumpling can violate that approximation. Printed-grid
-2D correspondences alone do not provide unique depth; a single view with a
-calibrated, nonzero-baseline projector provides additional rays.
+`surface.py` can refine measured 3D material nodes against known edge/diagonal
+lengths and crease-aware bending, or flatten a complete triangulated grid using
+intrinsic edge lengths. The projected pipeline rejects incomplete reliable depth;
+validated depth completion is not implemented. Chord lengths approximate material
+arc lengths only when the mesh resolves the bends. These APIs have numerical
+tests, but the UVDoc 2D results do not validate their physical accuracy.
 
-`restore_projected` uses triangulation and intrinsic flattening, then rasterizes
-a triangle backward map over the illuminated patch. It requires every node to
-have reliable depth. No validated occluded-depth completion is implemented.
-Self-occluded page content is unavailable to either path.
+## Export and renderer integration
 
-## Pixel provenance and export
+`export.py` exports ONNX and mirrors trained weights to TensorFlow with folded
+batch normalization. TFLite calibration uses training images only. Integer graph
+auditing checks INT8 input/output and zero float tensors; decoded drift is still
+measured because integer-only execution does not guarantee stable peak identity.
 
-`resample.py` samples the original RGB via bilinear interpolation or a bounded
-Jacobian/SVD-based anisotropic reference filter. Invalid regions are filled white
-and retain a validity mask. Filtering cannot recover undersampled detail.
-Marker inpainting is a separate helper with an explicit changed-pixel mask.
-There is no albedo/lighting separation or synthetic paper-grain output step.
-
-`export.py` checks ONNX output parity and mirrors the same trained weights into
-a TensorFlow graph with folded batch normalization. Full-integer conversion uses
-training images for representative calibration, then measures decoded coordinate
-and confidence drift on held-out validation images. Tensor layouts and scales
-are reported in `export-report.json`. A failed drift gate leaves diagnostic
-artifacts available and must prevent deployment downstream.
+The selected full hybrid passes its final-map drift gate; its standalone CNN
+fails the maximum-coordinate gate. A consumer must retain the measured geometric
+decoder and failure policy. `shaders/bilinear_grid.frag` sketches source sampling
+from an already fitted, validated grid. It is not an Android implementation of
+the CNN, reference decoder or graph solver. See [the shader contract](shader.md).

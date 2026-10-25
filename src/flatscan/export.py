@@ -1,16 +1,21 @@
 """Verified ONNX and full-integer TFLite export of the same trained detector."""
 
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 import time
 
-import cv2
 import numpy as np
 import torch
 
 from flatscan.data import write_json
 from flatscan.grid import resize_points
+from flatscan.input_encoding import (
+    encode_reference_tokens,
+    input_preprocessing_receipt,
+    prepare_detector_image,
+)
 from flatscan.model import (
     ConvNorm,
     DetectorConfig,
@@ -46,7 +51,14 @@ def export_onnx(model: TinyGridDetector, path: str | Path) -> None:
         do_constant_folding=True,
         dynamo=False,
     )
-    onnx.checker.check_model(str(path))
+    graph = onnx.load(str(path))
+    preprocessing = graph.metadata_props.add()
+    preprocessing.key = "flatscan.input_preprocessing"
+    preprocessing.value = json.dumps(
+        input_preprocessing_receipt(model.config.reference_tokens), sort_keys=True
+    )
+    onnx.checker.check_model(graph)
+    onnx.save(graph, str(path))
 
 
 def _numpy_output(model: TinyGridDetector, image_nhwc: np.ndarray) -> dict:
@@ -182,13 +194,47 @@ def build_tensorflow_module(model: TinyGridDetector):
             self.stem = folded_convolution(model.stem)
             self.downsample = [separable(block) for block in model.downsample]
             self.context = [separable(block) for block in model.context]
+            self.pyramid_fusion = (
+                folded_convolution(model.pyramid_fusion)
+                if model.pyramid_fusion is not None
+                else None
+            )
+            self.pyramid_refine = (
+                separable(model.pyramid_refine)
+                if model.pyramid_refine is not None
+                else None
+            )
             self.fusion = folded_convolution(model.fusion)
+            self.detail_stem = (
+                folded_convolution(model.detail_stem)
+                if model.detail_stem is not None
+                else None
+            )
+            self.detail_downsample = (
+                separable(model.detail_downsample)
+                if model.detail_downsample is not None
+                else None
+            )
+            self.detail_projection = head_convolution(model.detail_projection)
             self.heatmap = head_convolution(model.heatmap_head)
             self.offset = head_convolution(model.offset_head)
-            self.confidence = linear(model.confidence_head)
-            self.topology = linear(model.topology_head)
+            self.confidence = (
+                head_convolution(model.confidence_head)
+                if config.architecture == "pyramid"
+                else linear(model.confidence_head)
+            )
+            self.topology = (
+                head_convolution(model.topology_head)
+                if config.topology_output != "global"
+                else linear(model.topology_head)
+            )
+            self.anchor = linear(model.anchor_head)
             self.coordinates = tf.constant(
                 model.coordinates.detach().cpu().numpy().transpose(0, 2, 3, 1)
+            )
+            self.anchor_coordinates = tf.constant(
+                model.anchor_coordinates.detach().cpu().numpy().transpose(1, 2, 0),
+                tf.float32,
             )
 
         def apply_convolution(self, feature, layer):
@@ -247,35 +293,134 @@ def build_tensorflow_module(model: TinyGridDetector):
             ]
         )
         def serve(self, image):
-            feature = self.apply_convolution(image, self.stem)
+            context_image = image
 
-            for block in self.downsample:
-                feature = self.apply_separable(feature, block)
+            if config.global_image_size is not None:
+                context_image = tf.image.resize(
+                    image,
+                    [config.global_image_size, config.global_image_size],
+                    method="bilinear",
+                )
+
+            feature = self.apply_convolution(context_image, self.stem)
+            fine_feature = self.apply_separable(feature, self.downsample[0])
+            feature = self.apply_separable(fine_feature, self.downsample[1])
 
             for block in self.context:
                 feature = self.apply_separable(feature, block)
 
+            if self.pyramid_fusion is not None:
+                upsampled = tf.image.resize(
+                    feature,
+                    [config.context_head_size, config.context_head_size],
+                    method="bilinear",
+                )
+                feature = tf.concat((fine_feature, upsampled), axis=-1)
+                feature = self.apply_convolution(feature, self.pyramid_fusion)
+                feature = self.apply_separable(feature, self.pyramid_refine)
+
             feature = tf.concat((feature, self.coordinates), axis=-1)
             feature = self.apply_convolution(feature, self.fusion)
+
+            if self.detail_stem is not None:
+                detail = self.apply_convolution(image, self.detail_stem)
+                detail = self.apply_separable(detail, self.detail_downsample)
+                feature = tf.image.resize(
+                    feature,
+                    [config.head_size, config.head_size],
+                    method="bilinear",
+                )
+                feature = tf.clip_by_value(
+                    feature + self.apply_head(detail, self.detail_projection), 0.0, 6.0
+                )
+
             heatmap = self.apply_head(feature, self.heatmap)
+            anchors = None
+
+            if self.anchor is not None:
+                factor = config.head_size // 4
+                spatial = tf.nn.avg_pool2d(feature, factor, factor, padding="VALID")
+                spatial = tf.reshape(tf.transpose(spatial, [0, 3, 1, 2]), [1, -1])
+                anchors = tf.linalg.matmul(spatial, self.anchor["kernel"])
+                anchors = tf.reshape(
+                    anchors + self.anchor["bias"], [1, config.spec.count, 2]
+                )
+                sigma = (
+                    config.anchor_sigma_cells * config.head_stride / config.image_size
+                )
+                coordinates = tf.reshape(
+                    self.anchor_coordinates,
+                    [1, config.head_size, config.head_size, 2],
+                )
+                expanded = tf.reshape(anchors, [config.spec.count, 1, 1, 2])
+                delta = (coordinates - expanded) / sigma
+                delta = tf.clip_by_value(delta, -3.0, 3.0)
+                # Keep broadcast arithmetic four-dimensional and use integer
+                # MUL lowering instead of the converter's float-only SQUARE.
+                penalty = 0.5 * tf.reduce_sum(tf.multiply(delta, delta), axis=-1)
+                penalty = tf.reshape(
+                    tf.transpose(penalty, [1, 2, 0]),
+                    [1, config.head_size, config.head_size, config.spec.count],
+                )
+                heatmap = heatmap - penalty
+
+            if config.heatmap_floor is not None:
+                heatmap = tf.maximum(heatmap, config.heatmap_floor)
+
             pooled = tf.reduce_mean(feature, axis=(1, 2))
-            confidence = tf.linalg.matmul(pooled, self.confidence["kernel"])
-            confidence = confidence + self.confidence["bias"]
+
+            if config.architecture == "pyramid":
+                confidence_field = self.apply_head(feature, self.confidence)
+                flat_heatmap = tf.reshape(
+                    tf.transpose(heatmap, [0, 3, 1, 2]), [1, config.spec.count, -1]
+                )
+                peak_indices = tf.argmax(flat_heatmap, axis=-1, output_type=tf.int32)
+                flat_confidence = tf.reshape(
+                    tf.transpose(confidence_field, [0, 3, 1, 2]),
+                    [1, config.spec.count, -1],
+                )
+                confidence = tf.gather(
+                    flat_confidence, peak_indices, axis=2, batch_dims=2
+                )
+            else:
+                confidence = tf.linalg.matmul(pooled, self.confidence["kernel"])
+                confidence = confidence + self.confidence["bias"]
+
             confidence = (
                 confidence / config.confidence_temperature + config.confidence_bias
             )
 
+            if config.confidence_output == "probability":
+                confidence = tf.math.sigmoid(confidence)
+
             if self.offset is None:
-                offsets = tf.zeros_like(tf.repeat(heatmap, 2, axis=-1))
+                if config.architecture == "pyramid":
+                    offsets = tf.zeros_like(heatmap[:, :, :, :2])
+                else:
+                    offsets = tf.zeros_like(tf.repeat(heatmap, 2, axis=-1))
             else:
                 offsets = 0.5 * tf.math.tanh(self.apply_head(feature, self.offset))
 
             if self.topology is None:
                 neighbors = tf.zeros([1, config.spec.count, 4], dtype=tf.float32)
+            elif config.topology_output == "dense-pitch":
+                neighbors = tf.transpose(
+                    self.apply_head(feature, self.topology), [0, 3, 1, 2]
+                )
+            elif config.topology_output == "local-pitch":
+                local_field = self.apply_head(feature, self.topology)
+                local_field = tf.reshape(
+                    tf.transpose(local_field, [0, 3, 1, 2]), [1, 4, -1]
+                )
+                neighbors = tf.gather(local_field, peak_indices, axis=2, batch_dims=1)
+                neighbors = tf.transpose(neighbors, [0, 2, 1])
             else:
                 neighbors = tf.linalg.matmul(pooled, self.topology["kernel"])
                 neighbors = neighbors + self.topology["bias"]
                 neighbors = tf.reshape(neighbors, [1, config.spec.count, 4])
+
+            if anchors is not None:
+                neighbors = tf.concat((neighbors, anchors), axis=-1)
 
             return {
                 "heatmaps": tf.transpose(heatmap, [0, 3, 1, 2]),
@@ -402,7 +547,9 @@ class TFLiteRunner:
             raise ValueError("Integer detector inference requires RGB input")
 
         size = config.image_size
-        resized = cv2.resize(image, (size, size), interpolation=cv2.INTER_AREA)
+        resized = prepare_detector_image(
+            image, size, reference_tokens=config.reference_tokens
+        )
         output = self(resized[None])
         tensors = tuple(torch.from_numpy(output[name]) for name in OUTPUT_NAMES)
         decoded = decode_torch(tensors, config)
@@ -414,6 +561,16 @@ class TFLiteRunner:
         prediction["neighbors_px"] = (
             prediction["neighbors_px"].reshape(-1, 2, 2) * neighbor_scale
         )
+        prediction["neighbor_semantics"] = config.topology_output
+
+        if "pitch_field_px" in prediction:
+            prediction["pitch_field_px"] *= np.tile(neighbor_scale, 2)[:, None, None]
+
+        if "anchors_px" in prediction:
+            prediction["anchors_px"] = resize_points(
+                prediction["anchors_px"], (size, size), image.shape[:2]
+            )
+
         return prediction
 
     def audit(self) -> dict:
@@ -560,6 +717,28 @@ def quantization_drift(
     }
 
 
+def representative_indices(sample_count: int, limit: int) -> np.ndarray:
+    if min(sample_count, limit) < 1:
+        raise ValueError("Representative selection needs positive counts")
+
+    return np.linspace(0, sample_count - 1, min(sample_count, limit), dtype=int)
+
+
+def occluded_representative(image: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Cover a training capture to calibrate low-confidence activation ranges."""
+    result = image.copy()
+    height, width = result.shape[1:3]
+    occluder_h = int(height * rng.uniform(0.65, 0.95))
+    occluder_w = int(width * rng.uniform(0.65, 0.95))
+    top = 0 if rng.random() < 0.5 else height - occluder_h
+    left = 0 if rng.random() < 0.5 else width - occluder_w
+    result[:, top : top + occluder_h, left : left + occluder_w] = rng.uniform(
+        0.0, 0.08, size=(1, 1, 1, 3)
+    )
+    result *= rng.uniform(0.6, 1.2)
+    return np.clip(result, 0.0, 1.0).astype(np.float32)
+
+
 def export_checkpoint(
     checkpoint_path: str | Path,
     manifest_path: str | Path,
@@ -567,6 +746,7 @@ def export_checkpoint(
     *,
     representative_count: int = 64,
     validation_count: int = 8,
+    augment_representatives: bool = False,
     overwrite: bool = False,
 ) -> dict:
     if min(representative_count, validation_count) < 1:
@@ -574,8 +754,13 @@ def export_checkpoint(
 
     model, metadata = load_checkpoint(checkpoint_path)
     validate_checkpoint_manifest(metadata, manifest_path)
-    training = GridDataset(manifest_path, "train", model.config)
-    validation = GridDataset(manifest_path, "validation", model.config)
+    native_input = metadata.get("training", {}).get("native_input", False)
+    training = GridDataset(
+        manifest_path, "train", model.config, native_input=native_input
+    )
+    validation = GridDataset(
+        manifest_path, "validation", model.config, native_input=native_input
+    )
     validate_checkpoint_split(metadata, validation.entries, "validation")
 
     if not len(training) or not len(validation):
@@ -583,17 +768,35 @@ def export_checkpoint(
             "Export needs representative training and held-out validation data"
         )
 
-    def images(dataset: GridDataset, limit: int) -> list[np.ndarray]:
+    def images(dataset: GridDataset, limit: int) -> tuple[list[np.ndarray], list[str]]:
         size = model.config.image_size
-        return [
-            cv2.resize(sample.image, (size, size), interpolation=cv2.INTER_AREA)[
-                None
-            ].astype(np.float32)
-            for sample in dataset.samples[:limit]
+        indices = representative_indices(len(dataset), limit)
+        values = [
+            prepare_detector_image(dataset.samples[index].image, size)[None].astype(
+                np.float32
+            )
+            for index in indices
         ]
+        identifiers = [dataset.entries[index]["id"] for index in indices]
+        return values, identifiers
 
-    representative = images(training, representative_count)
-    held_out = images(validation, validation_count)
+    representative, representative_ids = images(training, representative_count)
+    held_out, held_out_ids = images(validation, validation_count)
+    representative_transforms = ["identity"] * len(representative)
+
+    if augment_representatives:
+        rng = np.random.default_rng(2026)
+        degraded = [occluded_representative(image, rng) for image in representative]
+        representative.extend(degraded)
+        representative_ids.extend(representative_ids.copy())
+        representative_transforms.extend(["corner-occlusion+gain"] * len(degraded))
+
+    if model.config.reference_tokens:
+        representative = [
+            encode_reference_tokens(image[0])[None] for image in representative
+        ]
+        held_out = [encode_reference_tokens(image[0])[None] for image in held_out]
+
     output_directory = Path(output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
     onnx_path = output_directory / "detector.onnx"
@@ -611,6 +814,10 @@ def export_checkpoint(
     drift = quantization_drift(model, runner, held_out)
     report = {
         "config": model.config.to_dict(),
+        "input_preprocessing": input_preprocessing_receipt(
+            model.config.reference_tokens
+        ),
+        "preprocessing_order": "RGB resize, optional exposure/occlusion, then reference tokens",
         "checkpoint_sha256": hashlib.sha256(
             Path(checkpoint_path).read_bytes()
         ).hexdigest(),
@@ -625,6 +832,11 @@ def export_checkpoint(
         "quantization_validation": drift,
         "tflite_cpu_latency": runner.benchmark(held_out[0]),
         "quantization_calibration_split": "train",
+        "representative_selection": "uniform indices across all training captures",
+        "representative_ids": representative_ids,
+        "representative_transforms": representative_transforms,
+        "representative_augmentation_seed": 2026 if augment_representatives else None,
+        "validation_ids": held_out_ids,
         "quantization_validation_split": "validation",
     }
     write_json(output_directory / "export-report.json", report)

@@ -107,7 +107,7 @@ def test_cli_generation_is_geometry_disjoint_and_reproducible(tmp_path, capsys):
     assert sample.metadata["shape_seed"] == 1000
 
 
-def test_small_cli_training_and_evaluation_run_end_to_end(tmp_path, capsys):
+def test_cli_training_rejects_non_doc3d_uvdoc_data(tmp_path, capsys):
     pytest.importorskip("torch")
     output = tmp_path / "dataset"
     main(
@@ -116,11 +116,11 @@ def test_small_cli_training_and_evaluation_run_end_to_end(tmp_path, capsys):
             "--output",
             str(output),
             "--train",
-            "2",
+            "1",
             "--validation",
             "1",
             "--test",
-            "1",
+            "0",
             "--image-size",
             "64",
             "--rows",
@@ -130,46 +130,34 @@ def test_small_cli_training_and_evaluation_run_end_to_end(tmp_path, capsys):
         ]
     )
     capsys.readouterr()
-    manifest = str(output / "manifest.json")
-    run = tmp_path / "run"
-    main(
-        [
-            "train",
-            "--manifest",
-            manifest,
-            "--output",
-            str(run),
-            "--steps",
-            "2",
-            "--batch-size",
-            "2",
-            "--image-size",
-            "64",
-            "--rows",
-            "3",
-            "--cols",
-            "3",
-            "--feature-channels",
-            "8",
-        ]
-    )
-    capsys.readouterr()
-    main(
-        [
-            "evaluate",
-            "--manifest",
-            manifest,
-            "--checkpoint",
-            str(run / "best.pt"),
-            "--output",
-            str(run / "test.json"),
-        ]
-    )
-    evaluation = json.loads((run / "test.json").read_text())
+    run = tmp_path / "forbidden-run"
 
-    assert evaluation["split"] == "test"
-    assert evaluation["summary"]["samples"] == 1
-    assert evaluation["training_data_kind"] == "synthetic_smoke"
+    with pytest.raises(SystemExit) as error:
+        main(
+            [
+                "train",
+                "--manifest",
+                str(output / "manifest.json"),
+                "--output",
+                str(run),
+                "--steps",
+                "2",
+                "--batch-size",
+                "2",
+                "--image-size",
+                "64",
+                "--rows",
+                "3",
+                "--cols",
+                "3",
+                "--feature-channels",
+                "8",
+            ]
+        )
+
+    assert error.value.code == 2
+    assert "restricted to Doc3D and UVDoc" in capsys.readouterr().err
+    assert not run.exists()
 
 
 def test_projected_benchmark_records_successes_and_rejections_explicitly(

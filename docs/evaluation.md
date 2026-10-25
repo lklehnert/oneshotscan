@@ -1,126 +1,182 @@
 # Evaluation protocol
 
-## Detector measurements
+## Split, selection and freeze
 
-All recorded smoke tests use 512 × 512 input, a 9 × 7 indexed grid, confidence
-threshold 0.5, and a 3 px localization tolerance. Metrics use original image
-pixel coordinates after resizing predictions back to the input plane.
+The selected system uses 774 UVDoc training geometries and 126 session-held-out
+validation captures. Checkpoint selection, temperature/bias calibration, pattern
+choice, geometric decoder and failure thresholds use development data only.
+TFLite representative inputs comprise 128 uniformly selected training exposures
+and 128 reproducible degraded variants with the same training ancestry.
 
-`detection_metrics` distinguishes:
+Before downloading independent benchmark images or coordinates, freeze v2 pinned:
 
-- **Accepted localization median/p95:** same-index Euclidean errors among
-  accepted visible nodes. These are conditional metrics; report recall too.
-- **Raw visible median/p95:** all visible same-index outputs, without confidence
-  rejection, pooled by `evaluate_detector`.
-- **Visible recall:** accepted, visible, correctly indexed nodes within tolerance
-  divided by all visible nodes.
-- **Precision:** the same success count divided by all accepted outputs,
-  including outputs for invisible nodes.
-- **Index error rate:** wrong nominal labels among one-to-one spatial matches
-  within 5 px, using a Hungarian assignment with explicit unmatched choices.
-  This excludes distant/unmatched outputs and is not an all-output error rate.
-- **Brier/ECE:** confidence calibration against visible, correctly localized
-  success. ECE is available per image; the aggregate report retains Brier.
+- the selected PyTorch, ONNX and INT8 artifacts;
+- all 45 maintained `src/flatscan/*.py` files and a source/test snapshot;
+- the training-only appearance tile and rendering profile;
+- native-canvas framing, centroid, direction and reference-decoding settings;
+- raw-detector, final-map and research-quality limits;
+- Tesseract executable/language hashes, OCR normalization and output resolution.
 
-An accepted coordinate for an invisible node is a **guess**, not a recovered
-observation. The helper records an occluded-coordinate guess rate when ground
-truth remains finite. A visibility-conditioned score does not establish that
-hidden text has been recovered. No real occlusion-recall measurement is claimed.
-Undefined conditional metrics are JSON `null`, not zero-error successes.
+The 50 benchmark geometry identities were checked for disjointness using metadata
+before image access. All are test-only. After freezing, every case was evaluated
+with both float and INT8 inference. There was no test-based model, threshold or
+renderer fitting. The full benchmark is now consumed test evidence.
 
-Training selects the best checkpoint on validation data. Confidence calibration
-uses validation only. Representative INT8 inputs come from training; decoded
-quantization drift is checked on validation. Frozen test data supplies the
-reported test scores. Geometry identity, rather than texture or photograph
-filename, separates splits. The recorded runs use one seed and a small shape
-family; no statistical significance is inferred.
+An earlier 108-capture frozen test failed under v1. Its snapshot and failed
+qualification remain preserved. Those captures were not relabeled as unseen
+for v2. V2 uses independent benchmark sessions 09/11.
 
-## Geometry and image measurements
+## Input information and pixel frames
 
-`geometry-benchmark` currently requires synthetic material-grid samples with
-known source geometry. It compares a four-corner homography, confidence-weighted
-bilinear and TPS maps, an oracle-crease fit, and a dense ground-truth reference.
-The reference is diagnostic privileged information, not a detector result.
+The measured benchmark is a **derived-marker research track**. Its auxiliary
+marker exposure is rendered on held-out UVDoc geometry with the frozen pattern
+and training-only appearance. Its original benchmark RGB PNG is copied
+byte-for-byte. Geometry labels supply rendering/scoring, never inference.
+Comparisons with RGB-only neural methods would need to disclose this extra
+measurement channel; this is not an official unmodified UVDoc leaderboard score.
 
-There are separate tracks for oracle node coordinates and learned coordinates
-with oracle external corner identities. A failed anchor check rejects a sample.
-Every method reports successes and rejections. Mean map errors average
-per-sample medians or p95 values over successful reconstructions; they are not
-pooled-pixel quantiles. Report coverage and rejection counts alongside them.
+Three coordinate frames are kept explicit:
 
-Image comparisons retain both shaded original RGB and privileged unshaded RGB.
-The latter isolates lighting effects using simulator ground truth; it is not
-an estimated illumination correction. MAE/RMSE use valid pixels. Full-output
-MS-SSIM includes white invalid fill and compares with the resized flat texture.
-Even the dense reference can have MS-SSIM below one because rendering,
-resampling, occlusion, and discretization remain in that comparison.
+1. 512 × 512 network input, after native-crop canvas padding and resize;
+2. stored 512 × 512 sample coordinates, used for marker and prototype quality
+   thresholds after predictions are transformed back;
+3. original native source pixels, used for physical image sampling and paired
+   final-map drift.
 
-`projected-benchmark` reports oracle and learned calibrated reconstruction,
-including all rejection reasons. Its raw visible 3D diagnostic is computed
-before anchor and flattening gates and must not be described as accepted
-reconstruction accuracy. Coverage is the illuminated patch only.
+An error in the stored sample frame is not automatically the same number of
+native pixels. The reports retain both mapping error frames. All comparisons
+below use the same predefined interior rows 4..84 and columns 3..57.
 
-## Metric names and official protocols
+## Detection and index measurements
 
-The [UVDoc paper](https://arxiv.org/html/2302.02887) separates MS-SSIM,
-local distortion (LD), aligned distortion (AD), H-line/V-line straightness,
-and OCR edit distance (ED)/character error rate (CER). ED is not a line metric.
-“Aligned-ED” is not the canonical name of the paper's AD metric.
+`quality.py` reports raw coarse heatmap errors separately from refined marker
+observations. A nearest original dense-grid label identifies adjacent-dot slips
+that a coarse 9 × 7 index metric can miss.
 
-This repository implements five-scale Wang-style MS-SSIM and synthetic
-coordinate-line straightness via inverse-map point tracking. They are not
-bit-identical replacements for the official MATLAB image metrics or UVDoc's
-raster-line evaluation. The Unicode code-point Levenshtein/CER helper applies
-no implicit normalization; no OCR engine was run for these experiments.
-Official LD, AD, benchmark raster-line metrics, and OCR evaluation are not
-implemented end to end here.
+The `reference_verified_coarse` and `reference_verified_dense` blocks include
+only independently referenced observations. Missing, unverified and rejected
+nodes count as misses in all-node recall. Conditional median/p95 localization
+must be accompanied by assigned/total counts and recall. Wrong-index rate uses
+all assigned reference-backed nodes as its denominator. The older top-level
+all-assignment diagnostics include unverified components and are labeled as such;
+they are not the qualification measurements.
 
-For paper comparisons, use the
-[official UVDoc prediction/evaluation tools](https://github.com/tanguymagne/UVDoc)
-and pin the benchmark files, exclusions, alignment, resolution, MATLAB version,
-OCR version, languages, and preprocessing. Its repository documents a correction
-to original UVDoc benchmark results: some original MS-SSIM/AD results used half
-the benchmark, with corrected full-benchmark results supplied there. Do not mix
-those tables.
+Geometric consensus confidence is heuristic. Raw CNN Brier measures predicted
+3 px localization success, with validation-only calibration. Finite coordinates
+for invisible points are guesses, not recovered observations. Real finger/glare
+occlusion recall is not established by these rendered tests.
 
-The [DewarpNet repository](https://github.com/cvlab-stonybrook/DewarpNet) also
-notes MS-SSIM differences across MATLAB releases. DocUNet's
-[official page](https://www3.cs.stonybrook.edu/~cvl/docunet.html) provides its
-reference evaluation. Similar metric names do not establish comparable scores.
+## Restoration baselines and source-pixel checks
 
-## Comparison baselines
+`uv_evaluation.py` compares five methods:
 
-The implemented comparisons are the four-corner homography, bilinear/TPS
-interpolation without a metric 3D isometry term, and privileged geometry/crease
-references. Metric refinement and intrinsic flattening have unit tests, but
-there is no full real-data isometry-prior ablation.
+| Report key | Input information |
+| --- | --- |
+| `oracle-corner-homography` | True four interior corner coordinates; privileged baseline |
+| `cnn-bilinear-unverified-diagnostic` | Raw CNN coarse coordinates; no reference certification |
+| `cnn-tps-unverified-diagnostic` | Raw CNN coarse coordinates with TPS |
+| `graph-coarse-bilinear` | Reference-backed coarse graph nodes |
+| `graph-dense-bilinear` | Reference-backed dense observations plus weighted interpolation |
 
-[DewarpNet](https://github.com/cvlab-stonybrook/DewarpNet),
-[UVDoc](https://github.com/tanguymagne/UVDoc), and
-[DocTr++](https://github.com/fh2019ustc/DocTr-Plus) are external learned mapping
-baselines. UVDoc predicts geometric grids; DocTr++'s
-[inference source](https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/master/inference.py)
-uses a predicted backward map to resample original pixels. They should not be
-classified collectively as content generators or assumed quality upper bounds.
-Their weights and official evaluators were not run here. Compare on matched
-inputs and disclose the marker system's additional measurement channel.
+The dense annotation map supplies the scoring reference. Mapping errors are
+pooled source-coordinate distances over comparable valid pixels. All-reference
+recall keeps rejected captures and invalid estimates in its denominator.
+Per-category mean capture-p95 diagnostics are separate from pooled quantiles;
+UVDoc deformation flags overlap. The frozen restoration and paired-drift reports
+sample 321 × 217 output maps (height × width). Their maxima apply to those sampled
+locations, not every possible higher-resolution or continuous-map location.
+OCR, the audited CLI example and desktop profiling use 801 × 541 outputs.
 
-[Brown and Seales, ICCV 2001](https://doi.org/10.1109/ICCV.2001.937649) is a
-structured-light reference. The 0.25 mm figure in the project proposal was not
-verified from the primary paper during this work and is not a measured accuracy
-of this implementation. Physical accuracy requires calibrated hardware and a
-traceable reference surface.
+The final map is checked for orientation, degeneracy, overlap and coverage.
+At least 90% of the interior observations must be reference-backed. Interpolation
+fills geometry only; it cannot reconstruct document content hidden from the
+source image. The CLI audit independently resamples the saved backward map and
+requires exact equality with every saved output uint8 pixel.
 
-## Runtime and deployment validation
+## Unchanged qualification gates
 
-CPU timings isolate model forward or TFLite `invoke()`, with warmup, bounded
-repetitions, and two threads. They exclude image acquisition, resize, tensor I/O,
-decoding, geometric solving, and resampling. PyTorch process RSS includes its
-runtime and is not model working memory. No mobile peak-memory measurement,
-Android delegate compatibility test, thermal test, or end-to-end latency exists.
+Raw CNN float/INT8 drift is measured in the stored 512-pixel sample frame:
 
-Export's decoded drift gate requires validation p95 ≤ 1 px, maximum ≤ 8 px,
-confidence MAE ≤ 0.03, and threshold-flip rate ≤ 1%. These are explicit prototype
-guards, not a scan-quality certification. Both recorded INT8 exports fail the
-maximum-error limit. Conversion success and small average drift are insufficient
-for deployment when a periodic heatmap can switch to another peak.
+| Raw-detector metric | Maximum |
+| --- | --- |
+| Coordinate p95 | 1 px |
+| Coordinate maximum | 8 px |
+| Confidence MAE | 0.03 |
+| Acceptance change rate | 1% |
+
+This gate fails for the selected standalone detector. Its failure remains in
+export and final qualification reports.
+
+The independently defined hybrid gate compares the actual geometric output,
+in native source pixels:
+
+| Hybrid metric | Maximum |
+| --- | --- |
+| Map p95 drift | 1 px |
+| Map maximum drift | 8 px |
+| Capture-acceptance change rate | 1% |
+| Valid-map mask change rate | 1% |
+
+Research-quality targets additionally require accepted fraction ≥95%,
+all-reference mapping recall within one stored-sample pixel ≥95%, pooled mapping
+p95 ≤0.5 stored-sample pixels, and assigned reference-backed index error ≤0.2%.
+These prototype thresholds were frozen before test access. They are not a
+physical scan certification or permission to replace the hybrid with the raw CNN.
+
+## OCR and image diagnostics
+
+The frozen text evaluation uses 801 × 541 output, Tesseract 5.5.0 English, page
+segmentation mode 3, NFC normalization and collapsed whitespace. Case and
+punctuation remain intact. Exact Unicode code-point Levenshtein distance is
+pooled by reference code-point count. Rejected/failed method outputs are empty
+hypotheses, so their deletions remain in the denominator. Empty reference
+captures are counted separately; no metric silently treats them as successful
+text recognition.
+
+There are two OCR-generated references:
+
+- original RGB resampled with the dense annotation map;
+- the declared interior crop of the digital texture, with fixed half-pixel UV
+  conventions.
+
+Neither is a human transcript. These are OCR-reference disagreements, not human
+CER or official benchmark CER. Even the dense annotation oracle disagrees
+substantially with the digital-texture OCR reference. The high geometric and
+MS-SSIM scores therefore do not establish reliable text recognition. OCR settings
+were not tuned after observing test results.
+
+The frozen text evaluator initially expected a `predictions/ID.npz` subdirectory
+while graph evaluation wrote `ID.npz` directly. It failed before any completed
+capture record. Fifty byte-identical hard links supplied the expected path;
+`ocr-cache-path-erratum.json` records hashes. Frozen source, predictions, model,
+engine and metric settings remained unchanged, and identical-protocol resume
+completed all cases. This path-only compatibility step is required for exact
+reproduction of the frozen evaluator.
+
+## Official metric and baseline boundaries
+
+The [UVDoc paper](https://arxiv.org/html/2302.02887) distinguishes OCR edit distance
+(ED), character error rate (CER), local distortion (LD), aligned distortion (AD)
+and H-line/V-line straightness. ED is not a line metric; “Aligned-ED” is not the
+paper's AD name. Repository coordinate-line and Wang-style MS-SSIM diagnostics
+are not replacements for the official MATLAB/raster-line protocol.
+
+Use the [official UVDoc tools](https://github.com/tanguymagne/UVDoc) for matched
+paper comparisons. Their README corrects original MS-SSIM/AD scores computed on
+half the benchmark. The [DewarpNet repository](https://github.com/cvlab-stonybrook/DewarpNet)
+also records MATLAB-version differences. DewarpNet, UVDoc and
+[DocTr++](https://github.com/fh2019ustc/DocTr-Plus) are learned geometric-mapping
+baselines; their source sampling does not make them content generators or
+inherent quality upper bounds. Their pretrained weights and official evaluators
+were not run here. No DocUNet/WarpDoc result is claimed.
+
+## Runtime scope
+
+The model-only TFLite measurement excludes tensor I/O, preprocessing, decoding,
+graph construction, fitting and resampling. `scripts/profile_hybrid.py` separately
+measures resident native inputs through an 801 × 541 output, with five development
+captures, three repeats and one warmup. All-call and accepted-only timings,
+rejection counts and whole-process peak RSS are retained. That Python process
+includes PyTorch and TensorFlow; its RSS is not native mobile model working RAM.
+There are no Android driver, thermal, power, full-page or simultaneous spectral
+capture measurements.

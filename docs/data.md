@@ -1,187 +1,155 @@
 # Data and capture contracts
 
-Checked source passages and the local instruction audit are recorded in
-[Primary-source and project-instruction evidence](research-evidence.md).
+## Allowed training sources and split isolation
 
-## Samples and split provenance
+Training and validation are restricted to Doc3D and UVDoc. The trainer accepts
+source declarations `doc3d`, `uvdoc` and `uvdoc-raw`; other declarations are rejected.
+The selected run used **UVDoc only**. Numerical fixtures in unit tests do not
+supply optimizer training. The old independent synthetic-strip training recipes
+are historical and disabled.
 
-`flatscan generate` writes a version-1 manifest and compressed NPZ samples.
-An entry has this form:
+Version-1 manifests retain sample identity and source geometry separately:
 
 ```json
 {
   "schema_version": 1,
   "samples": [
     {
-      "id": "capture-001",
-      "geometry_id": "sheet-shape-001",
-      "path": "samples/capture-001.npz",
+      "id": "00_00000_1",
+      "geometry_id": "uvdoc-raw-00-00000",
+      "path": "samples/00_00000_1.npz",
       "split": "train",
-      "source_dataset": "operator-capture"
+      "source_dataset": "uvdoc-raw"
     }
   ]
 }
 ```
 
-Paths are relative to the manifest directory and must remain inside it. A
-geometry ID must identify the physical or synthetic shape, shared across all
-textures, backgrounds, and capture variants of that shape. Sample IDs are
-unique. Reusing a geometry across splits is rejected. Checkpoint metadata records
-training geometry IDs and a manifest hash; evaluation checks split provenance.
+Paths must remain inside the dataset root. IDs are unique. Geometry identity is
+shared across camera, texture, crop and marker-rendering variants. A geometry
+cannot cross splits. Checkpoints record training/validation geometry sets and a
+manifest SHA-256. Source declarations enforce the stated policy; they cannot
+identify deliberately mislabeled external data.
 
-`docunet`, `warpdoc`, `warpdoc-r`, and `uvdoc-benchmark` source names are test-only
-in the manifest validator. This prevents accidental training when data is
-correctly labeled; it cannot detect a mislabeled external dataset.
+The selected development split contains 774 training captures from sessions
+00..07 and 126 validation captures from sessions 08 and 10. Variants preserve
+that membership. An earlier 108-capture test from sessions 12/13 failed under
+freeze v1; those data remain consumed test evidence. They were not presented as
+unseen again. The final independent test uses 50 benchmark geometries from
+sessions 09/11, disjoint from all 1,008 raw capture identities.
 
-Required NPZ fields are `schema_version`, `grid_shape`, `image`, `source_rgb`,
-`xy`, `visible`, and JSON `metadata`. The image planes are registered RGB;
-`image` is the actual marker-bearing detector input and `source_rgb` is the RGB
-plane to resample. Labels use `(rows * cols, 2)` pixel-center `(x, y)` coordinates
-and a Boolean visibility vector. Metadata declares `mode`, `geometry_id`, and
-`marker_input: true`. Optional fields preserve flat texture, dense material UV,
-3D nodes, crease-link masks, and unshaded RGB.
+`docunet`, `warpdoc`, `warpdoc-r` and `uvdoc-benchmark` declarations are test-only.
+The benchmark adapter additionally requires explicit frozen-test opt-in and
+checks its geometry set against the pre-test freeze.
 
-The importer treats finite in-frame labels as visible. Real occlusions and
-unusable contrast require annotation review and corrected visibility masks;
-in-frame coordinates alone do not establish observability.
+## UVDoc raw data and annotation conventions
 
-## Registered channels and anchors
+The [official dataset repository](https://github.com/tanguymagne/UVDoc-Dataset)
+provides the raw-capture archive and benchmark links. This project downloaded
+selected `uv`, `rgb`, `grid2d`, `grid3d` and `sample_metadata` members, using bounded
+HTTPS ranges with ETag, size and ZIP CRC checks. Unneeded depth/UV-map/texture
+members were excluded. Download receipts record transferred bytes and failures.
 
-A UV-ink or NIR system needs a marker measurement registered to original RGB.
-The current image loader accepts three-channel images; replicate a calibrated
-single-channel marker image across RGB if appropriate. A normal RGB photograph
-without markers is not a valid detector input. Registration should be checked
-at folds and depth discontinuities, where a simple image-plane homography
-between separate cameras may be inadequate.
+The [capture instructions](https://raw.githubusercontent.com/tanguymagne/UVDoc-Dataset/main/capture/README.md)
+use UV ink, UV/regular lights and RGB-D cameras. Marker and regular-light captures
+are separate exposures. Their geometry is useful real-capture supervision;
+stationary paired capture does not validate simultaneous one-shot phone hardware.
 
-For a 9 × 7 grid, an illustrative anchor JSON is:
+The nominal annotation array is 89 × 61. The author's
+[annotation code](https://github.com/tanguymagne/UVDoc-Dataset/blob/main/capture/annotation/kp_annotation.py)
+moves the final outer annotation row/column to the page contour. Those final
+boundary coordinates must not be treated as regular dot centers. The selected
+9 × 7 lattice takes rows `4,14,...,84` and columns `3,12,...,57`; the restored dense
+interior rectangle has 81 × 55 nodes. This is not full-page coverage.
 
-```json
-{
-  "indices": [0, 6, 56, 62],
-  "xy": [[50, 60], [450, 65], [55, 450], [445, 455]]
-}
-```
+Imported coordinates are zero-based `(x, y)` pixel centers. MATLAB v7.3 HDF5
+storage reverses the numeric axes; the adapter explicitly converts them to
+`(rows, cols, xy)`. Source overlays and local fluorescent contrast were checked
+on development captures. Native raw images are portrait 1920 × 1080, while stored
+camera metadata uses the landscape convention. Do not apply that intrinsic matrix
+directly to portrait pixels. Stored 3D grids are centered/aligned coordinates,
+not raw camera-frame points. The demonstrated 2D path does not use those grids
+for inference.
 
-These numbers show the schema only; they are not calibration or annotations
-for any supplied image. Replace them with independently identified marker
-centers in the original marker image. Anchor coordinates must not be copied
-from the detector being checked. At least three noncollinear nominal and image
-anchors must agree with positive-confidence predictions. Four corners are
-useful, but their agreement cannot certify every interior assignment.
+Required NPZ fields include `schema_version`, `grid_shape`, `image`, `source_rgb`,
+`xy`, `visible` and JSON `metadata`. `image` is the marker-bearing detector plane;
+`source_rgb` is the document plane to resample. Dense annotations and native PNGs
+are stored separately. Finite in-frame label coordinates do not establish real
+visibility under fingers, glare or severe shadows. No physical occlusion-recall
+claim is derived from that assumption.
 
-Optional crease JSON has `horizontal` Boolean links of shape
-`(rows, cols - 1)` and `vertical` links of shape `(rows - 1, cols)`. A true link
-removes bending stencils crossing that link. This is an externally supplied
-geometric prior, not an output of the detector.
+## Selected marker-channel derivation
 
-## Projector calibration
+`virtual_uv.py` fits a median 32 × 32 dot tile from 1,024 patches in sixteen
+training UV captures. The appearance artifact records those training identities
+and hashes. It contains no benchmark fitting.
 
-`infer --mode projected` additionally requires `--camera`, `--projector`, and
-`--projector-grid`. Camera and projector JSON share this schema:
+`prepare_virtual_development(..., hierarchical_anchors=True)` renders fine dots
+and larger 9 × 7 anchor dots on UVDoc geometry, then overlays four coded
+references. It preserves the original source-RGB arrays and geometry labels.
+Training-only photometric augmentation changes exposure, blur and noise. The
+selected detector was trained from scratch on these 774 derived captures.
 
-```json
-{
-  "intrinsics": [[500, 0, 255.5], [0, 500, 255.5], [0, 0, 1]],
-  "rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
-  "translation": [0, 0, 0],
-  "image_hw": [512, 512]
-}
-```
+The final benchmark uses the same frozen renderer and training-only appearance.
+Original `img` PNGs are copied byte-for-byte. Benchmark geometry is used to render
+the auxiliary marker exposure and to score predictions; its coordinates are
+never inference inputs. This derived-marker track has extra information and a
+different input distribution from the official unmarked RGB benchmark.
 
-This is an illustrative pinhole schema. Real intrinsics and extrinsics must
-come from calibration. Extrinsics map world points as `X_camera = R X_world + t`.
-Both devices share a world frame and translation units. Their optical centers
-must have a usable baseline. Input images must already be undistorted; lens
-calibration and undistortion are not supplied by this package.
+The benchmark's `grid2d` coordinates are already adjusted for its native crop.
+The importer must not subtract another crop offset. `seg` supplies the rendering
+visibility mask. Metadata maps each sample ID to a canonical geometry of the form
+`09_00000_1_0_0`: session, capture, camera, horizontal flip, vertical flip. The `1`
+is the camera, not a flip flag. Only canonical no-flip cases are imported.
 
-Projector-grid JSON is a row-major array of `rows * cols` projector pixel-center
-`[x, y]` pairs, identifying the emitted pattern. It is not the material UV grid.
-Provide those files alongside the normal inference arguments:
+## Registered input and reference requirements
 
-```bash
-flatscan infer \
-    --checkpoint artifacts/projected-500/calibrated.pt \
-    --mode projected \
-    --image capture/markers.png --source capture/original-rgb.png \
-    --anchors capture/projector-index-anchors.json \
-    --camera capture/camera.json --projector capture/projector.json \
-    --projector-grid capture/projector-grid.json \
-    --width 1024 --output artifacts/projected-capture
-```
+The measured profile expects native-scale crops from the UVDoc camera convention.
+`uvdoc-canvas` centers them in a 1920 × 1080 canvas with boundary-median padding;
+it performs no crop rescaling. Arbitrary camera distance, zoom, rotation, marker
+color or NIR response requires separate calibration and validation.
 
-Calibration units affect the default 0.005-unit ray-gap threshold. Synthetic
-calibration uses meters. This command covers the illuminated grid patch, not
-necessarily the full page. All projected nodes must pass depth validation.
+Marker and source RGB must have registered dimensions and unchanged page pose.
+Dimension equality does not prove registration. Separate cameras need geometric
+registration at folds and depth discontinuities. A conventional phone RGB image
+without the marker measurement is not a valid input for this detector.
 
-## Doc3D
+The selected runtime decodes four exact ArUco references from image pixels. It
+requires at least two independent code IDs and supporting surrounding dots for
+an absolute lattice origin. No-code, one-code and blank-image validation cases
+must remain rejected. The generic `infer` API also supports externally supplied
+anchor JSON with row-major `indices` and corresponding image `xy`; coordinates
+must be identified independently of the detector being checked.
 
-The [official repository](https://github.com/cvlab-stonybrook/doc3D-dataset)
-describes approximately 100,000 synthetic images with geometric and appearance
-fields. The [current distribution](https://huggingface.co/datasets/StonyBrook-CVLab/doc3D-dataset)
-requires acceptance of access conditions for gated files. The repository
-separately directs users to request OBJ meshes. These access steps have not
-been completed here, and no Doc3D assets were downloaded.
+## Doc3D and separate projected-grid support
 
-The code has a generic mesh/rasterization API, not a complete Doc3D ingestion
-pipeline. Raw Doc3D RGB does not contain this project's marker pattern. Use
-legitimately obtained mesh/calibration assets to render identified markers and
-registered labels before adding samples. Preserve original shape identity across
-appearance variants. Verify asset-specific rights: dataset metadata or code
-licenses do not automatically settle every source texture's rights.
+The [Doc3D repository](https://github.com/cvlab-stonybrook/doc3D-dataset) describes
+100,000 synthetic images and geometric/appearance fields. Its linked
+[distribution](https://huggingface.co/datasets/StonyBrook-CVLab/doc3D-dataset)
+required access-condition acceptance during this work; no gated files or OBJ
+meshes were obtained. The selected model has no Doc3D pretraining.
 
-The [official demonstration](https://raw.githubusercontent.com/cvlab-stonybrook/doc3D-dataset/master/demo.py)
-uses dataset-specific backward-map conventions. A dense backward map is not
-interchangeable with a list of photographed marker centers.
+The repository has generic mesh/rasterization and grid-import APIs, not a complete
+Doc3D marker-rendering ingestion pipeline. Raw Doc3D RGB is not already an image
+of this marker pattern. Mesh identities must remain disjoint across splits when
+legitimately obtained assets are adapted.
 
-## UVDoc
+Projected-grid reconstruction additionally needs undistorted camera/projector
+intrinsics, world-to-device extrinsics and identified projector pixel rays, all
+in consistent units. Projector indices are not material coordinates. Complete
+reliable depth is required by the current projected pipeline. See
+[the architecture](architecture.md#separate-metric-3d-apis).
 
-The [UVDoc paper](https://arxiv.org/html/2302.02887) describes real captured
-geometry combined with synthetic texture/background variation. The physical
-printed grid has 89 × 61 nodes. The [capture pipeline](https://github.com/tanguymagne/UVDoc-Dataset)
-and its [capture instructions](https://raw.githubusercontent.com/tanguymagne/UVDoc-Dataset/main/capture/README.md)
-use UV-ink markers, UV illumination, RGB-D cameras, separate UV/regular captures,
-and annotation steps. This is not evidence of simultaneous clean RGB and marker
-capture with an ordinary phone. The pipeline's
-[MIT license](https://raw.githubusercontent.com/tanguymagne/UVDoc-Dataset/main/LICENSE)
-applies to that code; review dataset and texture rights separately.
+## Licenses and external benchmarks
 
-Published textured RGB and benchmark images do not automatically expose the
-physical UV dots. Detector finetuning requires actual registered marker images,
-or newly rendered markers with defensible photometric assumptions. No UVDoc
-finetuning or official benchmark evaluation has been performed in this project.
+The capture pipeline's [MIT license](https://raw.githubusercontent.com/tanguymagne/UVDoc-Dataset/main/LICENSE)
+applies to its code. Source textures and benchmark images require their own
+rights review; this project does not relabel all assets as MIT. Original dataset
+images and textures are excluded from the local research artifact archive.
 
-`flatscan import-grid` can import an actual registered marker/source pair with
-MAT grid annotations. Select the array key, grid orientation, coordinate order,
-reference dimensions, and coordinate convention explicitly:
-
-- `zero-center`: zero-based pixel centers.
-- `one-center`: one-based pixel centers.
-- `pixel-edge`: absolute edge coordinates, shifted by half a pixel.
-- `normalized-endpoints`: 0 and 1 map to first and last centers.
-- `normalized-edges`: 0 and 1 map to outer image edges.
-
-The CLI supports channel-first arrays and grid transposition. MATLAB v7.3 files
-require the `mat` extra. Overlay imported labels on the marker image before
-training; the importer cannot infer these conventions safely.
-
-An 89 × 61 grid can be reduced to 9 × 7 by taking every 11th row and 10th column.
-Physical boundary offsets and irregular material spacing are not supplied by
-the current importer: it records a regular-grid assumption in metadata. Extend
-the nominal-coordinate contract before claiming physical accuracy on a grid
-that does not meet that assumption.
-
-## Test-only image benchmarks
-
-[DocUNet](https://www3.cs.stonybrook.edu/~cvl/docunet.html) provides real photographs
-and reference scans. [WarpDoc](https://sg-vilab.github.io/event/warpdoc/) describes
-1,020 images with varied folds, materials, and layouts, with digital references.
-Neither source establishes registered marker measurements for these images.
-A marker-dependent detector cannot be evaluated by feeding their unmarked RGB
-as though dots were present. Such comparisons need a separate acquisition
-protocol or an explicitly privileged geometry-only track.
-
-The supplied name “WarpDoc-R” was not verified as a distinct release or subset
-on the consulted primary project page. Specify its publication, file list, and
-fold/crumple labeling before reporting subset results. No benchmark result for
-that name is claimed here.
+[DocUNet](https://www3.cs.stonybrook.edu/~cvl/docunet.html) and
+[WarpDoc](https://sg-vilab.github.io/event/warpdoc/) do not establish this marker
+channel for their published photographs. No detector result is claimed by feeding
+those unmarked photographs as if markers were present. A distinct “WarpDoc-R”
+release/subset was not verified from the consulted primary page. No external
+benchmark or operator capture entered training.

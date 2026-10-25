@@ -117,6 +117,13 @@ def _train(arguments):
         cols=arguments.cols,
         image_size=arguments.image_size,
         feature_channels=arguments.feature_channels,
+        architecture=arguments.architecture,
+        confidence_output=arguments.confidence_output,
+        heatmap_floor=arguments.heatmap_floor,
+        anchor_guidance=arguments.anchor_guidance,
+        topology_output=arguments.topology_output,
+        reference_tokens=arguments.reference_tokens,
+        global_image_size=arguments.global_image_size,
         use_offsets=not arguments.no_offsets,
         use_topology=not arguments.no_topology,
     )
@@ -127,7 +134,38 @@ def _train(arguments):
         seed=arguments.seed,
         threads=arguments.threads,
         evaluation_interval=arguments.evaluation_interval,
+        device=arguments.device,
+        gpu_memory_fraction=arguments.gpu_memory_fraction,
+        selection_metric=arguments.selection_metric,
+        augment=arguments.augment,
+        photometric_augment=arguments.photometric_augment,
+        initial_checkpoint=arguments.initial_checkpoint,
+        quantization_aware=arguments.quantization_aware,
+        peak_margin_weight=arguments.peak_margin_weight,
+        freeze_batch_norm=arguments.freeze_batch_norm,
+        native_input=arguments.native_input,
+        accumulation_steps=arguments.accumulation_steps,
+        allow_resolution_change=arguments.allow_resolution_change,
+        scale_context_with_resolution=arguments.scale_context_with_resolution,
+        initialize_global_detail=arguments.initialize_global_detail,
     )
+
+    if training.scale_context_with_resolution:
+        from dataclasses import replace
+
+        from flatscan.model import load_checkpoint
+        from flatscan.resolution import scaled_context_dilations
+
+        initial, _ = load_checkpoint(training.initial_checkpoint)
+        detector = replace(
+            detector,
+            context_dilations=scaled_context_dilations(
+                initial.config.context_dilations,
+                initial.config.image_size,
+                detector.image_size,
+            ),
+        )
+
     report = train_detector(arguments.manifest, arguments.output, detector, training)
     return {
         key: report[key]
@@ -140,7 +178,12 @@ def _evaluate(arguments):
     from flatscan.train import GridDataset, evaluate_detector, validate_checkpoint_split
 
     model, metadata = load_checkpoint(arguments.checkpoint)
-    dataset = GridDataset(arguments.manifest, arguments.split, model.config)
+    dataset = GridDataset(
+        arguments.manifest,
+        arguments.split,
+        model.config,
+        native_input=metadata.get("training", {}).get("native_input", False),
+    )
     validate_checkpoint_split(metadata, dataset.entries, arguments.split)
     predictor = None
     runtime = "pytorch-cpu"
@@ -189,6 +232,7 @@ def _export(arguments):
         arguments.output,
         representative_count=arguments.representative_count,
         validation_count=arguments.validation_count,
+        augment_representatives=arguments.augment_representatives,
         overwrite=arguments.overwrite,
     )
 
@@ -355,6 +399,168 @@ def _import_grid(arguments):
     }
 
 
+def _uvdoc_protocol(arguments):
+    from flatscan.uvdoc import create_protocol
+
+    protocol = create_protocol(arguments.index, arguments.output)
+    return {"protocol": arguments.output, "counts": protocol["counts"]}
+
+
+def _uvdoc_download(arguments):
+    from flatscan.uvdoc import download_captures
+
+    return download_captures(
+        arguments.protocol,
+        arguments.output,
+        splits=tuple(arguments.splits),
+        budget_bytes=round(arguments.budget_mib * 1024**2),
+        existing_roots=tuple(Path(root) for root in arguments.reuse),
+        allow_test=arguments.allow_test,
+    )
+
+
+def _uvdoc_code_import(arguments):
+    from flatscan.coded_data import prepare_coded_uvdoc
+
+    return prepare_coded_uvdoc(arguments.manifest, arguments.raw, arguments.output)
+
+
+def _uvdoc_virtual_import(arguments):
+    from flatscan.virtual_uv import prepare_virtual_development
+
+    return prepare_virtual_development(
+        arguments.manifest,
+        arguments.raw,
+        arguments.appearance,
+        arguments.output,
+        split=arguments.split,
+        hierarchical_anchors=arguments.hierarchical_anchors,
+    )
+
+
+def _uvdoc_quality(arguments):
+    from flatscan.quality import evaluate_uv_graph
+
+    return evaluate_uv_graph(
+        arguments.checkpoint,
+        arguments.manifest,
+        arguments.raw,
+        arguments.output,
+        split=arguments.split,
+        device=arguments.device,
+        allow_test=arguments.allow_test,
+        tflite_path=arguments.tflite,
+        reference_mode=arguments.reference_mode,
+        constrain_references=arguments.constrain_references,
+        inference_input=arguments.inference_input,
+        input_frame=arguments.input_frame,
+        centroid_mode=arguments.centroid_mode,
+        direction_mode=arguments.direction_mode,
+    )
+
+
+def _infer_uvdoc(arguments):
+    from flatscan.framing import framing_receipt, predict_marker_image
+    from flatscan.model import load_checkpoint, predict
+    from flatscan.pipeline import save_restoration
+    from flatscan.quality import refine_uv_prediction
+    from flatscan.uv_pipeline import restore_uv_material
+    from flatscan.uvdoc import interior_lattice
+
+    if not arguments.canonical_orientation:
+        raise ValueError("UVDoc profile requires externally known capture orientation")
+
+    output = Path(arguments.output)
+
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("Inference output must be new or verified empty")
+
+    image = read_rgb(arguments.image)
+    source = read_rgb(arguments.source)
+
+    if image.shape != source.shape:
+        raise ValueError("UV and original RGB need registered dimensions and page pose")
+
+    model, metadata = load_checkpoint(arguments.checkpoint)
+
+    if metadata.get("mode") != "material":
+        raise ValueError("UVDoc profile requires material-coordinate detector indices")
+
+    if arguments.tflite:
+        from flatscan.export import TFLiteRunner
+
+        runner = TFLiteRunner(arguments.tflite)
+
+        def predictor(pixels):
+            return runner.predict(pixels, model.config)
+
+    else:
+
+        def predictor(pixels):
+            return predict(model, pixels)
+
+    prediction = predict_marker_image(
+        predictor,
+        image,
+        input_frame=arguments.input_frame,
+        topology_output=model.config.topology_output,
+    )
+    rows, columns = interior_lattice(model.config.spec)
+    graph, _, _ = refine_uv_prediction(
+        image,
+        prediction,
+        model.config.spec,
+        rows,
+        columns,
+        prediction_hw=image.shape[:2],
+        orientation_verified=True,
+        reference_mode=arguments.reference_mode,
+        constrain_references=arguments.constrain_references,
+        centroid_mode=arguments.centroid_mode,
+        direction_mode=arguments.direction_mode,
+    )
+    graph.diagnostics["input_framing"] = framing_receipt(arguments.input_frame)
+    restored = restore_uv_material(
+        source,
+        graph,
+        rows,
+        columns,
+        (arguments.height, arguments.width),
+        marker_hw=image.shape[:2],
+        filter_name=arguments.filter,
+    )
+    save_restoration(output, restored)
+    write_json(output / "marker-graph.json", graph.diagnostics)
+    return restored.diagnostics
+
+
+def _uvdoc_restoration(arguments):
+    from flatscan.uv_evaluation import evaluate_uv_restoration
+
+    return evaluate_uv_restoration(
+        arguments.manifest,
+        arguments.raw,
+        arguments.predictions,
+        arguments.output,
+        split=arguments.split,
+        allow_test=arguments.allow_test,
+    )
+
+
+def _uvdoc_import(arguments):
+    from flatscan.uvdoc import import_captures
+
+    return import_captures(
+        arguments.protocol,
+        arguments.raw,
+        arguments.output,
+        spec=GridSpec(arguments.rows, arguments.cols),
+        image_size=arguments.image_size,
+        splits=tuple(arguments.splits),
+        allow_test=arguments.allow_test,
+    )
+
+
 def _geometry_benchmark(arguments):
     from flatscan.evaluation import geometry_benchmark
 
@@ -403,17 +609,84 @@ def parser() -> argparse.ArgumentParser:
     generate.set_defaults(handler=_generate)
 
     train = commands.add_parser(
-        "train", help="Run bounded deterministic CPU detector training"
+        "train", help="Run bounded CPU/GPU detector quality training"
     )
     train.add_argument("--manifest", required=True)
     train.add_argument("--output", required=True)
     train.add_argument("--steps", type=int, default=500)
     train.add_argument("--batch-size", type=int, default=4)
+    train.add_argument("--accumulation-steps", type=int, default=1)
+    train.add_argument(
+        "--native-input",
+        action="store_true",
+        help="Load original marker PNGs rather than upscale stored sample images",
+    )
+    train.add_argument(
+        "--allow-resolution-change",
+        action="store_true",
+        help="Explicitly transfer same-manifest weights to a different native input size",
+    )
+    train.add_argument(
+        "--scale-context-with-resolution",
+        action="store_true",
+        help="Scale initializer dilations by input-size ratio during explicit resolution transfer",
+    )
+    train.add_argument(
+        "--global-image-size",
+        type=int,
+        help="Keep page context at this size and add a separate native-detail stem",
+    )
+    train.add_argument(
+        "--initialize-global-detail",
+        action="store_true",
+        help="Explicitly initialize a detail branch from the same-manifest predictor",
+    )
     train.add_argument("--learning-rate", type=float, default=0.002)
     train.add_argument("--seed", type=int, default=7)
     train.add_argument("--threads", type=int, default=2)
     train.add_argument("--evaluation-interval", type=int, default=100)
+    train.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    train.add_argument("--gpu-memory-fraction", type=float, default=0.6)
+    train.add_argument(
+        "--selection-metric",
+        choices=(
+            "raw_visible_median_px",
+            "raw_visible_p95_px",
+            "worst_photometric_p95_px",
+            "worst_photometric_failure_rate_3px",
+            "worst_photometric_pitch_relative_p95",
+        ),
+        default="raw_visible_p95_px",
+    )
     train.add_argument("--feature-channels", type=int, default=48)
+    train.add_argument(
+        "--architecture", choices=("legacy", "pyramid"), default="legacy"
+    )
+    train.add_argument(
+        "--confidence-output", choices=("logits", "probability"), default="logits"
+    )
+    train.add_argument(
+        "--topology-output",
+        choices=("global", "local-pitch", "dense-pitch"),
+        default="global",
+    )
+    train.add_argument("--anchor-guidance", action="store_true")
+    train.add_argument(
+        "--reference-tokens",
+        action="store_true",
+        help="Encode pixel-decoded reference IDs in the detector marker input",
+    )
+    train.add_argument("--heatmap-floor", type=float)
+    train.add_argument("--freeze-batch-norm", action="store_true")
+    train.add_argument("--initial-checkpoint")
+    train.add_argument("--quantization-aware", action="store_true")
+    train.add_argument("--peak-margin-weight", type=float, default=0.0)
+    train.add_argument(
+        "--photometric-augment",
+        action="store_true",
+        help="Apply train-only exposure and mild blur perturbations without geometry changes",
+    )
+    train.add_argument("--augment", action="store_true")
     train.add_argument("--no-offsets", action="store_true")
     train.add_argument("--no-topology", action="store_true")
     _grid_arguments(train)
@@ -452,6 +725,7 @@ def parser() -> argparse.ArgumentParser:
     export.add_argument("--output", required=True)
     export.add_argument("--representative-count", type=int, default=64)
     export.add_argument("--validation-count", type=int, default=8)
+    export.add_argument("--augment-representatives", action="store_true")
     export.add_argument("--overwrite", action="store_true")
     export.set_defaults(handler=_export)
 
@@ -495,6 +769,152 @@ def parser() -> argparse.ArgumentParser:
     infer.add_argument("--projector")
     infer.add_argument("--projector-grid")
     infer.set_defaults(handler=_infer)
+
+    protocol = commands.add_parser(
+        "uvdoc-protocol", help="Freeze raw UVDoc session splits before training"
+    )
+    protocol.add_argument("--index", required=True)
+    protocol.add_argument("--output", required=True)
+    protocol.set_defaults(handler=_uvdoc_protocol)
+
+    download = commands.add_parser(
+        "uvdoc-download", help="Fetch selected raw captures with a byte budget"
+    )
+    download.add_argument("--protocol", required=True)
+    download.add_argument("--output", required=True)
+    download.add_argument("--budget-mib", type=float, required=True)
+    download.add_argument("--reuse", nargs="*", default=[])
+    download.add_argument(
+        "--splits",
+        nargs="+",
+        choices=("train", "validation", "test"),
+        default=["train", "validation"],
+    )
+    download.add_argument("--allow-test", action="store_true")
+    download.set_defaults(handler=_uvdoc_download)
+
+    coded_import = commands.add_parser(
+        "uvdoc-code-import",
+        help="Render virtual coded references on UVDoc development captures",
+    )
+    coded_import.add_argument("--manifest", required=True)
+    coded_import.add_argument("--raw", required=True)
+    coded_import.add_argument("--output", required=True)
+    coded_import.set_defaults(handler=_uvdoc_code_import)
+
+    virtual_import = commands.add_parser(
+        "uvdoc-virtual-import",
+        help="Render train-derived marker patterns on UVDoc development geometry",
+    )
+    virtual_import.add_argument("--manifest", required=True)
+    virtual_import.add_argument("--raw", required=True)
+    virtual_import.add_argument("--appearance", required=True)
+    virtual_import.add_argument("--output", required=True)
+    virtual_import.add_argument(
+        "--split",
+        choices=("train", "validation", "development"),
+        default="validation",
+    )
+    virtual_import.add_argument("--hierarchical-anchors", action="store_true")
+    virtual_import.set_defaults(handler=_uvdoc_virtual_import)
+
+    quality = commands.add_parser(
+        "uvdoc-quality", help="Evaluate UV centroids and original dense-grid indexing"
+    )
+    quality.add_argument("--checkpoint", required=True)
+    quality.add_argument("--manifest", required=True)
+    quality.add_argument("--raw", required=True)
+    quality.add_argument("--output", required=True)
+    quality.add_argument(
+        "--split", choices=("validation", "test"), default="validation"
+    )
+    quality.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    quality.add_argument(
+        "--inference-input", choices=("native", "sample"), default="native"
+    )
+    quality.add_argument("--tflite")
+    quality.add_argument(
+        "--input-frame", choices=("native", "uvdoc-canvas"), default="native"
+    )
+    quality.add_argument(
+        "--centroid-mode", choices=("peaks", "components"), default="peaks"
+    )
+    quality.add_argument(
+        "--direction-mode", choices=("neural", "macro-tps"), default="neural"
+    )
+    quality.add_argument(
+        "--reference-mode", choices=("contour", "coded"), default="contour"
+    )
+    quality.add_argument(
+        "--constrain-references",
+        action="store_true",
+        help="Repair inconsistent coded-grid edges when geometry and reference support improve",
+    )
+    quality.add_argument("--allow-test", action="store_true")
+    quality.set_defaults(handler=_uvdoc_quality)
+
+    uv_infer = commands.add_parser(
+        "infer-uvdoc", help="Restore a referenced interior UV material-grid patch"
+    )
+    uv_infer.add_argument("--checkpoint", required=True)
+    uv_infer.add_argument("--image", required=True, help="Native UV marker RGB frame")
+    uv_infer.add_argument("--source", required=True, help="Registered clean RGB frame")
+    uv_infer.add_argument("--output", required=True)
+    uv_infer.add_argument("--tflite")
+    uv_infer.add_argument(
+        "--input-frame", choices=("native", "uvdoc-canvas"), default="native"
+    )
+    uv_infer.add_argument(
+        "--centroid-mode", choices=("peaks", "components"), default="peaks"
+    )
+    uv_infer.add_argument(
+        "--direction-mode", choices=("neural", "macro-tps"), default="neural"
+    )
+    uv_infer.add_argument(
+        "--reference-mode", choices=("contour", "coded"), default="contour"
+    )
+    uv_infer.add_argument(
+        "--constrain-references",
+        action="store_true",
+        help="Repair inconsistent coded-grid edges when geometry and reference support improve",
+    )
+    uv_infer.add_argument("--canonical-orientation", action="store_true")
+    uv_infer.add_argument("--width", type=int, default=541)
+    uv_infer.add_argument("--height", type=int, default=801)
+    uv_infer.add_argument(
+        "--filter", choices=("bilinear", "anisotropic"), default="bilinear"
+    )
+    uv_infer.set_defaults(handler=_infer_uvdoc)
+
+    restoration = commands.add_parser(
+        "uvdoc-restoration",
+        help="Measure real interior mapping and source-pixel restoration",
+    )
+    restoration.add_argument("--manifest", required=True)
+    restoration.add_argument("--raw", required=True)
+    restoration.add_argument("--predictions", required=True)
+    restoration.add_argument("--output", required=True)
+    restoration.add_argument(
+        "--split", choices=("validation", "test"), default="validation"
+    )
+    restoration.add_argument("--allow-test", action="store_true")
+    restoration.set_defaults(handler=_uvdoc_restoration)
+
+    real_import = commands.add_parser(
+        "uvdoc-import", help="Import real UVDoc interior markers and dense grids"
+    )
+    real_import.add_argument("--protocol", required=True)
+    real_import.add_argument("--raw", required=True)
+    real_import.add_argument("--output", required=True)
+    real_import.add_argument(
+        "--splits",
+        nargs="+",
+        choices=("train", "validation", "test"),
+        default=["train", "validation"],
+    )
+    real_import.add_argument("--allow-test", action="store_true")
+    _grid_arguments(real_import)
+    real_import.set_defaults(handler=_uvdoc_import)
 
     importer = commands.add_parser(
         "import-grid",

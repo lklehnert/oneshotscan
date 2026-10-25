@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import cv2
 import numpy as np
 import pytest
 
@@ -99,21 +102,37 @@ def test_checkpoint_round_trip_uses_restricted_weights_loader(tmp_path):
         torch.testing.assert_close(actual, expected)
 
 
-def test_short_optimization_reduces_training_loss():
+def test_short_optimization_on_real_uvdoc_reduces_loss():
+    from flatscan.data import load_mat_array, read_rgb
+    from flatscan.grid import resize_points
+    from flatscan.uvdoc import interior_lattice
+
+    root = Path(__file__).resolve().parents[1] / "data/uvdoc-raw-probe/samples"
+    image_path = root / "uv/00_00000_1.png"
+    labels_path = root / "grid2d/00_00000_1.mat"
+
+    if not image_path.is_file() or not labels_path.is_file():
+        pytest.skip("Optional numerical integration check needs a real UVDoc capture")
+
     torch.manual_seed(4)
     config = small_config()
+    image = read_rgb(image_path)
+    grid = load_mat_array(labels_path, "grid2d")
+    rows, columns = interior_lattice(config.spec)
+    coordinates = grid[np.ix_(rows, columns)].reshape(-1, 2)
+    coordinates = resize_points(coordinates, image.shape[:2], (64, 64))
+    resized = cv2.resize(image, (64, 64), interpolation=cv2.INTER_AREA)
+    image_tensor = torch.from_numpy(resized.transpose(2, 0, 1).copy())[None]
+    image_tensor = image_tensor.repeat(2, 1, 1, 1)
+    xy = torch.tensor(coordinates, dtype=torch.float32)[None].repeat(2, 1, 1)
+    target = make_targets(xy, torch.ones(2, 4, dtype=torch.bool), config)
     model = TinyGridDetector(config)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
-    image = torch.rand(2, 3, 64, 64)
-    xy = torch.tensor(
-        [[[12.0, 12.0], [48.0, 12.0], [12.0, 48.0], [48.0, 48.0]]]
-    ).repeat(2, 1, 1)
-    target = make_targets(xy, torch.ones(2, 4, dtype=torch.bool), config)
     losses = []
 
     for _ in range(12):
         optimizer.zero_grad(set_to_none=True)
-        loss, _ = detector_loss(model(image), target, config)
+        loss, _ = detector_loss(model(image_tensor), target, config)
         loss.backward()
         optimizer.step()
         losses.append(float(loss.detach()))

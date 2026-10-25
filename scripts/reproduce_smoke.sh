@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Preserve the initial recipe as history without running forbidden training.
+printf '%s\n' \
+    'Historical synthetic-strip training is disabled.' \
+    'Use docs/reproduction.md for the UVDoc-only frozen research workflow.' >&2
+exit 2
+
 python="${PYTHON:-python3}"
 data_root="${1:-data/reproduction}"
 artifact_root="${2:-artifacts/reproduction}"
