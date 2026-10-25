@@ -140,7 +140,10 @@ def prepare_rgb_data(lighting_manifest, geometry_root, raw_root, output):
         "source_sha256": file_hash(__file__),
     }
     write_json(output / "manifest.json", result)
-    return {"samples": len(records), "manifest_sha256": file_hash(output / "manifest.json")}
+    return {
+        "samples": len(records),
+        "manifest_sha256": file_hash(output / "manifest.json"),
+    }
 
 
 class RGBPages(Dataset):
@@ -153,14 +156,17 @@ class RGBPages(Dataset):
         self.manifest = Path(manifest)
         payload = json.loads(self.manifest.read_text())
 
-        if (
-            payload.get("schema") != SCHEMA
-            or payload.get("training_sources") != ["uvdoc-raw"]
-        ):
+        if payload.get("schema") != SCHEMA or payload.get("training_sources") != [
+            "uvdoc-raw"
+        ]:
             raise ValueError("Expected a UVDoc-only ordinary RGB corpus")
 
-        self.entries = [entry for entry in payload["samples"] if entry["split"] == split]
-        self.textures = [entry for entry in payload["textures"] if entry["split"] == split]
+        self.entries = [
+            entry for entry in payload["samples"] if entry["split"] == split
+        ]
+        self.textures = [
+            entry for entry in payload["textures"] if entry["split"] == split
+        ]
         self.split = split
         self.rng = np.random.default_rng(seed)
         self.samples = []
@@ -184,24 +190,32 @@ class RGBPages(Dataset):
             self.texture_pixels.append(read_rgb(path))
 
         if not self.samples or not self.texture_pixels:
-            raise ValueError("RGB development needs nonempty geometry and texture splits")
+            raise ValueError(
+                "RGB development needs nonempty geometry and texture splits"
+            )
 
     def __len__(self):
         return len(self.entries)
 
     def composition(self, index):
         sample = self.samples[index]
-        rng = self.rng if self.split == "train" else np.random.default_rng(10000 + index)
+        rng = (
+            self.rng if self.split == "train" else np.random.default_rng(10000 + index)
+        )
         texture_index = (
             int(rng.integers(len(self.texture_pixels)))
             if self.split == "train"
             else index % len(self.texture_pixels)
         )
-        texture = sample_texture(self.texture_pixels[texture_index], sample["material_uv"])
+        texture = sample_texture(
+            self.texture_pixels[texture_index], sample["material_uv"]
+        )
         blank = sample["blank"].astype(np.float32) / 255
         image = blank.copy()
         visible = sample["visible"]
-        image[visible] = (0.75 * texture[visible] + 0.25 * blank[visible]) * blank[visible]
+        image[visible] = (0.75 * texture[visible] + 0.25 * blank[visible]) * blank[
+            visible
+        ]
         xy = sample["xy"].copy()
         mask = visible.astype(np.float32)
 
@@ -218,11 +232,15 @@ class RGBPages(Dataset):
 
         scale_x, scale_y = rng.uniform(0.65, 1.02, 2)
         transform = np.array(
-            [[scale_x, 0, (width - 1) * (1 - scale_x) / 2],
-             [0, scale_y, (height - 1) * (1 - scale_y) / 2]],
+            [
+                [scale_x, 0, (width - 1) * (1 - scale_x) / 2],
+                [0, scale_y, (height - 1) * (1 - scale_y) / 2],
+            ],
             dtype=np.float32,
         )
-        background = np.median(blank[~visible], axis=0) if (~visible).any() else np.ones(3) * 0.2
+        background = (
+            np.median(blank[~visible], axis=0) if (~visible).any() else np.ones(3) * 0.2
+        )
         image = cv2.warpAffine(
             image, transform, INPUT_HW[::-1], borderValue=tuple(map(float, background))
         )
