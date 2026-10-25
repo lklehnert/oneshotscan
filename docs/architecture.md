@@ -6,6 +6,12 @@ that would invalidate previously usable interior cells. It resamples the same
 registered source RGB. [Complete-page restoration](full-page.md) documents the
 boundary algorithm and its separate validation.
 
+An optional post-processing stage estimates illumination after resampling.
+Its 391,443-parameter U-Net refines an observed-paper lighting prior and applies
+bounded linear-RGB gains. It leaves the saved geometric scan and map unchanged.
+[Illumination correction](illumination.md) documents the training data, measured
+shadow removal and remaining color and OCR limitations.
+
 The frozen experiments below used the earlier interior-only extent. Their
 model and graph are unchanged by the page-extent correction.
 

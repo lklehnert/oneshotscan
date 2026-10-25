@@ -3,97 +3,116 @@
 Indexed document-marker detection followed by explicit geometric resampling of
 registered original RGB pixels. The current research system combines a compact
 CNN with native-resolution marker centroids, coded references and a geometric
-lattice solver.
+lattice solver. A separate, optional U-Net estimates an illumination field to
+normalize the full-page scan.
 
 ## Visual examples
 
-Each pair shows the original UVDoc RGB input on the left and our complete-page
-INT8 scan on the right. Inference also uses a separately rendered marker
-exposure; the RGB image alone is insufficient. All four scan images now include
-the visible page margins. In `00001`, the title, line endings and bottom page
-number `27` are included.
+Each row shows the original photograph with a feature overlay, the complete-page
+INT8 rectification, and the same scan after trained U-Net illumination correction.
+The magenta points and reference outlines visualize detections from the separate,
+rendered marker exposure. They are overlaid for display; these are not photographs
+of a physical projector experiment. The pipeline requires registered marker/RGB
+channels and known capture orientation.
+
+All four scans include the visible page margins. In `00001`, the title, line
+endings and bottom page number `27` remain present after both processing stages.
 
 ### Good results
 
-**Folded page — `00001`.** Text lines are straightened while the lettering and
-illustration are resampled from the original RGB image.
+**Folded page — `00001`.** The geometry stage straightens text while preserving
+the illustration. Illumination correction removes most of the paper's color cast.
+Its OCR-reference disagreement rises from 0.71% to 3.36%, despite the more uniform
+appearance; brightness improvement does not guarantee better OCR.
 
 <table>
-  <tr><th>Original RGB input</th><th>Our full-page INT8 scan</th></tr>
   <tr>
-    <td>
-      <img src="docs/examples/00001-original.png" width="360"
-           alt="Original folded page with tilted text lines and an illustration">
-    </td>
-    <td>
-      <img src="docs/examples/00001-scan.png" width="360"
-           alt="Our scan of the folded page with straightened text and illustration">
-    </td>
+    <th>Original + feature overlay</th>
+    <th>Full-page rectification</th>
+    <th>U-Net illumination correction</th>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/00001-features.png" width="280"
+             alt="Original folded page with detected feature points shown in magenta"></td>
+    <td><img src="docs/examples/00001-scan.png" width="280"
+             alt="Complete rectified page including the title, illustration and page number 27"></td>
+    <td><img src="docs/examples/00001-unet.png" width="280"
+             alt="The same full page after U-Net lighting correction, with its title and footer intact"></td>
   </tr>
 </table>
 
-**Curved page — `00023`.** The complete curved sheet is rectified into a
-rectangle. Some illumination gradient remains.
+**Curved page — `00023`.** The curved sheet is rectified into a rectangle.
+The U-Net correction reduces the remaining illumination gradient while retaining
+the title and footer.
 
 <table>
-  <tr><th>Original RGB input</th><th>Our full-page INT8 scan</th></tr>
   <tr>
-    <td>
-      <img src="docs/examples/00023-original.png" width="360"
-           alt="Original curved page headed Ice for Commercial Purposes">
-    </td>
-    <td>
-      <img src="docs/examples/00023-scan.png" width="360"
-           alt="Our rectified scan of the curved page with aligned text lines">
-    </td>
+    <th>Original + feature overlay</th>
+    <th>Full-page rectification</th>
+    <th>U-Net illumination correction</th>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/00023-features.png" width="280"
+             alt="Curved page headed Ice for Commercial Purposes with a magenta feature overlay"></td>
+    <td><img src="docs/examples/00023-scan.png" width="280"
+             alt="Complete rectified page with a visible brown illumination gradient"></td>
+    <td><img src="docs/examples/00023-unet.png" width="280"
+             alt="U-Net corrected page with a more uniform paper background and the footer retained"></td>
   </tr>
 </table>
 
-### Bad results: shadows and readability
+### Remaining failures: creases and shadow edges
 
-These cases pass the geometric checks, but their appearance remains poor.
-The current pipeline retains captured shadows, uneven lighting and limited
-source detail; it performs no lighting normalization or content reconstruction.
+These cases pass the full-page geometric checks. Lighting correction improves
+large regions, but narrow creases, hard shadow edges and poorly captured text
+remain visible. The correction cannot recover hidden or clipped source detail.
 
-**Crumpled page — `00016`.** Crumple shadows remain across the table of contents,
-and small text is difficult to read after rectification.
+**Crumpled page — `00016`.** Most of the broad pink cast and uneven illumination
+are removed. Dark crease lines still cross the contents entries, and some small
+text remains difficult to read.
 
 <table>
-  <tr><th>Original RGB input</th><th>Our full-page INT8 scan</th></tr>
   <tr>
-    <td>
-      <img src="docs/examples/00016-original.png" width="360"
-           alt="Original crumpled contents page with strong crease shadows">
-    </td>
-    <td>
-      <img src="docs/examples/00016-scan.png" width="360"
-           alt="Our scan still showing crumple shadows and hard-to-read small text">
-    </td>
+    <th>Original + feature overlay</th>
+    <th>Full-page rectification</th>
+    <th>U-Net illumination correction</th>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/00016-features.png" width="280"
+             alt="Crumpled contents page with feature detections and strong crease shadows"></td>
+    <td><img src="docs/examples/00016-scan.png" width="280"
+             alt="Full-page rectification retaining pink illumination and crumple shadows"></td>
+    <td><img src="docs/examples/00016-unet.png" width="280"
+             alt="Lighting-corrected contents page with residual dark creases through the text"></td>
   </tr>
 </table>
 
-**Uneven lighting — `00041`.** Straightening preserves the strong shadow and
-bright lower-right region, leaving a visibly uneven scan.
+**Uneven lighting — `00041`.** The dark upper region becomes much brighter, and
+colored citations remain visible. A blue-gray cast and sharp fold shadows remain
+near the top and right edge.
 
 <table>
-  <tr><th>Original RGB input</th><th>Our full-page INT8 scan</th></tr>
   <tr>
-    <td>
-      <img src="docs/examples/00041-original.png" width="360"
-           alt="Original folded document with a dark upper area and bright lower corner">
-    </td>
-    <td>
-      <img src="docs/examples/00041-scan.png" width="360"
-           alt="Our scan with corrected geometry but the same uneven lighting">
-    </td>
+    <th>Original + feature overlay</th>
+    <th>Full-page rectification</th>
+    <th>U-Net illumination correction</th>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/00041-features.png" width="280"
+             alt="Folded document with feature detections, a dark upper half and bright lower region"></td>
+    <td><img src="docs/examples/00041-scan.png" width="280"
+             alt="Rectified complete page with strong upper shadow and uneven illumination"></td>
+    <td><img src="docs/examples/00041-unet.png" width="280"
+             alt="U-Net corrected page with brighter text regions and residual hard fold shadows"></td>
   </tr>
 </table>
 
-These four cases were selected for illustration after evaluation. The scan
-images were regenerated after fixing the interior-grid crop. Original-image
-previews are unchanged, and the scan PNGs are byte-for-byte copies of saved
-881 × 601 full-page outputs, without enhancement. See the
-[example sources and per-case measurements](docs/examples/README.md).
+The examples were selected for illustration after evaluation. Middle-column PNGs
+are unchanged 881 × 601 full-page outputs. Right-column PNGs are byte-for-byte
+copies of the selected U-Net's saved corrections. The U-Net predicts a lighting
+field; bounded gains are applied to the existing scan pixels. It does not move
+text or synthesize RGB content. See the
+[example sources and measurements](docs/examples/README.md).
 
 ## Measured status
 
@@ -191,6 +210,9 @@ selected deterministic-backward regressions also passed on the real GPU.
 The full-page follow-up suite passed 348 tests with four CUDA-only skips. Its
 regressions cover all four margins, curved boundaries, folds, camera-frame
 truncation and protection of previously usable pixels.
+The current suite, including illumination processing, passed 375 tests with six
+CUDA-only skips. Both lighting architectures also passed deterministic backward
+checks on the remote GPU.
 The TensorFlow interpreter emits a deprecation warning; LiteRT migration needs
 separate qualification.
 
@@ -229,9 +251,58 @@ audit for `00001` confirmed every output uint8 pixel equals independent
 resampling of the original source through the saved map. Occluded text remains unavailable.
 No content generator, marker inpainting or paper-grain synthesis is used.
 
+## Illumination post-processing
+
+The 391,443-parameter residual U-Net refines a paper-envelope lighting estimate.
+It predicts three illumination channels at 320 × 224; only that field is resized
+back to the scan dimensions. Correction applies bounded gains in linear RGB,
+leaving the saved geometric scan, map and validity mask unchanged.
+
+Add these options to `infer-uvdoc` to use the trained U-Net:
+
+```bash
+    --normalize-illumination \
+    --illumination-checkpoint artifacts/illumination-unet-residual-4000/best.pt
+```
+
+The result is saved separately as `photometric/corrected.png`, along with the
+estimated illumination, confidence, gain-limit masks and a reproducible gain
+array. The original `restored.png` remains available. An existing scan can also
+be processed independently:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m flatscan normalize-illumination \
+    --image artifacts/capture-restoration/restored.png \
+    --valid artifacts/capture-restoration/valid.png \
+    --checkpoint artifacts/illumination-unet-residual-4000/best.pt \
+    --output artifacts/capture-restoration/photometric
+```
+
+Without a lighting checkpoint, normalization uses the classical paper-envelope
+baseline. Both methods assume predominantly white paper and preserve unsupported
+regions. Large graphics, narrow creases, saturated highlights and deep shadows
+remain limitations.
+
+Training used only UVDoc assets: 774 lighting geometries and 132 document
+textures. Selection used 126 separate geometries and 27 textures from disjoint
+source families. On these validation compositions, mean RGB error fell from
+0.2554 without correction to 0.0296 with the residual U-Net; the classical
+baseline scored 0.0305.
+
+A post-hoc regression on the already-consumed benchmark retained 49 complete-page
+scans and the existing rejection of `00012`. Against its compositing-derived
+reference, pooled RGB error was 0.2682 before correction, 0.0505 with the U-Net,
+and 0.0498 with the classical baseline. OCR-reference disagreement was 49.73%,
+28.91% and 29.21%, respectively. These OCR outputs are diagnostic references;
+human transcript CER was not measured. The small U-Net advantage on development
+image error did not carry over to benchmark image error, so both methods remain
+available. [The illumination report](docs/illumination.md) includes ink-region
+errors, shadow-heavy examples, data provenance and reproduction commands.
+
 ## Reproduce and inspect
 
 - [Complete-page correction and regression results](docs/full-page.md)
+- [Illumination model, measurements and limitations](docs/illumination.md)
 - [Reproduction steps and frozen artifacts](docs/reproduction.md)
 - [Data, split isolation and capture contracts](docs/data.md)
 - [CNN, marker graph and geometric assumptions](docs/architecture.md)

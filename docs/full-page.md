@@ -12,6 +12,10 @@ and bottom page number `27` are visible. The original photograph previews are
 unchanged. The scan PNGs are byte-for-byte copies of saved INT8 results, with
 hashes in [the example provenance](examples/provenance.json).
 
+Optional [U-Net illumination correction](illumination.md) is applied afterward
+and saved separately. The geometry and coverage measurements below describe
+the scan before that correction.
+
 ## Mapping and boundary observations
 
 The CNN and its weights are unchanged. The page-extent correction uses the

@@ -463,6 +463,9 @@ def _infer_uvdoc(arguments):
     if not arguments.canonical_orientation:
         raise ValueError("UVDoc profile requires externally known capture orientation")
 
+    if arguments.illumination_checkpoint and not arguments.normalize_illumination:
+        raise ValueError("A lighting checkpoint requires --normalize-illumination")
+
     from flatscan.framing import framing_receipt, predict_marker_image
     from flatscan.model import load_checkpoint, predict
     from flatscan.pipeline import save_restoration
@@ -533,7 +536,32 @@ def _infer_uvdoc(arguments):
     )
     save_restoration(output, restored)
     write_json(output / "marker-graph.json", graph.diagnostics)
-    return restored.diagnostics
+    report = dict(restored.diagnostics)
+
+    if arguments.normalize_illumination:
+        from flatscan.illumination import IlluminationConfig, normalize_scan_file
+
+        report["illumination_postprocessing"] = normalize_scan_file(
+            output / "restored.png",
+            output / "photometric",
+            valid_path=output / "valid.png",
+            config=IlluminationConfig(max_gain=arguments.illumination_max_gain),
+            checkpoint_path=arguments.illumination_checkpoint,
+        )
+
+    return report
+
+
+def _normalize_illumination(arguments):
+    from flatscan.illumination import IlluminationConfig, normalize_scan_file
+
+    return normalize_scan_file(
+        arguments.image,
+        arguments.output,
+        valid_path=arguments.valid,
+        config=IlluminationConfig(max_gain=arguments.max_gain),
+        checkpoint_path=arguments.checkpoint,
+    )
 
 
 def _uvdoc_restoration(arguments):
@@ -892,7 +920,29 @@ def parser() -> argparse.ArgumentParser:
     uv_infer.add_argument(
         "--filter", choices=("bilinear", "anisotropic"), default="bilinear"
     )
+    uv_infer.add_argument(
+        "--normalize-illumination",
+        action="store_true",
+        help="Save a separate white-paper lighting correction in photometric/",
+    )
+    uv_infer.add_argument("--illumination-max-gain", type=float, default=8.0)
+    uv_infer.add_argument(
+        "--illumination-checkpoint",
+        help="Trained lighting U-Net checkpoint; otherwise use the classical envelope",
+    )
     uv_infer.set_defaults(handler=_infer_uvdoc)
+
+    illumination = commands.add_parser(
+        "normalize-illumination", help="Normalize lighting in an existing scan"
+    )
+    illumination.add_argument("--image", required=True)
+    illumination.add_argument("--valid", help="Optional binary validity PNG")
+    illumination.add_argument("--output", required=True)
+    illumination.add_argument("--max-gain", type=float, default=8.0)
+    illumination.add_argument(
+        "--checkpoint", help="Optional trained illumination U-Net checkpoint"
+    )
+    illumination.set_defaults(handler=_normalize_illumination)
 
     restoration = commands.add_parser(
         "uvdoc-restoration",
