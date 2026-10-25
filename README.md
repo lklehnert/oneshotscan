@@ -5,6 +5,95 @@ registered original RGB pixels. The current research system combines a compact
 CNN with native-resolution marker centroids, coded references and a geometric
 lattice solver.
 
+## Visual examples
+
+Each pair shows the original UVDoc RGB input on the left and our saved INT8
+scan on the right. Inference also uses a separately rendered marker exposure;
+the RGB image alone is insufficient. Outputs cover the predefined interior
+region, so page margins and some edge content are cropped.
+
+### Good results
+
+**Folded page — `00001`.** Text lines are straightened while the lettering and
+illustration are resampled from the original RGB image.
+
+<table>
+  <tr><th>Original RGB input</th><th>Our INT8 scan</th></tr>
+  <tr>
+    <td>
+      <img src="docs/examples/00001-original.png" width="360"
+           alt="Original folded page with tilted text lines and an illustration">
+    </td>
+    <td>
+      <img src="docs/examples/00001-scan.png" width="360"
+           alt="Our scan of the folded page with straightened text and illustration">
+    </td>
+  </tr>
+</table>
+
+**Curved page — `00023`.** The curved sheet is rectified into a rectangular
+interior crop. Some illumination gradient remains.
+
+<table>
+  <tr><th>Original RGB input</th><th>Our INT8 scan</th></tr>
+  <tr>
+    <td>
+      <img src="docs/examples/00023-original.png" width="360"
+           alt="Original curved page headed Ice for Commercial Purposes">
+    </td>
+    <td>
+      <img src="docs/examples/00023-scan.png" width="360"
+           alt="Our rectified scan of the curved page with aligned text lines">
+    </td>
+  </tr>
+</table>
+
+### Bad results: shadows and readability
+
+These cases pass the geometric checks, but their appearance remains poor.
+The current pipeline retains captured shadows, uneven lighting and limited
+source detail; it performs no lighting normalization or content reconstruction.
+
+**Crumpled page — `00016`.** Crumple shadows remain across the table of contents,
+and small text is difficult to read after rectification.
+
+<table>
+  <tr><th>Original RGB input</th><th>Our INT8 scan</th></tr>
+  <tr>
+    <td>
+      <img src="docs/examples/00016-original.png" width="360"
+           alt="Original crumpled contents page with strong crease shadows">
+    </td>
+    <td>
+      <img src="docs/examples/00016-scan.png" width="360"
+           alt="Our scan still showing crumple shadows and hard-to-read small text">
+    </td>
+  </tr>
+</table>
+
+**Uneven lighting — `00041`.** Straightening preserves the strong shadow and
+bright lower-right region, leaving a visibly uneven scan.
+
+<table>
+  <tr><th>Original RGB input</th><th>Our INT8 scan</th></tr>
+  <tr>
+    <td>
+      <img src="docs/examples/00041-original.png" width="360"
+           alt="Original folded document with a dark upper area and bright lower corner">
+    </td>
+    <td>
+      <img src="docs/examples/00041-scan.png" width="360"
+           alt="Our scan with corrected geometry but the same uneven lighting">
+    </td>
+  </tr>
+</table>
+
+These four cases were selected for illustration after the frozen evaluation;
+they do not replace the full-test measurements below. Original-image previews
+are resized for display. Scan PNGs are byte-for-byte copies of the saved
+801 × 541 outputs, without enhancement. See the
+[example sources and per-case measurements](docs/examples/README.md).
+
 ## Measured status
 
 The selected detector was trained on **774 UVDoc geometries**, with **126
@@ -117,4 +206,6 @@ Training and validation accept only Doc3D/UVDoc source declarations. Doc3D was
 not obtained or used in this run. The initial synthetic-strip smoke artifacts
 are historical; their training recipe is disabled under the current data
 restriction. Historical results remain in [results-smoke.md](docs/results-smoke.md).
-Datasets, original benchmark textures and experiment binaries are not committed.
+Full datasets, original benchmark textures and experiment binaries are excluded
+from version control. Selected input previews and saved scans are included under
+`docs/examples/` for the comparisons above, with source attribution and hashes.
