@@ -460,15 +460,15 @@ def _uvdoc_quality(arguments):
 
 
 def _infer_uvdoc(arguments):
+    if not arguments.canonical_orientation:
+        raise ValueError("UVDoc profile requires externally known capture orientation")
+
     from flatscan.framing import framing_receipt, predict_marker_image
     from flatscan.model import load_checkpoint, predict
     from flatscan.pipeline import save_restoration
     from flatscan.quality import refine_uv_prediction
     from flatscan.uv_pipeline import restore_uv_material
     from flatscan.uvdoc import interior_lattice
-
-    if not arguments.canonical_orientation:
-        raise ValueError("UVDoc profile requires externally known capture orientation")
 
     output = Path(arguments.output)
 
@@ -527,6 +527,8 @@ def _infer_uvdoc(arguments):
         columns,
         (arguments.height, arguments.width),
         marker_hw=image.shape[:2],
+        marker_image=image,
+        extent=arguments.extent,
         filter_name=arguments.filter,
     )
     save_restoration(output, restored)
@@ -854,13 +856,19 @@ def parser() -> argparse.ArgumentParser:
     quality.set_defaults(handler=_uvdoc_quality)
 
     uv_infer = commands.add_parser(
-        "infer-uvdoc", help="Restore a referenced interior UV material-grid patch"
+        "infer-uvdoc", help="Restore the complete observed UV material-grid page"
     )
     uv_infer.add_argument("--checkpoint", required=True)
     uv_infer.add_argument("--image", required=True, help="Native UV marker RGB frame")
     uv_infer.add_argument("--source", required=True, help="Registered clean RGB frame")
     uv_infer.add_argument("--output", required=True)
     uv_infer.add_argument("--tflite")
+    uv_infer.add_argument(
+        "--extent",
+        choices=("page", "interior"),
+        default="page",
+        help="Complete observed page (default), or explicit legacy interior crop",
+    )
     uv_infer.add_argument(
         "--input-frame", choices=("native", "uvdoc-canvas"), default="native"
     )
@@ -879,8 +887,8 @@ def parser() -> argparse.ArgumentParser:
         help="Repair inconsistent coded-grid edges when geometry and reference support improve",
     )
     uv_infer.add_argument("--canonical-orientation", action="store_true")
-    uv_infer.add_argument("--width", type=int, default=541)
-    uv_infer.add_argument("--height", type=int, default=801)
+    uv_infer.add_argument("--width", type=int, default=601)
+    uv_infer.add_argument("--height", type=int, default=881)
     uv_infer.add_argument(
         "--filter", choices=("bilinear", "anisotropic"), default="bilinear"
     )

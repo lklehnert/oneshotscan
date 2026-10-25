@@ -92,6 +92,7 @@ def profile(freeze_path, manifest_path, output, *, captures=5, repeats=3):
                 columns,
                 (801, 541),
                 marker_hw=marker.shape[:2],
+                extent="interior",
                 filter_name="bilinear",
             )
         except ValueError as error:

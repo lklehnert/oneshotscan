@@ -27,7 +27,7 @@ def fixture():
 def test_uv_restoration_resamples_original_pixels_without_an_image_generator():
     source, graph, rows, columns = fixture()
     restored = restore_uv_material(
-        source, graph, rows, columns, (61, 41), marker_hw=(128, 128)
+        source, graph, rows, columns, (61, 41), marker_hw=(128, 128), extent="interior"
     )
 
     assert restored.result.valid.all()
@@ -42,7 +42,13 @@ def test_unreferenced_periodic_consensus_is_not_used_for_restoration():
 
     with pytest.raises(ValueError, match="independently referenced"):
         restore_uv_material(
-            source, graph, rows, columns, (61, 41), marker_hw=(128, 128)
+            source,
+            graph,
+            rows,
+            columns,
+            (61, 41),
+            marker_hw=(128, 128),
+            extent="interior",
         )
 
 
@@ -51,7 +57,7 @@ def test_missing_node_is_imputed_without_becoming_an_observation():
     graph.dense_xy[4, 3] = np.nan
     graph.dense_confidence[4, 3] = 0
     restored = restore_uv_material(
-        source, graph, rows, columns, (61, 41), marker_hw=(128, 128)
+        source, graph, rows, columns, (61, 41), marker_hw=(128, 128), extent="interior"
     )
 
     assert restored.diagnostics["imputed_nodes"] == 1
@@ -63,7 +69,15 @@ def test_mismatched_source_and_marker_dimensions_are_rejected():
     source, graph, rows, columns = fixture()
 
     with pytest.raises(ValueError, match="registered dimensions"):
-        restore_uv_material(source, graph, rows, columns, (61, 41), marker_hw=(64, 64))
+        restore_uv_material(
+            source,
+            graph,
+            rows,
+            columns,
+            (61, 41),
+            marker_hw=(64, 64),
+            extent="interior",
+        )
 
 
 def test_coordinate_line_metrics_measure_inverted_annotation_lines():

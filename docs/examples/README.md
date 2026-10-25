@@ -1,55 +1,52 @@
-# README example sources
+# Original photographs and complete-page scans
 
-These examples come from the completed, frozen UVDoc-derived-marker evaluation.
-They illustrate the final INT8 `graph-dense-bilinear` output. No model, threshold
-or renderer changed when the cases were selected for the README.
+The main README shows two visually good and two visually weak results from the
+UVDoc-derived marker track. Original photographs are on the left; complete-page
+INT8 scans are on the right. The weak examples retain shadows and low contrast.
 
-## Image provenance
+The source photographs are UVDoc benchmark RGB images. Their aspect-preserving
+previews have a maximum side of 1,000 pixels. The full-page scan PNGs are
+byte-for-byte copies of saved 881 × 601 outputs; they have no display resize,
+contrast change, sharpening, inpainting or generated content.
 
-- Dataset: [UVDoc project](https://igl.ethz.ch/projects/uvdoc/) and
-  [dataset repository](https://github.com/tanguymagne/UVDoc-Dataset).
-- Original inputs: `UVDoc_benchmark/img/00001.png`, `00023.png`, `00016.png` and
-  `00041.png` from the public benchmark archive.
-- Input previews: aspect-preserving thumbnails, at most 1000 pixels on either
-  side, saved as PNG. No crop, contrast adjustment or color correction is applied.
-- Scan images: byte-identical copies of the frozen 801 × 541 output PNGs from
-  `heldout-text/images/ID/graph-dense-bilinear.png`.
-- Detailed paths, dimensions, source/display SHA-256 values and report hashes:
-  [provenance.json](provenance.json).
+The separate marker exposure is rendered from held-out UVDoc geometry using
+training-only dot appearance. It is not visible in the original-RGB previews.
+The demonstrated pipeline still requires registered marker/RGB channels and
+known capture orientation.
 
-The displayed RGB inputs are the document pixels to resample. The system also
-requires its separately rendered hierarchical marker exposure. These are
-UVDoc-derived research examples, not RGB-only inference or newly captured
-one-shot UV/NIR hardware results. The output is the interior material rectangle;
-page margins and some edge content are outside that rectangle.
+## Coverage correction
 
-## Selected cases
+The former examples showed an interior crop. The replacements include the whole
+observed page. In `00001`, the title “NED WAYBURN—AN INSPIRATION”, the line endings
+and the bottom page number `27` are visible. Previously evaluated interior
+pixels remain unchanged; the new output adds source-image content around them.
 
-| ID | Visual category | Native map p95 | Digital OCR disagreement |
-| --- | --- | --- | --- |
-| `00001` | Good: folded page | 0.210 px | 1.31% |
-| `00023` | Good: curved page | 0.221 px | 1.76% |
-| `00016` | Bad: crumple shadows and small text | 0.333 px | 95.99% |
-| `00041` | Bad: uneven lighting | 0.325 px | 56.09% |
+The mapper was developed on the existing validation split. These examples come
+from a separately reported regression on the already-consumed benchmark. They
+were selected for illustration and do not describe an unbiased quality sample.
 
-The map measurements sample the frozen 321 × 217 evaluation grid and use native
-source pixels. The displayed scans come from the separate 801 × 541 text
-assessment. OCR disagreement compares pinned Tesseract output with OCR of the
-nominal digital-texture reference; it is not human-transcript CER. The weak
-examples pass geometry checks while retaining substantial lighting and text
-readability problems. They are not labeled as failed lattice reconstruction.
+| Example | Full-page map p95, native source pixels | Observed and annotated paper-footprint coverage |
+| --- | --- | --- |
+| `00001` | 0.5040 px | 100% |
+| `00023` | 0.5017 px | 100% |
+| `00016` | 0.4678 px | 100% |
+| `00041` | 0.4934 px | 100% |
 
-The four examples were chosen after evaluation to show different visual outcomes.
-They are not an unbiased sample of the test distribution; aggregate measurements
-remain in [the full results report](../results.md).
+Map errors are sampled at all 881 × 601 output positions and are conditional on
+accepted valid maps. Footprint coverage measures the source-image area enclosed
+by the mapped boundary. It does not measure readability. The historical OCR
+values for the former interior crop do not apply to these replacement images.
 
-## Attribution and artifact scope
+[provenance.json](provenance.json) records original and scan hashes, output paths,
+per-case map measurements and the explicitly labeled historical-interior values.
+[The full-page report](../full-page.md) includes aggregate results and rejections.
+The old frozen reports, cropped scan artifacts and research archive are preserved.
 
-UVDoc benchmark media and the underlying source-document rights remain with their
-respective owners. The capture-code MIT license does not establish a blanket
-license for these images or their source textures. These display copies retain
-UVDoc attribution; no broader redistribution license is asserted.
+## Source and rights
 
-The previously produced `flatscan-research-v2.zip` archive is unchanged and
-continues to exclude original dataset media. These README illustrations are a
-later documentation addition, outside the frozen model/evaluation assets.
+- [UVDoc dataset repository](https://github.com/tanguymagne/UVDoc-Dataset)
+- [UVDoc project](https://igl.ethz.ch/projects/uvdoc/)
+
+The project code license does not automatically license the source document
+textures. These selected benchmark illustrations retain their dataset provenance;
+consult the upstream dataset and source-document terms before redistribution.

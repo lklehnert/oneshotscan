@@ -1,5 +1,11 @@
 # Frozen UVDoc research results
 
+This document describes the archived interior-grid evaluation and its artifacts.
+The current CLI defaults to complete-page restoration. See the
+[full-page correction](full-page.md) for the separate follow-up results and
+current extent options. The original freeze, wheel and research archive retain
+the cropped implementation.
+
 This report replaces the initial smoke-only status. The selected hybrid system
 was trained on UVDoc geometry and evaluated on 50 independent UVDoc benchmark
 geometries after a model/source/protocol freeze. Its marker exposure is rendered

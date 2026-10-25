@@ -154,6 +154,7 @@ def _predicted_maps(source, sample, arrays, output_hw):
             columns,
             output_hw,
             marker_hw=source.shape[:2],
+            extent="interior",
         )
         maps["graph-dense-bilinear"] = restored.backward
     except ValueError as error:

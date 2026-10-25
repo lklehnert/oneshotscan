@@ -1,0 +1,246 @@
+{
+  "benchmark_regression": {
+    "evaluation_role": "post-fix regression on an already consumed benchmark; not an unseen test",
+    "paired_map_drift_native_px": {
+      "count": 25944569,
+      "max": 3.1622776985168457,
+      "median": 0.0004369452362880111,
+      "p95": 0.002526746829971671
+    },
+    "paired_valid_mask_change_mean": 0.0,
+    "source_sha256": {
+      "scripts/evaluate_page_extent.py": "c040cff2c62a79f0be733ac47d352382ee3a302b6f2aa93ae5d58b476577bc2a",
+      "src/flatscan/page_extent.py": "974ed1dc2fde738de57d99e8d8a68f460f5300ea990b508c56571e1d3345c29f",
+      "src/flatscan/uv_pipeline.py": "6c3fd4738ab3a30ac69443315c1b33967a27bfe124ea97a18127b6c086a3d6f7"
+    },
+    "summary": {
+      "float": {
+        "accepted": 49,
+        "all_reference_map_recall_1_native_px": 0.9694081940617322,
+        "all_successful_interiors_and_source_pixels_byte_exact": true,
+        "captures": 50,
+        "minimum_annotation_footprint_coverage": 1.0,
+        "minimum_observed_paper_footprint_coverage": 1.0,
+        "pooled_map_error_native_px": {
+          "count": 25944569,
+          "max": 4.543280124664307,
+          "median": 0.07109002768993378,
+          "p95": 0.5078468322753906
+        },
+        "pooled_margin_map_error_native_px": {
+          "count": 4710860,
+          "max": 4.543280124664307,
+          "median": 0.11798921227455139,
+          "p95": 0.7897655367851257
+        },
+        "rejected": 1
+      },
+      "int8": {
+        "accepted": 49,
+        "all_reference_map_recall_1_native_px": 0.9692907205357699,
+        "all_successful_interiors_and_source_pixels_byte_exact": true,
+        "captures": 50,
+        "minimum_annotation_footprint_coverage": 1.0,
+        "minimum_observed_paper_footprint_coverage": 1.0,
+        "pooled_map_error_native_px": {
+          "count": 25944569,
+          "max": 4.54386568069458,
+          "median": 0.07105661183595657,
+          "p95": 0.509206235408783
+        },
+        "pooled_margin_map_error_native_px": {
+          "count": 4710860,
+          "max": 4.54386568069458,
+          "median": 0.11792606860399246,
+          "p95": 0.7918533086776733
+        },
+        "rejected": 1
+      }
+    }
+  },
+  "content_check_00001": {
+    "ocr_full_page_page_number_detected": false,
+    "ocr_scope": "bounded content regression only; no new aggregate OCR CER measurement",
+    "ocr_title_words_found": true,
+    "visual_line_endings_present": true,
+    "visual_page_number_27_present": true,
+    "visual_title_present": true
+  },
+  "development": {
+    "evaluation_role": "development validation",
+    "paired_map_drift_native_px": {
+      "count": 63008239,
+      "max": 2.2360680103302,
+      "median": 0.00032440631184726954,
+      "p95": 0.002240912988781929
+    },
+    "paired_valid_mask_change_mean": 0.0,
+    "source_sha256": {
+      "scripts/evaluate_page_extent.py": "c040cff2c62a79f0be733ac47d352382ee3a302b6f2aa93ae5d58b476577bc2a",
+      "src/flatscan/page_extent.py": "974ed1dc2fde738de57d99e8d8a68f460f5300ea990b508c56571e1d3345c29f",
+      "src/flatscan/uv_pipeline.py": "6c3fd4738ab3a30ac69443315c1b33967a27bfe124ea97a18127b6c086a3d6f7"
+    },
+    "summary": {
+      "float": {
+        "accepted": 120,
+        "all_reference_map_recall_1_native_px": 0.9427466303255991,
+        "all_successful_interiors_and_source_pixels_byte_exact": true,
+        "captures": 126,
+        "minimum_annotation_footprint_coverage": 1.0,
+        "minimum_observed_paper_footprint_coverage": 1.0,
+        "pooled_map_error_native_px": {
+          "count": 63537720,
+          "max": 8.186318397521973,
+          "median": 0.06834389269351959,
+          "p95": 0.5035657286643982
+        },
+        "pooled_margin_map_error_native_px": {
+          "count": 11536800,
+          "max": 8.186318397521973,
+          "median": 0.10241448879241943,
+          "p95": 0.7519064545631409
+        },
+        "rejected": 6
+      },
+      "int8": {
+        "accepted": 119,
+        "all_reference_map_recall_1_native_px": 0.9348661970663515,
+        "all_successful_interiors_and_source_pixels_byte_exact": true,
+        "captures": 126,
+        "minimum_annotation_footprint_coverage": 1.0,
+        "minimum_observed_paper_footprint_coverage": 1.0,
+        "pooled_map_error_native_px": {
+          "count": 63008239,
+          "max": 8.185754776000977,
+          "median": 0.06828576326370239,
+          "p95": 0.5033995509147644
+        },
+        "pooled_margin_map_error_native_px": {
+          "count": 11440660,
+          "max": 8.185754776000977,
+          "median": 0.10238149017095566,
+          "p95": 0.7510751485824585
+        },
+        "rejected": 7
+      }
+    }
+  },
+  "evidence": {
+    "artifacts/full-page-benchmark-regression-v2/report.json": {
+      "bytes": 330436,
+      "sha256": "ac4e96f5281dbc2629f77e4d504c3cf8d3ff9711c72544eb280c0a472e4fa0e3"
+    },
+    "artifacts/full-page-cli-00001-v2/source-pixel-audit.json": {
+      "bytes": 1071,
+      "sha256": "3ad63d543107968874e814397ec2c779332708b30afcf7f243818535a36e147d"
+    },
+    "artifacts/full-page-development-v2/report.json": {
+      "bytes": 806754,
+      "sha256": "b1df24b42ce1c1f70b5635e8fa8dfc6810ab87867ad603287fff8836b96bb7a2"
+    },
+    "artifacts/full-page-final-tests.log": {
+      "bytes": 12120,
+      "sha256": "b0a7f222f7d0e041cbbfa1492c847f66a0ab5c5586569569a73a064ac88af822"
+    }
+  },
+  "historical_cropped_results": "quality-results.json",
+  "model_training_changed": false,
+  "output_hw": [
+    881,
+    601
+  ],
+  "rejections": {
+    "benchmark_regression": [
+      {
+        "id": "00012",
+        "reason": "Observed page boundary produces folded or overlapping edge cells",
+        "runtime": "int8"
+      },
+      {
+        "id": "00012",
+        "reason": "Observed page boundary produces folded or overlapping edge cells",
+        "runtime": "float"
+      }
+    ],
+    "development": [
+      {
+        "id": "08_00015_1",
+        "reason": "Full-page collar overlaps the fitted interior; complete restoration is unsafe",
+        "runtime": "int8"
+      },
+      {
+        "id": "08_00015_1",
+        "reason": "Full-page collar overlaps the fitted interior; complete restoration is unsafe",
+        "runtime": "float"
+      },
+      {
+        "id": "08_00027_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "08_00027_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "float"
+      },
+      {
+        "id": "08_00029_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "08_00030_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "08_00030_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "float"
+      },
+      {
+        "id": "10_00023_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "10_00023_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "float"
+      },
+      {
+        "id": "10_00028_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "10_00028_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "float"
+      },
+      {
+        "id": "10_00034_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "int8"
+      },
+      {
+        "id": "10_00034_1",
+        "reason": "Insufficient independently referenced interior markers: 0.000 < 0.900",
+        "runtime": "float"
+      }
+    ]
+  },
+  "schema": "flatscan-full-page-results-v2",
+  "scope": "complete visible paper on the UVDoc-derived marker track",
+  "superseded_full_page_prototype": {
+    "audit": "artifacts/full-page-development-v1/interior-mask-audit.json",
+    "finding": "One collar overlapped previously usable interior cells; v2 rejects that case explicitly.",
+    "report": "artifacts/full-page-development-v1/report.json"
+  },
+  "validation": {
+    "black_files_checked": 99,
+    "passed": 348,
+    "skip_scope": "CUDA-only tests in the CPU evaluation runtime",
+    "skipped": 4
+  }
+}

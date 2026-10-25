@@ -142,7 +142,7 @@ def evaluate_uv_pair(
     allow_test=False,
     output_hw=(321, 217),
 ):
-    """Compare cached predictions and recompute production maps without fitting.
+    """Compare cached predictions using the historical interior-map protocol.
 
     Missing or unverified outputs are reported as mask/capture changes, rather
     than silently disappearing from conditional coordinate-drift distributions.
@@ -247,6 +247,7 @@ def evaluate_uv_pair(
                     np.asarray(sample.metadata["selected_cols"]),
                     output_hw,
                     marker_hw=source.shape[:2],
+                    extent="interior",
                 )
                 restored.append(result)
                 failures.append(None)
@@ -337,6 +338,7 @@ def evaluate_uv_pair(
         ),
         "calibration_scope": "unchanged validation-sample fit; native inputs only scored",
         "map_drift_scope": "jointly accepted and valid pixels; mask changes also reported",
+        "extent": "interior",
         "output_hw": list(output_hw),
         "per_capture": records,
     }

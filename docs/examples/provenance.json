@@ -1,15 +1,19 @@
 {
-  "schema": "flatscan-readme-examples-v1",
+  "schema": "flatscan-readme-examples-v2",
   "source_dataset": "UVDoc benchmark",
   "source_url": "https://igl.ethz.ch/projects/uvdoc/",
   "dataset_repository": "https://github.com/tanguymagne/UVDoc-Dataset",
-  "freeze_sha256": "a307135e98d17e7c95240cfde12f123cf126224c28b26bdf65f401682f244097",
-  "text_report_sha256": "d08bbc661f54fbb7cc272e3fc770d2a3cf538c36a35490c460815a37bdeec4f4",
-  "mapping_report_sha256": "2bad92d38934b5029225e40b44a979617d5d052c66c244dc2c22953e44931af6",
-  "selection": "two visually successful cases and two weak lighting/readability cases, chosen after frozen evaluation for illustration only",
-  "model_or_threshold_changes": false,
-  "scope": "interior restoration with a separately rendered marker exposure; not RGB-only inference",
   "rights": "UVDoc benchmark media and source-document rights remain with their respective owners; no blanket MIT license is asserted",
+  "selection": "two visually successful cases and two weak lighting/readability cases, chosen after frozen evaluation for illustration only",
+  "scope": "complete observed paper; separately rendered marker exposure; original source RGB resampling",
+  "model_or_training_changes": false,
+  "page_mapping_changed": true,
+  "evaluation_role": "post-fix regression on the already consumed benchmark",
+  "mapping_report": "artifacts/full-page-benchmark-regression-v2/report.json",
+  "mapping_report_sha256": "ac4e96f5281dbc2629f77e4d504c3cf8d3ff9711c72544eb280c0a472e4fa0e3",
+  "unchanged_historical_freeze_sha256": "a307135e98d17e7c95240cfde12f123cf126224c28b26bdf65f401682f244097",
+  "historical_interior_text_report_sha256": "d08bbc661f54fbb7cc272e3fc770d2a3cf538c36a35490c460815a37bdeec4f4",
+  "historical_interior_mapping_report_sha256": "2bad92d38934b5029225e40b44a979617d5d052c66c244dc2c22953e44931af6",
   "examples": [
     {
       "id": "00001",
@@ -30,35 +34,65 @@
         "transform": "aspect-preserving thumbnail, maximum 1000 pixels; lossless PNG",
         "cropped_or_color_adjusted": false
       },
-      "scan": {
-        "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00001/graph-dense-bilinear.png",
-        "source_sha256": "525c2507dc3d1e4fb8d6941654082b4052d338f5811d1254f09a16ac1bebde24",
-        "display_file": "00001-scan.png",
-        "display_sha256": "525c2507dc3d1e4fb8d6941654082b4052d338f5811d1254f09a16ac1bebde24",
-        "copied_byte_for_byte": true,
-        "output_hw": [
-          801,
-          541
-        ],
-        "method": "graph-dense-bilinear",
-        "runtime": "tensorflow-lite-int8-cpu",
-        "enhancement_or_inpainting": false
-      },
       "categories": {
         "Crumpled": false,
         "Curved": false,
         "Folded": true,
         "Perspective": false
       },
-      "map_p95_error_native_source_px": 0.21043115854263306,
+      "scan": {
+        "source": "artifacts/full-page-benchmark-regression-v2/examples/00001/int8/restored.png",
+        "source_sha256": "37d93a79e11acf71f6e4fa4eb548e1dec059e45953e7370f468a807e29d82ff8",
+        "display_file": "00001-scan.png",
+        "display_sha256": "37d93a79e11acf71f6e4fa4eb548e1dec059e45953e7370f468a807e29d82ff8",
+        "copied_byte_for_byte": true,
+        "output_hw": [
+          881,
+          601
+        ],
+        "method": "boundary-aware-full-page-bilinear",
+        "runtime": "tensorflow-lite-int8-cpu cached predictions",
+        "enhancement_or_inpainting": false
+      },
+      "map_error_native_source_px": {
+        "count": 529481,
+        "max": 2.6781814098358154,
+        "median": 0.06343488395214081,
+        "p95": 0.5040090680122375
+      },
       "mapping_measurement_output_hw": [
-        321,
-        217
+        881,
+        601
       ],
-      "digital_ocr_reference_disagreement": 0.013114754098360656,
-      "digital_ocr_reference_codepoints": 915,
-      "annotation_ocr_reference_disagreement": 0.00546448087431694,
-      "geometry_status": "ok"
+      "observed_paper_footprint_coverage": 1.0,
+      "annotation_footprint_coverage": 1.0,
+      "interior_image_byte_exact": true,
+      "independent_resampling_byte_exact": true,
+      "geometry_status": "ok",
+      "historical_interior": {
+        "scan": {
+          "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00001/graph-dense-bilinear.png",
+          "source_sha256": "525c2507dc3d1e4fb8d6941654082b4052d338f5811d1254f09a16ac1bebde24",
+          "display_file": "00001-scan.png",
+          "display_sha256": "525c2507dc3d1e4fb8d6941654082b4052d338f5811d1254f09a16ac1bebde24",
+          "copied_byte_for_byte": true,
+          "output_hw": [
+            801,
+            541
+          ],
+          "method": "graph-dense-bilinear",
+          "runtime": "tensorflow-lite-int8-cpu",
+          "enhancement_or_inpainting": false
+        },
+        "map_p95_error_native_source_px": 0.21043115854263306,
+        "mapping_measurement_output_hw": [
+          321,
+          217
+        ],
+        "digital_ocr_reference_disagreement": 0.013114754098360656,
+        "digital_ocr_reference_codepoints": 915,
+        "annotation_ocr_reference_disagreement": 0.00546448087431694
+      }
     },
     {
       "id": "00023",
@@ -79,35 +113,65 @@
         "transform": "aspect-preserving thumbnail, maximum 1000 pixels; lossless PNG",
         "cropped_or_color_adjusted": false
       },
-      "scan": {
-        "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00023/graph-dense-bilinear.png",
-        "source_sha256": "4a85f13a4ecbc2a6b528f54e6abb8294440c92bba29e578a5e26ee610c2c590e",
-        "display_file": "00023-scan.png",
-        "display_sha256": "4a85f13a4ecbc2a6b528f54e6abb8294440c92bba29e578a5e26ee610c2c590e",
-        "copied_byte_for_byte": true,
-        "output_hw": [
-          801,
-          541
-        ],
-        "method": "graph-dense-bilinear",
-        "runtime": "tensorflow-lite-int8-cpu",
-        "enhancement_or_inpainting": false
-      },
       "categories": {
         "Crumpled": false,
         "Curved": true,
         "Folded": false,
         "Perspective": false
       },
-      "map_p95_error_native_source_px": 0.2205667644739151,
+      "scan": {
+        "source": "artifacts/full-page-benchmark-regression-v2/examples/00023/int8/restored.png",
+        "source_sha256": "ac8b30079affbb33203a978007c6e501f075a811956f03f5120a83f72d1aa056",
+        "display_file": "00023-scan.png",
+        "display_sha256": "ac8b30079affbb33203a978007c6e501f075a811956f03f5120a83f72d1aa056",
+        "copied_byte_for_byte": true,
+        "output_hw": [
+          881,
+          601
+        ],
+        "method": "boundary-aware-full-page-bilinear",
+        "runtime": "tensorflow-lite-int8-cpu cached predictions",
+        "enhancement_or_inpainting": false
+      },
+      "map_error_native_source_px": {
+        "count": 529481,
+        "max": 3.25866961479187,
+        "median": 0.06801912188529968,
+        "p95": 0.5016769766807556
+      },
       "mapping_measurement_output_hw": [
-        321,
-        217
+        881,
+        601
       ],
-      "digital_ocr_reference_disagreement": 0.01764425369575584,
-      "digital_ocr_reference_codepoints": 2097,
-      "annotation_ocr_reference_disagreement": 0.010481181515007145,
-      "geometry_status": "ok"
+      "observed_paper_footprint_coverage": 1.0,
+      "annotation_footprint_coverage": 1.0,
+      "interior_image_byte_exact": true,
+      "independent_resampling_byte_exact": true,
+      "geometry_status": "ok",
+      "historical_interior": {
+        "scan": {
+          "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00023/graph-dense-bilinear.png",
+          "source_sha256": "4a85f13a4ecbc2a6b528f54e6abb8294440c92bba29e578a5e26ee610c2c590e",
+          "display_file": "00023-scan.png",
+          "display_sha256": "4a85f13a4ecbc2a6b528f54e6abb8294440c92bba29e578a5e26ee610c2c590e",
+          "copied_byte_for_byte": true,
+          "output_hw": [
+            801,
+            541
+          ],
+          "method": "graph-dense-bilinear",
+          "runtime": "tensorflow-lite-int8-cpu",
+          "enhancement_or_inpainting": false
+        },
+        "map_p95_error_native_source_px": 0.2205667644739151,
+        "mapping_measurement_output_hw": [
+          321,
+          217
+        ],
+        "digital_ocr_reference_disagreement": 0.01764425369575584,
+        "digital_ocr_reference_codepoints": 2097,
+        "annotation_ocr_reference_disagreement": 0.010481181515007145
+      }
     },
     {
       "id": "00016",
@@ -128,35 +192,65 @@
         "transform": "aspect-preserving thumbnail, maximum 1000 pixels; lossless PNG",
         "cropped_or_color_adjusted": false
       },
-      "scan": {
-        "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00016/graph-dense-bilinear.png",
-        "source_sha256": "892fb787fae9d0e979a6ce72ced1f505156c141db66ef020d0693ee402ea76b7",
-        "display_file": "00016-scan.png",
-        "display_sha256": "892fb787fae9d0e979a6ce72ced1f505156c141db66ef020d0693ee402ea76b7",
-        "copied_byte_for_byte": true,
-        "output_hw": [
-          801,
-          541
-        ],
-        "method": "graph-dense-bilinear",
-        "runtime": "tensorflow-lite-int8-cpu",
-        "enhancement_or_inpainting": false
-      },
       "categories": {
         "Crumpled": true,
         "Curved": false,
         "Folded": false,
         "Perspective": false
       },
-      "map_p95_error_native_source_px": 0.33346331119537354,
+      "scan": {
+        "source": "artifacts/full-page-benchmark-regression-v2/examples/00016/int8/restored.png",
+        "source_sha256": "c6862dee3539de232e74d90d4f2b86f4924551bafe11fc851b168fbd81e6fffa",
+        "display_file": "00016-scan.png",
+        "display_sha256": "c6862dee3539de232e74d90d4f2b86f4924551bafe11fc851b168fbd81e6fffa",
+        "copied_byte_for_byte": true,
+        "output_hw": [
+          881,
+          601
+        ],
+        "method": "boundary-aware-full-page-bilinear",
+        "runtime": "tensorflow-lite-int8-cpu cached predictions",
+        "enhancement_or_inpainting": false
+      },
+      "map_error_native_source_px": {
+        "count": 529481,
+        "max": 3.1656031608581543,
+        "median": 0.0861242264509201,
+        "p95": 0.4678397476673126
+      },
       "mapping_measurement_output_hw": [
-        321,
-        217
+        881,
+        601
       ],
-      "digital_ocr_reference_disagreement": 0.9599217986314761,
-      "digital_ocr_reference_codepoints": 1023,
-      "annotation_ocr_reference_disagreement": null,
-      "geometry_status": "ok"
+      "observed_paper_footprint_coverage": 1.0,
+      "annotation_footprint_coverage": 1.0,
+      "interior_image_byte_exact": true,
+      "independent_resampling_byte_exact": true,
+      "geometry_status": "ok",
+      "historical_interior": {
+        "scan": {
+          "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00016/graph-dense-bilinear.png",
+          "source_sha256": "892fb787fae9d0e979a6ce72ced1f505156c141db66ef020d0693ee402ea76b7",
+          "display_file": "00016-scan.png",
+          "display_sha256": "892fb787fae9d0e979a6ce72ced1f505156c141db66ef020d0693ee402ea76b7",
+          "copied_byte_for_byte": true,
+          "output_hw": [
+            801,
+            541
+          ],
+          "method": "graph-dense-bilinear",
+          "runtime": "tensorflow-lite-int8-cpu",
+          "enhancement_or_inpainting": false
+        },
+        "map_p95_error_native_source_px": 0.33346331119537354,
+        "mapping_measurement_output_hw": [
+          321,
+          217
+        ],
+        "digital_ocr_reference_disagreement": 0.9599217986314761,
+        "digital_ocr_reference_codepoints": 1023,
+        "annotation_ocr_reference_disagreement": null
+      }
     },
     {
       "id": "00041",
@@ -177,35 +271,65 @@
         "transform": "aspect-preserving thumbnail, maximum 1000 pixels; lossless PNG",
         "cropped_or_color_adjusted": false
       },
-      "scan": {
-        "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00041/graph-dense-bilinear.png",
-        "source_sha256": "afb2fb908f909289663f70b3ed71d5eae86f4df610efd9947ddb1ca334c98fa4",
-        "display_file": "00041-scan.png",
-        "display_sha256": "afb2fb908f909289663f70b3ed71d5eae86f4df610efd9947ddb1ca334c98fa4",
-        "copied_byte_for_byte": true,
-        "output_hw": [
-          801,
-          541
-        ],
-        "method": "graph-dense-bilinear",
-        "runtime": "tensorflow-lite-int8-cpu",
-        "enhancement_or_inpainting": false
-      },
       "categories": {
         "Crumpled": false,
         "Curved": false,
         "Folded": true,
         "Perspective": false
       },
-      "map_p95_error_native_source_px": 0.32524800300598145,
+      "scan": {
+        "source": "artifacts/full-page-benchmark-regression-v2/examples/00041/int8/restored.png",
+        "source_sha256": "aa9fb560823c1a72446b4fc82f182025471d9b4111c5cab6fa860b6ca31c35bd",
+        "display_file": "00041-scan.png",
+        "display_sha256": "aa9fb560823c1a72446b4fc82f182025471d9b4111c5cab6fa860b6ca31c35bd",
+        "copied_byte_for_byte": true,
+        "output_hw": [
+          881,
+          601
+        ],
+        "method": "boundary-aware-full-page-bilinear",
+        "runtime": "tensorflow-lite-int8-cpu cached predictions",
+        "enhancement_or_inpainting": false
+      },
+      "map_error_native_source_px": {
+        "count": 529481,
+        "max": 2.585451364517212,
+        "median": 0.07112354040145874,
+        "p95": 0.4933556914329529
+      },
       "mapping_measurement_output_hw": [
-        321,
-        217
+        881,
+        601
       ],
-      "digital_ocr_reference_disagreement": 0.5609154929577465,
-      "digital_ocr_reference_codepoints": 2840,
-      "annotation_ocr_reference_disagreement": 0.7523012552301255,
-      "geometry_status": "ok"
+      "observed_paper_footprint_coverage": 1.0,
+      "annotation_footprint_coverage": 1.0,
+      "interior_image_byte_exact": true,
+      "independent_resampling_byte_exact": true,
+      "geometry_status": "ok",
+      "historical_interior": {
+        "scan": {
+          "source": "artifacts/uvdoc-research-freeze-v2/heldout-text/images/00041/graph-dense-bilinear.png",
+          "source_sha256": "afb2fb908f909289663f70b3ed71d5eae86f4df610efd9947ddb1ca334c98fa4",
+          "display_file": "00041-scan.png",
+          "display_sha256": "afb2fb908f909289663f70b3ed71d5eae86f4df610efd9947ddb1ca334c98fa4",
+          "copied_byte_for_byte": true,
+          "output_hw": [
+            801,
+            541
+          ],
+          "method": "graph-dense-bilinear",
+          "runtime": "tensorflow-lite-int8-cpu",
+          "enhancement_or_inpainting": false
+        },
+        "map_p95_error_native_source_px": 0.32524800300598145,
+        "mapping_measurement_output_hw": [
+          321,
+          217
+        ],
+        "digital_ocr_reference_disagreement": 0.5609154929577465,
+        "digital_ocr_reference_codepoints": 2840,
+        "annotation_ocr_reference_disagreement": 0.7523012552301255
+      }
     }
   ]
 }

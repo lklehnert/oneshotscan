@@ -1,11 +1,14 @@
 """Source-pixel restoration for a referenced, printed UV material lattice."""
 
+import time
+
 import numpy as np
 
+from flatscan.geometry import fit_observation
 from flatscan.grid import GridSpec, Observation
 from flatscan.marker_graph import MarkerGraphResult
 from flatscan.pipeline import Restoration, restore_material
-from flatscan.resample import as_float_image
+from flatscan.resample import as_float_image, resample
 
 
 def restore_uv_material(
@@ -16,16 +19,23 @@ def restore_uv_material(
     output_hw: tuple[int, int],
     *,
     marker_hw: tuple[int, int],
+    marker_image: np.ndarray | None = None,
+    extent: str = "page",
     smoothing: float = 0.02,
     minimum_observed_fraction: float = 0.9,
     filter_name: str = "bilinear",
 ) -> Restoration:
-    """Restore only the interior patch with independently referenced nodes.
+    """Restore the complete observed page, or an explicitly requested legacy patch.
 
     UV and clean RGB must share a fixed camera and an unchanged page pose.
     This profile does not establish registration or reconstruct hidden texture.
     An absolute reference does not establish correctness of every local edge.
     """
+    started = time.perf_counter()
+
+    if extent not in {"page", "interior"}:
+        raise ValueError("Extent must be page or interior")
+
     source = as_float_image(source_rgb)
     rows = np.asarray(selected_rows)
     columns = np.asarray(selected_columns)
@@ -73,19 +83,74 @@ def restore_uv_material(
 
     spec = GridSpec(rows[-1] - rows[0] + 1, columns[-1] - columns[0] + 1)
     observation = Observation(spec, xy, confidence, index_verified=True)
-    restored = restore_material(
-        source,
-        observation,
-        output_hw,
-        method="bilinear",
-        smoothing=smoothing,
-        min_confidence=0.05,
-        filter_name=filter_name,
-    )
+
+    if extent == "interior":
+        restored = restore_material(
+            source,
+            observation,
+            output_hw,
+            method="bilinear",
+            smoothing=smoothing,
+            min_confidence=0.05,
+            filter_name=filter_name,
+        )
+    else:
+        from flatscan.page_extent import full_page_backward_map
+
+        if marker_image is None or marker_image.shape != source.shape:
+            raise ValueError("Full-page extent requires registered marker RGB pixels")
+
+        if (
+            rows[0] < 1
+            or columns[0] < 1
+            or rows[-1] >= graph.dense_xy.shape[0] - 1
+            or columns[-1] >= graph.dense_xy.shape[1] - 1
+        ):
+            raise ValueError(
+                "A full-page collar needs a strictly interior fitted patch"
+            )
+
+        fitted = fit_observation(observation, smoothing=smoothing, min_confidence=0.05)
+        backward, fitted_xy = full_page_backward_map(
+            marker_image,
+            graph,
+            region,
+            fitted.values,
+            output_hw,
+            smoothing=smoothing,
+        )
+        fitted_at = time.perf_counter()
+        result = resample(source, backward, filter_name=filter_name)
+        completed = time.perf_counter()
+        restored = Restoration(
+            result,
+            backward,
+            fitted_xy,
+            {
+                "mode": "material",
+                "geometry": "boundary_aware_full_page_backward_map",
+                "metric_3d_reconstruction": False,
+                "index_reference_verified": True,
+                "observed_nodes": int((~fitted.imputed).sum()),
+                "imputed_nodes": int(fitted.imputed.sum()),
+                "fit_and_map_ms": 1000 * (fitted_at - started),
+                "resample_ms": 1000 * (completed - fitted_at),
+                "total_geometry_and_resample_ms": 1000 * (completed - started),
+                "resampling": result.diagnostics,
+                "occluded_texture_recovery": False,
+                **backward.diagnostics,
+            },
+        )
+
     diagnostics = {
         **restored.diagnostics,
         "profile": "printed-uv-material-lattice",
-        "coverage": "interior marker rectangle; not full paper extent",
+        "extent": extent,
+        "coverage": (
+            "complete observed paper silhouette"
+            if extent == "page"
+            else "interior marker rectangle; not full paper extent"
+        ),
         "reference_source": graph.diagnostics.get(
             "reference_source", "orientation plus observed contour/count proof"
         ),

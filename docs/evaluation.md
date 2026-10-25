@@ -1,5 +1,11 @@
 # Evaluation protocol
 
+This document describes the archived interior-grid evaluation and its artifacts.
+The current CLI defaults to complete-page restoration. See the
+[full-page correction](full-page.md) for the separate follow-up results and
+current extent options. The original freeze, wheel and research archive retain
+the cropped implementation.
+
 ## Split, selection and freeze
 
 The selected system uses 774 UVDoc training geometries and 126 session-held-out

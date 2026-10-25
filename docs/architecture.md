@@ -1,4 +1,13 @@
 # Architecture and geometric assumptions
+The current `infer-uvdoc` path extends the fixed interior grid to the observed
+paper silhouette and outputs a complete page by default. The boundary mapper
+in `src/flatscan/page_extent.py` rejects truncated outlines and any fitted collar
+that would invalidate previously usable interior cells. It resamples the same
+registered source RGB. [Complete-page restoration](full-page.md) documents the
+boundary algorithm and its separate validation.
+
+The frozen experiments below used the earlier interior-only extent. Their
+model and graph are unchanged by the page-extent correction.
 
 ## Coordinate contract
 
