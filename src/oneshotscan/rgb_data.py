@@ -146,20 +146,66 @@ def prepare_rgb_data(lighting_manifest, geometry_root, raw_root, output):
     }
 
 
+def load_rgb_manifest(manifest):
+    """Validate development-source declarations and mesh/capture isolation."""
+    payload = json.loads(Path(manifest).read_text())
+    entries = payload.get("samples", [])
+    sources = {entry.get("source_dataset") for entry in entries}
+
+    if (
+        payload.get("schema") != SCHEMA
+        or not entries
+        or not sources <= {"doc3d", "uvdoc", "uvdoc-raw"}
+        or set(payload.get("training_sources", [])) != sources
+    ):
+        raise ValueError("RGB development requires declared Doc3D/UVDoc sources")
+
+    identifiers, geometries = set(), {}
+
+    for entry in entries:
+        identifier, geometry = entry["id"], entry["geometry_id"]
+        split = entry["split"]
+
+        if (
+            not identifier
+            or Path(identifier).name != identifier
+            or identifier in {".", ".."}
+            or identifier in identifiers
+            or not geometry
+            or split not in {"train", "validation"}
+            or (geometry in geometries and geometries[geometry] != split)
+        ):
+            raise ValueError(
+                "RGB development needs unique IDs and disjoint geometry splits"
+            )
+
+        identifiers.add(identifier)
+        geometries[geometry] = split
+
+    families = {}
+
+    for texture in payload.get("textures", []):
+        family, split = texture["family"], texture["split"]
+
+        if split not in {"train", "validation"} or (
+            family in families and families[family] != split
+        ):
+            raise ValueError("RGB texture families must remain split-disjoint")
+
+        families[family] = split
+
+    return payload
+
+
 class RGBPages(Dataset):
-    """Compose text on captured blank RGB, with training-only camera-frame warps."""
+    """Use native Doc3D RGB or compose text on captured UVDoc blank RGB."""
 
     def __init__(self, manifest, split, *, seed=101):
         if split not in {"train", "validation"}:
             raise ValueError("RGB model development accepts train/validation only")
 
         self.manifest = Path(manifest)
-        payload = json.loads(self.manifest.read_text())
-
-        if payload.get("schema") != SCHEMA or payload.get("training_sources") != [
-            "uvdoc-raw"
-        ]:
-            raise ValueError("Expected a UVDoc-only ordinary RGB corpus")
+        payload = load_rgb_manifest(self.manifest)
 
         self.entries = [
             entry for entry in payload["samples"] if entry["split"] == split
@@ -189,39 +235,62 @@ class RGBPages(Dataset):
 
             self.texture_pixels.append(read_rgb(path))
 
-        if not self.samples or not self.texture_pixels:
+        needs_textures = any(
+            entry["source_dataset"] != "doc3d" for entry in self.entries
+        )
+
+        if not self.samples or (needs_textures and not self.texture_pixels):
             raise ValueError(
-                "RGB development needs nonempty geometry and texture splits"
+                "RGB development needs geometry and UVDoc composition textures"
             )
 
     def __len__(self):
         return len(self.entries)
 
-    def composition(self, index):
+    def composition(self, index, *, intrinsics=None):
+        """Compose RGB and optionally transform a known source-pixel calibration.
+
+        Calibration follows the same quarter-turn and affine image operations.
+        It does not depend on the page annotation or the selected texture.
+        Existing training callers receive the original image/mask/xy tuple.
+        """
         sample = self.samples[index]
         rng = (
             self.rng if self.split == "train" else np.random.default_rng(10000 + index)
         )
-        texture_index = (
-            int(rng.integers(len(self.texture_pixels)))
-            if self.split == "train"
-            else index % len(self.texture_pixels)
-        )
-        texture = sample_texture(
-            self.texture_pixels[texture_index], sample["material_uv"]
-        )
-        blank = sample["blank"].astype(np.float32) / 255
-        image = blank.copy()
         visible = sample["visible"]
-        image[visible] = (0.75 * texture[visible] + 0.25 * blank[visible]) * blank[
-            visible
-        ]
+
+        if self.entries[index]["source_dataset"] == "doc3d":
+            blank = sample["rgb"].astype(np.float32) / 255
+            image = blank.copy()
+        else:
+            texture_index = (
+                int(rng.integers(len(self.texture_pixels)))
+                if self.split == "train"
+                else index % len(self.texture_pixels)
+            )
+            texture = sample_texture(
+                self.texture_pixels[texture_index], sample["material_uv"]
+            )
+            blank = sample["blank"].astype(np.float32) / 255
+            image = blank.copy()
+            image[visible] = (0.75 * texture[visible] + 0.25 * blank[visible]) * blank[
+                visible
+            ]
+
         xy = sample["xy"].copy()
         mask = visible.astype(np.float32)
 
         # All orientations and frame aspect ratios occur in both splits. Held-out
         # exposure draws are fixed and never share a texture family with training.
         turns = int(rng.integers(4))
+        calibration = None
+
+        if intrinsics is not None:
+            from oneshotscan.calibration import rotate_intrinsics
+
+            calibration, _ = rotate_intrinsics(intrinsics, INPUT_HW, turns)
+
         image = np.rot90(image, turns).copy()
         mask = np.rot90(mask, turns).copy()
         height, width = INPUT_HW
@@ -248,6 +317,11 @@ class RGBPages(Dataset):
         xy = xy @ transform[:, :2].T + transform[:, 2]
         gain = rng.uniform(0.7, 1.15)
         image = np.clip(image * gain, 0, 1).astype(np.float32)
+
+        if calibration is not None:
+            affine = np.vstack((transform, [0, 0, 1]))
+            return image, mask, xy, affine @ calibration
+
         return image, mask, xy
 
     def __getitem__(self, index):

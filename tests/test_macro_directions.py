@@ -1,3 +1,5 @@
+import ast
+import hashlib
 import importlib.util
 from pathlib import Path
 
@@ -100,7 +102,7 @@ def test_profile_is_explicit_and_rejects_incompatible_geometry_or_centroids():
         )
 
 
-def test_native_coarse_intervals_match_the_measured_validation_prototype():
+def test_native_coarse_intervals_match_the_measured_validation_prototype(tmp_path):
     project = Path(__file__).resolve().parents[1]
     root = project / "artifacts/uvdoc-hierarchical-pyramid-native-12000"
     dataset = project / "data/uvdoc-hierarchical-development-512"
@@ -115,12 +117,36 @@ def test_native_coarse_intervals_match_the_measured_validation_prototype():
     if not cache.is_file() or not recipe.is_file():
         pytest.skip("The completed UVDoc development experiment is not installed")
 
+    # Frozen experiment files retain their original package name. Translate
+    # imports in private test copies, preserving their numerical expressions
+    # and the immutable historical files on disk.
+    original_hashes = {}
+
+    for name in ("probe_macro_direction_field.py", "probe_macro_seeds.py"):
+        historical = root / name
+        original_hashes[name] = hashlib.sha256(historical.read_bytes()).hexdigest()
+        tree = ast.parse(historical.read_text(), filename=str(historical))
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module is not None:
+                if node.module == "flatscan" or node.module.startswith("flatscan."):
+                    node.module = "oneshotscan" + node.module[len("flatscan") :]
+            elif isinstance(node, ast.Import):
+                for alias in node.names:
+                    if alias.name == "flatscan" or alias.name.startswith("flatscan."):
+                        alias.name = "oneshotscan" + alias.name[len("flatscan") :]
+
+        (tmp_path / name).write_text(ast.unparse(tree))
+
     image = read_rgb(dataset / "native/samples/uv" / (identifier + ".png"))
     specification = importlib.util.spec_from_file_location(
-        "macro_prototype_contract", recipe
+        "macro_prototype_contract", tmp_path / recipe.name
     )
     prototype = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(prototype)
+
+    for name, expected_hash in original_hashes.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected_hash
 
     with np.load(cache, allow_pickle=False) as arrays:
         cached = {key: arrays[key].copy() for key in arrays.files}

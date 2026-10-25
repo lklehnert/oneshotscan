@@ -1,0 +1,311 @@
+"""Doc3D/UVDoc supervision for the compact ordinary-RGB page-grid stage."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import time
+
+import cv2
+import numpy as np
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader, Dataset
+
+from oneshotscan.boundary_model import load_boundary_checkpoint, predict_boundary
+from oneshotscan.compact_grid import (
+    CompactGridNet,
+    GRID_HW,
+    SCHEMA,
+    canonical_shape,
+    compact_grid_loss,
+    prepare_page,
+    transform_points,
+)
+from oneshotscan.data import write_json
+from oneshotscan.rgb_data import RGBPages
+
+
+def resize_label(grid):
+    tensor = torch.from_numpy(
+        np.asarray(grid, dtype=np.float32).transpose(2, 0, 1).copy()
+    )[None]
+    return F.interpolate(tensor, size=GRID_HW, mode="bilinear", align_corners=True)[0]
+
+
+def canonical_labels(xy, xyz):
+    corners = xy[[0, 0, -1, -1], [0, -1, -1, 0]]
+    origin = int(np.argmin(corners.sum(axis=-1)))
+    return np.rot90(xy, origin).copy(), canonical_shape(np.rot90(xyz, origin))
+
+
+class GridPages(Dataset):
+    def __init__(
+        self, manifest, split, *, boundary_checkpoint=None, device="cpu", seed=131
+    ):
+        self.pages = RGBPages(manifest, split, seed=seed)
+        self.split = split
+        self.rng = np.random.default_rng(seed + 1)
+        self.fixed = []
+        self.rejections = []
+
+        if split == "validation":
+            if boundary_checkpoint is None:
+                raise ValueError("Grid validation requires predicted RGB boundaries")
+
+            boundary, _ = load_boundary_checkpoint(boundary_checkpoint)
+            boundary.to(device).eval()
+
+            for index, entry in enumerate(self.pages.entries):
+                image, _, xy = self.pages.composition(index)
+                xy, xyz = canonical_labels(xy, self.pages.samples[index]["xyz"])
+
+                try:
+                    predicted = predict_boundary(boundary, image)
+                    self.fixed.append(self.item(image, predicted, xy, xyz))
+                except ValueError as error:
+                    self.rejections.append({"id": entry["id"], "reason": str(error)})
+
+    @staticmethod
+    def item(image, boundary, xy, xyz):
+        prepared, homography = prepare_page(image, boundary)
+        target = transform_points(xy, np.linalg.inv(homography))
+        return {
+            "image": torch.from_numpy(prepared.transpose(2, 0, 1).copy()),
+            "xy": resize_label(target),
+            "xyz": resize_label(xyz),
+            "source_xy": resize_label(xy),
+            "homography": torch.from_numpy(homography.astype(np.float32)),
+        }
+
+    def __len__(self):
+        return len(self.fixed) if self.split == "validation" else len(self.pages)
+
+    def __getitem__(self, index):
+        if self.split == "validation":
+            return self.fixed[index]
+
+        image, mask, xy = self.pages.composition(index)
+        xy, xyz = canonical_labels(xy, self.pages.samples[index]["xyz"])
+        corners = xy[[0, 0, -1, -1], [0, -1, -1, 0]].astype(np.float32)
+        jitter = self.rng.normal(0, 1.25, corners.shape).astype(np.float32)
+        candidate = corners + jitter
+
+        if cv2.isContourConvex(candidate.reshape(4, 1, 2)):
+            corners = candidate
+
+        return self.item(image, {"mask": mask > 0.5, "corners_xy": corners}, xy, xyz)
+
+
+def evaluate_compact(model, dataset, *, device):
+    previous = model.training
+    model.eval()
+    errors = []
+    shapes = []
+    losses = []
+    loader = DataLoader(dataset, batch_size=8, shuffle=False)
+
+    with torch.no_grad():
+        for batch in loader:
+            xy, xyz = model(batch["image"].to(device))
+            loss, _ = compact_grid_loss(
+                (xy, xyz), batch["xy"].to(device), batch["xyz"].to(device)
+            )
+            losses.append(float(loss))
+            nominal = xy.cpu().numpy().transpose(0, 2, 3, 1)
+            truth = batch["source_xy"].numpy().transpose(0, 2, 3, 1)
+
+            for predicted, expected, homography in zip(
+                nominal, truth, batch["homography"].numpy(), strict=True
+            ):
+                mapped = transform_points(predicted, homography)
+                errors.extend(np.linalg.norm(mapped - expected, axis=-1).ravel())
+
+            shapes.extend((xyz.cpu() - batch["xyz"]).abs().numpy().ravel())
+
+    model.train(previous)
+    accepted_errors = np.asarray(errors, dtype=float)
+    total = len(dataset.pages) * int(np.prod(GRID_HW))
+    failures = total - len(accepted_errors)
+    all_errors = np.r_[accepted_errors, np.full(failures, 320.0)]
+    return {
+        "captures": len(dataset.pages),
+        "boundary_rejected": len(dataset.rejections),
+        "evaluated_captures": len(dataset),
+        "boundary_rejections": dataset.rejections,
+        "source_pixel_median": float(np.median(all_errors)),
+        "source_pixel_p95": float(np.quantile(all_errors, 0.95)),
+        "all_node_recall_3px": float((all_errors <= 3).mean()),
+        "relative_shape_mae": float(np.mean(shapes)) if shapes else None,
+        "mean_batch_loss": float(np.mean(losses)) if losses else None,
+        "metric_frame": "320-square RGB composition pixels",
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "rejected_node_error_for_selection_px": 320,
+    }
+
+
+def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131):
+    output = Path(output)
+
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Compact grid training requires a fresh run directory")
+
+    if steps < 1 or not torch.cuda.is_available():
+        raise ValueError("Compact grid training needs positive steps and CUDA")
+
+    torch.set_num_threads(2)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.cuda.set_per_process_memory_fraction(0.6)
+    torch.cuda.reset_peak_memory_stats()
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    training = GridPages(manifest, "train", seed=seed)
+    validation = GridPages(
+        manifest,
+        "validation",
+        boundary_checkpoint=boundary_checkpoint,
+        device="cuda",
+        seed=seed,
+    )
+    model = CompactGridNet().cuda()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, steps, eta_min=0.00005
+    )
+    loader = DataLoader(
+        training,
+        batch_size=8,
+        shuffle=True,
+        num_workers=0,
+        generator=torch.Generator().manual_seed(seed),
+    )
+    iterator = iter(loader)
+    metadata = {
+        "schema": SCHEMA,
+        "training_sources": sorted(
+            {entry["source_dataset"] for entry in training.pages.entries}
+        ),
+        "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
+        "boundary_checkpoint_sha256": hashlib.sha256(
+            Path(boundary_checkpoint).read_bytes()
+        ).hexdigest(),
+        "source_sha256": {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in (Path(__file__), Path(__file__).with_name("compact_grid.py"))
+        },
+        "train_geometries": [entry["geometry_id"] for entry in training.pages.entries],
+        "validation_geometries": [
+            entry["geometry_id"] for entry in validation.pages.entries
+        ],
+        "train_samples": len(training),
+        "validation_samples": len(validation.pages),
+        "parameters": sum(parameter.numel() for parameter in model.parameters()),
+        "steps": steps,
+        "seed": seed,
+        "device_name": torch.cuda.get_device_name(),
+        "selection": "all-node source-pixel p95 with predicted boundary; rejected nodes penalized",
+    }
+    output.mkdir(parents=True)
+    write_json(output / "configuration.json", metadata)
+    best = float("inf")
+    best_step = 0
+    best_validation = None
+    start = time.perf_counter()
+
+    with (output / "training.jsonl").open("w") as log:
+        for step in range(1, steps + 1):
+            try:
+                batch = next(iterator)
+            except StopIteration:
+                iterator = iter(loader)
+                batch = next(iterator)
+
+            model.train()
+            optimizer.zero_grad(set_to_none=True)
+            loss, components = compact_grid_loss(
+                model(batch["image"].cuda()), batch["xy"].cuda(), batch["xyz"].cuda()
+            )
+
+            if not torch.isfinite(loss):
+                raise FloatingPointError("Compact grid loss is nonfinite")
+
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5)
+            optimizer.step()
+            scheduler.step()
+
+            if step == 1 or step % 100 == 0:
+                record = {"step": step, "loss": float(loss.detach()), **components}
+                log.write(json.dumps(record) + "\n")
+                log.flush()
+                print(json.dumps(record), flush=True)
+
+            if step % 1000 == 0 or step == steps:
+                evaluation = evaluate_compact(model, validation, device="cuda")
+                write_json(output / f"validation-{step}.json", evaluation)
+                print(json.dumps({"step": step, "validation": evaluation}), flush=True)
+
+                if evaluation["source_pixel_p95"] < best:
+                    best = evaluation["source_pixel_p95"]
+                    best_step = step
+                    best_validation = evaluation
+                    torch.save(
+                        {
+                            "schema": SCHEMA,
+                            "state_dict": model.state_dict(),
+                            "metadata": {
+                                **metadata,
+                                "step": step,
+                                "validation": evaluation,
+                            },
+                        },
+                        output / "best.pt",
+                    )
+
+    torch.save(
+        {
+            "schema": SCHEMA,
+            "state_dict": model.state_dict(),
+            "metadata": {**metadata, "step": steps},
+        },
+        output / "last.pt",
+    )
+    report = {
+        **metadata,
+        "best_step": best_step,
+        "best_validation": best_validation,
+        "duration_seconds": time.perf_counter() - start,
+        "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(),
+    }
+    write_json(output / "run.json", report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--boundary-checkpoint", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--steps", type=int, default=8000)
+    arguments = parser.parse_args()
+    report = train_compact(**vars(arguments))
+    print(
+        json.dumps(
+            {
+                key: report[key]
+                for key in (
+                    "best_step",
+                    "best_validation",
+                    "parameters",
+                    "duration_seconds",
+                    "cuda_peak_allocated_bytes",
+                )
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

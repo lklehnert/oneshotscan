@@ -7,3 +7,4 @@ build/
 dist/
 artifacts/
 data/
+/doc3d_subset/

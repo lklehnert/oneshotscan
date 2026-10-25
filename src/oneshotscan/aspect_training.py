@@ -1,4 +1,4 @@
-"""Fit aspect model 2 using augmented measured UVDoc surfaces only."""
+"""Fit aspect model 2 using permitted Doc3D/UVDoc surface annotations."""
 
 import argparse
 import hashlib
@@ -13,16 +13,11 @@ from torch.nn import functional as F
 
 from oneshotscan.aspect_model import AspectNet, SCHEMA, aspect_features, sample_side
 from oneshotscan.data import write_json
-from oneshotscan.rgb_data import SCHEMA as RGB_SCHEMA, safe_path
+from oneshotscan.rgb_data import load_rgb_manifest, safe_path
 
 
 def prepare_meshes(manifest, split):
-    payload = json.loads(manifest.read_text())
-
-    if payload.get("schema") != RGB_SCHEMA or payload.get("training_sources") != [
-        "uvdoc-raw"
-    ]:
-        raise ValueError("Aspect development requires permitted UVDoc mesh ancestry")
+    payload = load_rgb_manifest(manifest)
 
     entries = [entry for entry in payload["samples"] if entry["split"] == split]
     meshes = []
@@ -142,14 +137,16 @@ def train_aspect(manifest, output, *, steps=5000):
         torch.from_numpy(train_y).cuda(),
     )
     metadata = {
-        "training_sources": ["uvdoc-raw"],
+        "training_sources": sorted(
+            {entry["source_dataset"] for entry in training_entries}
+        ),
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "train_geometries": sorted(training_ids),
         "validation_geometries": sorted(validation_ids),
         "seed": 103,
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
         "steps": steps,
-        "augmentation": "material-axis scaling of UVDoc meshes and calibrated camera poses",
+        "augmentation": "material-axis scaling of permitted meshes and calibrated camera poses",
         "inference_inputs": "predicted RGB boundary and camera intrinsics",
         "metric_scale_observable": False,
     }

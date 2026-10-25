@@ -231,7 +231,9 @@ def train_boundary(manifest, output, *, steps=3000):
     )
     iterator = iter(loader)
     metadata = {
-        "training_sources": ["uvdoc-raw"],
+        "training_sources": sorted(
+            {entry["source_dataset"] for entry in training.entries}
+        ),
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "train_geometries": [entry["geometry_id"] for entry in training.entries],
         "validation_geometries": [entry["geometry_id"] for entry in validation.entries],

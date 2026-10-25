@@ -175,7 +175,11 @@ def _train(arguments):
 
 def _evaluate(arguments):
     from oneshotscan.model import load_checkpoint
-    from oneshotscan.train import GridDataset, evaluate_detector, validate_checkpoint_split
+    from oneshotscan.train import (
+        GridDataset,
+        evaluate_detector,
+        validate_checkpoint_split,
+    )
 
     model, metadata = load_checkpoint(arguments.checkpoint)
     dataset = GridDataset(
@@ -670,11 +674,50 @@ def _projected_benchmark(arguments):
     )["summary"]
 
 
+def _scan(arguments):
+    import os
+    import torch
+
+    from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
+
+    output = Path(arguments.output)
+
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Scan output requires a fresh directory")
+
+    intrinsics_path = Path(arguments.intrinsics)
+
+    if intrinsics_path.suffix.lower() == ".json":
+        intrinsics = np.asarray(json.loads(intrinsics_path.read_text()), dtype=float)
+    else:
+        intrinsics = np.load(intrinsics_path, allow_pickle=False)
+
+    directory = os.environ.get("ONESHOTSCAN_MODELS")
+    assets = (
+        ScanModelAssets.from_directory(directory) if directory else ScanModelAssets()
+    )
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    scanner = PhotoScanner(assets, device=device)
+    result = scanner.scan(read_rgb(arguments.image), intrinsics)
+    save_scan(output, result)
+    return result["diagnostics"]
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(
-        description="Indexed marker detection and classical document resampling"
+        description="Ordinary-photo document geometry and illumination correction"
     )
     commands = root.add_subparsers(dest="command", required=True)
+
+    scan = commands.add_parser(
+        "scan", help="Scan one unmarked RGB photo using only its camera intrinsics"
+    )
+    scan.add_argument("--image", required=True)
+    scan.add_argument(
+        "--intrinsics", required=True, help="3x3 matrix in image pixels, NPY or JSON"
+    )
+    scan.add_argument("--output", required=True, help="New output directory")
+    scan.set_defaults(handler=_scan)
 
     generate = commands.add_parser(
         "generate", help="Render geometry-disjoint synthetic samples"
