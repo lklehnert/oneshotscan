@@ -5,10 +5,10 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from flatscan.cli import _train, parser
-from flatscan.model import DetectorConfig, TinyGridDetector, save_checkpoint
-from flatscan.resolution import scaled_context_dilations
-from flatscan.train import TrainingConfig, validate_transfer_configuration
+from oneshotscan.cli import _train, parser
+from oneshotscan.model import DetectorConfig, TinyGridDetector, save_checkpoint
+from oneshotscan.resolution import scaled_context_dilations
+from oneshotscan.train import TrainingConfig, validate_transfer_configuration
 
 
 def test_context_scaling_rounds_half_up_and_keeps_small_dilations_positive():
@@ -61,7 +61,7 @@ def test_scaled_transfer_is_explicit_and_other_architecture_changes_stay_rejecte
 def test_cli_derives_context_from_initializer_without_running_training(
     tmp_path, monkeypatch
 ):
-    import flatscan.train as training
+    import oneshotscan.train as training
 
     initial = TinyGridDetector(
         DetectorConfig(
@@ -119,7 +119,7 @@ def test_scaled_convolution_weights_transfer_strictly_and_export_exactly(tmp_pat
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from flatscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
+    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
 
     source = DetectorConfig(
         rows=2,

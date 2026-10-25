@@ -5,8 +5,8 @@ import zlib
 import numpy as np
 import pytest
 
-from flatscan.benchmark import derive_benchmark_sample, import_benchmark
-from flatscan.benchmark_assets import (
+from oneshotscan.benchmark import derive_benchmark_sample, import_benchmark
+from oneshotscan.benchmark_assets import (
     BENCHMARK_PROFILE,
     FREEZE_SCHEMA,
     FROZEN_INFERENCE,
@@ -17,8 +17,8 @@ from flatscan.benchmark_assets import (
     verify_benchmark_freeze,
     verify_downloaded_members,
 )
-from flatscan.data import read_manifest, write_json
-from flatscan.grid import resize_points
+from oneshotscan.data import read_manifest, write_json
+from oneshotscan.grid import resize_points
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -124,7 +124,7 @@ def freeze_fixture(tmp_path, lock, index):
         "assets": assets,
         "project_source_sha256": {
             path.relative_to(PROJECT).as_posix(): file_sha256(path)
-            for path in sorted((PROJECT / "src/flatscan").glob("*.py"))
+            for path in sorted((PROJECT / "src/oneshotscan").glob("*.py"))
         },
     }
     destination = tmp_path / "freeze.json"
@@ -144,7 +144,7 @@ def test_freeze_requires_unchanged_sources_artifacts_and_uvdoc_policy(tmp_path):
 
     write_json(freeze_path, freeze)
     changed = json.loads(freeze_path.read_text())
-    changed["project_source_sha256"]["src/flatscan/model.py"] = "changed"
+    changed["project_source_sha256"]["src/oneshotscan/model.py"] = "changed"
     write_json(freeze_path, changed)
 
     with pytest.raises(ValueError, match="source differs"):

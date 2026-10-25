@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from flatscan.correspondence import (
+from oneshotscan.correspondence import (
     filter_graph_observations,
     grid_observation_support,
 )
-from flatscan.marker_graph import MarkerGraphResult
+from oneshotscan.marker_graph import MarkerGraphResult
 
 
 def grid():

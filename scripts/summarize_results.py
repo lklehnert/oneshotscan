@@ -84,7 +84,7 @@ def environment() -> dict:
 
 
 def dense_grid_scaling() -> dict:
-    from flatscan.model import DetectorConfig, TinyGridDetector
+    from oneshotscan.model import DetectorConfig, TinyGridDetector
 
     config = DetectorConfig(rows=89, cols=61)
     model = TinyGridDetector(config)

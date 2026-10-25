@@ -39,7 +39,7 @@ Python inference/evaluation module. Verify it before consuming a model:
 export PYTHONPATH=src
 python - <<'PY'
 from pathlib import Path
-from flatscan.benchmark_assets import verify_benchmark_freeze
+from oneshotscan.benchmark_assets import verify_benchmark_freeze
 
 root = Path('artifacts/uvdoc-research-freeze-v2')
 verify_benchmark_freeze(
@@ -90,7 +90,7 @@ This example creates a fresh corpus using the same frozen appearance and pattern
 
 ```bash
 python - <<'PY'
-from flatscan.virtual_uv import prepare_virtual_development
+from oneshotscan.virtual_uv import prepare_virtual_development
 
 prepare_virtual_development(
     'data/uvdoc-interior-512/manifest.json',
@@ -106,7 +106,7 @@ PY
 The selected training configuration, executed in the CUDA environment, is:
 
 ```bash
-python -m flatscan train \
+python -m oneshotscan train \
     --manifest data/uvdoc-hierarchical-reproduction/manifest.json \
     --output artifacts/hierarchical-reproduction-12000 \
     --architecture pyramid --feature-channels 128 --image-size 512 \
@@ -125,7 +125,7 @@ heatmap floor and validation-only calibration. Re-exporting a newly trained mode
 requires its own encoding parity, calibration, train-only representatives and
 validation drift checks. Integer graph auditing alone is insufficient.
 
-A new evaluation freeze is made by `python -m flatscan.benchmark_cli freeze` after
+A new evaluation freeze is made by `python -m oneshotscan.benchmark_cli freeze` after
 all required validation reports exist. It verifies the 774/126/50 ancestry,
 appearance provenance, hybrid gates, negative reference checks and ONNX parity.
 The recorded v2 freeze was created before the 50 benchmark images/coordinates
@@ -145,10 +145,10 @@ root=artifacts/uvdoc-research-freeze-v2
 raw=data/uvdoc-benchmark-raw-v2
 dataset=data/uvdoc-benchmark-derived-v2
 
-python -m flatscan.benchmark_cli download \
+python -m oneshotscan.benchmark_cli download \
     --freeze "$root/freeze.json" --raw "$raw" \
     --budget-bytes 335544320 --allow-test
-python -m flatscan.benchmark_cli import \
+python -m oneshotscan.benchmark_cli import \
     --freeze "$root/freeze.json" --raw "$raw" \
     --dataset "$dataset" --allow-test
 ```
@@ -157,18 +157,18 @@ Run float detection in the CUDA environment and integer detection in the
 conversion/evaluation environment:
 
 ```bash
-python -m flatscan.benchmark_cli detect --freeze "$root/freeze.json" \
+python -m oneshotscan.benchmark_cli detect --freeze "$root/freeze.json" \
     --dataset "$dataset" --runtime float --allow-test
-python -m flatscan.benchmark_cli detect --freeze "$root/freeze.json" \
+python -m oneshotscan.benchmark_cli detect --freeze "$root/freeze.json" \
     --dataset "$dataset" --runtime int8 --allow-test
 
 for runtime in float int8; do
-    python -m flatscan.benchmark_cli restore --freeze "$root/freeze.json" \
+    python -m oneshotscan.benchmark_cli restore --freeze "$root/freeze.json" \
         --dataset "$dataset" --runtime "$runtime" --allow-test
 done
-python -m flatscan.benchmark_cli pair --freeze "$root/freeze.json" \
+python -m oneshotscan.benchmark_cli pair --freeze "$root/freeze.json" \
     --dataset "$dataset" --allow-test
-python -m flatscan.benchmark_cli qualify --freeze "$root/freeze.json" \
+python -m oneshotscan.benchmark_cli qualify --freeze "$root/freeze.json" \
     --dataset "$dataset" --allow-test
 ```
 
@@ -181,7 +181,7 @@ byte-identical aliases with the maintained compatibility helper, then run OCR:
 
 ```bash
 python scripts/prepare_frozen_ocr_cache.py --freeze "$root/freeze.json"
-python -m flatscan.benchmark_cli text --freeze "$root/freeze.json" \
+python -m oneshotscan.benchmark_cli text --freeze "$root/freeze.json" \
     --dataset "$dataset" --raw "$raw" --allow-test
 ```
 

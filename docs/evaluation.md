@@ -17,7 +17,7 @@ and 128 reproducible degraded variants with the same training ancestry.
 Before downloading independent benchmark images or coordinates, freeze v2 pinned:
 
 - the selected PyTorch, ONNX and INT8 artifacts;
-- all 45 maintained `src/flatscan/*.py` files and a source/test snapshot;
+- all 45 maintained `src/oneshotscan/*.py` files and a source/test snapshot;
 - the training-only appearance tile and rendering profile;
 - native-canvas framing, centroid, direction and reference-decoding settings;
 - raw-detector, final-map and research-quality limits;

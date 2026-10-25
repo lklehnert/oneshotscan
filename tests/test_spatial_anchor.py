@@ -6,8 +6,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from flatscan.losses import detector_loss, make_targets
-from flatscan.model import (
+from oneshotscan.losses import detector_loss, make_targets
+from oneshotscan.model import (
     DetectorConfig,
     TinyGridDetector,
     decode_torch,
@@ -101,7 +101,7 @@ def test_anchor_exports_match_and_have_integer_only_auxiliary_outputs(tmp_path):
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from flatscan.export import (
+    from oneshotscan.export import (
         TFLiteRunner,
         export_onnx,
         export_tflite,
@@ -126,7 +126,7 @@ def test_anchor_exports_match_and_have_integer_only_auxiliary_outputs(tmp_path):
     assert decoded["neighbors_px"].shape == (4, 2, 2)
     assert decoded["anchors_px"].shape == (4, 2)
 
-    from flatscan.grid import resize_points
+    from oneshotscan.grid import resize_points
 
     stretched = cv2.resize(images[0][0], (192, 128))
     native = runner.predict(stretched, model.config)

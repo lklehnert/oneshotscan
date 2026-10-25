@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from flatscan.geometry import (
+from oneshotscan.geometry import (
     Creases,
     dense_backward_map,
     fit_grid_values,
@@ -9,9 +9,9 @@ from flatscan.geometry import (
     four_corner_map,
     mesh_backward_map,
 )
-from flatscan.grid import GridSpec, Observation
-from flatscan.surface import flatten_isometric_grid, refine_material_surface
-from flatscan.synthetic import strip_mesh
+from oneshotscan.grid import GridSpec, Observation
+from oneshotscan.surface import flatten_isometric_grid, refine_material_surface
+from oneshotscan.synthetic import strip_mesh
 
 
 def test_confidence_weighted_affine_completion_keeps_missing_status():

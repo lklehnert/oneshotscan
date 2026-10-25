@@ -1,16 +1,16 @@
 import numpy as np
 import pytest
 
-from flatscan.camera import Camera, triangulate
-from flatscan.geometry import BackwardMap
-from flatscan.grid import GridSpec
-from flatscan.render import Mesh, intersect_mesh, rasterize
-from flatscan.resample import (
+from oneshotscan.camera import Camera, triangulate
+from oneshotscan.geometry import BackwardMap
+from oneshotscan.grid import GridSpec
+from oneshotscan.render import Mesh, intersect_mesh, rasterize
+from oneshotscan.resample import (
     bilinear_samples,
     interpolate_visible_dots,
     resample,
 )
-from flatscan.synthetic import generate_sample, strip_mesh
+from oneshotscan.synthetic import generate_sample, strip_mesh
 
 
 def plane():

@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from flatscan.metrics import edit_distance
-from flatscan.text_evaluation import (
+from oneshotscan.metrics import edit_distance
+from oneshotscan.text_evaluation import (
     FROZEN_OCR,
     OCR_ENVIRONMENT,
     codepoint_edit_distance,
@@ -104,7 +104,7 @@ def test_ocr_invocation_uses_argv_and_only_the_frozen_language_settings(
         seen.update(argv=argv, options=kwargs)
         return SimpleNamespace(stdout="  Café\n 紙 \t ")
 
-    monkeypatch.setattr("flatscan.text_evaluation.subprocess.run", runner)
+    monkeypatch.setattr("oneshotscan.text_evaluation.subprocess.run", runner)
     engine = {
         "executable": "/usr/bin/tesseract",
         "language_path": "/usr/share/tesseract-ocr/5/tessdata/eng.traineddata",

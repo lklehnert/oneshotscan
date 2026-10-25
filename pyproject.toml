@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "flatscan-1shot"
+name = "oneshotscan"
 version = "0.1.0"
-description = "Indexed marker detection and explicit geometric document resampling"
+description = "Single-photo document geometry and illumination correction"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -23,7 +23,7 @@ test = ["pytest>=7,<9", "black>=24,<26"]
 mat = ["h5py>=3.8,<4"]
 
 [project.scripts]
-flatscan = "flatscan.cli:main"
+oneshotscan = "oneshotscan.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -4,9 +4,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from flatscan.data import read_rgb
-from flatscan.grid import GridSpec, resize_points
-import flatscan.macro_directions as macro
+from oneshotscan.data import read_rgb
+from oneshotscan.grid import GridSpec, resize_points
+import oneshotscan.macro_directions as macro
 
 
 def coarse_fixture():

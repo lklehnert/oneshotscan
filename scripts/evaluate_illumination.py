@@ -9,18 +9,18 @@ import numpy as np
 from PIL import Image
 import torch
 
-from flatscan.data import read_manifest, read_rgb, write_json, write_rgb
-from flatscan.illumination import (
+from oneshotscan.data import read_manifest, read_rgb, write_json, write_rgb
+from oneshotscan.illumination import (
     linear_to_srgb,
     normalize_scan_file,
     srgb_to_linear,
 )
-from flatscan.illumination_model import load_lighting_checkpoint
-from flatscan.pipeline import save_restoration
-from flatscan.resample import resample
-from flatscan.text_evaluation import ocr_engine_receipt, ocr_image, text_agreement
-from flatscan.uv_evaluation import _cached_graph
-from flatscan.uv_pipeline import restore_uv_material
+from oneshotscan.illumination_model import load_lighting_checkpoint
+from oneshotscan.pipeline import save_restoration
+from oneshotscan.resample import resample
+from oneshotscan.text_evaluation import ocr_engine_receipt, ocr_image, text_agreement
+from oneshotscan.uv_evaluation import _cached_graph
+from oneshotscan.uv_pipeline import restore_uv_material
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -63,10 +63,10 @@ def pixel_metrics(image, reference, selected):
     }
 
 
-def summarize(records):
+def summarize(records, *, methods=METHODS):
     summary = {}
 
-    for method in METHODS:
+    for method in methods:
         measured = [
             record["methods"][method] for record in records if record["status"] == "ok"
         ]
@@ -139,9 +139,9 @@ def evaluate(
     output.mkdir(parents=True)
     source_files = [
         Path(__file__).resolve(),
-        PROJECT / "src/flatscan/illumination.py",
-        PROJECT / "src/flatscan/illumination_model.py",
-        PROJECT / "src/flatscan/illumination_inference.py",
+        PROJECT / "src/oneshotscan/illumination.py",
+        PROJECT / "src/oneshotscan/illumination_model.py",
+        PROJECT / "src/oneshotscan/illumination_inference.py",
     ]
     engine = ocr_engine_receipt() if ocr else None
     protocol = {

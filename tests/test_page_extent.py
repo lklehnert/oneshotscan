@@ -2,12 +2,12 @@ import cv2
 import numpy as np
 import pytest
 
-from flatscan.cli import parser
-from flatscan.grid import GridSpec
-from flatscan.marker_graph import MarkerGraphResult
-from flatscan.resample import resample
-from flatscan.page_extent import _protect_interior_cells
-from flatscan.uv_pipeline import restore_uv_material
+from oneshotscan.cli import parser
+from oneshotscan.grid import GridSpec
+from oneshotscan.marker_graph import MarkerGraphResult
+from oneshotscan.resample import resample
+from oneshotscan.page_extent import _protect_interior_cells
+from oneshotscan.uv_pipeline import restore_uv_material
 
 
 def page_fixture():
@@ -173,12 +173,12 @@ def test_cli_passes_marker_pixels_and_full_page_extent_to_restoration(
     pytest.importorskip("torch")
     from types import SimpleNamespace
 
-    import flatscan.model
-    import flatscan.pipeline
-    import flatscan.quality
-    import flatscan.uv_pipeline
-    import flatscan.uvdoc
-    from flatscan.cli import main
+    import oneshotscan.model
+    import oneshotscan.pipeline
+    import oneshotscan.quality
+    import oneshotscan.uv_pipeline
+    import oneshotscan.uvdoc
+    from oneshotscan.cli import main
 
     source, marker, graph, rows, columns = page_fixture()
     received = {}
@@ -195,20 +195,20 @@ def test_cli_passes_marker_pixels_and_full_page_extent_to_restoration(
         received.update(rgb=rgb, graph=observed, output_hw=output_hw, **kwargs)
         return SimpleNamespace(diagnostics={"extent": kwargs["extent"]})
 
-    monkeypatch.setattr("flatscan.cli.read_rgb", read_pixels)
+    monkeypatch.setattr("oneshotscan.cli.read_rgb", read_pixels)
     monkeypatch.setattr(
-        "flatscan.model.load_checkpoint", lambda path: (model, {"mode": "material"})
+        "oneshotscan.model.load_checkpoint", lambda path: (model, {"mode": "material"})
     )
     monkeypatch.setattr(
-        "flatscan.model.predict", lambda model, image: {"xy": np.zeros((9, 2))}
+        "oneshotscan.model.predict", lambda model, image: {"xy": np.zeros((9, 2))}
     )
     monkeypatch.setattr(
-        "flatscan.quality.refine_uv_prediction", lambda *args, **kwargs: (graph, [], [])
+        "oneshotscan.quality.refine_uv_prediction", lambda *args, **kwargs: (graph, [], [])
     )
-    monkeypatch.setattr("flatscan.uvdoc.interior_lattice", lambda spec: (rows, columns))
-    monkeypatch.setattr("flatscan.uv_pipeline.restore_uv_material", restore_spy)
-    monkeypatch.setattr("flatscan.pipeline.save_restoration", lambda *args: None)
-    monkeypatch.setattr("flatscan.cli.write_json", lambda *args: None)
+    monkeypatch.setattr("oneshotscan.uvdoc.interior_lattice", lambda spec: (rows, columns))
+    monkeypatch.setattr("oneshotscan.uv_pipeline.restore_uv_material", restore_spy)
+    monkeypatch.setattr("oneshotscan.pipeline.save_restoration", lambda *args: None)
+    monkeypatch.setattr("oneshotscan.cli.write_json", lambda *args: None)
     main(
         [
             "infer-uvdoc",

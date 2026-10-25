@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from flatscan.marker_graph import MarkerGraphResult
-from flatscan.uv_pipeline import restore_uv_material
+from oneshotscan.marker_graph import MarkerGraphResult
+from oneshotscan.uv_pipeline import restore_uv_material
 
 
 def fixture():
@@ -81,9 +81,9 @@ def test_mismatched_source_and_marker_dimensions_are_rejected():
 
 
 def test_coordinate_line_metrics_measure_inverted_annotation_lines():
-    from flatscan.geometry import dense_backward_map
-    from flatscan.grid import GridSpec
-    from flatscan.uv_evaluation import _material_line_metrics
+    from oneshotscan.geometry import dense_backward_map
+    from oneshotscan.grid import GridSpec
+    from oneshotscan.uv_evaluation import _material_line_metrics
 
     _, graph, _, _ = fixture()
     backward = dense_backward_map(
@@ -99,7 +99,7 @@ def test_coordinate_line_metrics_measure_inverted_annotation_lines():
 
 
 def test_uvdoc_cli_rejects_unsupplied_orientation_before_reading_files(capsys):
-    from flatscan.cli import main
+    from oneshotscan.cli import main
 
     with pytest.raises(SystemExit) as raised:
         main(

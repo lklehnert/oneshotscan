@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.io import savemat
 
-from flatscan.data import (
+from oneshotscan.data import (
     Sample,
     convert_annotation_coordinates,
     load_mat_array,
@@ -12,8 +12,8 @@ from flatscan.data import (
     subsample_indexed_grid,
     write_json,
 )
-from flatscan.grid import GridSpec
-from flatscan.metrics import (
+from oneshotscan.grid import GridSpec
+from oneshotscan.metrics import (
     detection_metrics,
     edit_distance,
     line_straightness,

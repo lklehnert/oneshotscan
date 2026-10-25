@@ -12,7 +12,7 @@ versioned UVDoc paper below is arXiv v2.
 
 [`project-inspection.json`](project-inspection.json) records the live inspection:
 
-- Workspace: `/home/cip/2022/at69yvos/flatscan-1shot`.
+- Workspace: `/home/cip/2022/at69yvos/oneshotscan`.
 - HEAD: `07eaa7c9f142df8c56340e079a306cfadc12a613`, with an empty tracked tree.
 - `AGENTS.md` was checked at the filesystem root and every ancestor through the
   repository root. All six paths were absent.

@@ -11,11 +11,11 @@ import zlib
 
 import numpy as np
 
-from flatscan.data import read_rgb, write_json, write_rgb
-from flatscan.grid import resize_points
-from flatscan.marker_graph import uv_paper_mask
-from flatscan.remote_zip import RangeReader, read_member
-from flatscan.resample import bilinear_samples
+from oneshotscan.data import read_rgb, write_json, write_rgb
+from oneshotscan.grid import resize_points
+from oneshotscan.marker_graph import uv_paper_mask
+from oneshotscan.remote_zip import RangeReader, read_member
+from oneshotscan.resample import bilinear_samples
 
 
 SCHEMA = "flatscan-uvdoc-illumination-data-v1"

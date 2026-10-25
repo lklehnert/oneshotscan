@@ -10,14 +10,14 @@ import cv2
 import numpy as np
 import torch
 
-from flatscan.benchmark_assets import file_sha256, verify_benchmark_freeze
-from flatscan.data import read_manifest, read_rgb, write_json
-from flatscan.export import TFLiteRunner
-from flatscan.framing import predict_marker_image
-from flatscan.model import load_checkpoint
-from flatscan.quality import refine_uv_prediction
-from flatscan.uv_pipeline import restore_uv_material
-from flatscan.uvdoc import interior_lattice
+from oneshotscan.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.data import read_manifest, read_rgb, write_json
+from oneshotscan.export import TFLiteRunner
+from oneshotscan.framing import predict_marker_image
+from oneshotscan.model import load_checkpoint
+from oneshotscan.quality import refine_uv_prediction
+from oneshotscan.uv_pipeline import restore_uv_material
+from oneshotscan.uvdoc import interior_lattice
 
 
 def distribution(values):

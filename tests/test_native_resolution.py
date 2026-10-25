@@ -8,14 +8,14 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from flatscan.augmentation import fixed_validation_exposure
-from flatscan.cli import parser
-from flatscan.data import load_sample, read_manifest, read_rgb, write_json
-from flatscan.grid import resize_points
-from flatscan.input_encoding import prepare_detector_image
-from flatscan.losses import detector_loss, make_targets
-from flatscan.model import DetectorConfig, TinyGridDetector
-from flatscan.train import (
+from oneshotscan.augmentation import fixed_validation_exposure
+from oneshotscan.cli import parser
+from oneshotscan.data import load_sample, read_manifest, read_rgb, write_json
+from oneshotscan.grid import resize_points
+from oneshotscan.input_encoding import prepare_detector_image
+from oneshotscan.losses import detector_loss, make_targets
+from oneshotscan.model import DetectorConfig, TinyGridDetector
+from oneshotscan.train import (
     GridDataset,
     TrainingConfig,
     backward_detector_batches,
@@ -131,7 +131,7 @@ def test_native_evaluation_uses_a_common_frame_and_common_blur(actual_uvdoc_subs
 def test_native_augmentation_draws_do_not_depend_on_resized_noise_array_size(
     actual_uvdoc_subset, monkeypatch
 ):
-    import flatscan.train as training
+    import oneshotscan.train as training
 
     manifest, _ = actual_uvdoc_subset
     draws = []

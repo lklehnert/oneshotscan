@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 from scipy.spatial import cKDTree
 
-from flatscan.cli import main, parser
-from flatscan.grid import GridSpec
-from flatscan.marker_graph import _contrast_component_centroids, detect_uv_centroids
-from flatscan.quality import refine_uv_prediction
-from flatscan.uv_evaluation import _cached_graph
+from oneshotscan.cli import main, parser
+from oneshotscan.grid import GridSpec
+from oneshotscan.marker_graph import _contrast_component_centroids, detect_uv_centroids
+from oneshotscan.quality import refine_uv_prediction
+from oneshotscan.uv_evaluation import _cached_graph
 
 
 def marker_image():
@@ -85,8 +85,8 @@ def test_refinement_passes_selected_centroids_without_changing_reference_guards(
         seen.update(kwargs)
         return SimpleNamespace(diagnostics={})
 
-    monkeypatch.setattr("flatscan.quality.detect_uv_centroids", centroid_spy)
-    monkeypatch.setattr("flatscan.quality.match_marker_grid", graph_spy)
+    monkeypatch.setattr("oneshotscan.quality.detect_uv_centroids", centroid_spy)
+    monkeypatch.setattr("oneshotscan.quality.match_marker_grid", graph_spy)
     prediction = {
         "xy": np.array([[20, 20], [140, 20], [20, 140], [140, 140]], dtype=float),
         "neighbors_px": np.tile([640, 0, 0, 640], (4, 1)),
@@ -116,7 +116,7 @@ def test_quality_cli_passes_explicit_decoder_profile(monkeypatch):
         received.update(kwargs)
         return {}
 
-    monkeypatch.setattr("flatscan.quality.evaluate_uv_graph", evaluator_spy)
+    monkeypatch.setattr("oneshotscan.quality.evaluate_uv_graph", evaluator_spy)
     main(
         [
             "uvdoc-quality",

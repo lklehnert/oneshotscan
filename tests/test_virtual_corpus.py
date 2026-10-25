@@ -6,9 +6,9 @@ import shutil
 import numpy as np
 import pytest
 
-from flatscan.cli import parser
-from flatscan.data import load_sample, read_manifest, write_json
-from flatscan.virtual_uv import (
+from oneshotscan.cli import parser
+from oneshotscan.data import load_sample, read_manifest, write_json
+from oneshotscan.virtual_uv import (
     HIERARCHICAL_PROFILE,
     PROFILE,
     fit_uvdoc_appearance,

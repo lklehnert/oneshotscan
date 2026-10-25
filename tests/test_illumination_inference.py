@@ -3,16 +3,16 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from flatscan.cli import main, parser
-from flatscan.data import read_rgb, write_rgb
-from flatscan.illumination import (
+from oneshotscan.cli import main, parser
+from oneshotscan.data import read_rgb, write_rgb
+from oneshotscan.illumination import (
     linear_to_srgb,
     normalize_illumination,
     normalize_scan_file,
     srgb_to_linear,
 )
-from flatscan.illumination_inference import normalize_with_unet
-from flatscan.illumination_model import (
+from oneshotscan.illumination_inference import normalize_with_unet
+from oneshotscan.illumination_model import (
     IlluminationUNet,
     LightingModelConfig,
     save_lighting_checkpoint,

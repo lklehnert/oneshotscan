@@ -120,7 +120,7 @@ Use the same registered marker/RGB capture profile described in the main README.
 The page extent and 881 × 601 dimensions are defaults; they are explicit here:
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m flatscan infer-uvdoc \
+PYTHONPATH=src .venv/bin/python -m oneshotscan infer-uvdoc \
     --checkpoint artifacts/uvdoc-research-freeze-v2/detector.pt \
     --tflite artifacts/uvdoc-research-freeze-v2/detector.int8.tflite \
     --image capture/markers.png --source capture/original-rgb.png \

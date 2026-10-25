@@ -3,14 +3,14 @@ import pytest
 
 pytest.importorskip("torch")
 
-from flatscan.export import (
+from oneshotscan.export import (
     TFLiteRunner,
     export_onnx,
     export_tflite,
     quantization_drift,
     validate_onnx,
 )
-from flatscan.model import DetectorConfig, TinyGridDetector
+from oneshotscan.model import DetectorConfig, TinyGridDetector
 
 
 def export_model():
@@ -68,7 +68,7 @@ def test_tflite_is_integer_only_and_runs_same_output_contract(tmp_path):
 def test_quantization_gate_catches_rare_large_coordinate_changes():
     import torch
 
-    from flatscan.export import OUTPUT_NAMES
+    from oneshotscan.export import OUTPUT_NAMES
 
     config = DetectorConfig(
         rows=4,

@@ -3,11 +3,11 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from flatscan.cli import main, parser
-from flatscan.grid import GridSpec
-from flatscan.macro_directions import MACRO_COLUMNS, MACRO_ROWS
-from flatscan.quality import refine_uv_prediction
-from flatscan.uv_evaluation import _cached_graph
+from oneshotscan.cli import main, parser
+from oneshotscan.grid import GridSpec
+from oneshotscan.macro_directions import MACRO_COLUMNS, MACRO_ROWS
+from oneshotscan.quality import refine_uv_prediction
+from oneshotscan.uv_evaluation import _cached_graph
 
 
 def prediction():
@@ -52,10 +52,10 @@ def test_measured_field_and_full_coarse_interval_units_reach_graph(monkeypatch):
         received.update(kwargs)
         return SimpleNamespace(diagnostics={})
 
-    monkeypatch.setattr("flatscan.quality.observed_macro_directions", macro_spy)
-    monkeypatch.setattr("flatscan.quality.match_marker_grid", graph_spy)
+    monkeypatch.setattr("oneshotscan.quality.observed_macro_directions", macro_spy)
+    monkeypatch.setattr("oneshotscan.quality.match_marker_grid", graph_spy)
     monkeypatch.setattr(
-        "flatscan.quality.detect_uv_centroids",
+        "oneshotscan.quality.detect_uv_centroids",
         lambda image, pitch, *, mode: (markers, np.ones(2)),
     )
     graph, _, _ = refine(
@@ -91,11 +91,11 @@ def test_perfect_macro_axes_cannot_replace_missing_coded_references(monkeypatch)
     markers = markers.reshape(-1, 2).astype(float)
     directions = np.tile([[0.0, 8.0], [8.0, 0.0]], (len(markers), 1, 1))
     monkeypatch.setattr(
-        "flatscan.quality.detect_uv_centroids",
+        "oneshotscan.quality.detect_uv_centroids",
         lambda image, pitch, *, mode: (markers, np.ones(len(markers))),
     )
     monkeypatch.setattr(
-        "flatscan.quality.observed_macro_directions",
+        "oneshotscan.quality.observed_macro_directions",
         lambda *args: (directions, {"hypotheses_are_reference_proofs": False}),
     )
     graph, _, _ = refine(
@@ -115,7 +115,7 @@ def test_cli_profile_reaches_evaluator(monkeypatch):
         received.update(kwargs)
         return {}
 
-    monkeypatch.setattr("flatscan.quality.evaluate_uv_graph", evaluator_spy)
+    monkeypatch.setattr("oneshotscan.quality.evaluate_uv_graph", evaluator_spy)
     main(
         [
             "uvdoc-quality",

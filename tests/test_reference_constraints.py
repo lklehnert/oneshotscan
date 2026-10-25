@@ -1,13 +1,13 @@
 import numpy as np
 
-from flatscan.coded_reference import (
+from oneshotscan.coded_reference import (
     CODE_CENTERS_RC,
     CodedAnchor,
     coded_reference_origin,
     match_reference_probes,
     outside_reference_regions,
 )
-from flatscan.marker_graph import (
+from oneshotscan.marker_graph import (
     _IntegerGridComponents,
     _repair_reference_constraints,
 )
@@ -184,8 +184,8 @@ def test_repair_requires_two_codes_and_preserves_previously_verified_components(
 def test_refinement_passes_the_explicit_constraint_flag(monkeypatch):
     from types import SimpleNamespace
 
-    import flatscan.quality as quality
-    from flatscan.grid import GridSpec
+    import oneshotscan.quality as quality
+    from oneshotscan.grid import GridSpec
 
     received = {}
 
@@ -215,9 +215,9 @@ def test_refinement_passes_the_explicit_constraint_flag(monkeypatch):
 def test_constraint_cli_is_explicit_and_non_coded_use_is_rejected():
     import pytest
 
-    from flatscan.cli import parser
-    from flatscan.grid import GridSpec
-    from flatscan.quality import refine_uv_prediction
+    from oneshotscan.cli import parser
+    from oneshotscan.grid import GridSpec
+    from oneshotscan.quality import refine_uv_prediction
 
     quality = parser().parse_args(
         [

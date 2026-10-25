@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from flatscan.cli import parser
-from flatscan.train import TrainingConfig, worst_photometric_failure_rate
+from oneshotscan.cli import parser
+from oneshotscan.train import TrainingConfig, worst_photometric_failure_rate
 
 
 def summary(recall):

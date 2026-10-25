@@ -8,8 +8,8 @@ import platform
 
 import cv2
 
-from flatscan.benchmark_assets import file_sha256, verify_benchmark_freeze
-from flatscan.data import write_json
+from oneshotscan.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.data import write_json
 
 
 def read(path):

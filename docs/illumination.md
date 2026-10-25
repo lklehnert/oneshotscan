@@ -146,7 +146,7 @@ Use PyTorch from the project's `train` optional dependency. To normalize an
 existing full-page scan:
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m flatscan normalize-illumination \
+PYTHONPATH=src .venv/bin/python -m oneshotscan normalize-illumination \
     --image artifacts/capture-restoration/restored.png \
     --valid artifacts/capture-restoration/valid.png \
     --checkpoint artifacts/illumination-unet-residual-4000/best.pt \
@@ -177,7 +177,7 @@ black pixels and hidden text cannot be recovered by division.
 With the prepared, hash-checked UVDoc illumination manifest:
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m flatscan.illumination_model \
+PYTHONPATH=src .venv/bin/python -m oneshotscan.illumination_model \
     --manifest data/uvdoc-illumination-v1/manifest.json \
     --architecture residual-envelope --steps 4000 \
     --output artifacts/illumination-unet-residual-repeat

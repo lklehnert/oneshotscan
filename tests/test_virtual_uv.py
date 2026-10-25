@@ -3,9 +3,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from flatscan.data import write_json
-from flatscan.resample import bilinear_samples
-from flatscan.virtual_uv import (
+from oneshotscan.data import write_json
+from oneshotscan.resample import bilinear_samples
+from oneshotscan.virtual_uv import (
     TILE_SIZE,
     fit_uvdoc_appearance,
     load_appearance,

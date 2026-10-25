@@ -5,11 +5,11 @@ import shutil
 import numpy as np
 import pytest
 
-from flatscan.local_pitch import interior_pitch_supervision
+from oneshotscan.local_pitch import interior_pitch_supervision
 
 
 def dense_config():
-    from flatscan.model import DetectorConfig
+    from oneshotscan.model import DetectorConfig
 
     return DetectorConfig(
         rows=2,
@@ -47,7 +47,7 @@ def test_dense_supervision_excludes_contour_adjusted_boundary_derivatives():
 def test_tensor_field_bilinear_values_border_replication_and_gradients():
     torch = pytest.importorskip("torch")
 
-    from flatscan.model import sample_tensor_field
+    from oneshotscan.model import sample_tensor_field
 
     field = torch.tensor([[[[0.0, 2.0], [4.0, 6.0]]]], requires_grad=True)
     xy = torch.tensor([[[1.5, 1.5], [-0.5, -0.5], [3.5, 3.5]]])
@@ -61,7 +61,7 @@ def test_tensor_field_bilinear_values_border_replication_and_gradients():
 def test_dense_forward_preserves_raw_field_and_decoder_uses_separate_node_view():
     torch = pytest.importorskip("torch")
 
-    from flatscan.model import TinyGridDetector, decode_torch
+    from oneshotscan.model import TinyGridDetector, decode_torch
 
     config = dense_config()
     model = TinyGridDetector(config).eval()
@@ -82,7 +82,7 @@ def test_dense_forward_preserves_raw_field_and_decoder_uses_separate_node_view()
 def dense_loss_inputs(device="cpu"):
     torch = pytest.importorskip("torch")
 
-    from flatscan.losses import make_targets
+    from oneshotscan.losses import make_targets
 
     config = dense_config()
     xy = torch.tensor(
@@ -109,8 +109,8 @@ def dense_loss_inputs(device="cpu"):
 def test_dense_loss_supervises_field_away_from_heatmap_peak_samples():
     torch = pytest.importorskip("torch")
 
-    from flatscan.losses import detector_loss
-    from flatscan.model import TinyGridDetector
+    from oneshotscan.losses import detector_loss
+    from oneshotscan.model import TinyGridDetector
 
     config, _, _, _, target = dense_loss_inputs()
     model = TinyGridDetector(config)
@@ -130,7 +130,7 @@ def test_dense_loss_supervises_field_away_from_heatmap_peak_samples():
 def test_dense_target_mask_sanitizes_missing_queries_and_rejects_missing_labels():
     torch = pytest.importorskip("torch")
 
-    from flatscan.losses import make_targets
+    from oneshotscan.losses import make_targets
 
     config, xy, visible, kwargs, _ = dense_loss_inputs()
     kwargs["pitch_xy"][0, 0] = torch.nan
@@ -152,7 +152,7 @@ def test_dense_target_mask_sanitizes_missing_queries_and_rejects_missing_labels(
 def test_dense_prediction_scales_field_vectors_to_native_image_units():
     torch = pytest.importorskip("torch")
 
-    from flatscan.model import TinyGridDetector, predict
+    from oneshotscan.model import TinyGridDetector, predict
 
     config = dense_config()
     model = TinyGridDetector(config).eval()
@@ -174,10 +174,10 @@ def test_dense_prediction_scales_field_vectors_to_native_image_units():
 def test_dense_dataset_and_evaluator_use_actual_uvdoc_dense_labels(tmp_path):
     pytest.importorskip("torch")
 
-    from flatscan.augmentation import fixed_validation_exposure
-    from flatscan.data import read_manifest, write_json
-    from flatscan.model import TinyGridDetector
-    from flatscan.train import GridDataset, evaluate_detector
+    from oneshotscan.augmentation import fixed_validation_exposure
+    from oneshotscan.data import read_manifest, write_json
+    from oneshotscan.model import TinyGridDetector
+    from oneshotscan.train import GridDataset, evaluate_detector
 
     project = Path(__file__).resolve().parents[1]
     manifest = project / "data/uvdoc-coded-development-512/manifest.json"
@@ -235,8 +235,8 @@ def test_dense_mode_exports_integer_field_and_runs_same_decoder(tmp_path):
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from flatscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
-    from flatscan.model import TinyGridDetector
+    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
+    from oneshotscan.model import TinyGridDetector
 
     config = dense_config()
     model = TinyGridDetector(config).eval()
@@ -262,8 +262,8 @@ def test_dense_mode_exports_integer_field_and_runs_same_decoder(tmp_path):
 def test_dense_selection_and_spatial_anchor_contracts_are_explicit():
     pytest.importorskip("torch")
 
-    from flatscan.cli import parser
-    from flatscan.train import TrainingConfig, train_detector
+    from oneshotscan.cli import parser
+    from oneshotscan.train import TrainingConfig, train_detector
 
     config = dense_config()
     training = TrainingConfig(selection_metric="worst_photometric_pitch_relative_p95")
@@ -296,8 +296,8 @@ def test_dense_selection_and_spatial_anchor_contracts_are_explicit():
 def test_dense_sampling_backward_is_deterministic_on_actual_cuda():
     torch = pytest.importorskip("torch")
 
-    from flatscan.losses import detector_loss
-    from flatscan.model import TinyGridDetector
+    from oneshotscan.losses import detector_loss
+    from oneshotscan.model import TinyGridDetector
 
     if not torch.cuda.is_available():
         pytest.skip("CUDA runtime required")

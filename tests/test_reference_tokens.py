@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 import pytest
 
-from flatscan.coded_reference import detect_coded_references
-from flatscan.input_encoding import (
+from oneshotscan.coded_reference import detect_coded_references
+from oneshotscan.input_encoding import (
     REFERENCE_TOKEN_COLORS,
     REFERENCE_TOKEN_PROFILE,
     encode_reference_tokens,
@@ -30,7 +30,7 @@ def coded_fixture(identifiers=(0, 1, 2, 3)):
 
 
 def tiny_config():
-    from flatscan.model import DetectorConfig
+    from oneshotscan.model import DetectorConfig
 
     return DetectorConfig(
         rows=2,
@@ -95,7 +95,7 @@ def test_prepare_detector_image_clips_only_resize_roundoff_and_validates_input()
 
 def test_training_item_encodes_after_photometry_without_changing_targets(monkeypatch):
     pytest.importorskip("torch")
-    import flatscan.train as train
+    import oneshotscan.train as train
 
     image = coded_fixture()
     coordinates = np.array([[40, 40], [80, 40], [40, 80], [80, 80]], dtype=float)
@@ -130,7 +130,7 @@ def test_training_item_encodes_after_photometry_without_changing_targets(monkeyp
 
 def test_pytorch_predict_consumes_the_same_prepared_marker_pixels():
     torch = pytest.importorskip("torch")
-    from flatscan.model import TinyGridDetector, predict
+    from oneshotscan.model import TinyGridDetector, predict
 
     image = coded_fixture()
     model = TinyGridDetector(tiny_config()).eval()
@@ -155,7 +155,7 @@ def test_pytorch_predict_consumes_the_same_prepared_marker_pixels():
 
 def test_token_configuration_preserves_weights_and_legacy_checkpoint_defaults(tmp_path):
     torch = pytest.importorskip("torch")
-    from flatscan.model import TinyGridDetector, load_checkpoint, save_checkpoint
+    from oneshotscan.model import TinyGridDetector, load_checkpoint, save_checkpoint
 
     config = tiny_config()
     encoded = TinyGridDetector(config).eval()
@@ -181,7 +181,7 @@ def test_token_configuration_preserves_weights_and_legacy_checkpoint_defaults(tm
 
 def test_reference_token_cli_flag_is_explicit_and_default_off():
     pytest.importorskip("torch")
-    from flatscan.cli import parser
+    from oneshotscan.cli import parser
 
     base = ["train", "--manifest", "unused.json", "--output", "unused"]
 
@@ -194,8 +194,8 @@ def test_onnx_and_integer_runtime_keep_external_preprocessing_contract(tmp_path)
     onnx = pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
-    from flatscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
-    from flatscan.model import TinyGridDetector, decode_torch
+    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
+    from oneshotscan.model import TinyGridDetector, decode_torch
 
     image = coded_fixture()
     model = TinyGridDetector(tiny_config()).eval()
@@ -211,7 +211,7 @@ def test_onnx_and_integer_runtime_keep_external_preprocessing_contract(tmp_path)
     export_onnx(model, onnx_path)
     validate_onnx(model, onnx_path, calibration[:2])
     metadata = {entry.key: entry.value for entry in onnx.load(onnx_path).metadata_props}
-    receipt = json.loads(metadata["flatscan.input_preprocessing"])
+    receipt = json.loads(metadata["oneshotscan.input_preprocessing"])
 
     assert receipt["reference_token_profile"] == REFERENCE_TOKEN_PROFILE
     assert receipt["inside_neural_graph"] is False

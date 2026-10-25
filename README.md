@@ -1,4 +1,10 @@
-# flatscan-1shot
+# oneshotscan
+
+> Current geometry evidence is marker-assisted. The measured path below consumes
+> a separately rendered marker exposure, which ordinary photographs do not have.
+> Its overlays show detections from that exposure. These results do not establish
+> RGB-only scanning. The photo-plus-intrinsics front end is being replaced; its
+> results must be reported separately from the historical marker-assisted track.
 
 Indexed document-marker detection followed by explicit geometric resampling of
 registered original RGB pixels. The current research system combines a compact
@@ -224,7 +230,7 @@ captures. `uvdoc-canvas` pads a native-scale crop to the training camera canvas;
 it is camera-specific, not a general arbitrary-camera normalization.
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m flatscan infer-uvdoc \
+PYTHONPATH=src .venv/bin/python -m oneshotscan infer-uvdoc \
     --checkpoint artifacts/uvdoc-research-freeze-v2/detector.pt \
     --tflite artifacts/uvdoc-research-freeze-v2/detector.int8.tflite \
     --image capture/markers.png --source capture/original-rgb.png \
@@ -271,7 +277,7 @@ array. The original `restored.png` remains available. An existing scan can also
 be processed independently:
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m flatscan normalize-illumination \
+PYTHONPATH=src .venv/bin/python -m oneshotscan normalize-illumination \
     --image artifacts/capture-restoration/restored.png \
     --valid artifacts/capture-restoration/valid.png \
     --checkpoint artifacts/illumination-unet-residual-4000/best.pt \

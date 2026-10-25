@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from flatscan.illumination_model import (
+from oneshotscan.illumination_model import (
     DATA_SCHEMA,
     IlluminationUNet,
     LightingModelConfig,
@@ -185,7 +185,7 @@ def test_zero_residual_matches_observed_envelope_and_has_learnable_gradients():
     torch.testing.assert_close(prediction, prior, rtol=0, atol=0)
     corrected, _ = corrected_pixels(image, prediction, config)
 
-    from flatscan.illumination import normalize_illumination
+    from oneshotscan.illumination import normalize_illumination
 
     for pixels, actual in zip(image.numpy(), corrected.detach().numpy(), strict=True):
         expected = normalize_illumination(pixels.transpose(1, 2, 0)).image

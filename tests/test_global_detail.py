@@ -6,16 +6,16 @@ import pytest
 torch = pytest.importorskip("torch")
 from torch.nn import functional as F
 
-from flatscan.cli import parser
-from flatscan.losses import detector_loss, make_targets
-from flatscan.model import (
+from oneshotscan.cli import parser
+from oneshotscan.losses import detector_loss, make_targets
+from oneshotscan.model import (
     DetectorConfig,
     TinyGridDetector,
     load_checkpoint,
     model_resources,
     save_checkpoint,
 )
-from flatscan.train import (
+from oneshotscan.train import (
     TrainingConfig,
     initialize_global_detail,
     validate_transfer_configuration,
@@ -203,7 +203,7 @@ def test_nonzero_detail_branch_exports_to_onnx_and_integer_only_tflite(tmp_path)
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from flatscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
+    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
 
     source, target = configurations()
     model = TinyGridDetector(target).eval()

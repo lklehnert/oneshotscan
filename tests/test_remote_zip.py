@@ -3,7 +3,7 @@ import zipfile
 
 import pytest
 
-from flatscan.remote_zip import (
+from oneshotscan.remote_zip import (
     RangeReader,
     UVDOC_BENCHMARK_URL,
     UVDOC_RAW_URL,

@@ -8,13 +8,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from flatscan.data import read_manifest, read_rgb, write_json
-from flatscan.geometry import dense_backward_map
-from flatscan.grid import GridSpec, resize_points
-from flatscan.pipeline import save_restoration
-from flatscan.resample import resample
-from flatscan.uv_evaluation import _cached_graph
-from flatscan.uv_pipeline import restore_uv_material
+from oneshotscan.data import read_manifest, read_rgb, write_json
+from oneshotscan.geometry import dense_backward_map
+from oneshotscan.grid import GridSpec, resize_points
+from oneshotscan.pipeline import save_restoration
+from oneshotscan.resample import resample
+from oneshotscan.uv_evaluation import _cached_graph
+from oneshotscan.uv_pipeline import restore_uv_material
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -83,8 +83,11 @@ def evaluate(
     correct_reference = {runtime: 0 for runtime in prediction_paths}
     output_hw = (881, 601)
     source_paths = [
-        PROJECT / "src/flatscan/page_extent.py",
-        PROJECT / "src/flatscan/uv_pipeline.py",
+        PROJECT / "src/oneshotscan/page_extent.py",
+        PROJECT / "src/oneshotscan/uv_pipeline.py",
+        PROJECT / "src/oneshotscan/resample.py",
+        PROJECT / "src/oneshotscan/geometry.py",
+        PROJECT / "src/oneshotscan/pipeline.py",
         Path(__file__).resolve(),
     ]
     provenance = {
@@ -160,6 +163,11 @@ def evaluate(
                 map_equal = np.array_equal(interior_map, legacy.backward.xy)
                 direct = resample(source, restored.backward)
                 pixel_equal = np.array_equal(direct.image, restored.result.image)
+                # Changing camera background must not change any accepted scan pixel.
+                changed_background = source.copy()
+                changed_background[~restored.backward.source_mask] = [1, 0, 1]
+                alternate = resample(changed_background, restored.backward)
+                background_invariant = np.array_equal(direct.image, alternate.image)
                 interior_mask_equal = np.array_equal(
                     restored.result.valid[40:841, 30:571], legacy.result.valid
                 )
@@ -172,6 +180,7 @@ def evaluate(
                         node_equal,
                         map_equal,
                         pixel_equal,
+                        background_invariant,
                         interior_mask_equal,
                         interior_image_equal,
                     )
@@ -189,6 +198,7 @@ def evaluate(
                     interior_valid_mask_byte_exact=interior_mask_equal,
                     interior_image_byte_exact=interior_image_equal,
                     independent_resampling_byte_exact=pixel_equal,
+                    background_substitution_byte_exact=background_invariant,
                 )
 
                 if identifier in save_ids:
@@ -291,6 +301,7 @@ def evaluate(
             "all_successful_interiors_and_source_pixels_byte_exact": all(
                 record["interior_map_byte_exact"]
                 and record["independent_resampling_byte_exact"]
+                and record["background_substitution_byte_exact"]
                 for record in successful
             ),
         }

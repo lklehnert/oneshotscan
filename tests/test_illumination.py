@@ -5,9 +5,9 @@ import cv2
 import numpy as np
 import pytest
 
-from flatscan.cli import main, parser
-from flatscan.data import read_rgb, write_rgb
-from flatscan.illumination import (
+from oneshotscan.cli import main, parser
+from oneshotscan.data import read_rgb, write_rgb
+from oneshotscan.illumination import (
     IlluminationConfig,
     linear_to_srgb,
     normalize_illumination,

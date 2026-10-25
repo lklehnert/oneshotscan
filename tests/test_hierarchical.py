@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from flatscan.resample import bilinear_samples
-from flatscan.virtual_uv import (
+from oneshotscan.resample import bilinear_samples
+from oneshotscan.virtual_uv import (
     ANCHOR_DIAMETER_RATIO,
     HIERARCHICAL_PROFILE,
     TILE_SIZE,
