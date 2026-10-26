@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from oneshotscan.benchmark_assets import file_sha256, verify_benchmark_freeze
-from oneshotscan.benchmark_cli import (
+from oneshotscan.markers.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.markers.benchmark_cli import (
     PROJECT,
     create_freeze,
     parser,
@@ -12,8 +12,8 @@ from oneshotscan.benchmark_cli import (
     run_phase,
     validate_development_ancestry,
 )
-from oneshotscan.data import write_json
-from oneshotscan.qualification import RESEARCH_TARGETS
+from oneshotscan.data.io import write_json
+from oneshotscan.markers.qualification import RESEARCH_TARGETS
 
 
 def quality_fixture():
@@ -135,8 +135,10 @@ def test_detect_phase_preserves_frozen_profile_and_explicit_gpu(monkeypatch, tmp
         received.update(args=args, **kwargs)
         return {"called": True}
 
-    monkeypatch.setattr("oneshotscan.benchmark_cli.verify_test_dataset", lambda *args: {})
-    monkeypatch.setattr("oneshotscan.quality.evaluate_uv_graph", evaluator)
+    monkeypatch.setattr(
+        "oneshotscan.markers.benchmark_cli.verify_test_dataset", lambda *args: {}
+    )
+    monkeypatch.setattr("oneshotscan.markers.quality.evaluate_uv_graph", evaluator)
     arguments = SimpleNamespace(
         phase="detect",
         allow_test=True,

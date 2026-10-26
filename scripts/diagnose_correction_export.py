@@ -13,9 +13,9 @@ import torch
 from torch import nn
 
 from export_photo_models import lighting_stages
-from oneshotscan.data import read_rgb, write_json
-from oneshotscan.deployment import StageInputs, export_stage
-from oneshotscan.scanner import PhotoScanner, ScanModelAssets
+from oneshotscan.data.io import read_rgb, write_json
+from oneshotscan.deployment.runtime import StageInputs, export_stage
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets
 
 
 class GuardOutputs(nn.Module):

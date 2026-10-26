@@ -5,8 +5,8 @@ import zlib
 import numpy as np
 import pytest
 
-from oneshotscan.benchmark import derive_benchmark_sample, import_benchmark
-from oneshotscan.benchmark_assets import (
+from oneshotscan.markers.benchmark import derive_benchmark_sample, import_benchmark
+from oneshotscan.markers.benchmark_assets import (
     BENCHMARK_PROFILE,
     FREEZE_SCHEMA,
     FROZEN_INFERENCE,
@@ -17,8 +17,8 @@ from oneshotscan.benchmark_assets import (
     verify_benchmark_freeze,
     verify_downloaded_members,
 )
-from oneshotscan.data import read_manifest, write_json
-from oneshotscan.grid import resize_points
+from oneshotscan.data.io import read_manifest, write_json
+from oneshotscan.geometry.grid import resize_points
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -144,7 +144,7 @@ def test_freeze_requires_unchanged_sources_artifacts_and_uvdoc_policy(tmp_path):
 
     write_json(freeze_path, freeze)
     changed = json.loads(freeze_path.read_text())
-    changed["project_source_sha256"]["src/oneshotscan/model.py"] = "changed"
+    changed["project_source_sha256"]["src/oneshotscan/markers/model.py"] = "changed"
     write_json(freeze_path, changed)
 
     with pytest.raises(ValueError, match="source differs"):

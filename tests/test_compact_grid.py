@@ -3,7 +3,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.compact_grid import (
+from oneshotscan.geometry.compact_grid import (
     CompactGridConfig,
     CompactGridNet,
     GRID_HW,
@@ -14,7 +14,7 @@ from oneshotscan.compact_grid import (
     SCHEMA,
     transform_points,
 )
-from oneshotscan.compact_grid_training import canonical_labels, resize_label
+from oneshotscan.geometry.compact_grid_training import canonical_labels, resize_label
 
 
 def test_corner_warp_and_identity_head_preserve_pixel_coordinates():

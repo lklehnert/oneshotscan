@@ -8,13 +8,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from oneshotscan.data import read_manifest, read_rgb, write_json
-from oneshotscan.geometry import dense_backward_map
-from oneshotscan.grid import GridSpec, resize_points
-from oneshotscan.pipeline import save_restoration
-from oneshotscan.resample import resample
-from oneshotscan.uv_evaluation import _cached_graph
-from oneshotscan.uv_pipeline import restore_uv_material
+from oneshotscan.data.io import read_manifest, read_rgb, write_json
+from oneshotscan.geometry.interpolation import dense_backward_map
+from oneshotscan.geometry.grid import GridSpec, resize_points
+from oneshotscan.pipeline.restoration import save_restoration
+from oneshotscan.geometry.resample import resample
+from oneshotscan.markers.uv_evaluation import _cached_graph
+from oneshotscan.markers.uv_pipeline import restore_uv_material
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -83,11 +83,11 @@ def evaluate(
     correct_reference = {runtime: 0 for runtime in prediction_paths}
     output_hw = (881, 601)
     source_paths = [
-        PROJECT / "src/oneshotscan/page_extent.py",
-        PROJECT / "src/oneshotscan/uv_pipeline.py",
-        PROJECT / "src/oneshotscan/resample.py",
-        PROJECT / "src/oneshotscan/geometry.py",
-        PROJECT / "src/oneshotscan/pipeline.py",
+        PROJECT / "src/oneshotscan/markers/page_extent.py",
+        PROJECT / "src/oneshotscan/markers/uv_pipeline.py",
+        PROJECT / "src/oneshotscan/geometry/resample.py",
+        PROJECT / "src/oneshotscan/geometry/interpolation.py",
+        PROJECT / "src/oneshotscan/pipeline/restoration.py",
         Path(__file__).resolve(),
     ]
     provenance = {

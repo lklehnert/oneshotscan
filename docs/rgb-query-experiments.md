@@ -125,7 +125,7 @@ retains colored-ink, shadow-paper and shadow-boundary errors and pixel counts.
 ## Reproduction and evidence
 
 ```bash
-PYTHONPATH=src python -m oneshotscan.latent_query_training \
+PYTHONPATH=src python -m oneshotscan.geometry.latent_query_training \
     --manifest data/oneshotscan-rgb-doc3d-v3/manifest.json \
     --boundary-checkpoint artifacts/oneshotscan-rgb-boundary-3000/best.pt \
     --output artifacts/query-uniform-reproduction \

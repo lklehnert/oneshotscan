@@ -11,18 +11,18 @@ import cv2
 import numpy as np
 import torch
 
-from oneshotscan.aspect_model import aspect_features, boundary_samples
-from oneshotscan.compact_grid import prepare_page
-from oneshotscan.data import read_rgb, write_json
-from oneshotscan.deployment import (
+from oneshotscan.aspect.model import aspect_features, boundary_samples
+from oneshotscan.geometry.compact_grid import prepare_page
+from oneshotscan.data.io import read_rgb, write_json
+from oneshotscan.deployment.runtime import (
     StageInputs,
     benchmark_stage,
     export_stage,
     model_resources,
 )
-from oneshotscan.illumination_shadow import shadow_prior
-from oneshotscan.scanner import PhotoScanner, ScanModelAssets
-from oneshotscan.spherical_lighting import geometry_context
+from oneshotscan.lighting.illumination_shadow import shadow_prior
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets
+from oneshotscan.lighting.spherical_lighting import geometry_context
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -169,7 +169,7 @@ def export_models(
             str(path.relative_to(PROJECT)): sha256(path)
             for path in [
                 Path(__file__).resolve(),
-                *sorted((PROJECT / "src/oneshotscan").glob("*.py")),
+                *sorted((PROJECT / "src/oneshotscan").rglob("*.py")),
             ]
         },
         "torch_version": str(torch.__version__),

@@ -5,8 +5,8 @@ import shutil
 import numpy as np
 import pytest
 
-from oneshotscan.coded_data import prepare_coded_uvdoc
-from oneshotscan.data import load_sample, read_manifest, write_json
+from oneshotscan.markers.coded_data import prepare_coded_uvdoc
+from oneshotscan.data.io import load_sample, read_manifest, write_json
 
 
 def minimal_manifest(

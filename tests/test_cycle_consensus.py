@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from oneshotscan.cycle_consensus import propose_integer_coordinates
-from oneshotscan.marker_graph import _IntegerGridComponents
+from oneshotscan.markers.cycle_consensus import propose_integer_coordinates
+from oneshotscan.markers.marker_graph import _IntegerGridComponents
 
 
 def sheet_fixture():

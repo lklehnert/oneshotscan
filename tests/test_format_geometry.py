@@ -4,8 +4,8 @@ from scipy.spatial.transform import Rotation
 
 pytest.importorskip("torch")
 
-from oneshotscan.aspect_training import material_dimensions
-from oneshotscan.format_geometry import (
+from oneshotscan.aspect.training import material_dimensions
+from oneshotscan.evaluation.format_geometry import (
     FORMAT_DIMENSIONS,
     observed_background,
     render_format,

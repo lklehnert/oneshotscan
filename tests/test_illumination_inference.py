@@ -4,15 +4,15 @@ import pytest
 torch = pytest.importorskip("torch")
 
 from oneshotscan.cli import main, parser
-from oneshotscan.data import read_rgb, write_rgb
-from oneshotscan.illumination import (
+from oneshotscan.data.io import read_rgb, write_rgb
+from oneshotscan.lighting.illumination import (
     linear_to_srgb,
     normalize_illumination,
     normalize_scan_file,
     srgb_to_linear,
 )
-from oneshotscan.illumination_inference import normalize_with_unet
-from oneshotscan.illumination_model import (
+from oneshotscan.lighting.illumination_inference import normalize_with_unet
+from oneshotscan.lighting.illumination_model import (
     IlluminationUNet,
     LightingModelConfig,
     save_lighting_checkpoint,

@@ -4,14 +4,14 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.latent_query import (
+from oneshotscan.geometry.latent_query import (
     DualEncoderQueryNet,
     QueryConfig,
     load_query_checkpoint,
     material_queries,
     save_query_checkpoint,
 )
-from oneshotscan.latent_query_training import (
+from oneshotscan.geometry.latent_query_training import (
     curvature_weights,
     query_training_loss,
     sample_material_field,
@@ -215,7 +215,7 @@ def test_batched_uv_decoder_onnx_preserves_predictions(
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
 
-    from oneshotscan.deployment import StageInputs, export_stage
+    from oneshotscan.deployment.runtime import StageInputs, export_stage
 
     model = DualEncoderQueryNet(
         replace(
@@ -238,7 +238,7 @@ def test_batched_uv_decoder_onnx_preserves_predictions(
 def test_query_predictor_preserves_native_photo_coordinates(tmp_path):
     import numpy as np
 
-    from oneshotscan.latent_query import QueryGridPredictor
+    from oneshotscan.geometry.latent_query import QueryGridPredictor
 
     model = DualEncoderQueryNet(small_config()).eval()
 
@@ -269,8 +269,8 @@ def test_query_predictor_preserves_native_photo_coordinates(tmp_path):
 
 def test_experimental_backend_is_an_installation_choice(monkeypatch, tmp_path):
     import inspect
-    import oneshotscan.conditioned_illumination as lighting_module
-    import oneshotscan.scanner as scanner_module
+    import oneshotscan.lighting.conditioned_illumination as lighting_module
+    import oneshotscan.pipeline.scanner as scanner_module
 
     calls = []
 

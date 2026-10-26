@@ -4,12 +4,12 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from oneshotscan.geometry import BackwardMap
-from oneshotscan.photo_photometry import (
+from oneshotscan.geometry.interpolation import BackwardMap
+from oneshotscan.evaluation.photo_photometry import (
     score_photo_photometry,
     summarize_photo_photometry,
 )
-from oneshotscan.rgb_data import RGBPages
+from oneshotscan.data.rgb_data import RGBPages
 
 
 def fixture():
@@ -106,6 +106,7 @@ def test_composition_reference_does_not_change_rgb_or_camera():
     visible[40:280, 50:270] = True
     dataset = SimpleNamespace(
         split="validation",
+        input_hw=(size, size),
         samples=[
             {
                 "blank": np.full((size, size, 3), 128, dtype=np.uint8),

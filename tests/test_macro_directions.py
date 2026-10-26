@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from oneshotscan.data import read_rgb
-from oneshotscan.grid import GridSpec, resize_points
-import oneshotscan.macro_directions as macro
+from oneshotscan.data.io import read_rgb
+from oneshotscan.geometry.grid import GridSpec, resize_points
+import oneshotscan.markers.macro_directions as macro
 
 
 def coarse_fixture():
@@ -127,14 +127,45 @@ def test_native_coarse_intervals_match_the_measured_validation_prototype(tmp_pat
         original_hashes[name] = hashlib.sha256(historical.read_bytes()).hexdigest()
         tree = ast.parse(historical.read_text(), filename=str(historical))
 
+        relocations = {
+            "oneshotscan.data": "oneshotscan.data.io",
+            "oneshotscan.grid": "oneshotscan.geometry.grid",
+            "oneshotscan.camera": "oneshotscan.geometry.camera",
+            "oneshotscan.geometry": "oneshotscan.geometry.interpolation",
+            "oneshotscan.resample": "oneshotscan.geometry.resample",
+            "oneshotscan.marker_graph": "oneshotscan.markers.marker_graph",
+            "oneshotscan.quality": "oneshotscan.markers.quality",
+            "oneshotscan.macro_directions": "oneshotscan.markers.macro_directions",
+        }
+
+        def relocated(name):
+            if name == "flatscan" or name.startswith("flatscan."):
+                name = "oneshotscan" + name[len("flatscan") :]
+
+            if name in relocations:
+                return relocations[name]
+
+            if name.startswith("oneshotscan.") and name.count(".") == 1:
+                package = project / "src/oneshotscan"
+                basename = name.split(".")[-1] + ".py"
+                matches = [
+                    path
+                    for path in package.rglob(basename)
+                    if "_vendor" not in path.parts
+                ]
+
+                if len(matches) == 1:
+                    relative = matches[0].relative_to(package).with_suffix("")
+                    return "oneshotscan." + ".".join(relative.parts)
+
+            return name
+
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module is not None:
-                if node.module == "flatscan" or node.module.startswith("flatscan."):
-                    node.module = "oneshotscan" + node.module[len("flatscan") :]
+                node.module = relocated(node.module)
             elif isinstance(node, ast.Import):
                 for alias in node.names:
-                    if alias.name == "flatscan" or alias.name.startswith("flatscan."):
-                        alias.name = "oneshotscan" + alias.name[len("flatscan") :]
+                    alias.name = relocated(alias.name)
 
         (tmp_path / name).write_text(ast.unparse(tree))
 

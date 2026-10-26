@@ -7,7 +7,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.rgb_grid import RGBGridPredictor, UPSTREAM_INPUT_HW
+from oneshotscan.geometry.rgb_grid import RGBGridPredictor, UPSTREAM_INPUT_HW
 
 
 PROJECT = Path(__file__).resolve().parents[1]

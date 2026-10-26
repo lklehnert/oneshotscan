@@ -1,8 +1,13 @@
 import numpy as np
 import pytest
 
-from oneshotscan.camera import Camera, triangulate
-from oneshotscan.grid import GridSpec, Observation, resize_points, verify_anchors
+from oneshotscan.geometry.camera import Camera, triangulate
+from oneshotscan.geometry.grid import (
+    GridSpec,
+    Observation,
+    resize_points,
+    verify_anchors,
+)
 
 
 def make_camera(translation=(0.0, 0.0, 1.0)):

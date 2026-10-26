@@ -5,9 +5,9 @@ from PIL import Image
 import pytest
 import torch
 
-from oneshotscan.illumination import linear_to_srgb, srgb_to_linear
-from oneshotscan.illumination_shadow import ShadowFieldConfig
-from oneshotscan.illumination_shadow_inference import (
+from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
+from oneshotscan.lighting.illumination_shadow import ShadowFieldConfig
+from oneshotscan.lighting.illumination_shadow_inference import (
     normalize_with_shadow,
     save_shadow_correction,
 )
@@ -28,7 +28,7 @@ def test_shadow_inference_preserves_geometry_source_and_invalid_pixels(
     space, monkeypatch
 ):
     monkeypatch.setattr(
-        "oneshotscan.illumination_shadow_inference.shadow_prior",
+        "oneshotscan.lighting.illumination_shadow_inference.shadow_prior",
         lambda image, valid: (torch.full_like(image, 0.3), valid[:, None].float()),
     )
     image = np.random.default_rng(3).random((48, 32, 3), dtype=np.float32) * 0.25
@@ -55,7 +55,7 @@ def test_saved_shadow_layer_and_gains_are_reproducible_and_explicit(
     tmp_path, monkeypatch
 ):
     monkeypatch.setattr(
-        "oneshotscan.illumination_shadow_inference.shadow_prior",
+        "oneshotscan.lighting.illumination_shadow_inference.shadow_prior",
         lambda image, valid: (torch.full_like(image, 0.3), valid[:, None].float()),
     )
     image = np.full((40, 32, 3), 0.15, dtype=np.float32)
@@ -90,8 +90,11 @@ def test_saved_shadow_layer_and_gains_are_reproducible_and_explicit(
 
 def test_standard_cli_dispatches_shadow_checkpoint_and_preserves_raw_scan(tmp_path):
     from oneshotscan.cli import main
-    from oneshotscan.data import read_rgb, write_rgb
-    from oneshotscan.illumination_shadow import ShadowFieldUNet, save_shadow_checkpoint
+    from oneshotscan.data.io import read_rgb, write_rgb
+    from oneshotscan.lighting.illumination_shadow import (
+        ShadowFieldUNet,
+        save_shadow_checkpoint,
+    )
 
     model = ShadowFieldUNet(
         ShadowFieldConfig(
@@ -136,8 +139,11 @@ def test_standard_cli_dispatches_shadow_checkpoint_and_preserves_raw_scan(tmp_pa
 def test_native_detail_inference_preserves_odd_source_dimensions_and_pixel_scale():
     import cv2
     import torch
-    from oneshotscan.illumination_native import NativeShadowConfig, NativeShadowUNet
-    from oneshotscan.illumination_shadow import shadow_prior
+    from oneshotscan.lighting.illumination_native import (
+        NativeShadowConfig,
+        NativeShadowUNet,
+    )
+    from oneshotscan.lighting.illumination_shadow import shadow_prior
 
     model = NativeShadowUNet(
         NativeShadowConfig(

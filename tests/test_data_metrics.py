@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.io import savemat
 
-from oneshotscan.data import (
+from oneshotscan.data.io import (
     Sample,
     convert_annotation_coordinates,
     load_mat_array,
@@ -12,8 +12,8 @@ from oneshotscan.data import (
     subsample_indexed_grid,
     write_json,
 )
-from oneshotscan.grid import GridSpec
-from oneshotscan.metrics import (
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.evaluation.metrics import (
     detection_metrics,
     edit_distance,
     line_straightness,

@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 from oneshotscan.cli import main, parser
-from oneshotscan.data import read_rgb, write_rgb
-from oneshotscan.illumination import (
+from oneshotscan.data.io import read_rgb, write_rgb
+from oneshotscan.lighting.illumination import (
     IlluminationConfig,
     linear_to_srgb,
     normalize_illumination,

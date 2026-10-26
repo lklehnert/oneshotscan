@@ -11,22 +11,25 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-from oneshotscan.aspect_training import material_dimensions
-from oneshotscan.calibration import UVDOC_CAPTURE_SOURCE, uvdoc_intrinsics
-from oneshotscan.compact_grid_training import canonical_labels, resize_label
-from oneshotscan.data import read_rgb, write_json, write_rgb
-from oneshotscan.native_rgb_data import native_source_hw, native_validation_composition
-from oneshotscan.photo_geometry_metrics import (
+from oneshotscan.aspect.training import material_dimensions
+from oneshotscan.geometry.calibration import UVDOC_CAPTURE_SOURCE, uvdoc_intrinsics
+from oneshotscan.geometry.compact_grid_training import canonical_labels, resize_label
+from oneshotscan.data.io import read_rgb, write_json, write_rgb
+from oneshotscan.data.native_rgb_data import (
+    native_source_hw,
+    native_validation_composition,
+)
+from oneshotscan.evaluation.photo_geometry_metrics import (
     material_line_metrics,
     summarize_material_lines,
 )
-from oneshotscan.photo_photometry import (
+from oneshotscan.evaluation.photo_photometry import (
     score_photo_photometry,
     summarize_photo_photometry,
 )
-from oneshotscan.resample import bilinear_samples, resample
-from oneshotscan.rgb_data import INPUT_HW, RGBPages
-from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
+from oneshotscan.geometry.resample import bilinear_samples, resample
+from oneshotscan.data.rgb_data import INPUT_HW, RGBPages
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
 
 
 METRIC_HW = (177, 121)
@@ -152,7 +155,7 @@ def evaluate(
         "pipeline_source_sha256": {
             str(source.relative_to(Path(__file__).resolve().parents[1])): sha256(source)
             for source in sorted(
-                (Path(__file__).resolve().parents[1] / "src/oneshotscan").glob("*.py")
+                (Path(__file__).resolve().parents[1] / "src/oneshotscan").rglob("*.py")
             )
         },
         "installation_assets": {name: str(path) for name, path in vars(assets).items()},

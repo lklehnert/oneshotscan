@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from oneshotscan.illumination_shadow_data import (
+from oneshotscan.lighting.illumination_shadow_data import (
     DOMAINS,
     ShadowPairs,
     compose_shadow_pair,

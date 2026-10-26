@@ -9,15 +9,18 @@ import cv2
 import numpy as np
 import torch
 
-from oneshotscan.data import write_json, write_rgb
-from oneshotscan.illumination import (
+from oneshotscan.data.io import write_json, write_rgb
+from oneshotscan.lighting.illumination import (
     linear_to_srgb,
     normalize_illumination,
     srgb_to_linear,
 )
-from oneshotscan.illumination_inference import normalize_with_unet
-from oneshotscan.illumination_model import load_lighting_checkpoint, predict_lighting_field
-from oneshotscan.illumination_shadow_data import (
+from oneshotscan.lighting.illumination_inference import normalize_with_unet
+from oneshotscan.lighting.illumination_model import (
+    load_lighting_checkpoint,
+    predict_lighting_field,
+)
+from oneshotscan.lighting.illumination_shadow_data import (
     DOMAINS,
     ShadowPairs,
     shadow_metrics,

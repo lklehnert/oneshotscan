@@ -3,8 +3,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.losses import detector_loss, make_targets
-from oneshotscan.model import (
+from oneshotscan.markers.losses import detector_loss, make_targets
+from oneshotscan.markers.model import (
     DetectorConfig,
     TinyGridDetector,
     decode_torch,
@@ -113,7 +113,12 @@ def test_pyramid_onnx_and_integer_tflite_preserve_the_output_contract(tmp_path):
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
+    from oneshotscan.markers.export import (
+        TFLiteRunner,
+        export_onnx,
+        export_tflite,
+        validate_onnx,
+    )
 
     model = TinyGridDetector(pyramid_config()).eval()
     rng = np.random.default_rng(4)

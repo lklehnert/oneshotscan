@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 import torch
 
-from oneshotscan.data import write_json
-from oneshotscan.illumination import normalize_scan_file
+from oneshotscan.data.io import write_json
+from oneshotscan.lighting.illumination import normalize_scan_file
 
 
 PROJECT = Path(__file__).resolve().parents[1]

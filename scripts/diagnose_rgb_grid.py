@@ -9,16 +9,16 @@ import cv2
 import numpy as np
 import torch
 
-from oneshotscan.boundary_model import load_boundary_checkpoint, predict_boundary
-from oneshotscan.compact_grid import (
+from oneshotscan.boundary.model import load_boundary_checkpoint, predict_boundary
+from oneshotscan.geometry.compact_grid import (
     GRID_HW,
     load_compact_grid,
     prepare_page,
     transform_points,
 )
-from oneshotscan.compact_grid_training import canonical_labels, resize_label
-from oneshotscan.data import write_json
-from oneshotscan.rgb_data import RGBPages
+from oneshotscan.geometry.compact_grid_training import canonical_labels, resize_label
+from oneshotscan.data.io import write_json
+from oneshotscan.data.rgb_data import RGBPages
 
 
 VARIANTS = (
@@ -131,10 +131,10 @@ def diagnose(
             str(path): sha256(path)
             for path in (
                 Path(__file__),
-                Path("src/oneshotscan/compact_grid.py"),
-                Path("src/oneshotscan/compact_grid_training.py"),
-                Path("src/oneshotscan/boundary_model.py"),
-                Path("src/oneshotscan/rgb_data.py"),
+                Path("src/oneshotscan/geometry/compact_grid.py"),
+                Path("src/oneshotscan/geometry/compact_grid_training.py"),
+                Path("src/oneshotscan/boundary/model.py"),
+                Path("src/oneshotscan/data/rgb_data.py"),
             )
         },
     }

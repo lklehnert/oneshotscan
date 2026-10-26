@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.compact_grid import (
+from oneshotscan.geometry.compact_grid import (
     CompactGridConfig,
     CompactGridNet,
     CompactGridPredictor,
@@ -17,7 +17,7 @@ from oneshotscan.compact_grid import (
     prepare_page,
     transform_points,
 )
-from oneshotscan.compact_grid_training import GridPages
+from oneshotscan.geometry.compact_grid_training import GridPages
 
 
 def photo_fixture():
@@ -113,14 +113,14 @@ def test_training_and_validation_use_the_same_resolution_and_label_units(monkeyp
         to=lambda device: SimpleNamespace(eval=lambda: None)
     )
     monkeypatch.setattr(
-        "oneshotscan.compact_grid_training.RGBPages", lambda *a, **kw: pages
+        "oneshotscan.geometry.compact_grid_training.RGBPages", lambda *a, **kw: pages
     )
     monkeypatch.setattr(
-        "oneshotscan.compact_grid_training.load_boundary_checkpoint",
+        "oneshotscan.geometry.compact_grid_training.load_boundary_checkpoint",
         lambda path: (boundary_model, {}),
     )
     monkeypatch.setattr(
-        "oneshotscan.compact_grid_training.predict_boundary",
+        "oneshotscan.geometry.compact_grid_training.predict_boundary",
         lambda model, rgb: boundary,
     )
     training = GridPages("unused", "train", input_size=320)
@@ -155,7 +155,7 @@ def test_configured_resolution_export_preserves_nonconstant_outputs(tmp_path):
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
 
-    from oneshotscan.deployment import StageInputs, export_stage
+    from oneshotscan.deployment.runtime import StageInputs, export_stage
 
     torch.manual_seed(53)
     model = CompactGridNet(

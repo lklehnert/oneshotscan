@@ -3,12 +3,12 @@ import inspect
 import numpy as np
 import pytest
 
-from oneshotscan.rgb_rectification import (
+from oneshotscan.geometry.rgb_rectification import (
     automatic_output_shape,
     rectify_rgb,
     rgb_backward_map,
 )
-from oneshotscan.resample import resample
+from oneshotscan.geometry.resample import resample
 
 
 def page():
@@ -70,7 +70,7 @@ def test_truncated_or_inconsistent_boundary_fails_without_cropped_substitute():
 
 def test_public_capture_method_only_accepts_photo_and_intrinsics():
     pytest.importorskip("torch")
-    from oneshotscan.scanner import GeometryScanner
+    from oneshotscan.pipeline.scanner import GeometryScanner
 
     assert list(inspect.signature(GeometryScanner.scan).parameters) == [
         "self",

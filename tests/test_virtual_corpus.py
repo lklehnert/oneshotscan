@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from oneshotscan.cli import parser
-from oneshotscan.data import load_sample, read_manifest, write_json
-from oneshotscan.virtual_uv import (
+from oneshotscan.data.io import load_sample, read_manifest, write_json
+from oneshotscan.markers.virtual_uv import (
     HIERARCHICAL_PROFILE,
     PROFILE,
     fit_uvdoc_appearance,

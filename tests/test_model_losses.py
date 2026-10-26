@@ -6,8 +6,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.losses import detector_loss, make_targets
-from oneshotscan.model import (
+from oneshotscan.markers.losses import detector_loss, make_targets
+from oneshotscan.markers.model import (
     DetectorConfig,
     TinyGridDetector,
     decode_torch,
@@ -103,9 +103,9 @@ def test_checkpoint_round_trip_uses_restricted_weights_loader(tmp_path):
 
 
 def test_short_optimization_on_real_uvdoc_reduces_loss():
-    from oneshotscan.data import load_mat_array, read_rgb
-    from oneshotscan.grid import resize_points
-    from oneshotscan.uvdoc import interior_lattice
+    from oneshotscan.data.io import load_mat_array, read_rgb
+    from oneshotscan.geometry.grid import resize_points
+    from oneshotscan.data.uvdoc import interior_lattice
 
     root = Path(__file__).resolve().parents[1] / "data/uvdoc-raw-probe/samples"
     image_path = root / "uv/00_00000_1.png"

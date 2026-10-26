@@ -3,11 +3,11 @@ import json
 import numpy as np
 import pytest
 
-from oneshotscan.augmentation import augment_capture
-from oneshotscan.data import write_json
-from oneshotscan.grid import GridSpec
-from oneshotscan.remote_zip import UVDOC_RAW_URL
-from oneshotscan.uvdoc import create_protocol, interior_lattice, read_protocol
+from oneshotscan.markers.augmentation import augment_capture
+from oneshotscan.data.io import write_json
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.data.remote_zip import UVDOC_RAW_URL
+from oneshotscan.data.uvdoc import create_protocol, interior_lattice, read_protocol
 
 
 def test_uvdoc_interior_lattice_excludes_remapped_boundary_targets():
@@ -57,7 +57,7 @@ def test_uvdoc_protocol_locks_sessions_and_groups_cameras(tmp_path):
 
 
 def test_uvdoc_protocol_rejects_path_injection(tmp_path):
-    from oneshotscan.uvdoc import SESSION_SPLITS
+    from oneshotscan.data.uvdoc import SESSION_SPLITS
 
     protocol_path = tmp_path / "protocol.json"
     write_json(
@@ -109,7 +109,7 @@ def test_range_groups_exclude_unselected_test_content_and_other_modalities():
     import io
     import zipfile
 
-    from oneshotscan.uvdoc import selected_range_groups
+    from oneshotscan.data.uvdoc import selected_range_groups
 
     destination = io.BytesIO()
     selected = {
@@ -142,8 +142,8 @@ def test_range_groups_exclude_unselected_test_content_and_other_modalities():
 
 
 def test_uvdoc_resize_preserves_range_at_saturated_sensor_pixels():
-    from oneshotscan.resample import as_float_image
-    from oneshotscan.uvdoc import resize_capture_rgb
+    from oneshotscan.geometry.resample import as_float_image
+    from oneshotscan.data.uvdoc import resize_capture_rgb
 
     image = np.zeros((1920, 1080, 3), dtype=np.float32)
     image[:, :, 2] = 1.0
@@ -156,7 +156,7 @@ def test_uvdoc_resize_preserves_range_at_saturated_sensor_pixels():
 
 
 def test_photometric_augmentation_is_deterministic_and_leaves_geometry_unchanged():
-    from oneshotscan.augmentation import augment_photometry
+    from oneshotscan.markers.augmentation import augment_photometry
 
     image = np.linspace(0, 1, 64 * 64 * 3, dtype=np.float32).reshape(64, 64, 3)
     original = image.copy()
@@ -174,8 +174,8 @@ def test_photometric_training_options_and_validation_guards_are_explicit():
     pytest.importorskip("torch")
 
     from oneshotscan.cli import parser
-    from oneshotscan.model import DetectorConfig
-    from oneshotscan.train import GridDataset, TrainingConfig
+    from oneshotscan.markers.model import DetectorConfig
+    from oneshotscan.markers.train import GridDataset, TrainingConfig
 
     config = TrainingConfig(
         photometric_augment=True, selection_metric="worst_photometric_p95_px"
@@ -218,9 +218,9 @@ def test_photometric_dataset_preserves_actual_uvdoc_targets(tmp_path):
 
     pytest.importorskip("torch")
 
-    from oneshotscan.data import read_manifest
-    from oneshotscan.model import DetectorConfig
-    from oneshotscan.train import GridDataset
+    from oneshotscan.data.io import read_manifest
+    from oneshotscan.markers.model import DetectorConfig
+    from oneshotscan.markers.train import GridDataset
 
     project = Path(__file__).resolve().parents[1]
     manifest = project / "data/uvdoc-coded-development-512/manifest.json"
@@ -259,10 +259,10 @@ def test_evaluator_predictor_receives_the_fixed_degraded_validation_pixels(tmp_p
 
     pytest.importorskip("torch")
 
-    from oneshotscan.augmentation import fixed_validation_exposure
-    from oneshotscan.data import read_manifest
-    from oneshotscan.model import DetectorConfig, TinyGridDetector
-    from oneshotscan.train import GridDataset, evaluate_detector
+    from oneshotscan.markers.augmentation import fixed_validation_exposure
+    from oneshotscan.data.io import read_manifest
+    from oneshotscan.markers.model import DetectorConfig, TinyGridDetector
+    from oneshotscan.markers.train import GridDataset, evaluate_detector
 
     project = Path(__file__).resolve().parents[1]
     manifest = project / "data/uvdoc-coded-development-512/manifest.json"

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 
-from oneshotscan.illumination_paper import (
+from oneshotscan.lighting.illumination_paper import (
     PaperAwareShadowUNet,
     PaperShadowConfig,
     load_paper_checkpoint,

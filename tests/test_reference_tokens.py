@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 import pytest
 
-from oneshotscan.coded_reference import detect_coded_references
-from oneshotscan.input_encoding import (
+from oneshotscan.markers.coded_reference import detect_coded_references
+from oneshotscan.markers.input_encoding import (
     REFERENCE_TOKEN_COLORS,
     REFERENCE_TOKEN_PROFILE,
     encode_reference_tokens,
@@ -30,7 +30,7 @@ def coded_fixture(identifiers=(0, 1, 2, 3)):
 
 
 def tiny_config():
-    from oneshotscan.model import DetectorConfig
+    from oneshotscan.markers.model import DetectorConfig
 
     return DetectorConfig(
         rows=2,
@@ -95,7 +95,7 @@ def test_prepare_detector_image_clips_only_resize_roundoff_and_validates_input()
 
 def test_training_item_encodes_after_photometry_without_changing_targets(monkeypatch):
     pytest.importorskip("torch")
-    import oneshotscan.train as train
+    import oneshotscan.markers.train as train
 
     image = coded_fixture()
     coordinates = np.array([[40, 40], [80, 40], [40, 80], [80, 80]], dtype=float)
@@ -130,7 +130,7 @@ def test_training_item_encodes_after_photometry_without_changing_targets(monkeyp
 
 def test_pytorch_predict_consumes_the_same_prepared_marker_pixels():
     torch = pytest.importorskip("torch")
-    from oneshotscan.model import TinyGridDetector, predict
+    from oneshotscan.markers.model import TinyGridDetector, predict
 
     image = coded_fixture()
     model = TinyGridDetector(tiny_config()).eval()
@@ -155,7 +155,11 @@ def test_pytorch_predict_consumes_the_same_prepared_marker_pixels():
 
 def test_token_configuration_preserves_weights_and_legacy_checkpoint_defaults(tmp_path):
     torch = pytest.importorskip("torch")
-    from oneshotscan.model import TinyGridDetector, load_checkpoint, save_checkpoint
+    from oneshotscan.markers.model import (
+        TinyGridDetector,
+        load_checkpoint,
+        save_checkpoint,
+    )
 
     config = tiny_config()
     encoded = TinyGridDetector(config).eval()
@@ -194,8 +198,13 @@ def test_onnx_and_integer_runtime_keep_external_preprocessing_contract(tmp_path)
     onnx = pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
-    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
-    from oneshotscan.model import TinyGridDetector, decode_torch
+    from oneshotscan.markers.export import (
+        TFLiteRunner,
+        export_onnx,
+        export_tflite,
+        validate_onnx,
+    )
+    from oneshotscan.markers.model import TinyGridDetector, decode_torch
 
     image = coded_fixture()
     model = TinyGridDetector(tiny_config()).eval()

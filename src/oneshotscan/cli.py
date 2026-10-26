@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from oneshotscan.data import (
+from oneshotscan.data.io import (
     SCHEMA_VERSION,
     Sample,
     convert_annotation_coordinates,
@@ -17,8 +17,8 @@ from oneshotscan.data import (
     write_json,
     write_rgb,
 )
-from oneshotscan.grid import GridSpec
-from oneshotscan.synthetic import generate_sample
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.markers.synthetic import generate_sample
 
 
 def _grid_arguments(parser):
@@ -109,8 +109,8 @@ def _generate(arguments):
 
 
 def _train(arguments):
-    from oneshotscan.model import DetectorConfig
-    from oneshotscan.train import TrainingConfig, train_detector
+    from oneshotscan.markers.model import DetectorConfig
+    from oneshotscan.markers.train import TrainingConfig, train_detector
 
     detector = DetectorConfig(
         rows=arguments.rows,
@@ -153,8 +153,8 @@ def _train(arguments):
     if training.scale_context_with_resolution:
         from dataclasses import replace
 
-        from oneshotscan.model import load_checkpoint
-        from oneshotscan.resolution import scaled_context_dilations
+        from oneshotscan.markers.model import load_checkpoint
+        from oneshotscan.markers.resolution import scaled_context_dilations
 
         initial, _ = load_checkpoint(training.initial_checkpoint)
         detector = replace(
@@ -174,8 +174,8 @@ def _train(arguments):
 
 
 def _evaluate(arguments):
-    from oneshotscan.model import load_checkpoint
-    from oneshotscan.train import (
+    from oneshotscan.markers.model import load_checkpoint
+    from oneshotscan.markers.train import (
         GridDataset,
         evaluate_detector,
         validate_checkpoint_split,
@@ -193,7 +193,7 @@ def _evaluate(arguments):
     runtime = "pytorch-cpu"
 
     if arguments.tflite:
-        from oneshotscan.export import TFLiteRunner
+        from oneshotscan.markers.export import TFLiteRunner
 
         runner = TFLiteRunner(arguments.tflite)
 
@@ -217,7 +217,7 @@ def _evaluate(arguments):
 
 
 def _calibrate(arguments):
-    from oneshotscan.train import calibrate_checkpoint
+    from oneshotscan.markers.train import calibrate_checkpoint
 
     return calibrate_checkpoint(
         arguments.checkpoint,
@@ -228,7 +228,7 @@ def _calibrate(arguments):
 
 
 def _export(arguments):
-    from oneshotscan.export import export_checkpoint
+    from oneshotscan.markers.export import export_checkpoint
 
     return export_checkpoint(
         arguments.checkpoint,
@@ -242,8 +242,8 @@ def _export(arguments):
 
 
 def _benchmark(arguments):
-    from oneshotscan.model import load_checkpoint, model_resources
-    from oneshotscan.train import benchmark_torch
+    from oneshotscan.markers.model import load_checkpoint, model_resources
+    from oneshotscan.markers.train import benchmark_torch
 
     model, _ = load_checkpoint(arguments.checkpoint)
     report = {
@@ -257,11 +257,11 @@ def _benchmark(arguments):
 
 
 def _infer(arguments):
-    from oneshotscan.camera import Camera
-    from oneshotscan.geometry import Creases
-    from oneshotscan.grid import Observation, verify_anchors
-    from oneshotscan.model import load_checkpoint, predict
-    from oneshotscan.pipeline import (
+    from oneshotscan.geometry.camera import Camera
+    from oneshotscan.geometry.interpolation import Creases
+    from oneshotscan.geometry.grid import Observation, verify_anchors
+    from oneshotscan.markers.model import load_checkpoint, predict
+    from oneshotscan.pipeline.restoration import (
         node_overlay,
         restore_material,
         restore_projected,
@@ -404,14 +404,14 @@ def _import_grid(arguments):
 
 
 def _uvdoc_protocol(arguments):
-    from oneshotscan.uvdoc import create_protocol
+    from oneshotscan.data.uvdoc import create_protocol
 
     protocol = create_protocol(arguments.index, arguments.output)
     return {"protocol": arguments.output, "counts": protocol["counts"]}
 
 
 def _uvdoc_download(arguments):
-    from oneshotscan.uvdoc import download_captures
+    from oneshotscan.data.uvdoc import download_captures
 
     return download_captures(
         arguments.protocol,
@@ -424,13 +424,13 @@ def _uvdoc_download(arguments):
 
 
 def _uvdoc_code_import(arguments):
-    from oneshotscan.coded_data import prepare_coded_uvdoc
+    from oneshotscan.markers.coded_data import prepare_coded_uvdoc
 
     return prepare_coded_uvdoc(arguments.manifest, arguments.raw, arguments.output)
 
 
 def _uvdoc_virtual_import(arguments):
-    from oneshotscan.virtual_uv import prepare_virtual_development
+    from oneshotscan.markers.virtual_uv import prepare_virtual_development
 
     return prepare_virtual_development(
         arguments.manifest,
@@ -443,7 +443,7 @@ def _uvdoc_virtual_import(arguments):
 
 
 def _uvdoc_quality(arguments):
-    from oneshotscan.quality import evaluate_uv_graph
+    from oneshotscan.markers.quality import evaluate_uv_graph
 
     return evaluate_uv_graph(
         arguments.checkpoint,
@@ -479,7 +479,7 @@ def _infer_uvdoc(arguments):
     if arguments.capture_rotation == "auto" and arguments.reference_mode != "coded":
         raise ValueError("Automatic capture orientation requires coded references")
 
-    from oneshotscan.paper_formats import (
+    from oneshotscan.markers.paper_formats import (
         canonical_capture,
         capture_quarter_turns,
         page_output,
@@ -502,12 +502,12 @@ def _infer_uvdoc(arguments):
     if arguments.illumination_checkpoint and not arguments.normalize_illumination:
         raise ValueError("A lighting checkpoint requires --normalize-illumination")
 
-    from oneshotscan.framing import framing_receipt, predict_marker_image
-    from oneshotscan.model import load_checkpoint, predict
-    from oneshotscan.pipeline import save_restoration
-    from oneshotscan.quality import refine_uv_prediction
-    from oneshotscan.uv_pipeline import restore_uv_material
-    from oneshotscan.uvdoc import interior_lattice
+    from oneshotscan.markers.framing import framing_receipt, predict_marker_image
+    from oneshotscan.markers.model import load_checkpoint, predict
+    from oneshotscan.pipeline.restoration import save_restoration
+    from oneshotscan.markers.quality import refine_uv_prediction
+    from oneshotscan.markers.uv_pipeline import restore_uv_material
+    from oneshotscan.data.uvdoc import interior_lattice
 
     output = Path(arguments.output)
 
@@ -530,7 +530,7 @@ def _infer_uvdoc(arguments):
         raise ValueError("UVDoc profile requires material-coordinate detector indices")
 
     if arguments.tflite:
-        from oneshotscan.export import TFLiteRunner
+        from oneshotscan.markers.export import TFLiteRunner
 
         runner = TFLiteRunner(arguments.tflite)
 
@@ -597,7 +597,10 @@ def _infer_uvdoc(arguments):
     report = dict(restored.diagnostics)
 
     if arguments.normalize_illumination:
-        from oneshotscan.illumination import IlluminationConfig, normalize_scan_file
+        from oneshotscan.lighting.illumination import (
+            IlluminationConfig,
+            normalize_scan_file,
+        )
 
         report["illumination_postprocessing"] = normalize_scan_file(
             output / "restored.png",
@@ -611,7 +614,10 @@ def _infer_uvdoc(arguments):
 
 
 def _normalize_illumination(arguments):
-    from oneshotscan.illumination import IlluminationConfig, normalize_scan_file
+    from oneshotscan.lighting.illumination import (
+        IlluminationConfig,
+        normalize_scan_file,
+    )
 
     return normalize_scan_file(
         arguments.image,
@@ -623,7 +629,7 @@ def _normalize_illumination(arguments):
 
 
 def _uvdoc_restoration(arguments):
-    from oneshotscan.uv_evaluation import evaluate_uv_restoration
+    from oneshotscan.markers.uv_evaluation import evaluate_uv_restoration
 
     return evaluate_uv_restoration(
         arguments.manifest,
@@ -636,7 +642,7 @@ def _uvdoc_restoration(arguments):
 
 
 def _uvdoc_import(arguments):
-    from oneshotscan.uvdoc import import_captures
+    from oneshotscan.data.uvdoc import import_captures
 
     return import_captures(
         arguments.protocol,
@@ -650,7 +656,7 @@ def _uvdoc_import(arguments):
 
 
 def _geometry_benchmark(arguments):
-    from oneshotscan.evaluation import geometry_benchmark
+    from oneshotscan.markers.evaluation import geometry_benchmark
 
     return geometry_benchmark(
         arguments.manifest,
@@ -663,7 +669,7 @@ def _geometry_benchmark(arguments):
 
 
 def _projected_benchmark(arguments):
-    from oneshotscan.projected_evaluation import projected_benchmark
+    from oneshotscan.markers.projected_evaluation import projected_benchmark
 
     return projected_benchmark(
         arguments.manifest,
@@ -678,7 +684,7 @@ def _scan(arguments):
     import os
     import torch
 
-    from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
+    from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
 
     output = Path(arguments.output)
 
@@ -1019,7 +1025,7 @@ def parser() -> argparse.ArgumentParser:
     )
     uv_infer.add_argument("--width", type=int, help="Pixel width; default 601")
     uv_infer.add_argument("--height", type=int, help="Pixel height; default 881")
-    from oneshotscan.paper_formats import PAPER_MM
+    from oneshotscan.markers.paper_formats import PAPER_MM
 
     uv_infer.add_argument("--paper", type=str.lower, choices=tuple(PAPER_MM))
     uv_infer.add_argument("--paper-width-mm", type=float)

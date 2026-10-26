@@ -11,14 +11,14 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from oneshotscan.aspect_model import load_aspect_checkpoint, predict_aspect
-from oneshotscan.boundary_model import load_boundary_checkpoint, predict_boundary
-from oneshotscan.calibration import uvdoc_intrinsics
-from oneshotscan.compact_grid import CompactGridPredictor, GRID_HW
-from oneshotscan.compact_grid_training import canonical_labels
-from oneshotscan.data import write_json
-from oneshotscan.rgb_data import INPUT_HW, RGBPages
-from oneshotscan.rgb_grid import RGBGridPredictor
+from oneshotscan.aspect.model import load_aspect_checkpoint, predict_aspect
+from oneshotscan.boundary.model import load_boundary_checkpoint, predict_boundary
+from oneshotscan.geometry.calibration import uvdoc_intrinsics
+from oneshotscan.geometry.compact_grid import CompactGridPredictor, GRID_HW
+from oneshotscan.geometry.compact_grid_training import canonical_labels
+from oneshotscan.data.io import write_json
+from oneshotscan.data.rgb_data import INPUT_HW, RGBPages
+from oneshotscan.geometry.rgb_grid import RGBGridPredictor
 
 
 FAILURE_ERROR_PX = 320.0
@@ -143,10 +143,10 @@ def compare(
             str(path): sha256(path)
             for path in (
                 Path(__file__),
-                Path("src/oneshotscan/rgb_grid.py"),
-                Path("src/oneshotscan/compact_grid.py"),
-                Path("src/oneshotscan/rgb_data.py"),
-                Path("src/oneshotscan/calibration.py"),
+                Path("src/oneshotscan/geometry/rgb_grid.py"),
+                Path("src/oneshotscan/geometry/compact_grid.py"),
+                Path("src/oneshotscan/data/rgb_data.py"),
+                Path("src/oneshotscan/geometry/calibration.py"),
             )
         },
     }

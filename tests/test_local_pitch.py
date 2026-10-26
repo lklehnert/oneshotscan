@@ -5,7 +5,7 @@ import shutil
 import numpy as np
 import pytest
 
-from oneshotscan.local_pitch import dense_pitch_targets
+from oneshotscan.markers.local_pitch import dense_pitch_targets
 
 
 def curved_lattice():
@@ -57,7 +57,7 @@ def test_dense_derivatives_validate_alignment_and_mask_missing_support():
 
 
 def model_config():
-    from oneshotscan.model import DetectorConfig
+    from oneshotscan.markers.model import DetectorConfig
 
     return DetectorConfig(
         rows=2,
@@ -73,8 +73,8 @@ def model_config():
 def test_local_pitch_requires_dense_targets_and_backpropagates_without_secant_loss():
     torch = pytest.importorskip("torch")
 
-    from oneshotscan.losses import detector_loss, make_targets
-    from oneshotscan.model import TinyGridDetector, decode_torch
+    from oneshotscan.markers.losses import detector_loss, make_targets
+    from oneshotscan.markers.model import TinyGridDetector, decode_torch
 
     config = model_config()
     model = TinyGridDetector(config)
@@ -123,8 +123,12 @@ def test_global_checkpoint_migration_preserves_backbone_and_averages_only_topolo
 ):
     torch = pytest.importorskip("torch")
 
-    from oneshotscan.model import TinyGridDetector, load_checkpoint, save_checkpoint
-    from oneshotscan.train import initialize_local_pitch
+    from oneshotscan.markers.model import (
+        TinyGridDetector,
+        load_checkpoint,
+        save_checkpoint,
+    )
+    from oneshotscan.markers.train import initialize_local_pitch
 
     config = model_config()
     initial = TinyGridDetector(replace(config, topology_output="global"))
@@ -155,8 +159,8 @@ def test_local_pitch_dataset_uses_actual_uvdoc_dense_labels_and_photo_preserves_
 ):
     pytest.importorskip("torch")
 
-    from oneshotscan.data import read_manifest, write_json
-    from oneshotscan.train import GridDataset
+    from oneshotscan.data.io import read_manifest, write_json
+    from oneshotscan.markers.train import GridDataset
 
     project = Path(__file__).resolve().parents[1]
     manifest = project / "data/uvdoc-coded-development-512/manifest.json"
@@ -199,8 +203,8 @@ def test_local_pitch_dataset_uses_actual_uvdoc_dense_labels_and_photo_preserves_
 
 
 def test_local_pitch_keeps_boundary_derivatives_instead_of_copying_global_endpoints():
-    from oneshotscan.grid import GridSpec
-    from oneshotscan.marker_graph import _material_directions
+    from oneshotscan.geometry.grid import GridSpec
+    from oneshotscan.markers.marker_graph import _material_directions
 
     spec = GridSpec(2, 3)
     coarse = spec.uv() * 100
@@ -224,8 +228,13 @@ def test_local_pitch_onnx_and_integer_tflite_match_the_four_output_contract(tmp_
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from oneshotscan.export import TFLiteRunner, export_onnx, export_tflite, validate_onnx
-    from oneshotscan.model import TinyGridDetector
+    from oneshotscan.markers.export import (
+        TFLiteRunner,
+        export_onnx,
+        export_tflite,
+        validate_onnx,
+    )
+    from oneshotscan.markers.model import TinyGridDetector
 
     config = model_config()
     model = TinyGridDetector(config).eval()
@@ -249,7 +258,7 @@ def test_local_pitch_rejects_incompatible_architectures_and_cli_exposes_mode():
     pytest.importorskip("torch")
 
     from oneshotscan.cli import parser
-    from oneshotscan.model import DetectorConfig
+    from oneshotscan.markers.model import DetectorConfig
 
     with pytest.raises(ValueError, match="pyramid"):
         DetectorConfig(topology_output="local-pitch")
@@ -277,7 +286,7 @@ def test_local_pitch_rejects_incompatible_architectures_and_cli_exposes_mode():
 def test_json_dilation_lists_compare_identically_to_tuple_configurations():
     pytest.importorskip("torch")
 
-    from oneshotscan.model import DetectorConfig
+    from oneshotscan.markers.model import DetectorConfig
 
     original = DetectorConfig(architecture="pyramid", feature_channels=128)
     restored = DetectorConfig(

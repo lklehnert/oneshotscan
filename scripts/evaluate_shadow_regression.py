@@ -10,11 +10,19 @@ from PIL import Image
 import torch
 
 from evaluate_illumination import compositing_reference, pixel_metrics, summarize
-from oneshotscan.data import read_rgb, write_json, write_rgb
-from oneshotscan.geometry import BackwardMap
-from oneshotscan.illumination import linear_to_srgb, normalize_scan_file, srgb_to_linear
-from oneshotscan.resample import resample
-from oneshotscan.text_evaluation import ocr_engine_receipt, ocr_image, text_agreement
+from oneshotscan.data.io import read_rgb, write_json, write_rgb
+from oneshotscan.geometry.interpolation import BackwardMap
+from oneshotscan.lighting.illumination import (
+    linear_to_srgb,
+    normalize_scan_file,
+    srgb_to_linear,
+)
+from oneshotscan.geometry.resample import resample
+from oneshotscan.evaluation.text_evaluation import (
+    ocr_engine_receipt,
+    ocr_image,
+    text_agreement,
+)
 
 
 METHODS = ("uncorrected", "classical", "previous_unet", "selected_unet")

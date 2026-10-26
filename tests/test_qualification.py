@@ -4,9 +4,9 @@ import json
 import numpy as np
 import pytest
 
-from oneshotscan.data import Sample, save_sample, write_json, write_rgb
-from oneshotscan.grid import GridSpec
-from oneshotscan.qualification import (
+from oneshotscan.data.io import Sample, save_sample, write_json, write_rgb
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.markers.qualification import (
     RAW_LIMITS,
     _paired_evidence,
     evaluate_uv_pair,

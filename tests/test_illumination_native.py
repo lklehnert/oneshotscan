@@ -5,14 +5,14 @@ import numpy as np
 import pytest
 import torch
 
-from oneshotscan.illumination_native import (
+from oneshotscan.lighting.illumination_native import (
     NativeShadowConfig,
     NativeShadowUNet,
     load_native_checkpoint,
     save_native_checkpoint,
     train_native_model,
 )
-from oneshotscan.illumination_shadow import shadow_field_loss
+from oneshotscan.lighting.illumination_shadow import shadow_field_loss
 
 
 def config():

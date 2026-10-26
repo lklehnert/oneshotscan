@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from oneshotscan.cli import parser
-from oneshotscan.train import TrainingConfig, worst_photometric_failure_rate
+from oneshotscan.markers.train import TrainingConfig, worst_photometric_failure_rate
 
 
 def summary(recall):

@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from oneshotscan.grid import GridSpec
-from oneshotscan.marker_graph import detect_uv_centroids, match_marker_grid
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.markers.marker_graph import detect_uv_centroids, match_marker_grid
 
 
 def fixture():
@@ -98,12 +98,12 @@ def test_uv_centroid_estimator_preserves_subpixel_spots():
 
 
 def test_native_refinement_accepts_the_public_two_by_two_neighbor_shape(monkeypatch):
-    from oneshotscan.quality import refine_uv_prediction
+    from oneshotscan.markers.quality import refine_uv_prediction
 
     markers, rows, columns, truth = fixture()
     neighbors = np.tile(np.array([[24.0, 0.0], [0.0, 36.0]]), (9, 1, 1))
     monkeypatch.setattr(
-        "oneshotscan.quality.detect_uv_centroids",
+        "oneshotscan.markers.quality.detect_uv_centroids",
         lambda image, pitch: (markers, np.ones(len(markers))),
     )
     prediction = {"xy": truth, "neighbors_px": neighbors}
@@ -122,7 +122,7 @@ def test_native_refinement_accepts_the_public_two_by_two_neighbor_shape(monkeypa
 
 
 def test_duplicate_centroids_merge_without_combining_adjacent_physical_spots():
-    from oneshotscan.marker_graph import merge_close_centroids
+    from oneshotscan.markers.marker_graph import merge_close_centroids
 
     points = np.array([[10.0, 20.0], [10.3, 20.2], [11.0, 20.1], [22.0, 20.0]])
     strength = np.array([0.8, 1.0, 0.9, 0.6])
@@ -201,7 +201,7 @@ def test_contour_reference_ignores_a_small_outside_grid_false_positive():
 
 
 def test_observed_spacing_resolves_compressed_rows_without_doubling_a_missing_dot():
-    from oneshotscan.marker_graph import observed_material_directions
+    from oneshotscan.markers.marker_graph import observed_material_directions
 
     positions = np.array([10, 22, 34, 40, 46, 52, 64, 76, 88], dtype=float)
     row, column = np.meshgrid(positions, np.arange(7) * 12 + 20, indexing="ij")
@@ -222,7 +222,7 @@ def test_observed_spacing_resolves_compressed_rows_without_doubling_a_missing_do
 
 
 def test_local_spacing_keeps_learned_direction_without_opposite_support():
-    from oneshotscan.marker_graph import observed_material_directions
+    from oneshotscan.markers.marker_graph import observed_material_directions
 
     markers = np.array([[0.0, 0.0], [0.0, 10.0], [10.0, 0.0]])
     learned = np.tile(np.array([[0.0, 10.0], [10.0, 0.0]]), (3, 1, 1))
@@ -233,7 +233,7 @@ def test_local_spacing_keeps_learned_direction_without_opposite_support():
 
 
 def test_spacing_input_validation_and_empty_result():
-    from oneshotscan.marker_graph import observed_material_directions
+    from oneshotscan.markers.marker_graph import observed_material_directions
 
     refined, updated = observed_material_directions(
         np.empty((0, 2)), np.empty((0, 2, 2))
@@ -247,7 +247,7 @@ def test_spacing_input_validation_and_empty_result():
 
 
 def test_contour_origin_enumeration_includes_windows_between_extreme_bounds():
-    from oneshotscan.marker_graph import _contour_origin_candidates
+    from oneshotscan.markers.marker_graph import _contour_origin_candidates
 
     relative = np.stack(
         np.meshgrid(np.arange(92), np.arange(61), indexing="ij"), axis=-1
@@ -259,7 +259,7 @@ def test_contour_origin_enumeration_includes_windows_between_extreme_bounds():
 
 
 def test_contour_origin_enumeration_rejects_insufficient_window_coverage():
-    from oneshotscan.marker_graph import _contour_origin_candidates
+    from oneshotscan.markers.marker_graph import _contour_origin_candidates
 
     relative = np.stack(
         np.meshgrid(np.arange(100), np.arange(100), indexing="ij"), axis=-1

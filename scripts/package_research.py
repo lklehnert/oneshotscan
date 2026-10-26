@@ -7,7 +7,7 @@ import os
 from pathlib import Path, PurePosixPath
 import zipfile
 
-from oneshotscan.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.markers.benchmark_assets import file_sha256, verify_benchmark_freeze
 
 
 def archive_name(name):

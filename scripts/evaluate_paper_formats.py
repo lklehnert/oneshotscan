@@ -11,17 +11,17 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 import torch
 
-from oneshotscan.aspect_model import aspect_features
-from oneshotscan.aspect_training import prepare_meshes, sample_side
-from oneshotscan.data import write_json, write_rgb
-from oneshotscan.format_geometry import (
+from oneshotscan.aspect.model import aspect_features
+from oneshotscan.aspect.training import prepare_meshes, sample_side
+from oneshotscan.data.io import write_json, write_rgb
+from oneshotscan.evaluation.format_geometry import (
     FORMAT_DIMENSIONS,
     observed_background,
     render_format,
     scale_material_ratio,
 )
-from oneshotscan.rgb_data import RGBPages
-from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
+from oneshotscan.data.rgb_data import RGBPages
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
 
 
 VALIDATION_INDICES = (0, 20, 60)
@@ -64,7 +64,10 @@ def evaluate(manifest, output, *, device="cpu", grid_checkpoint=None):
         "isolated_aspect_scope": "model 2 with projected reference boundary; separate from pipeline results",
         "source_sha256": {
             str(path): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (Path(__file__), Path("src/oneshotscan/format_geometry.py"))
+            for path in (
+                Path(__file__),
+                Path("src/oneshotscan/evaluation/format_geometry.py"),
+            )
         },
     }
     output.mkdir(parents=True)

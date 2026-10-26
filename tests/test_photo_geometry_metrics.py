@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from oneshotscan.geometry import BackwardMap
-from oneshotscan.photo_geometry_metrics import (
+from oneshotscan.geometry.interpolation import BackwardMap
+from oneshotscan.evaluation.photo_geometry_metrics import (
     material_line_metrics,
     summarize_material_lines,
 )

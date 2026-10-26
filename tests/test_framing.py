@@ -4,13 +4,13 @@ import numpy as np
 import pytest
 
 from oneshotscan.cli import main, parser
-from oneshotscan.framing import (
+from oneshotscan.markers.framing import (
     CANVAS_HW,
     framing_receipt,
     predict_marker_image,
 )
-from oneshotscan.qualification import _paired_evidence
-from oneshotscan.uv_evaluation import _cached_graph
+from oneshotscan.markers.qualification import _paired_evidence
+from oneshotscan.markers.uv_evaluation import _cached_graph
 
 
 def test_canvas_preserves_pixels_and_translates_only_point_origins():
@@ -115,7 +115,7 @@ def test_cli_passes_explicit_input_frame_and_keeps_native_default(monkeypatch):
         received.update(kwargs)
         return {}
 
-    monkeypatch.setattr("oneshotscan.quality.evaluate_uv_graph", evaluate)
+    monkeypatch.setattr("oneshotscan.markers.quality.evaluate_uv_graph", evaluate)
     main(
         [
             "uvdoc-quality",
@@ -189,7 +189,7 @@ def test_cache_preserves_framing_and_historical_native_default():
 
 
 def test_sample_resolution_cannot_silently_use_camera_padding(tmp_path):
-    from oneshotscan.quality import evaluate_uv_graph
+    from oneshotscan.markers.quality import evaluate_uv_graph
 
     with pytest.raises(ValueError, match="requires native marker pixels"):
         evaluate_uv_graph(

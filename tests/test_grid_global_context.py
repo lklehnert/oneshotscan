@@ -4,7 +4,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.compact_grid import (
+from oneshotscan.geometry.compact_grid import (
     CompactGridConfig,
     CompactGridNet,
     GlobalGridHead,
@@ -158,7 +158,7 @@ def test_global_context_onnx_preserves_nonzero_local_and_global_predictions(tmp_
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
 
-    from oneshotscan.deployment import StageInputs, export_stage
+    from oneshotscan.deployment.runtime import StageInputs, export_stage
 
     model = CompactGridNet(config()).eval()
 

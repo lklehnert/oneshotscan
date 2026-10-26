@@ -7,16 +7,16 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.compact_grid import CompactGridConfig, CompactGridNet
-from oneshotscan.conditioned_illumination import ConditionedCorrectionNet
-from oneshotscan.deployment import (
+from oneshotscan.geometry.compact_grid import CompactGridConfig, CompactGridNet
+from oneshotscan.lighting.conditioned_illumination import ConditionedCorrectionNet
+from oneshotscan.deployment.runtime import (
     StageInputs,
     benchmark_stage,
     compare_outputs,
     export_stage,
     model_resources,
 )
-from oneshotscan.spherical_lighting import SphericalLightingNet
+from oneshotscan.lighting.spherical_lighting import SphericalLightingNet
 
 
 PROJECT = Path(__file__).resolve().parents[1]

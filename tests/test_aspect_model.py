@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.aspect_model import (
+from oneshotscan.aspect.model import (
     AspectConfig,
     AspectNet,
     FEATURE_COUNT,
@@ -108,7 +108,7 @@ def test_aspect_configuration_preserves_old_checkpoints_and_new_profiles(tmp_pat
 
 
 def test_training_profiles_share_identical_geometry_draws_and_labels():
-    from oneshotscan.aspect_training import augment_mesh
+    from oneshotscan.aspect.training import augment_mesh
 
     y, x = np.meshgrid(np.linspace(0, 1.4, 11), np.linspace(0, 1, 9), indexing="ij")
     mesh = np.stack((x, y, 0.1 * np.sin(x * 3)), axis=-1)

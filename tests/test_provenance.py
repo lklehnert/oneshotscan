@@ -4,7 +4,10 @@ import pytest
 
 pytest.importorskip("torch")
 
-from oneshotscan.train import validate_checkpoint_manifest, validate_checkpoint_split
+from oneshotscan.markers.train import (
+    validate_checkpoint_manifest,
+    validate_checkpoint_split,
+)
 
 
 def test_checkpoint_provenance_blocks_relabeling_training_geometry_as_test():

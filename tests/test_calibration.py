@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from oneshotscan.calibration import (
+from oneshotscan.geometry.calibration import (
     resize_intrinsics,
     rotate_intrinsics,
     uvdoc_intrinsics,
@@ -69,7 +69,7 @@ def test_calibration_does_not_change_validation_photo_or_labels():
     from pathlib import Path
 
     pytest.importorskip("torch")
-    from oneshotscan.rgb_data import RGBPages
+    from oneshotscan.data.rgb_data import RGBPages
 
     manifest = Path("data/oneshotscan-rgb-doc3d-v3/manifest.json")
 

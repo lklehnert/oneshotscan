@@ -6,8 +6,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.data import write_json
-from oneshotscan.inverse_index import (
+from oneshotscan.data.io import write_json
+from oneshotscan.markers.inverse_index import (
     DenseIndexDetector,
     INDEX_EXTENT_XY,
     evaluate_index_field,
@@ -18,7 +18,7 @@ from oneshotscan.inverse_index import (
     score_index_samples,
     train_inverse_index,
 )
-from oneshotscan.model import DetectorConfig, TinyGridDetector
+from oneshotscan.markers.model import DetectorConfig, TinyGridDetector
 
 
 def config():
@@ -159,7 +159,7 @@ def test_unapproved_source_is_rejected_before_checkpoint_or_runtime(tmp_path):
 
 
 def test_validation_applies_actual_degraded_pixels_without_training():
-    from oneshotscan.augmentation import fixed_validation_exposure
+    from oneshotscan.markers.augmentation import fixed_validation_exposure
 
     class PixelSpy(torch.nn.Module):
         def __init__(self):

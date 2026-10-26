@@ -10,9 +10,9 @@ import time
 import cv2
 import numpy as np
 
-from oneshotscan.data import write_json
-from oneshotscan.resample import bilinear_samples
-from oneshotscan.rgb_rectification import rectify_rgb
+from oneshotscan.data.io import write_json
+from oneshotscan.geometry.resample import bilinear_samples
+from oneshotscan.geometry.rgb_rectification import rectify_rgb
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -80,9 +80,9 @@ def benchmark(long_edge, output):
 
     source_paths = [
         Path(__file__),
-        PROJECT / "src/oneshotscan/geometry.py",
-        PROJECT / "src/oneshotscan/resample.py",
-        PROJECT / "src/oneshotscan/rgb_rectification.py",
+        PROJECT / "src/oneshotscan/geometry/interpolation.py",
+        PROJECT / "src/oneshotscan/geometry/resample.py",
+        PROJECT / "src/oneshotscan/geometry/rgb_rectification.py",
     ]
     resident_arrays = {
         "source_uint8": photo.nbytes,

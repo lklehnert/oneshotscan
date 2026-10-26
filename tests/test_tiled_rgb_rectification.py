@@ -3,10 +3,14 @@
 import numpy as np
 import pytest
 
-from oneshotscan.geometry import BackwardMap, BilinearGridMap, dense_backward_map
-from oneshotscan.grid import GridSpec
-from oneshotscan.resample import resample, resample_bilinear_tiled
-from oneshotscan.rgb_rectification import (
+from oneshotscan.geometry.interpolation import (
+    BackwardMap,
+    BilinearGridMap,
+    dense_backward_map,
+)
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.geometry.resample import resample, resample_bilinear_tiled
+from oneshotscan.geometry.rgb_rectification import (
     automatic_output_shape,
     rectify_rgb,
     rgb_backward_map,
@@ -181,7 +185,7 @@ def test_invalid_optional_output_limits_are_rejected(value):
 
 
 def test_read_only_float_source_is_reused_without_mutation():
-    from oneshotscan.resample import as_float_image
+    from oneshotscan.geometry.resample import as_float_image
 
     source = np.random.default_rng(87).random((23, 31, 3), dtype=np.float32)
     original = source.copy()

@@ -5,13 +5,13 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.conditioned_illumination import (
+from oneshotscan.lighting.conditioned_illumination import (
     ConditionedCorrectionNet,
     LightingStages,
 )
-from oneshotscan.illumination_paper import PaperShadowConfig
-from oneshotscan.scanner import PhotoScanner, ScanModelAssets
-from oneshotscan.spherical_lighting import (
+from oneshotscan.lighting.illumination_paper import PaperShadowConfig
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets
+from oneshotscan.lighting.spherical_lighting import (
     SphericalLightingNet,
     fit_reference_coefficients,
     geometry_context,

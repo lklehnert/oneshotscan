@@ -4,15 +4,18 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.compact_grid import (
+from oneshotscan.geometry.compact_grid import (
     CompactGridConfig,
     CompactGridNet,
     GRID_HW,
     SCHEMA,
     compact_grid_loss,
 )
-from oneshotscan.compact_grid_training import initialize_compact_training
-from oneshotscan.grid_reprojection import grid_reprojection_loss, grid_training_loss
+from oneshotscan.geometry.compact_grid_training import initialize_compact_training
+from oneshotscan.geometry.grid_reprojection import (
+    grid_reprojection_loss,
+    grid_training_loss,
+)
 
 
 def fixture(device="cpu"):

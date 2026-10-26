@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from oneshotscan.data import write_json
+from oneshotscan.data.io import write_json
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "scripts/prepare_illumination_data.py"

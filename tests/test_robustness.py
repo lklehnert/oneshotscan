@@ -4,9 +4,9 @@ import pytest
 
 pytest.importorskip("torch")
 
-from oneshotscan.coded_reference import detect_coded_references
-from oneshotscan.coded_synthesis import overlay_reference_codes
-from oneshotscan.robustness import degrade_marker_image, erase_reference_ids
+from oneshotscan.markers.coded_reference import detect_coded_references
+from oneshotscan.markers.coded_synthesis import overlay_reference_codes
+from oneshotscan.markers.robustness import degrade_marker_image, erase_reference_ids
 
 
 def coded_image():

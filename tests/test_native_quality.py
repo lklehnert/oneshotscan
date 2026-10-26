@@ -7,7 +7,7 @@ import shutil
 import numpy as np
 import pytest
 
-from oneshotscan.quality import resize_prediction_frame
+from oneshotscan.markers.quality import resize_prediction_frame
 
 
 def test_prediction_frame_conversion_preserves_centers_vectors_fields_and_inputs():
@@ -51,11 +51,11 @@ def test_actual_quality_evaluator_receives_declared_pixels_and_normalizes_frame(
 ):
     pytest.importorskip("torch")
 
-    import oneshotscan.model as model_module
-    import oneshotscan.quality as quality
-    from oneshotscan.data import load_sample, read_manifest, read_rgb, write_json
-    from oneshotscan.grid import resize_points
-    from oneshotscan.marker_graph import MarkerGraphResult
+    import oneshotscan.markers.model as model_module
+    import oneshotscan.markers.quality as quality
+    from oneshotscan.data.io import load_sample, read_manifest, read_rgb, write_json
+    from oneshotscan.geometry.grid import resize_points
+    from oneshotscan.markers.marker_graph import MarkerGraphResult
 
     project = Path(__file__).resolve().parents[1]
     dataset = project / "data/uvdoc-coded-development-512"

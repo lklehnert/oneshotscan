@@ -2,13 +2,13 @@ import cv2
 import numpy as np
 import pytest
 
-from oneshotscan.coded_reference import (
+from oneshotscan.markers.coded_reference import (
     CodedAnchor,
     coded_reference_origin,
     detect_coded_references,
     outside_reference_regions,
 )
-from oneshotscan.coded_synthesis import overlay_reference_codes
+from oneshotscan.markers.coded_synthesis import overlay_reference_codes
 
 
 def grid_fixture():
@@ -153,8 +153,8 @@ def test_invalid_reference_geometry_is_rejected():
 
 
 def test_graph_uses_decoded_codes_even_without_learned_anchor_votes():
-    from oneshotscan.grid import GridSpec
-    from oneshotscan.marker_graph import match_marker_grid
+    from oneshotscan.geometry.grid import GridSpec
+    from oneshotscan.markers.marker_graph import match_marker_grid
 
     _, _, _, anchors, markers, relative = decoded_fixture()
     rows = np.arange(4, 85, 10)
@@ -182,8 +182,8 @@ def test_graph_uses_decoded_codes_even_without_learned_anchor_votes():
 
 
 def test_coded_mode_never_falls_back_to_a_contour_origin():
-    from oneshotscan.grid import GridSpec
-    from oneshotscan.marker_graph import match_marker_grid
+    from oneshotscan.geometry.grid import GridSpec
+    from oneshotscan.markers.marker_graph import match_marker_grid
 
     image, dense_xy, relative = grid_fixture()
     rows = np.arange(4, 85, 10)
@@ -209,7 +209,7 @@ def test_coded_mode_never_falls_back_to_a_contour_origin():
 
 
 def test_cached_code_reference_provenance_survives_native_resizing():
-    from oneshotscan.uv_evaluation import _cached_graph
+    from oneshotscan.markers.uv_evaluation import _cached_graph
 
     arrays = {
         "xy": np.zeros((4, 2)),

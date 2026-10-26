@@ -4,7 +4,11 @@ import json
 import numpy as np
 import pytest
 
-from oneshotscan.illumination_data_v2 import DATA_SCHEMA, prepare, rectify_reference
+from oneshotscan.lighting.illumination_data_v2 import (
+    DATA_SCHEMA,
+    prepare,
+    rectify_reference,
+)
 
 
 def test_higher_resolution_reference_preserves_full_nominal_extent_and_mask():

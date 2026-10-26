@@ -5,18 +5,21 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.conditioned_illumination import (
+from oneshotscan.lighting.conditioned_illumination import (
     ConditionedCorrectionNet,
     LightingStages,
     load_correction_checkpoint,
     save_conditioned_checkpoint,
 )
-from oneshotscan.mobile_correction import (
+from oneshotscan.lighting.mobile_correction import (
     MobileCorrectionConfig,
     MobileCorrectionNet,
     save_mobile_checkpoint,
 )
-from oneshotscan.spherical_lighting import SphericalLightingNet, save_sh_checkpoint
+from oneshotscan.lighting.spherical_lighting import (
+    SphericalLightingNet,
+    save_sh_checkpoint,
+)
 
 from test_five_stage import plane_grid
 

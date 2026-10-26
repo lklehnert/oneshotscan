@@ -1,9 +1,12 @@
 import numpy as np
 import pytest
 
-from oneshotscan.coded_reference import CodedAnchor, coded_reference_origin
-from oneshotscan.grid import GridSpec
-from oneshotscan.marker_graph import _optimize_cycle_components, match_marker_grid
+from oneshotscan.markers.coded_reference import CodedAnchor, coded_reference_origin
+from oneshotscan.geometry.grid import GridSpec
+from oneshotscan.markers.marker_graph import (
+    _optimize_cycle_components,
+    match_marker_grid,
+)
 from test_reference_constraints import (
     candidate_edges,
     greedy_coordinates,
@@ -55,7 +58,7 @@ def test_cycle_proposal_needs_better_edges_and_the_original_reference_proof():
 
 
 def test_equal_edge_agreement_cannot_move_an_independently_verified_grid(monkeypatch):
-    import oneshotscan.cycle_consensus as cycle
+    import oneshotscan.markers.cycle_consensus as cycle
 
     markers, truth, anchors = reference_fixture()
     edges = candidate_edges(truth)
@@ -122,7 +125,7 @@ def test_ambiguous_global_fold_proposal_is_not_forced_past_the_proof():
 def test_refinement_passes_cycle_option_and_rejects_contour_use(monkeypatch):
     from types import SimpleNamespace
 
-    import oneshotscan.quality as quality
+    import oneshotscan.markers.quality as quality
 
     received = {}
 

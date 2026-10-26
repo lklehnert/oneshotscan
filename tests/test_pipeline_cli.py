@@ -4,10 +4,14 @@ import numpy as np
 import pytest
 
 from oneshotscan.cli import main
-from oneshotscan.data import load_sample, read_manifest
-from oneshotscan.grid import GridSpec, Observation
-from oneshotscan.pipeline import restore_material, restore_projected, save_restoration
-from oneshotscan.synthetic import generate_sample
+from oneshotscan.data.io import load_sample, read_manifest
+from oneshotscan.geometry.grid import GridSpec, Observation
+from oneshotscan.pipeline.restoration import (
+    restore_material,
+    restore_projected,
+    save_restoration,
+)
+from oneshotscan.markers.synthetic import generate_sample
 
 
 def test_material_pipeline_resamples_only_original_pixels(tmp_path):
@@ -163,7 +167,7 @@ def test_cli_training_rejects_non_doc3d_uvdoc_data(tmp_path, capsys):
 def test_projected_benchmark_records_successes_and_rejections_explicitly(
     tmp_path, capsys
 ):
-    from oneshotscan.projected_evaluation import projected_benchmark
+    from oneshotscan.markers.projected_evaluation import projected_benchmark
 
     output = tmp_path / "projected"
     main(

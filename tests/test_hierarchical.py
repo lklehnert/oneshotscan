@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from oneshotscan.resample import bilinear_samples
-from oneshotscan.virtual_uv import (
+from oneshotscan.geometry.resample import bilinear_samples
+from oneshotscan.markers.virtual_uv import (
     ANCHOR_DIAMETER_RATIO,
     HIERARCHICAL_PROFILE,
     TILE_SIZE,

@@ -2,7 +2,10 @@ import numpy as np
 import pytest
 from scipy.spatial import cKDTree
 
-from oneshotscan.quality import score_verified_assignments, summarize_verified_assignments
+from oneshotscan.markers.quality import (
+    score_verified_assignments,
+    summarize_verified_assignments,
+)
 
 
 def test_reference_scores_exclude_unverified_nodes_and_count_them_as_misses():
@@ -54,7 +57,7 @@ def test_reference_scores_support_dense_grids_and_empty_assignments():
 
 
 def test_pitch_field_samples_stride_centers_and_anisotropic_native_xy_units():
-    from oneshotscan.quality import sample_pitch_directions
+    from oneshotscan.markers.quality import sample_pitch_directions
 
     field = np.zeros((4, 4, 4), dtype=np.float32)
     field[0] = np.arange(4)[None] + 1

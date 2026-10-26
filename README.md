@@ -12,21 +12,45 @@ latency and delegate compatibility remain unmeasured. The current results use
 composed development images and still contain visible geometric and lighting
 errors.
 
-## Five-model pipeline
+## Pipeline under development
 
-1. An RGB segmentation model predicts the complete visible page boundary.
-2. A calibrated aspect model estimates width divided by height from the boundary
+The current development target uses the following sequence:
+
+1. Predict the document boundary from the original RGB photograph.
+2. Isolate the foreground using that boundary.
+3. Predict a smooth image-space region-of-interest (ROI) heatmap from the isolated
+   foreground. Scores are zero outside the predicted boundary and positive
+   everywhere inside it.
+4. Predict the aspect ratio independently from the heatmap, using the boundary
    and camera intrinsics.
-3. A compact RGB model predicts a 45 × 31 point grid and a relative surface shape.
-4. A lighting model predicts 27 second-order RGB spherical-harmonic coefficients.
-5. An illumination-field U-Net uses the predicted surface context and lighting
-   coefficients to correct the rectified RGB image.
+5. Encode the boundary and masked RGB image with two separate, jointly trained
+   encoders. The image representation is larger. Sample image coordinates with a
+   mixture of uniform coverage and ROI weighting. Use positional encoding to
+   query the model for the corresponding normalized paper coordinates.
+6. Fit a regularized geometric map to the predicted point cloud and resample the
+   original photograph.
+7. Predict spherical-harmonic illumination coefficients from the original RGB
+   photograph alone.
+8. Predict a bounded illumination correction using the rectified RGB, predicted
+   geometry, illumination coefficients and ROI heatmap.
 
-Between stages 3 and 4, classical geometry constructs a boundary-constrained
-backward map. A paper-support-aware filter samples the original photograph.
-The illumination stage applies a bounded gain field to those pixels. Both the
-map and gain field are saved for replay. Missing model assets cause an error;
-there is no marker-assisted or randomly initialized fallback.
+The ROI and image-to-paper components are being trained and evaluated. Their
+interfaces and tests do not establish scan quality. The existing five-stage
+scanner described below remains the measured baseline. Its continuous-query
+experiments map paper coordinates to image coordinates; the new model uses the
+opposite direction. The baseline lighting predictor also uses predicted normals
+and rectified RGB, so it does not yet implement the original-RGB-only illumination
+stage above.
+
+## Measured five-stage baseline
+
+The existing scanner predicts boundary, aspect ratio, a point grid with relative
+surface shape, spherical-harmonic illumination and an illumination field.
+Classical geometry constructs a boundary-constrained backward map from the grid.
+A paper-support-aware filter samples the original photograph, and the
+illumination stage applies a bounded gain field. The saved map and gain field
+allow replay. Missing model assets cause an error; the scanner does not
+substitute marker-assisted inference or random weights.
 
 ## Current RGB-only results
 
@@ -164,3 +188,21 @@ Earlier marker-assisted experiments used information absent from an ordinary
 photograph. Their metrics and gallery are retained in the
 [historical marker-assisted report](docs/historical-marker-readme.md) and do not
 measure this RGB-only scanner.
+
+## Source layout
+
+The Python package is organized by responsibility:
+
+- `boundary/` and `aspect/`: page segmentation and calibrated aspect prediction.
+- `roi/`: foreground heatmap prediction, training supervision and sampling.
+- `geometry/`: coordinate models, point-cloud fitting, cameras and classical
+  resampling.
+- `lighting/`: illumination models, training data and multiplicative correction.
+- `data/`: permitted dataset adapters, foreground preparation and file formats.
+- `evaluation/` and `deployment/`: metrics, inference exports and runtime checks.
+- `pipeline/`: scanner orchestration and saved pixel-replay artifacts.
+
+The `markers/` package currently contains the earlier marker-assisted experiments.
+Those models are excluded from ordinary-photo inference. Removal of obsolete
+features is in progress; shared mathematical helpers and maintained regression
+checks are being separated first.

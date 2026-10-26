@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from oneshotscan.coded_reference import detect_coded_references
-from oneshotscan.data import read_rgb, write_json
-from oneshotscan.grid import resize_points
+from oneshotscan.markers.coded_reference import detect_coded_references
+from oneshotscan.data.io import read_rgb, write_json
+from oneshotscan.geometry.grid import resize_points
 
 
 PROJECT = Path(__file__).resolve().parents[1]

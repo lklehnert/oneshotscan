@@ -5,15 +5,15 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.deployment import StageInputs, export_stage, model_resources
-from oneshotscan.illumination_model import to_srgb
-from oneshotscan.mobile_correction import (
+from oneshotscan.deployment.runtime import StageInputs, export_stage, model_resources
+from oneshotscan.lighting.illumination_model import to_srgb
+from oneshotscan.lighting.mobile_correction import (
     MobileCorrectionConfig,
     MobileCorrectionNet,
     load_mobile_checkpoint,
     save_mobile_checkpoint,
 )
-from oneshotscan.mobile_correction_training import rotate_batch
+from oneshotscan.lighting.mobile_correction_training import rotate_batch
 
 
 def inputs(height=32, width=40, device="cpu"):

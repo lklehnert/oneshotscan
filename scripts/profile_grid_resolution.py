@@ -9,10 +9,10 @@ import cv2
 import numpy as np
 import torch
 
-from oneshotscan.boundary_model import load_boundary_checkpoint, predict_boundary
-from oneshotscan.compact_grid import load_compact_grid, prepare_page
-from oneshotscan.data import read_rgb, write_json
-from oneshotscan.deployment import (
+from oneshotscan.boundary.model import load_boundary_checkpoint, predict_boundary
+from oneshotscan.geometry.compact_grid import load_compact_grid, prepare_page
+from oneshotscan.data.io import read_rgb, write_json
+from oneshotscan.deployment.runtime import (
     StageInputs,
     benchmark_stage,
     export_stage,
@@ -73,8 +73,8 @@ def profile(image, boundary, compact, larger, output, *, device="cpu", repetitio
             str(path): sha256(path)
             for path in (
                 Path(__file__),
-                Path("src/oneshotscan/compact_grid.py"),
-                Path("src/oneshotscan/deployment.py"),
+                Path("src/oneshotscan/geometry/compact_grid.py"),
+                Path("src/oneshotscan/deployment/runtime.py"),
             )
         },
         "stages": stages,

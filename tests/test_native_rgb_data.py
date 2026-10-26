@@ -3,14 +3,14 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from oneshotscan.calibration import rotate_intrinsics
-from oneshotscan.data import write_rgb
-from oneshotscan.grid import GridSpec, resize_points
-from oneshotscan.native_rgb_data import (
+from oneshotscan.geometry.calibration import rotate_intrinsics
+from oneshotscan.data.io import write_rgb
+from oneshotscan.geometry.grid import GridSpec, resize_points
+from oneshotscan.data.native_rgb_data import (
     native_source_hw,
     native_validation_composition,
 )
-from oneshotscan.rgb_data import INPUT_HW, file_hash
+from oneshotscan.data.rgb_data import INPUT_HW, file_hash
 
 
 def pages(tmp_path):

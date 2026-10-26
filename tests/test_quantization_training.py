@@ -5,10 +5,13 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from oneshotscan.losses import detector_loss, make_targets
-from oneshotscan.model import DetectorConfig, TinyGridDetector, decode_torch
-from oneshotscan.quantization import configure_fake_quantization, fake_quantize_weight
-from oneshotscan.train import TrainingConfig
+from oneshotscan.markers.losses import detector_loss, make_targets
+from oneshotscan.markers.model import DetectorConfig, TinyGridDetector, decode_torch
+from oneshotscan.markers.quantization import (
+    configure_fake_quantization,
+    fake_quantize_weight,
+)
+from oneshotscan.markers.train import TrainingConfig
 
 
 def config():
@@ -97,7 +100,7 @@ def test_probability_confidence_exports_with_integer_probability_range(tmp_path)
     pytest.importorskip("onnxruntime")
     pytest.importorskip("tensorflow")
 
-    from oneshotscan.export import (
+    from oneshotscan.markers.export import (
         TFLiteRunner,
         export_onnx,
         export_tflite,
@@ -125,7 +128,7 @@ def test_probability_confidence_exports_with_integer_probability_range(tmp_path)
 
 
 def test_representative_selection_spans_training_sessions_instead_of_a_prefix():
-    from oneshotscan.export import representative_indices
+    from oneshotscan.markers.export import representative_indices
 
     selected = representative_indices(774, 128)
 
@@ -159,7 +162,7 @@ def test_heatmap_background_floor_preserves_resolved_peak_coordinates():
 
 
 def test_representative_occlusion_is_deterministic_bounded_and_keeps_source_unchanged():
-    from oneshotscan.export import occluded_representative
+    from oneshotscan.markers.export import occluded_representative
 
     image = np.ones((1, 64, 64, 3), dtype=np.float32)
     first = occluded_representative(image, np.random.default_rng(2026))

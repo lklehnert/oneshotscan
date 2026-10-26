@@ -8,7 +8,7 @@ import re
 
 from PIL import Image
 
-from oneshotscan.data import write_json
+from oneshotscan.data.io import write_json
 
 
 EXAMPLE_IDS = ("08_00000_1", "08_00002_1", "08_00005_1", "08_00007_1")

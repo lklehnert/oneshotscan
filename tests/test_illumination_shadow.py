@@ -4,8 +4,12 @@ import numpy as np
 import pytest
 import torch
 
-from oneshotscan.illumination_model import IlluminationUNet, LightingModelConfig, to_linear
-from oneshotscan.illumination_shadow import (
+from oneshotscan.lighting.illumination_model import (
+    IlluminationUNet,
+    LightingModelConfig,
+    to_linear,
+)
+from oneshotscan.lighting.illumination_shadow import (
     ShadowFieldConfig,
     ShadowFieldUNet,
     corrected_shadow_pixels,

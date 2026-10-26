@@ -4,10 +4,14 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from oneshotscan.geometry import BackwardMap
-from oneshotscan.marker_graph import uv_paper_mask
-from oneshotscan.pipeline import save_restoration
-from oneshotscan.resample import bilinear_samples, masked_bilinear_samples, resample
+from oneshotscan.geometry.interpolation import BackwardMap
+from oneshotscan.markers.marker_graph import uv_paper_mask
+from oneshotscan.pipeline.restoration import save_restoration
+from oneshotscan.geometry.resample import (
+    bilinear_samples,
+    masked_bilinear_samples,
+    resample,
+)
 from test_page_extent import page_fixture, restore
 
 
