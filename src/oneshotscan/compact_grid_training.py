@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 
@@ -21,11 +22,13 @@ from oneshotscan.compact_grid import (
     SCHEMA,
     canonical_shape,
     compact_grid_loss,
+    load_compact_grid,
     prepare_page,
     transform_points,
     validate_input_size,
 )
 from oneshotscan.data import write_json
+from oneshotscan.grid_reprojection import grid_training_loss
 from oneshotscan.rgb_data import RGBPages
 
 
@@ -155,6 +158,27 @@ def evaluate_compact(model, dataset, *, device):
     }
 
 
+def initialize_compact_training(model, checkpoint_path, manifest_hash, boundary_hash):
+    """Load only architecture- and corpus-matched weights, with no optimizer state."""
+    initial, metadata = load_compact_grid(checkpoint_path)
+    sources = set(metadata.get("training_sources", []))
+
+    if not sources or not sources <= {"doc3d", "uvdoc", "uvdoc-raw"}:
+        raise ValueError("Grid initialization needs Doc3D/UVDoc-only provenance")
+
+    if (
+        initial.config != model.config
+        or metadata.get("manifest_sha256") != manifest_hash
+        or metadata.get("boundary_checkpoint_sha256") != boundary_hash
+    ):
+        raise ValueError(
+            "Grid initialization must match architecture, corpus and boundary"
+        )
+
+    model.load_state_dict(initial.state_dict(), strict=True)
+    return hashlib.sha256(Path(checkpoint_path).read_bytes()).hexdigest()
+
+
 def train_compact(
     manifest,
     boundary_checkpoint,
@@ -166,6 +190,9 @@ def train_compact(
     detail=False,
     input_size=INPUT_SIZE,
     global_context=False,
+    initial_checkpoint=None,
+    learning_rate=0.001,
+    reprojection_weight=0.0,
 ):
     output = Path(output)
     config = CompactGridConfig(
@@ -178,9 +205,24 @@ def train_compact(
     if output.exists() or output.is_symlink():
         raise FileExistsError("Compact grid training requires a fresh run directory")
 
-    if steps < 1 or not torch.cuda.is_available():
-        raise ValueError("Compact grid training needs positive steps and CUDA")
+    if (
+        not isinstance(steps, int)
+        or isinstance(steps, bool)
+        or steps < 1
+        or not math.isfinite(learning_rate)
+        or learning_rate <= 0
+        or not math.isfinite(reprojection_weight)
+        or reprojection_weight < 0
+    ):
+        raise ValueError(
+            "Grid steps and learning rate must be positive; loss weight nonnegative"
+        )
 
+    if not torch.cuda.is_available():
+        raise ValueError("Compact grid training needs CUDA")
+
+    manifest_hash = hashlib.sha256(Path(manifest).read_bytes()).hexdigest()
+    boundary_hash = hashlib.sha256(Path(boundary_checkpoint).read_bytes()).hexdigest()
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
@@ -198,9 +240,18 @@ def train_compact(
         input_size=input_size,
     )
     model = CompactGridNet(config).cuda()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
+    initial_hash = (
+        initialize_compact_training(
+            model, initial_checkpoint, manifest_hash, boundary_hash
+        )
+        if initial_checkpoint is not None
+        else None
+    )
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=learning_rate, weight_decay=1e-4
+    )
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, steps, eta_min=0.00005
+        optimizer, steps, eta_min=learning_rate * 0.05
     )
     loader = DataLoader(
         training,
@@ -216,13 +267,25 @@ def train_compact(
         "training_sources": sorted(
             {entry["source_dataset"] for entry in training.pages.entries}
         ),
-        "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
-        "boundary_checkpoint_sha256": hashlib.sha256(
-            Path(boundary_checkpoint).read_bytes()
-        ).hexdigest(),
+        "manifest_sha256": manifest_hash,
+        "boundary_checkpoint_sha256": boundary_hash,
+        "initial_checkpoint_sha256": initial_hash,
+        "initialization": (
+            "matched weights; fresh optimizer" if initial_hash else "from scratch"
+        ),
+        "learning_rate": learning_rate,
+        "reprojection_weight": reprojection_weight,
+        "reprojection_support": "target grid inside unit image and target paper mask >= .99",
+        "reprojection_scales": [1, 2, 4],
+        "reprojection_dense_hw": [89, 61],
         "source_sha256": {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (Path(__file__), Path(__file__).with_name("compact_grid.py"))
+            for path in (
+                Path(__file__),
+                Path(__file__).with_name("compact_grid.py"),
+                Path(__file__).with_name("grid_reprojection.py"),
+                Path(__file__).with_name("model.py"),
+            )
         },
         "train_geometries": [entry["geometry_id"] for entry in training.pages.entries],
         "validation_geometries": [
@@ -253,8 +316,13 @@ def train_compact(
 
             model.train()
             optimizer.zero_grad(set_to_none=True)
-            loss, components = compact_grid_loss(
-                model(batch["image"].cuda()), batch["xy"].cuda(), batch["xyz"].cuda()
+            prepared = batch["image"].cuda()
+            loss, components = grid_training_loss(
+                model(prepared),
+                batch["xy"].cuda(),
+                batch["xyz"].cuda(),
+                prepared,
+                weight=reprojection_weight,
             )
 
             if not torch.isfinite(loss):
@@ -325,6 +393,9 @@ def main():
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--global-context", action="store_true")
     parser.add_argument("--input-size", type=int, default=INPUT_SIZE)
+    parser.add_argument("--initial-checkpoint")
+    parser.add_argument("--learning-rate", type=float, default=0.001)
+    parser.add_argument("--reprojection-weight", type=float, default=0.0)
     arguments = parser.parse_args()
     report = train_compact(**vars(arguments))
     print(

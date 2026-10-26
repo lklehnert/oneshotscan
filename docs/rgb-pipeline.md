@@ -164,6 +164,25 @@ The selected profile improves mapping recall by 2.04 percentage points over the
 strong-fold failures remain visible in the gallery. Training and pipeline
 reports are linked in [`rgb-grid-ablation.json`](rgb-grid-ablation.json).
 
+A further matched comparison fine-tuned the selected global model for 4,000
+steps. Both runs used the same initialization, corpus, seed, batch size and
+learning-rate schedule. One added a training-only RGB correspondence loss: it
+samples the observed page through the predicted and labeled grids at three
+scales. The labeled grid and paper mask determine which samples enter the loss.
+Inference still uses only the photograph and intrinsics.
+
+| Grid training | Accepted / 126 | Mapping median / p95, input px | Mapping recall at 3 px |
+| --- | ---: | ---: | ---: |
+| Selected global model | 125 | 1.503 / 5.531 | 82.4367% |
+| Fine-tuning control | 125 | 1.462 / 5.573 | 82.8362% |
+| Fine-tuning with RGB correspondence | 125 | 1.460 / 5.554 | 82.9783% |
+
+The added loss slightly improved median error and recall relative to the
+matched control. Both fine-tuned models had worse mapping p95 than the selected
+model, which remains the default. All three rejected `08_00017_1`; original-pixel
+and gain replay were exact for every accepted scan. These measurements use the
+same repeatedly evaluated development split. The loss adds no inference work.
+
 An aspect model with additional projective features improved its separate
 synthetic-pose p95 relative error from 22.54% to 21.35% under matched training.
 Complete-pipeline aspect p95 increased from 8.295% to 8.333%, with a worse

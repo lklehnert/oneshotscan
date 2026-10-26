@@ -192,6 +192,174 @@
       "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
       "training_report": "artifacts/oneshotscan-compact-grid-global-16000/run.json",
       "training_report_sha256": "c883ecc0fc88b5058a839465124a268b64afdd717700294f5f3edf36881b7b21"
+    },
+    "global_finetune_control_4000": {
+      "best_step": 4000,
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.8283617597947336,
+        "all_gain_replay_exact": true,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "complete_pipeline_ms_accepted": {
+          "maximum": 278.1245760852471,
+          "median": 69.84748400282115,
+          "p95": 79.89585381001234
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4950681198448421,
+          "p95": 5.651298933710169
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4622244517804912,
+          "p95": 5.573218114836762
+        },
+        "rejected": 1,
+        "relative_aspect_error_accepted": {
+          "maximum": 0.12999820709228516,
+          "median": 0.011733174324035645,
+          "p95": 0.08295129537582398
+        }
+      },
+      "config": {
+        "detail": true,
+        "global_context": true,
+        "input_size": 256,
+        "width": 48
+      },
+      "grid_checkpoint_sha256": "cbbfc8989480bea0d8a493f5eb0a9f7d857a42cda93eb4d4798edb037801b9b0",
+      "initial_checkpoint_sha256": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
+      "initialization": "matched weights; fresh optimizer",
+      "isolated_grid_validation": {
+        "all_node_recall_3px": 0.8209762758149854,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004285046481527388,
+        "metric_frame": "320-square RGB composition pixels",
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.00846504420042038,
+        "source_pixel_median": 1.4942546894202748,
+        "source_pixel_p95": 5.515588550727005
+      },
+      "learning_rate": 0.0002,
+      "parameters": 690454,
+      "pipeline_report": "artifacts/oneshotscan-photo-validation-v6-control/report.json",
+      "pipeline_report_sha256": "d292387a3ca2097743fd66b136e488b4a9f702b2c8db0b6ed084499a67d57bde",
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "reprojection_dense_hw": [
+        89,
+        61
+      ],
+      "reprojection_scales": [
+        1,
+        2,
+        4
+      ],
+      "reprojection_support": "target grid inside unit image and target paper mask >= .99",
+      "reprojection_weight": 0.0,
+      "seed": 197,
+      "selected": false,
+      "steps": 4000,
+      "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
+      "training_report": "artifacts/oneshotscan-grid-finetune-control-4000/run.json",
+      "training_report_sha256": "d221ef4e32d1ebe399cfb006f1c43e7c381eacf7df1b5037deb32215945e287d",
+      "training_source_sha256": {
+        "compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
+        "compact_grid_training.py": "62c2dbc31bee5cf6336335090255e2a9da1ea0d5398ad0979ff11b41c5cd1bf4",
+        "grid_reprojection.py": "14998c9dfe2d153d13438932fed44a845b4cad5951bcfc516f1a482859d7818d",
+        "model.py": "fb3c42b91b2250329971f234aa40eb52f2e1c1843501059e7b90b75c9dcfd474"
+      }
+    },
+    "global_reprojection_4000": {
+      "best_step": 4000,
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.8297832681499862,
+        "all_gain_replay_exact": true,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "complete_pipeline_ms_accepted": {
+          "maximum": 276.1953730368987,
+          "median": 70.18783898092806,
+          "p95": 79.53514382243156
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4887457301565412,
+          "p95": 5.643542938031001
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4598332709500492,
+          "p95": 5.553537825722315
+        },
+        "rejected": 1,
+        "relative_aspect_error_accepted": {
+          "maximum": 0.12999820709228516,
+          "median": 0.011733174324035645,
+          "p95": 0.08295129537582398
+        }
+      },
+      "config": {
+        "detail": true,
+        "global_context": true,
+        "input_size": 256,
+        "width": 48
+      },
+      "grid_checkpoint_sha256": "633eafa2f0ebe0a30b093587ce301b7a31708590039d689b214c588e5e35dd7d",
+      "initial_checkpoint_sha256": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
+      "initialization": "matched weights; fresh optimizer",
+      "isolated_grid_validation": {
+        "all_node_recall_3px": 0.8229902713773681,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004271083045750856,
+        "metric_frame": "320-square RGB composition pixels",
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.00849387887865305,
+        "source_pixel_median": 1.487881437148352,
+        "source_pixel_p95": 5.494193623038207
+      },
+      "learning_rate": 0.0002,
+      "parameters": 690454,
+      "pipeline_report": "artifacts/oneshotscan-photo-validation-v6-reprojection/report.json",
+      "pipeline_report_sha256": "0c6466aceeb73b1fa67b5765c2105e633e578b50e68524e610759109f615c17f",
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "reprojection_dense_hw": [
+        89,
+        61
+      ],
+      "reprojection_scales": [
+        1,
+        2,
+        4
+      ],
+      "reprojection_support": "target grid inside unit image and target paper mask >= .99",
+      "reprojection_weight": 0.1,
+      "seed": 197,
+      "selected": false,
+      "steps": 4000,
+      "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
+      "training_report": "artifacts/oneshotscan-grid-reprojection-4000/run.json",
+      "training_report_sha256": "5b06354d9a61bac3291941eb223e6b52c4cf0703f0101c1c8c8a5842e25abdfb",
+      "training_source_sha256": {
+        "compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
+        "compact_grid_training.py": "62c2dbc31bee5cf6336335090255e2a9da1ea0d5398ad0979ff11b41c5cd1bf4",
+        "grid_reprojection.py": "14998c9dfe2d153d13438932fed44a845b4cad5951bcfc516f1a482859d7818d",
+        "model.py": "fb3c42b91b2250329971f234aa40eb52f2e1c1843501059e7b90b75c9dcfd474"
+      }
     }
   },
   "schema": "oneshotscan-rgb-grid-development-ablation-v1",
