@@ -197,6 +197,24 @@ def load_rgb_manifest(manifest):
     return payload
 
 
+def validate_composition_frame(sample, source_dataset, input_hw):
+    """Reject stale pixel fields before allocating training or validation batches."""
+    pixel_key = "rgb" if source_dataset == "doc3d" else "blank"
+    expected_shapes = {
+        pixel_key: (*input_hw, 3),
+        "visible": input_hw,
+    }
+
+    if "material_uv" in sample:
+        expected_shapes["material_uv"] = (*input_hw, 2)
+
+    for key, shape in expected_shapes.items():
+        if key not in sample or sample[key].shape != shape:
+            raise ValueError(
+                f"Prepared RGB field {key} does not match the declared image frame"
+            )
+
+
 class RGBPages(Dataset):
     """Use native Doc3D RGB or compose text on captured UVDoc blank RGB."""
 
@@ -240,7 +258,10 @@ class RGBPages(Dataset):
                 raise ValueError("Prepared RGB geometry has changed")
 
             with np.load(path, allow_pickle=False) as arrays:
-                self.samples.append({key: arrays[key].copy() for key in arrays.files})
+                sample = {key: arrays[key].copy() for key in arrays.files}
+
+            validate_composition_frame(sample, entry["source_dataset"], self.input_hw)
+            self.samples.append(sample)
 
         for entry in self.textures:
             path = Path(entry["path"])

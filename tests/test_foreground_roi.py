@@ -40,6 +40,7 @@ def test_foreground_inputs_are_independent_of_annotation_targets_and_background(
     assert not torch.equal(first["material_uv"], second["material_uv"])
     assert not torch.equal(first["raw_photo"], second["raw_photo"])
     assert first["label_support"].sum() > 100
+    assert first["photo_hw"].tolist() == [80, 100]
 
 
 def test_full_mask_bounds_and_projected_heatmap_support():

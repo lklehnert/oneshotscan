@@ -114,8 +114,12 @@ def train_roi(
     target_mode="coordinate",
     smoothing_kernel=7,
     width=12,
+    input_size=256,
 ):
     output = Path(output)
+    config = ROIConfig(
+        input_size=input_size, width=width, smoothing_kernel=smoothing_kernel
+    )
 
     if not resume and (output.exists() or output.is_symlink()):
         raise FileExistsError("ROI training needs a fresh output directory")
@@ -136,17 +140,22 @@ def train_roi(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    training = ImportancePages(manifest, "train", seed=seed, target_mode=target_mode)
+    training = ImportancePages(
+        manifest,
+        "train",
+        seed=seed,
+        target_mode=target_mode,
+        input_size=config.input_size,
+    )
     validation = ImportancePages(
         manifest,
         "validation",
         seed=seed,
         boundary_checkpoint=boundary_checkpoint,
         target_mode=target_mode,
+        input_size=config.input_size,
     )
-    model = ForegroundROINet(
-        ROIConfig(width=width, smoothing_kernel=smoothing_kernel)
-    ).cuda()
+    model = ForegroundROINet(config).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, steps, eta_min=5e-5
@@ -169,6 +178,7 @@ def train_roi(
         "seed": seed,
         "steps": steps,
         "target_mode": target_mode,
+        "input_size": config.input_size,
         "smoothing_kernel": smoothing_kernel,
         "width": width,
         "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
@@ -322,6 +332,9 @@ def main():
     )
     parser.add_argument("--smoothing-kernel", type=int, default=7)
     parser.add_argument("--width", type=int, default=12)
+    parser.add_argument(
+        "--input-size", type=int, choices=(128, 256, 384, 512), default=256
+    )
     args = parser.parse_args()
     result = train_roi(
         args.manifest,
@@ -332,6 +345,7 @@ def main():
         target_mode=args.target_mode,
         smoothing_kernel=args.smoothing_kernel,
         width=args.width,
+        input_size=args.input_size,
     )
     print(
         json.dumps(

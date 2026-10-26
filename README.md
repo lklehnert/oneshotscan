@@ -131,9 +131,9 @@ references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The current CPU/export validation runtime passes 421 regression tests, with 15
-CUDA-only tests skipped. The focused GPU suite passes all 23 tests, including
-coordinate-loss and fold-conditioning checks. Dataset quality measurements,
+The CPU/export runtime passes 469 regression tests and skips 17 CUDA-only cases.
+The focused GPU runtime passes 80 tests and skips four ONNX checks, which are
+covered by the CPU/export runtime. Dataset quality measurements,
 failed scans, conditioning ablations and export measurements are reported
 separately:
 

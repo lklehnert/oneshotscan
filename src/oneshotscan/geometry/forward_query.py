@@ -9,6 +9,7 @@ from torch.nn import functional as F
 
 from oneshotscan.geometry.latent_query import PageEncoder, sample_latent_field
 from oneshotscan.roi.model import ForegroundROINet, ROIConfig
+from oneshotscan.geometry.spatial_refinement import SpatialCoordinateRefiner
 
 
 SCHEMA = "oneshotscan-image-to-paper-query-v1"
@@ -24,6 +25,7 @@ class ForwardQueryConfig:
     local_channels: int = 24
     image_backbone: str = "residual"
     pyramid_context: bool = False
+    spatial_refinement: bool = False
     fold_latent: int = 0
     fold_width: int = 12
     fold_smoothing_kernel: int = 3
@@ -47,6 +49,7 @@ class ForwardQueryConfig:
             or self.local_channels > 128
             or self.image_backbone not in {"depthwise", "residual"}
             or type(self.pyramid_context) is not bool
+            or type(self.spatial_refinement) is not bool
             or type(self.fold_latent) is not int
             or not 0 <= self.fold_latent <= 128
             or type(self.fold_width) is not int
@@ -110,6 +113,11 @@ class ImageToPaperNet(nn.Module):
             )
             self.fold_projection = nn.Conv2d(1, config.local_channels, 1)
 
+        self.spatial_refiner = (
+            SpatialCoordinateRefiner(config.hidden)
+            if config.spatial_refinement
+            else None
+        )
         self.local_condition = nn.Linear(config.local_channels, config.hidden)
         self.coordinate = nn.Linear(2 + 4 * config.fourier_bands, config.hidden)
         self.decoder = nn.Sequential(
@@ -147,27 +155,30 @@ class ImageToPaperNet(nn.Module):
 
         mask = (mask > 0.5).to(rgb.dtype)
         boundary = self.boundary_encoder(mask)
-        if self.fine_projection is None:
+        skips = []
+
+        if self.fine_projection is None and self.spatial_refiner is None:
             appearance, spatial = self.image_encoder(rgb * mask, return_spatial=True)
             local = self.local_projection(spatial)
         else:
             spatial = rgb * mask
-            fine = None
 
-            for number, block in enumerate(self.image_encoder.blocks):
+            for block in self.image_encoder.blocks:
                 spatial = block(spatial)
-
-                if number == 1:
-                    fine = self.fine_projection(spatial)
+                skips.append(spatial)
 
             spatial = self.image_encoder.context(spatial)
             appearance = self.image_encoder.projection(self.image_encoder.pool(spatial))
-            local = fine + F.interpolate(
-                self.local_projection(spatial),
-                size=fine.shape[-2:],
-                mode="bilinear",
-                align_corners=True,
-            )
+            local = self.local_projection(spatial)
+
+            if self.fine_projection is not None:
+                fine = self.fine_projection(skips[1])
+                local = fine + F.interpolate(
+                    local,
+                    size=fine.shape[-2:],
+                    mode="bilinear",
+                    align_corners=True,
+                )
 
         vectors = [boundary, appearance]
 
@@ -186,10 +197,15 @@ class ImageToPaperNet(nn.Module):
             )
 
         condition = self.condition(torch.cat(vectors, dim=-1))
+
+        if self.spatial_refiner is not None:
+            refinement = self.spatial_refiner(spatial, skips[:-1], condition)
+            return condition, local, refinement
+
         return condition, local
 
     def decode(self, encoding, image_xy):
-        condition, local = encoding
+        condition, local = encoding[:2]
 
         if not torch.jit.is_tracing() and (
             image_xy.ndim != 3
@@ -207,6 +223,10 @@ class ImageToPaperNet(nn.Module):
         feature = self.coordinate(coordinates) + condition[:, None]
         feature = feature + self.local_condition(sample_latent_field(local, image_xy))
         prediction = self.decoder(feature)
+
+        if len(encoding) == 3:
+            prediction = prediction + sample_latent_field(encoding[2], image_xy)
+
         paper_uv = (image_xy + 0.5 * torch.tanh(prediction[..., :2])).clamp(0, 1)
         return paper_uv, prediction[..., 2:]
 

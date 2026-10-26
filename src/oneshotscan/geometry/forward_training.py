@@ -153,10 +153,26 @@ def forward_training_loss(model, batch, image_xy, *, device, loss_mode="standard
         source_field = batch["canonical_xy"].permute(0, 3, 1, 2).to(device)
         predicted_source = sample_latent_field(source_field, predicted_uv)
         expected_source = sample_latent_field(source_field, expected_uv).detach()
+        photo_hw = batch.get("photo_hw")
+        source_scale = 320
+
+        if photo_hw is not None:
+            source_scale = photo_hw.to(device=device, dtype=predicted_source.dtype)
+
+            if source_scale.shape != (len(predicted_source), 2):
+                raise ValueError(
+                    "Cycle supervision needs source height/width per photo"
+                )
+
+            if not torch.isfinite(source_scale).all() or (source_scale < 2).any():
+                raise ValueError("Cycle supervision needs finite source dimensions")
+
+            source_scale = source_scale[:, [1, 0]][:, None, :]
+
         cycle = supported_mean(
             F.smooth_l1_loss(
-                predicted_source / 320,
-                expected_source / 320,
+                predicted_source / source_scale,
+                expected_source / source_scale,
                 beta=0.01,
                 reduction="none",
             ),
@@ -245,11 +261,14 @@ def train_forward(
     seed=131,
     image_backbone="residual",
     pyramid_context=False,
+    spatial_refinement=False,
+    input_size=256,
     fold_checkpoint=None,
     loss_mode="standard",
     init_checkpoint=None,
     learning_rate=0.001,
     resume=False,
+    training_boundary="annotation",
 ):
     output = Path(output)
 
@@ -258,6 +277,9 @@ def train_forward(
 
     if type(steps) is not int or steps < 1 or type(queries) is not int or queries < 1:
         raise ValueError("Forward training needs positive step and query counts")
+
+    if training_boundary not in {"annotation", "predicted"}:
+        raise ValueError("Training boundary must be annotation or predicted")
 
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
@@ -282,6 +304,8 @@ def train_forward(
             raise ValueError("The third encoder requires physical-fold supervision")
 
     config = ForwardQueryConfig(
+        input_size=input_size,
+        spatial_refinement=spatial_refinement,
         image_backbone=image_backbone,
         pyramid_context=pyramid_context,
         fold_latent=64 if fold_detector is not None else 0,
@@ -291,7 +315,14 @@ def train_forward(
         ),
     )
     training = ForegroundPages(
-        manifest, "train", input_size=config.input_size, seed=seed
+        manifest,
+        "train",
+        input_size=config.input_size,
+        seed=seed,
+        boundary_checkpoint=(
+            boundary_checkpoint if training_boundary == "predicted" else None
+        ),
+        boundary_device="cuda" if training_boundary == "predicted" else "cpu",
     )
     validation = ForegroundPages(
         manifest,
@@ -369,6 +400,7 @@ def train_forward(
             else hashlib.sha256(Path(roi_checkpoint).read_bytes()).hexdigest()
         ),
         "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
+        "training_boundary": training_boundary,
         "boundary_checkpoint_sha256": hashlib.sha256(
             Path(boundary_checkpoint).read_bytes()
         ).hexdigest(),
@@ -582,12 +614,19 @@ def main():
     )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--pyramid-context", action="store_true")
+    parser.add_argument("--spatial-refinement", action="store_true")
+    parser.add_argument(
+        "--input-size", type=int, choices=(128, 256, 384, 512), default=256
+    )
     parser.add_argument("--fold")
     parser.add_argument(
         "--loss-mode", choices=("standard", "jacobian"), default="standard"
     )
     parser.add_argument("--init")
     parser.add_argument("--learning-rate", type=float, default=0.001)
+    parser.add_argument(
+        "--training-boundary", choices=("annotation", "predicted"), default="annotation"
+    )
     args = parser.parse_args()
     result = train_forward(
         args.manifest,
@@ -598,11 +637,14 @@ def main():
         queries=args.queries,
         image_backbone=args.image_backbone,
         pyramid_context=args.pyramid_context,
+        spatial_refinement=args.spatial_refinement,
+        input_size=args.input_size,
         fold_checkpoint=args.fold,
         loss_mode=args.loss_mode,
         init_checkpoint=args.init,
         learning_rate=args.learning_rate,
         resume=args.resume,
+        training_boundary=args.training_boundary,
     )
     print(
         json.dumps(

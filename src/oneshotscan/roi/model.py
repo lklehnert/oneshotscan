@@ -23,7 +23,12 @@ class ROIConfig:
     smoothing_kernel: int = 7
 
     def __post_init__(self):
-        if self.input_size not in (128, 256, 384, 512):
+        if type(self.input_size) is not int or self.input_size not in (
+            128,
+            256,
+            384,
+            512,
+        ):
             raise ValueError("ROI input size must be 128, 256, 384 or 512")
 
         if (

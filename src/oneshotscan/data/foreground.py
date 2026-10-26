@@ -67,6 +67,7 @@ def foreground_supervision(
         "material_uv": torch.from_numpy(uv.transpose(2, 0, 1).astype(np.float32)),
         "label_support": torch.from_numpy(support[None]),
         "raw_photo": torch.from_numpy(raw.transpose(2, 0, 1).astype(np.float32)),
+        "photo_hw": torch.tensor(rgb.shape[:2]),
         "unit_to_photo": torch.from_numpy(prepared.unit_to_photo.astype(np.float32)),
         "canonical_xy": canonical_xy,
         "canonical_xyz": canonical_xyz,
@@ -82,6 +83,7 @@ class ForegroundPages(Dataset):
         input_size=256,
         seed=131,
         boundary_checkpoint=None,
+        boundary_device="cpu",
     ):
         if split not in {"train", "validation"}:
             raise ValueError(
@@ -93,6 +95,9 @@ class ForegroundPages(Dataset):
                 "Validation foreground must come from an RGB boundary model"
             )
 
+        if boundary_device not in {"cpu", "cuda"}:
+            raise ValueError("Foreground boundary prediction needs CPU or CUDA")
+
         self.manifest = Path(manifest)
         self.pages = RGBPages(manifest, split, seed=seed)
         self.split = split
@@ -101,7 +106,7 @@ class ForegroundPages(Dataset):
 
         if boundary_checkpoint is not None:
             self.boundary, _ = load_boundary_checkpoint(boundary_checkpoint)
-            self.boundary.eval()
+            self.boundary.to(boundary_device).eval().requires_grad_(False)
 
         self.fixed = None
 

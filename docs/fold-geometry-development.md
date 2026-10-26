@@ -33,8 +33,8 @@ before import. Each accepted sample must have at least 90% support at the
 comparison locations and paper-coordinate p95 disagreement at most 0.003.
 World-coordinate labels may be extrapolated at the page perimeter; missing
 interior geometry causes rejection. The import retains original non-black RGB
-backgrounds. The prepared cache is still 320 × 320 pixels and limits the detail
-available to the current coordinate-model experiments.
+backgrounds. The initial mixed-data controls use 320 × 320 prepared images.
+The native-detail reconstruction described below addresses that input limitation.
 
 `data/oneshotscan-rgb-doc3d-v4/fixed-validation-receipt.json` records unchanged
 content hashes for all 126 validation captures. The acquisition and import
@@ -84,8 +84,7 @@ cross outside valid geometry labels while the loss treated their zero-filled
 coordinates as observations. The corrected loss excludes unsupported queries
 from position, shape and cycle losses. Increment and derivative losses require
 support at both ends of a pair. Regressions check that changing missing labels
-cannot change either the loss or its gradient. A corrected mixed-data control
-run tests these changes before another fold-conditioned comparison.
+cannot change either the loss or its gradient.
 
 The failed run remains under
 `artifacts/oneshotscan-forward-fold-control-6000-v1/` and has not changed the
@@ -93,15 +92,93 @@ selected scanner. New checkpoints require native full-split mapping evaluation,
 fold-specific scoring, material-line diagnostics, rejection and coverage checks,
 and source-pixel replay before selection.
 
+## Native geometry comparisons
+
+The corrected mixed-data control, fold-conditioned model and cached spatial model
+were evaluated on all 126 native development captures. They use the same
+predicted boundary and aspect models and the mixed-corpus ROI checkpoint. The
+selected scanner retains its earlier ROI asset, so these comparisons do not
+isolate the effect of coordinate weights alone.
+
+| Geometry configuration | Accepted / 126 | Native median (px) | Native p95 (px) | 320-equivalent median (px) | 320-equivalent p95 (px) |
+| --- | --- | --- | --- | --- | --- |
+| Selected scanner | 121 | 7.116 | 35.978 | 1.576 | 7.552 |
+| Corrected mixed-data control | 119 | 7.201 | 2202.907 | 1.606 | 452.548 |
+| Mixed-data model with third fold encoder | 117 | 7.430 | 2202.907 | 1.631 | 452.548 |
+| Mixed-data model with cached spatial refinement | 116 | 7.370 | 2202.907 | 1.652 | 452.548 |
+
+Each distribution includes every capture. Rejected captures receive the
+source-image diagonal as their native error and the 320-square diagonal as their
+normalized error. The new trials reject more than 5% of captures, which places
+that penalty at their 95th percentile. Their results do not justify replacing the
+selected scanner.
+
+The spatial model's median fold-region error is 10.432 native pixels, including
+rejected captures. Accepted spatial-model scans have horizontal and vertical
+material-line curvature p95 values of 3.648 and 4.512 pixels in the separate
+1000-pixel-long-edge frame. Line statistics are conditional on accepted scans and
+usable lines. The saved resampling exactly replays the original pixels for every
+accepted scan.
+
+[Comparison receipt](fold-geometry-results.json) records the source reports,
+checkpoint hashes and rejection counts.
+
+## Native-detail inputs
+
+The corrected 640 × 640 training cache resizes each image directly from its
+recorded source file. It contains the same 774 UVDoc training captures, 457 Doc3D
+training samples and 126 validation captures. The repair preserves labels,
+sample identities, geometry groups and split assignments from the previous cache
+reconstruction.
+
+The first cache refresh left Doc3D's inherited `rgb` arrays at 320 × 320 while
+rebuilding `blank` at 640 × 640. Training reads `rgb` for Doc3D. This caused the
+first high-detail fold-training run to fail. The corrected preparation refreshes
+both fields, and dataset loading rejects inconsistent image frames before
+training starts.
+
+The corrected cache verifies every model-input image against a direct resize of
+the hashed original. All other cached arrays remain bit-identical to the previous
+reconstruction. The receipt records 2,549,955,439 cache bytes and 457 repaired
+Doc3D RGB arrays. The older integrity check covered `blank` and missed the field
+actually consumed by Doc3D training.
+
+The high-detail experiments use 512 × 512 foreground inputs. The coordinate run
+also uses a frozen RGB boundary predictor during training to match inference-time
+cropping. Its 16,000-step schedule starts from the spatial-model checkpoint; a
+separate 6,000-step run trains a compatible fold-importance model. These runs
+require full native validation before model selection.
+
+## Spatial representation and resource cost
+
+The spatial variant computes a five-channel coordinate residual field once per
+photograph. It combines image features at several resolutions with the
+task-specific global encodings. Query batches sample that cached field and add it
+to their coordinate predictions. Image RGB is produced by the existing classical
+resampler.
+
+For 4,352 queries, the resource profile counts 0.406 billion convolution and linear
+multiply-accumulate operations for the default 256-pixel query network, 0.974
+billion for the spatial variant at 256 pixels and 3.388 billion at 512 pixels. The
+spatial model has 1,700,917 parameters and 6,803,668 bytes of float weights. These
+counts exclude interpolation, activations, classical geometry and the other
+pipeline stages. The profile uses randomly initialized weights to measure
+architecture costs. It does not qualify phone latency or trained accuracy.
+
+The annotation-only native diagnostic separates coordinate prediction from
+classical fitting and boundary correction. It supplies oracle material
+coordinates to the existing fitter at the actual sampled image locations, then
+measures the fitted map before and after boundary correction. It retains the
+fixed 177 × 121 scoring lattice, native units and rejection penalties.
+Unsupported oracle fitting queries are excluded and counted. Annotation data is
+confined to evaluation, and oracle results cannot establish RGB-only scanner
+accuracy.
+
 ## Implementation validation
 
-The corrected implementation passes 421 tests in the CPU/export runtime, with
-15 CUDA-only tests skipped. The focused GPU suite passes all 23 tests, including
-coordinate-loss and fold-conditioning regressions. ONNX checks cover cached
-encoder/decoder equivalence for the original model, the image-feature pyramid,
-and the fold-conditioned variant. The full-suite log and source hashes are in
-`artifacts/oneshotscan-fold-implementation-validation-v3/`.
-
-These regression and export checks do not qualify trained-model accuracy or
-phone latency. Native geometry measurements, model selection and mobile runtime
-qualification remain separate requirements.
+The CPU/export suite passes 469 tests, with 17 CUDA-only cases skipped in that
+runtime. The focused GPU suite passes 80 tests; four ONNX cases are covered by the
+CPU/export runtime. Checks include deterministic coordinate gradients, frozen
+fold-detector state, native model-input pixels, source-unit scaling, and cached
+encoder/decoder export parity. The full-suite log and source hashes are recorded
+in `artifacts/oneshotscan-spatial-detail-validation-v3/`.

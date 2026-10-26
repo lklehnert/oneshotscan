@@ -29,20 +29,46 @@ def load_script(name):
     return module
 
 
+def rejection_fixture_geometry(photo):
+    height, width = photo.shape[:2]
+    row, column = np.meshgrid(
+        np.linspace(10, height - 10, 7),
+        np.linspace(10, width - 10, 5),
+        indexing="ij",
+    )
+    xy = np.stack((column, row), axis=-1)
+    xyz = np.stack((column / width, row / height, np.zeros_like(row)), axis=-1)
+    return xy, xyz
+
+
 @pytest.mark.parametrize(
-    "pyramid_context,fold_latent", [(False, 0), (True, 0), (True, 16)]
+    "pyramid_context,fold_latent,spatial_refinement",
+    [
+        (False, 0, False),
+        (True, 0, False),
+        (True, 16, False),
+        (False, 0, True),
+        (True, 16, True),
+    ],
 )
 def test_cached_query_exports_partition_parameters_and_match_full_forward(
-    tmp_path, pyramid_context, fold_latent
+    tmp_path, pyramid_context, fold_latent, spatial_refinement
 ):
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
     module = load_script("export_photo_models")
     model = ImageToPaperNet(
         ForwardQueryConfig(
-            input_size=128, pyramid_context=pyramid_context, fold_latent=fold_latent
+            input_size=128,
+            pyramid_context=pyramid_context,
+            fold_latent=fold_latent,
+            spatial_refinement=spatial_refinement,
         )
     ).eval()
+    if model.spatial_refiner is not None:
+        with torch.no_grad():
+            model.spatial_refiner.head.weight.normal_(std=0.01)
+
     encoder = module.QueryEncoder(model).eval()
     decoder = module.QueryDecoder(model).eval()
     rgb = torch.rand(1, 3, 128, 128)
@@ -51,7 +77,8 @@ def test_cached_query_exports_partition_parameters_and_match_full_forward(
 
     with torch.inference_mode():
         encoded = encoder(rgb, mask)
-        split = decoder(*encoded, xy)
+        decoder_inputs = (*encoded[:2], xy, *encoded[2:])
+        split = decoder(*decoder_inputs)
         complete = model(rgb, mask, xy)
 
     for actual, expected in zip(split, complete, strict=True):
@@ -61,19 +88,26 @@ def test_cached_query_exports_partition_parameters_and_match_full_forward(
     decoder_ids = {id(value) for value in decoder.parameters()}
     assert not encoder_ids & decoder_ids
     assert encoder_ids | decoder_ids == {id(value) for value in model.parameters()}
+    encoded_names = ("condition", "local_features")
+    decoder_names = (*encoded_names, "image_xy")
+
+    if spatial_refinement:
+        encoded_names += ("coordinate_refinement",)
+        decoder_names += ("coordinate_refinement",)
+
     stages = (
         StageInputs(
             "encode",
             encoder,
             (rgb, mask),
             ("foreground_rgb", "mask"),
-            ("condition", "local_features"),
+            encoded_names,
         ),
         StageInputs(
             "decode",
             decoder,
-            (*encoded, xy),
-            ("condition", "local_features", "image_xy"),
+            decoder_inputs,
+            decoder_names,
             ("paper_uv", "shape"),
         ),
     )
@@ -171,16 +205,18 @@ def test_quality_tool_keeps_rejected_photos_and_passes_only_rgb(tmp_path, monkey
     module = load_script("evaluate_photo_scanner")
     photo = np.full((140, 100, 3), 0.8, dtype=np.float32)
     received = []
+    annotation_xy, xyz = rejection_fixture_geometry(photo)
 
     class Pages:
         entries = [{"id": "development-fixture"}]
+        samples = [{"xyz": xyz}]
 
         def __len__(self):
             return 1
 
         def composition(self, index, *, return_reference):
             assert index == 0 and return_reference
-            return photo, np.ones(photo.shape[:2]), None, None
+            return photo, np.ones(photo.shape[:2]), annotation_xy, None
 
     class Scanner:
         def __init__(self, assets, *, device, grid_backend):
@@ -213,15 +249,17 @@ def test_geometry_evaluator_counts_boundary_failures_without_lighting(
     module = load_script("evaluate_query_geometry")
     photo = np.full((140, 100, 3), 0.8, dtype=np.float32)
     received = []
+    annotation_xy, xyz = rejection_fixture_geometry(photo)
 
     class Pages:
         entries = [{"id": "geometry-fixture"}]
+        samples = [{"xyz": xyz}]
 
         def __len__(self):
             return 1
 
         def composition(self, index):
-            return photo, np.ones(photo.shape[:2]), None
+            return photo, np.ones(photo.shape[:2]), annotation_xy
 
     class Scanner:
         def __init__(self, assets, *, device):

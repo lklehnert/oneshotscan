@@ -21,6 +21,10 @@ from oneshotscan.evaluation.photo_geometry import (
     score_geometry,
     summarize_geometry,
 )
+from oneshotscan.evaluation.geometry_regions import (
+    add_mapping_regions,
+    summarize_mapping_regions,
+)
 from oneshotscan.evaluation.visuals import (
     prediction_overlay,
     save_query_visualizations,
@@ -161,6 +165,7 @@ def evaluate(
     write_json(output / "protocol.json", protocol)
     records = []
     pooled = {name: [] for name in rejected_errors(np.zeros((32, 32, 3)))}
+    pooled_regions = {}
 
     for index in indices:
         entry = pages.entries[index]
@@ -230,6 +235,10 @@ def evaluate(
                         image, result["boundary"]["contour_xy"], result["grid"]["xy"]
                     ).save(example / "regularized-grid.png")
 
+        add_mapping_regions(
+            record, pooled_regions, annotation_xy, pages.samples[index]["xyz"], errors
+        )
+
         for name, values in errors.items():
             pooled[name].extend(values.tolist())
 
@@ -252,6 +261,7 @@ def evaluate(
     report = {
         "protocol": protocol,
         **summarize_geometry(records, pooled),
+        "mapping_regions": summarize_mapping_regions(records, pooled_regions),
         "photometry": summarize_photo_photometry(records),
         "complete_pipeline_ms_accepted": distribution(
             [item["timing_ms"]["complete_pipeline"] for item in accepted]

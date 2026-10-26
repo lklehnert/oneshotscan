@@ -23,6 +23,10 @@ from oneshotscan.evaluation.photo_geometry import (
     summarize_geometry,
 )
 from oneshotscan.evaluation.visuals import prediction_overlay
+from oneshotscan.evaluation.geometry_regions import (
+    add_mapping_regions,
+    summarize_mapping_regions,
+)
 from oneshotscan.pipeline.restoration import save_restoration
 from oneshotscan.pipeline.scanner import GeometryScanner, ModelAssets
 
@@ -155,6 +159,7 @@ def evaluate(
     output.mkdir(parents=True)
     write_json(output / "protocol.json", protocol)
     pooled = {key: [] for key in rejected_errors(np.zeros((32, 32, 3)))}
+    pooled_regions = {}
     records = []
 
     for index in indices:
@@ -187,6 +192,10 @@ def evaluate(
             if entry["id"] in save_ids:
                 save_geometry_example(output / "examples" / entry["id"], image, result)
 
+        add_mapping_regions(
+            record, pooled_regions, xy, pages.samples[index]["xyz"], errors
+        )
+
         for key, values in errors.items():
             pooled[key].extend(values.tolist())
 
@@ -213,6 +222,7 @@ def evaluate(
     report = {
         "protocol": protocol,
         **summarize_geometry(records, pooled),
+        "mapping_regions": summarize_mapping_regions(records, pooled_regions),
         "geometry_total_ms_accepted": distribution(
             [item["timing_ms"]["geometry_total"] for item in accepted]
         ),

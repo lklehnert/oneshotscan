@@ -49,6 +49,7 @@ class QueryEncoder(nn.Module):
         self.condition = model.condition
         self.local_projection = model.local_projection
         self.fine_projection = model.fine_projection
+        self.spatial_refiner = model.spatial_refiner
         self.fold_detector = model.fold_detector
         self.fold_encoder = model.fold_encoder
         self.fold_projection = model.fold_projection
@@ -67,8 +68,13 @@ class QueryDecoder(nn.Module):
         self.decoder = model.decoder
         self.register_buffer("frequencies", model.frequencies)
 
-    def forward(self, condition, local_features, image_xy):
-        return ImageToPaperNet.decode(self, (condition, local_features), image_xy)
+    def forward(self, condition, local_features, image_xy, refinement=None):
+        encoding = (condition, local_features)
+
+        if refinement is not None:
+            encoding += (refinement,)
+
+        return ImageToPaperNet.decode(self, encoding, image_xy)
 
 
 def geometry_stages(scanner, photo, result):
@@ -97,7 +103,16 @@ def geometry_stages(scanner, photo, result):
     decoder = QueryDecoder(query).cpu().eval()
 
     with torch.inference_mode():
-        condition, local_features = encoder(rgb, mask)
+        encoded = encoder(rgb, mask)
+
+    encoded_names = ("condition", "local_features")
+    decoder_inputs = (*encoded[:2], image_xy)
+    decoder_names = (*encoded_names, "image_xy")
+
+    if len(encoded) == 3:
+        encoded_names += ("coordinate_refinement",)
+        decoder_inputs += (encoded[2],)
+        decoder_names += ("coordinate_refinement",)
 
     return [
         StageInputs(
@@ -122,13 +137,13 @@ def geometry_stages(scanner, photo, result):
             encoder,
             (rgb, mask),
             ("foreground_rgb", "foreground_mask"),
-            ("condition", "local_features"),
+            encoded_names,
         ),
         StageInputs(
             "query-decoder",
             decoder,
-            (condition, local_features, image_xy),
-            ("condition", "local_features", "image_xy"),
+            decoder_inputs,
+            decoder_names,
             ("paper_uv", "relative_shape"),
         ),
     ]

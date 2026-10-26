@@ -249,3 +249,43 @@ def test_absent_coordinate_support_has_zero_loss_and_finite_zero_gradient(loss_m
     assert float(loss.detach()) == 0
     assert all(value == 0 for value in metrics.values())
     torch.testing.assert_close(model.offset.grad, torch.zeros(2), rtol=0, atol=0)
+
+
+def test_source_cycle_loss_is_invariant_to_source_frame_units():
+    batch = partial_supervision()
+    batch["photo_hw"] = torch.tensor([[320, 320]])
+    model = IdentityQuery()
+
+    with torch.no_grad():
+        model.offset.copy_(torch.tensor([0.007, -0.003]))
+
+    queries = torch.tensor([[[0.25, 0.35], [0.3, 0.4]]])
+    reference, expected = forward_training_loss(
+        model, batch, queries, device="cpu", loss_mode="jacobian"
+    )
+    expected_gradient = torch.autograd.grad(reference, model.offset)[0]
+    changed = dict(batch)
+    changed["canonical_xy"] = batch["canonical_xy"] * torch.tensor([2, 3])
+    changed["photo_hw"] = torch.tensor([[960, 640]])
+    result, actual = forward_training_loss(
+        model, changed, queries, device="cpu", loss_mode="jacobian"
+    )
+    actual_gradient = torch.autograd.grad(result, model.offset)[0]
+    torch.testing.assert_close(result, reference, rtol=1e-6, atol=1e-8)
+    torch.testing.assert_close(actual_gradient, expected_gradient, rtol=1e-5, atol=1e-7)
+    assert actual["source_cycle"] == pytest.approx(expected["source_cycle"], abs=1e-8)
+
+
+@pytest.mark.parametrize("source_hw", [[320], [[0, 320]], [[float("nan"), 320]]])
+def test_source_cycle_rejects_invalid_source_frame_metadata(source_hw):
+    batch = partial_supervision()
+    batch["photo_hw"] = torch.tensor(source_hw)
+
+    with pytest.raises(ValueError, match="Cycle supervision"):
+        forward_training_loss(
+            IdentityQuery(),
+            batch,
+            torch.tensor([[[0.2, 0.3]]]),
+            device="cpu",
+            loss_mode="jacobian",
+        )
