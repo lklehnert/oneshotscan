@@ -1,207 +1,152 @@
 # oneshotscan
 
-oneshotscan is a research pipeline for scanning a document from one unmarked
-RGB photograph. The photo-only pipeline predicts the page boundary, aspect
-ratio and image-to-paper coordinates, rectifies the original pixels, then
-corrects illumination. The point grid shown in examples is a visualization of a
-model prediction added after inference. Camera intrinsics are neither supplied
-nor predicted.
+oneshotscan turns an ordinary document photograph into a rectified scan using
+learned geometry and classical resampling. A second learned stage estimates an
+illumination field and applies bounded gains to the rectified original pixels.
+The capture input is one unmarked RGB photo. Camera intrinsics, page dimensions,
+markers and annotation files are unnecessary at inference.
 
-The implementation is a Python research pipeline. Its deployment target is a
-few seconds on a mid-range phone using available CPU/GPU acceleration. Phone
-latency and delegate compatibility remain unmeasured. The current results use
-composed development images and still contain visible geometric and lighting
-errors.
+## Pipeline
 
-## Pipeline under development
-
-The current development target uses the following sequence:
-
-1. Predict the document boundary from the original RGB photograph.
+1. Predict the page boundary from RGB.
 2. Isolate the foreground using that boundary.
-3. Predict a smooth image-space region-of-interest (ROI) heatmap from the isolated
-   foreground. Scores are zero outside the predicted boundary and positive
-   everywhere inside it.
-4. Predict the aspect ratio independently from the heatmap, using the isolated
-   foreground and the boundary.
-5. Encode the boundary and masked RGB image with two separate, jointly trained
-   encoders. The image representation is larger. Sample image coordinates with a
-   mixture of uniform coverage and ROI weighting. Use positional encoding to
-   query the model for the corresponding normalized paper coordinates.
-6. Fit a regularized geometric map to the predicted point cloud and resample the
-   original photograph.
-7. Predict spherical-harmonic illumination coefficients from the original RGB
-   photograph alone.
-8. Predict a bounded illumination correction using the rectified RGB, predicted
-   geometry, illumination coefficients and ROI heatmap.
+3. Predict a smooth region-of-interest (ROI) heatmap. Scores are exactly zero
+   outside the boundary and strictly positive everywhere inside it.
+4. Predict the width-to-height ratio from the isolated foreground and boundary,
+   independently of the ROI heatmap.
+5. Encode the boundary and foreground image once with two jointly trained
+   encoders. A coordinate decoder uses those features and positional encoding to
+   map batches of image x/y queries to normalized paper u/v and relative shape.
+   Sampling draws 4,096 interior query locations from a probability distribution
+   that gives 75% weight to the learned ROI heatmap and 25% to uniform foreground
+   coverage. Another 256 queries lie on the predicted boundary. Each interior
+   draw has the same mixture distribution; individual points have no
+   ROI-versus-uniform source label.
+6. Fit a regularized backward map, constrain its page edges to the predicted
+   boundary, and resample the original photograph with classical interpolation.
+7. Predict degree-two spherical-harmonic lighting coefficients from the original
+   photo alone.
+8. Predict an illumination field from rectified RGB, predicted geometry, the
+   lighting coefficients and the ROI heatmap.
+9. Convert the field to bounded gains and multiply the rectified original pixels.
 
-The ROI, image-to-paper and photo-only aspect models have completed initial
-training runs. The [photo-only development report](docs/photo-only-development.md)
-records the aspect results, rejected crops and failed stress cases. Raw-photo
-lighting and ROI-conditioned correction still require training, and complete
-pipeline validation is pending. The API and CLI accept only the photograph as
-capture input; model installation and the output location are separate
-configuration.
+The encoders learn with the coordinate task; they have no autoencoder
+reconstruction objective. Geometry guards reject folds, overlaps and incomplete
+page footprints. Masked interpolation excludes background taps. Absolute paper
+size remains ambiguous from a single photo, so output proportions are learned
+and pixel dimensions follow observed source sampling. Portrait and landscape
+pages are supported; automatic text reading-orientation correction is absent.
 
-## Measured calibrated five-stage baseline
+## Run a scan
 
-The results below were produced by the earlier calibrated five-stage profile.
-That profile used capture intrinsics for aspect prediction and predicted
-normals with rectified RGB for illumination prediction. These measurements do
-not establish the accuracy of the photo-only pipeline. Its backward-query
-experiments also map paper coordinates to image coordinates, opposite to the
-new query model's direction.
-
-The baseline predicts boundary, aspect ratio, a point grid with relative surface
-shape, spherical-harmonic illumination and an illumination field. Classical
-geometry constructs a boundary-constrained backward map from the grid. A
-paper-support-aware filter samples the original photograph, and the illumination
-stage applies a bounded gain field. The saved map and gain field allow replay.
-
-## Calibrated baseline results
-
-The selected profile was evaluated on 126 UVDoc development geometries, with
-geometry and texture families separated from training. Inputs were 320 × 320
-RGB compositions without a marker channel. Camera calibration came from the
-capture metadata and followed the image's resize, rotation and affine transform.
-
-| Measurement | Selected-profile development result |
-| --- | ---: |
-| Accepted complete-pipeline scans | 125 / 126 |
-| Source-map error, median / p95 | 1.50 / 5.53 input px |
-| Mapping recall within 3 input px, including the rejected capture | 82.44% |
-| Relative aspect error, median / p95 among accepted captures | 1.17% / 8.30% |
-| Original-pixel and illumination-gain replay | Exact for all 125 accepted scans |
-
-A rejected scan contributes a fixed 320 px penalty to mapping and grid metrics.
-The rejected capture has a grid fold at the boundary. Accepted scans can still
-have large local errors; passing the geometric safety checks does not establish
-accurate flattening.
-
-The selected models contain 866,641 parameters. At a 1200 × 848 lighting workload,
-convolution and linear layers require about 2.53 billion multiply–accumulate
-operations (MACs). Seven fixed-shape float ONNX graphs cover the five stages,
-including portrait and landscape lighting shapes, and pass the recorded
-PyTorch/ONNX Runtime comparisons. INT8 accuracy and mobile GPU delegates have
-not been qualified. See [deployment measurements](docs/rgb-pipeline.md#deployment-measurements)
-for the workload, exclusions and quality/speed trade-off.
-
-### Development examples
-
-The green boundary and magenta grid in the first column are predicted from the
-unmarked photograph and drawn afterward. The third column displays the saved
-illumination field directly. Files are copied from measured outputs without
-additional enhancement. These four compositions use the original 1080 × 1920
-UVDoc RGB captures and source-resolution document textures. Their scans have
-long edges of 861–1044 pixels. The images in the table retain those dimensions;
-they were not enlarged from the earlier 320 × 320 examples. The quantitative
-table above still describes the 126 low-resolution development compositions.
-These synthesized examples do not establish performance on independent phone
-photographs.
-
-| Original with predicted grid/boundary | Geometric rectification | Raw illumination field | Illumination-corrected scan |
-| --- | --- | --- | --- |
-| ![08_00000 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-native-global-v4/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-native-global-v4/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-native-global-v4/08_00000_1-corrected.png) |
-| ![08_00002 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-native-global-v4/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-native-global-v4/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-native-global-v4/08_00002_1-corrected.png) |
-| ![08_00009 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-native-global-v4/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-native-global-v4/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-native-global-v4/08_00009_1-corrected.png) |
-| ![08_00018 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-native-global-v4/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-native-global-v4/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-native-global-v4/08_00018_1-corrected.png) |
-
-`08_00000` and `08_00002` show relatively regular pages, though the illustration
-in `08_00000` leaks into the estimated illumination. The colored flyer in
-`08_00009` retains geometric distortion and has substantial print leakage into
-the illumination field. The deep fold in `08_00018` is not flattened correctly;
-lighting correction also leaves a dark edge and color errors. These failures
-are included in the development metrics.
-
-The jointly trained boundary/RGB encoder experiments are documented in
-[`docs/rgb-query-experiments.md`](docs/rgb-query-experiments.md). The three initial
-query models remain experimental because none improved the selected scanner's
-complete-pipeline mapping error.
-
-## Scan a photograph
-
-Install the package and inference dependencies:
+Install the package and its PyTorch dependency:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[train,mat]'
+python -m pip install -e '.[train]'
 ```
 
-Install six compatible checkpoints as `boundary.pt`, `aspect.pt`, `roi.pt`,
-`grid.pt`, `lighting.pt` and `correction.pt` in the directory named by
-`ONESHOTSCAN_MODELS`. The selected photo-only aspect checkpoint is
-`artifacts/oneshotscan-image-aspect-6000-v2/best.pt`. Compatible raw-photo lighting
-and ROI-conditioned correction checkpoints are still missing. Earlier calibrated
-aspect checkpoints are incompatible; incomplete installations fail with the
-missing asset paths. The
-[pipeline report](docs/rgb-pipeline.md#model-assets) records the older calibrated
-profile's checkpoints and hashes for comparison.
+Install the six trained checkpoints in one model directory as described in
+[the asset table](docs/photo-only-development.md#trained-model-assets), then run:
 
 ```bash
-ONESHOTSCAN_MODELS=models PYTHONPATH=src .venv/bin/python -m oneshotscan scan \
-    --image photo.jpg --output artifacts/my-scan
+export ONESHOTSCAN_MODELS=/path/to/installed/models
+python -m oneshotscan scan --image photo.jpg --output scan-output
 ```
 
-The scanner selects an output aspect ratio and resolution automatically. It
-accepts portrait and landscape image coordinates without a paper-format
-argument. The earlier calibrated profile was tested in a controlled 24-case
-format experiment covering DIN-A, US Letter, Legal and Tabloid ratios in both
-orientations; all cases returned a scan.
-Aspect-error p95 was 8.86% for portrait and 10.92% for landscape. This small
-rendered experiment does not establish broad real-photo accuracy. A photograph
-alone does not identify absolute physical size, such as A4 versus A3. Captured text orientation is preserved; automatic upright text rotation is
-not implemented.
+The model directory is installation configuration. Each scan needs only the
+photo and an output location. Saved results include the rectified scan, corrected
+scan, raw illumination field, gain map, backward map and diagnostics. The default
+models use the available CUDA device or fall back to CPU.
 
-The classical rectifier now evaluates the backward map and samples source
-pixels in row strips, without a fixed 1200-pixel limit. A known-geometry fixture
-produced a fully covered 5846 × 4134 image, approximately A4's pixel dimensions at
-500 dpi. Geometry alone took 13.33 seconds and peaked at 1.66 GiB on the remote
-CPU. The retained dense diagnostic map and float32 output still require memory
-proportional to the output pixel count. The full-pipeline 500 dpi and
-few-second phone targets remain unqualified; see the
-[source-native rectification measurements](docs/rgb-native-resampling.md).
+## Full-resolution development examples
 
-The output includes `restored.png`, `backward-map.npz`, `predictions.npz`,
-`scan.json`, and `photometric/` with the corrected image, raw illumination field
-and gain data. Unsafe boundary/grid combinations raise an error instead of
-silently returning an interior crop.
+These inputs combine native-resolution UVDoc captures with held-out textures.
+They are synthesized document compositions at 1920 × 1080 or 1080 × 1920 pixels,
+not independent phone photographs.
 
-## Development and evidence
+The first three gallery columns show the clean photograph, the learned ROI
+heatmap and the actual locations passed to the coordinate model. Blue dots show
+the interior queries and orange dots show the additional boundary queries. The
+heatmap is divided by its per-photo maximum for display. Every thumbnail links
+to its native-resolution PNG. The fitted lattice has a separate diagnostic link
+below the query view.
 
-```bash
-.venv/bin/python -m pip install -e '.[test,export]'
-PYTHONPATH=src .venv/bin/python -m pytest -q
-```
+The illumination column shows the predicted field before gain calculation.
+The last column applies the saved gains to the rectified scan. `08_00010_1`
+retains substantial geometric distortion; `08_00018_1` is the deep-fold
+development case. The last row shows a rejected page and has no scan or
+lighting output.
 
-All five stages were trained on the remote RTX 3070. Training uses UVDoc plus
-four non-black examples from the public Doc3D author sample. A larger matching
-Doc3D RGB/map/coordinate subset has not been imported. Only Doc3D and UVDoc are
-permitted training sources.
+| Original photo | ROI heatmap | Sampled query points | Rectified scan | Raw illumination field | Corrected scan |
+| --- | --- | --- | --- | --- | --- |
+| 08_00000_1<br><a href="docs/examples/photo-only-native-v2/08_00000_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-input.png" width="180" alt="08_00000_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/08_00000_1-roi.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-roi.png" width="180" alt="08_00000_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/08_00000_1-queries.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-queries.png" width="180" alt="08_00000_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/08_00000_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/08_00000_1-scan.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-scan.png" width="180" alt="08_00000_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/08_00000_1-illumination.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-illumination.png" width="180" alt="08_00000_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/08_00000_1-corrected.png"><img src="docs/examples/photo-only-native-v2/08_00000_1-corrected.png" width="180" alt="08_00000_1 Corrected scan"></a> |
+| 08_00009_1<br><a href="docs/examples/photo-only-native-v2/08_00009_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-input.png" width="180" alt="08_00009_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/08_00009_1-roi.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-roi.png" width="180" alt="08_00009_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/08_00009_1-queries.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-queries.png" width="180" alt="08_00009_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/08_00009_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/08_00009_1-scan.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-scan.png" width="180" alt="08_00009_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/08_00009_1-illumination.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-illumination.png" width="180" alt="08_00009_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/08_00009_1-corrected.png"><img src="docs/examples/photo-only-native-v2/08_00009_1-corrected.png" width="180" alt="08_00009_1 Corrected scan"></a> |
+| 08_00010_1<br><a href="docs/examples/photo-only-native-v2/08_00010_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-input.png" width="180" alt="08_00010_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/08_00010_1-roi.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-roi.png" width="180" alt="08_00010_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/08_00010_1-queries.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-queries.png" width="180" alt="08_00010_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/08_00010_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/08_00010_1-scan.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-scan.png" width="180" alt="08_00010_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/08_00010_1-illumination.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-illumination.png" width="180" alt="08_00010_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/08_00010_1-corrected.png"><img src="docs/examples/photo-only-native-v2/08_00010_1-corrected.png" width="180" alt="08_00010_1 Corrected scan"></a> |
+| 08_00016_1<br><a href="docs/examples/photo-only-native-v2/08_00016_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-input.png" width="180" alt="08_00016_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/08_00016_1-roi.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-roi.png" width="180" alt="08_00016_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/08_00016_1-queries.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-queries.png" width="180" alt="08_00016_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/08_00016_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/08_00016_1-scan.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-scan.png" width="180" alt="08_00016_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/08_00016_1-illumination.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-illumination.png" width="180" alt="08_00016_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/08_00016_1-corrected.png"><img src="docs/examples/photo-only-native-v2/08_00016_1-corrected.png" width="180" alt="08_00016_1 Corrected scan"></a> |
+| 08_00018_1<br><a href="docs/examples/photo-only-native-v2/08_00018_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-input.png" width="180" alt="08_00018_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/08_00018_1-roi.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-roi.png" width="180" alt="08_00018_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/08_00018_1-queries.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-queries.png" width="180" alt="08_00018_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/08_00018_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/08_00018_1-scan.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-scan.png" width="180" alt="08_00018_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/08_00018_1-illumination.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-illumination.png" width="180" alt="08_00018_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/08_00018_1-corrected.png"><img src="docs/examples/photo-only-native-v2/08_00018_1-corrected.png" width="180" alt="08_00018_1 Corrected scan"></a> |
+| 10_00041_1<br><a href="docs/examples/photo-only-native-v2/10_00041_1-input.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-input.png" width="180" alt="10_00041_1 Original photo"></a> | <a href="docs/examples/photo-only-native-v2/10_00041_1-roi.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-roi.png" width="180" alt="10_00041_1 ROI heatmap"></a> | <a href="docs/examples/photo-only-native-v2/10_00041_1-queries.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-queries.png" width="180" alt="10_00041_1 Sampled query points"></a><br><a href="docs/examples/photo-only-native-v2/10_00041_1-lattice.png">Fitted lattice</a> | <a href="docs/examples/photo-only-native-v2/10_00041_1-scan.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-scan.png" width="180" alt="10_00041_1 Rectified scan"></a> | <a href="docs/examples/photo-only-native-v2/10_00041_1-illumination.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-illumination.png" width="180" alt="10_00041_1 Raw illumination field"></a> | <a href="docs/examples/photo-only-native-v2/10_00041_1-corrected.png"><img src="docs/examples/photo-only-native-v2/10_00041_1-corrected.png" width="180" alt="10_00041_1 Corrected scan"></a> |
+| 08_00015_1<br><a href="docs/examples/photo-only-native-v2/08_00015_1-input.png"><img src="docs/examples/photo-only-native-v2/08_00015_1-input.png" width="180" alt="08_00015_1 input photograph"></a> | — | — | Rejected: The RGB point grid folds or overlaps at the page boundary | — | — |
 
-- [Pipeline, data, ablations and deployment measurements](docs/rgb-pipeline.md)
-- [Machine-readable development evidence](docs/rgb-validation.json)
-- [Selected model assets and limits](docs/rgb-selection.json)
-- [Measured gallery provenance](docs/examples/rgb-native-global-v4/provenance.json)
+[Gallery provenance and image hashes](docs/examples/photo-only-native-v2/gallery.json)
+record the source report, selected captures and output dimensions. The gallery
+shows both orientations and retains a failure alongside accepted examples.
+[Sampling visualization receipts](docs/photo-sampling-visualization-results.json)
+link the query overlays to the saved prediction arrays.
 
-Earlier marker-assisted experiments used information absent from an ordinary
-photograph. Their metrics and gallery are retained in the
-[historical marker-assisted report](docs/historical-marker-readme.md) and do not
-measure this RGB-only scanner.
+## Measured quality and remaining limits
+
+The current native-resolution development run accepts 121 of 126 captures. Fixing
+foreground padding so it matches the encoders' training frame improved acceptance
+from 110 to 121 without changing the weights or geometric safety checks. Five
+captures still fail the folded-boundary check. Accepted output long edges range
+from 708 to 1236 pixels, and their footprints cover the entire predicted page
+mask. This is coverage of the predicted mask; boundary prediction can still err.
+
+Across all 126 captures, including rejection penalties, mapping error is
+7.12 source pixels at the median and 35.98 pixels at the 95th percentile.
+Accepted scans exactly replay source-pixel resampling and saved gain application.
+On supported pixels of accepted scans, illumination correction reduces pooled
+encoded-RGB MAE from 0.27854 to 0.03249. That lighting metric compares against the
+known composition texture at the predicted map and excludes geometry error.
+
+Warm per-photo end-to-end time is 1.07 seconds at the median and 1.44 seconds at
+the 95th percentile on the remote CPU with two threads. These measurements do
+not establish phone GPU latency. The six models contain 1,637,111 parameters;
+eight fixed-shape float ONNX graphs pass the recorded numerical comparisons.
+Phone GPU delegates, INT8 accuracy and the target of fewer than ten seconds per
+scan remain unqualified. Dense maps and native scan arrays also need memory
+qualification at 500-dpi-sized outputs.
+
+The models train only on UVDoc and Doc3D. The current mixed corpus contains 774
+UVDoc training captures and four non-black public Doc3D examples. Broader Doc3D
+coverage still requires matching RGB, backward-map and world-coordinate assets.
+The development split has been used repeatedly for model selection. The lighting
+references describe encoded-RGB compositions and do not establish recovery of
+physical albedo. Occluded, saturated or unresolved source content cannot be
+faithfully recovered by this pipeline.
+
+The current CPU validation runtime passes 404 regression tests; 14 CUDA-only
+tests are skipped. Dataset quality measurements, failed scans, conditioning
+ablations and export measurements are reported separately:
+
+- [Photo-only development report](docs/photo-only-development.md)
+- [Native-resolution quality receipt](docs/photo-native-results.json)
+- [Lighting and conditioning ablations](docs/photo-lighting-results.json)
+- [Trained float-export measurements](docs/photo-deployment-results.json)
+- [Image-to-paper sampling comparison](docs/photo-forward-query-results.json)
 
 ## Source layout
 
-The Python package is organized by responsibility:
+`src/oneshotscan/` groups the maintained code by role: `boundary/`, `aspect/`,
+`roi/`, `geometry/`, `lighting/`, `pipeline/`, `data/`, `evaluation/` and
+`deployment/`. The obsolete marker-detector package and its public commands have
+been removed. Dataset supervision stays in the data and evaluation modules.
 
-- `boundary/` and `aspect/`: page segmentation and calibrated aspect prediction.
-- `roi/`: foreground heatmap prediction, training supervision and sampling.
-- `geometry/`: coordinate models, point-cloud fitting, cameras and classical
-  resampling.
-- `lighting/`: illumination models, training data and multiplicative correction.
-- `data/`: permitted dataset adapters, foreground preparation and file formats.
-- `evaluation/` and `deployment/`: metrics, inference exports and runtime checks.
-- `pipeline/`: scanner orchestration and saved pixel-replay artifacts.
+## Historical experiments
 
-The `markers/` package currently contains the earlier marker-assisted experiments.
-Those models are excluded from ordinary-photo inference. Removal of obsolete
-features is in progress; shared mathematical helpers and maintained regression
-checks are being separated first.
+The [calibrated RGB five-stage profile](docs/rgb-pipeline.md),
+[earlier backward-query experiments](docs/rgb-query-experiments.md) and
+[marker-assisted archive](docs/historical-marker-readme.md) use earlier input contracts.
+Their results and galleries remain historical records. They do not establish
+quality for the current photo-only pipeline. The reference image-resampling
+shader is described in [the shader sketch](docs/shader.md).

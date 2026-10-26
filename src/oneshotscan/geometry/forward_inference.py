@@ -51,7 +51,7 @@ class ForwardQueryPredictor:
         query_count=4096,
         contour_count=256,
         uniform_fraction=0.25,
-        smoothing=0.1,
+        smoothing=0.2,
         grid_hw=(65, 49),
     ):
         self.model, self.metadata = load_forward_checkpoint(query_checkpoint)
@@ -146,6 +146,12 @@ class ForwardQueryPredictor:
                 "interior_queries": self.query_count,
                 "boundary_queries": self.contour_count,
                 "uniform_sampling_fraction": self.uniform_fraction,
+                "roi_sampling_fraction": 1 - self.uniform_fraction,
+                "sampling_seed": seed,
+                "sampling_method": "probability-mixture draws with replacement and subpixel jitter",
+                "query_coordinates": "predictions.npz:image_query_xy",
+                "paper_predictions": "predictions.npz:predicted_paper_uv",
+                "fitted_lattice_role": "classical backward-map regularization and resampling",
                 "foreground_roi_outside_zero": bool(
                     (native_heatmap[~boundary["mask"]] == 0).all()
                 ),

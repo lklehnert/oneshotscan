@@ -51,7 +51,11 @@ class Foreground:
 
 
 def isolate_foreground(photo, boundary, *, input_size=256, margin=2):
-    """Use the full mask bounds, including curves beyond the four page corners."""
+    """Use full mask bounds with padding measured in a 320-pixel reference frame.
+
+    Native photos retain the encoder's training-time foreground margin. The
+    minimum source-pixel padding also keeps small images away from crop edges.
+    """
     photo = as_float_image(photo, copy=False)
     mask = np.asarray(boundary["mask"])
 
@@ -72,6 +76,8 @@ def isolate_foreground(photo, boundary, *, input_size=256, margin=2):
             "Foreground isolation needs RGB, a boolean mask and valid size"
         )
 
+    reference_scale = max(1.0, max(photo.shape[:2]) / 320)
+    margin = max(margin, round(margin * reference_scale))
     rows, columns = np.nonzero(mask)
     top = max(0, int(rows.min()) - margin)
     bottom = min(mask.shape[0], int(rows.max()) + margin + 1)

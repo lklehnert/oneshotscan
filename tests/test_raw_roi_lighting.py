@@ -136,3 +136,19 @@ def test_raw_lighting_pixel_gain_replay_invalid_pixels_and_exact_stage_inputs(
     assert "ROI heatmap" in result.diagnostics["correction_inputs"]
     assert not result.diagnostics["content_generation"]
     assert not result.diagnostics["geometry_changed"]
+
+    from oneshotscan.lighting.illumination_shadow_inference import (
+        save_shadow_correction,
+    )
+
+    saved = tmp_path / "photometric"
+    save_shadow_correction(saved, result)
+
+    with np.load(saved / "illumination.npz", allow_pickle=False) as arrays:
+        assert arrays["field_space"].item() == "encoded"
+        np.testing.assert_array_equal(arrays["illumination_field_rgb"], result.field)
+        np.testing.assert_array_equal(arrays["gain_rgb"], result.gain)
+        np.testing.assert_array_equal(arrays["valid"], valid)
+
+    for filename in ("corrected.png", "illumination.png", "illumination.json"):
+        assert (saved / filename).is_file()

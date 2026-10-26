@@ -21,7 +21,10 @@ from oneshotscan.evaluation.photo_geometry import (
     score_geometry,
     summarize_geometry,
 )
-from oneshotscan.evaluation.visuals import prediction_overlay
+from oneshotscan.evaluation.visuals import (
+    prediction_overlay,
+    save_query_visualizations,
+)
 from oneshotscan.evaluation.photo_photometry import (
     score_photo_photometry,
     summarize_photo_photometry,
@@ -169,8 +172,18 @@ def evaluate(
                 index, return_reference=True
             )
         else:
-            image, target_mask, annotation_xy, receipt = native_validation_composition(
-                pages, index, native_rgb_root
+            (
+                image,
+                target_mask,
+                annotation_xy,
+                reference_fields,
+                receipt,
+            ) = native_validation_composition(
+                pages,
+                index,
+                native_rgb_root,
+                isotropic_augmentation=True,
+                return_reference=True,
             )
 
         record = {
@@ -189,6 +202,12 @@ def evaluate(
                 relative_aspect_error=ASPECT_REJECTION_ERROR,
             )
             errors = rejected_errors(image)
+
+            if len(records) < 8 or entry["id"] in requested_examples:
+                example = output / "examples" / entry["id"]
+                example.mkdir(parents=True)
+                write_rgb(example / "input.png", image)
+                write_json(example / "rejected.json", record)
         else:
             measured, errors = score_prediction(
                 result,
@@ -204,16 +223,30 @@ def evaluate(
                 example = output / "examples" / entry["id"]
                 save_scan(example, result)
                 write_rgb(example / "input.png", image)
-                prediction_overlay(
-                    image, result["boundary"]["contour_xy"], result["grid"]["xy"]
-                ).save(example / "predicted-grid.png")
+                if "image_query_xy" in result["grid"]:
+                    save_query_visualizations(example)
+                else:
+                    prediction_overlay(
+                        image, result["boundary"]["contour_xy"], result["grid"]["xy"]
+                    ).save(example / "regularized-grid.png")
 
         for name, values in errors.items():
             pooled[name].extend(values.tolist())
 
         records.append(record)
         write_json(output / "records.json", records)
-        print(json.dumps(record), flush=True)
+        if len(records) % 10 == 0 or len(records) == len(indices):
+            print(
+                json.dumps(
+                    {
+                        "processed": len(records),
+                        "captures": len(indices),
+                        "latest_id": record["id"],
+                        "latest_status": record["status"],
+                    }
+                ),
+                flush=True,
+            )
 
     accepted = [record for record in records if record["status"] == "ok"]
     report = {
@@ -257,7 +290,11 @@ def main():
     report = evaluate(**vars(arguments))
     print(
         json.dumps(
-            {key: value for key, value in report.items() if key != "per_sample"},
+            {
+                key: value
+                for key, value in report.items()
+                if key not in {"per_sample", "protocol"}
+            },
             indent=2,
         )
     )

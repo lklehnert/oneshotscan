@@ -1,0 +1,947 @@
+{
+  "all_exports_float_parity": true,
+  "buckets": {
+    "1200x848": {
+      "cpu_preparation_ms": 354.146346100606,
+      "quality_evaluation": false,
+      "scope": "resizing, geometry context and observed paper prior"
+    },
+    "848x1200": {
+      "cpu_preparation_ms": 339.91942403372377,
+      "quality_evaluation": false,
+      "scope": "resizing, geometry context and observed paper prior"
+    }
+  },
+  "capture_inputs": [
+    "unmarked RGB photograph"
+  ],
+  "conv_linear_macs_per_photo_at_1200x848_correction": 2709910464,
+  "exclusions": "Phone GPU delegate support, quantization, thermal behavior and end-to-end latency require hardware validation. MACs omit morphology and other listed operations. Correction buckets share one model's parameters.",
+  "integer_quantization_validated": false,
+  "mobile_latency_measured": false,
+  "model_sha256": {
+    "aspect": "c3e1493540305b42bd7bc70dee01b17c3bd4a706339da71a82c213e2920ea929",
+    "boundary": "d0b8d8fcecf9e8a246d88ab55dbd9fade3538e7afab94d6e5bfb45118c29c094",
+    "grid": "3bb2d851b995bc10a5020c2420499f6f11c2b90df190455a11b4892707e43754",
+    "raw_rgb_sh": "fe7db2e255b1f106dd719605d19f3243caec0e847666151bd711cae59ee658aa",
+    "roi": "7eacc3ccd2fe0f7656a27dab2f583f9d381b787bd83642f7958aedd93a4b1b4f",
+    "roi_correction": "ff219070b6b0e438c963f7f6f20e1e2a79f5ad4f41beced742427dc19b9d4df5"
+  },
+  "phone_delegate_validated": false,
+  "schema": "oneshotscan-photo-deployment-summary-v1",
+  "scope": "trained float graph export and desktop workload measurements",
+  "source_report": {
+    "path": "artifacts/oneshotscan-photo-float-export-v1/report.json",
+    "sha256": "286fbaddd85bfe7921ab7d35456b2895cfd9528dc72e59c6e492789180d84982"
+  },
+  "source_sha256": {
+    "scripts/export_photo_models.py": "76543c9b740b1587c84fe019d19487032d245eb16b44eb5effc9b8e2dd8c955b",
+    "src/oneshotscan/__init__.py": "cbf0aa2a33cc10de48c87e0688a0a025299a63a2e04e55f3b1536ebace9156f1",
+    "src/oneshotscan/__main__.py": "f75987079faf17d46b4520dba1ba8fdc60c0bca41b0d6fb49b1a6c69593f76a2",
+    "src/oneshotscan/_vendor/__init__.py": "f7241d722eb82f22ffc40cac34020dd580c32fdbf1685b8385fe5857603640c7",
+    "src/oneshotscan/_vendor/uvdoc.py": "320f460edc54cf830dfdd9788dfbc1b96a836429b64ed6078a30582be6f59e42",
+    "src/oneshotscan/aspect/__init__.py": "450a3b1da7a061db099cd2238ca62f8159c16360a0eba4d36cb5f332109b985d",
+    "src/oneshotscan/aspect/data.py": "f2478b002ab51c4250313629e0f4ae30d27a063317249d8bcff75397cc5eeb1f",
+    "src/oneshotscan/aspect/image.py": "82863613315218e92e22d4e33f1e18cac4f600f493b768778e14ecd47aa5bf5b",
+    "src/oneshotscan/aspect/image_training.py": "009d7b321c7a73bcce205c705e6780fe1820b90a54b8d72ecbec601282a769c2",
+    "src/oneshotscan/aspect/model.py": "86fe675dca8c1346552133d5067ae5f9f794dec1e9b6f6a8b66231f599d6d431",
+    "src/oneshotscan/aspect/shape.py": "43a3986b79deb6866c3d8770606a29dce2a05edcab48b2034a8ac1a32b6aec18",
+    "src/oneshotscan/aspect/training.py": "4f58f7930440e005ac8b903bea759bd32a0c359af1530451a01bdeeb6471f992",
+    "src/oneshotscan/boundary/__init__.py": "df2a82d1e31fcde7591b71d07ccba6ac3055d2bde789fae4324cac9e9a6ad596",
+    "src/oneshotscan/boundary/model.py": "9bb53496d671d3c9f082f9d613ac5917c07a6d3b902fc46e548d69cec59022d0",
+    "src/oneshotscan/cli.py": "09e054892593556f604e3f5acf177e08c81d7f3df005acf0f7648431a761be1f",
+    "src/oneshotscan/data/__init__.py": "cf1fb9f407309812f0cbb19cb7b738af839be1807823c6604facc015f22852c8",
+    "src/oneshotscan/data/benchmark_assets.py": "ca5a2d53258268f2cf88ea8f78943733471523d292ae18343d3f2ce4a45daf9d",
+    "src/oneshotscan/data/capture_rgb.py": "e55a23d88c39194575677d2734cdb280fc602840366e47f4c6c08b678716b330",
+    "src/oneshotscan/data/doc3d_data.py": "7d33cd5c5722d3f017a5b1b1ef5053d919cc723a9d8a4233e4504849b440497f",
+    "src/oneshotscan/data/foreground.py": "06cdb5b75f4874d30cde01c1715a59d89b3ce062500495da164016edf4483089",
+    "src/oneshotscan/data/io.py": "1efcfd47e113a68523be3a1ae526e720e8d52466d88f41aa0e11d1f40438d8e9",
+    "src/oneshotscan/data/native_rgb_data.py": "c2de6d16bf8eb9a07fd53939fc1685ff72fe69d2f44b29e5851da274b1e46988",
+    "src/oneshotscan/data/remote_zip.py": "6e5eeba713096a5485012324722e3cd31f22ba009df9697d570f07a50d0cae01",
+    "src/oneshotscan/data/rgb_data.py": "9e169cd07cc783248038124c9c945f4510291f7ee463f405c481745c78a8758a",
+    "src/oneshotscan/data/training_state.py": "ea41319c1ae1dac2ac621df468ca9497db9369d2e496afa473cfa657e45172a1",
+    "src/oneshotscan/data/uvdoc.py": "4a4598ee80966631f78a495d0795129a4a106614962a2f9721721b43c6d79747",
+    "src/oneshotscan/data/uvdoc_mask.py": "cf897dd02d33e04e17bb48b416818386d640f0123c23134d302f18b863767b15",
+    "src/oneshotscan/deployment/__init__.py": "69a53c11a87fa2b3397c13c2f6e964dc2b9e0e722f9558ea94adc3a701560e39",
+    "src/oneshotscan/deployment/runtime.py": "23603fba8b26c7277cbee7f24aa1a81bdf411ab680371ca252e4b64f26ed12d6",
+    "src/oneshotscan/evaluation/__init__.py": "7c561ae9eb7288f06585145650cc1d4e16fdab27cc7e6d574112d6314ee242b2",
+    "src/oneshotscan/evaluation/composition_photometry.py": "cb14f6f5b19bc9205e10949b342b030d24ff82d8735570293340eb5f7857e6c6",
+    "src/oneshotscan/evaluation/format_geometry.py": "605e3773d78adea25c80e4116e5c94fbd337be3bfa9144151fb1a68e822ed36d",
+    "src/oneshotscan/evaluation/gallery.py": "0db8b3f95b4dc03a48936677527c8240194faeb13926d8687abdd5fd6e0c372e",
+    "src/oneshotscan/evaluation/inverse_map.py": "1220f6a31b0256add14752922405033a5f71b479dbb99546ff83722fe5144147",
+    "src/oneshotscan/evaluation/metrics.py": "7a42f6b7f6ec03589c8ddabd62aa403181ce7362c134328b1d02c125e029f35c",
+    "src/oneshotscan/evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+    "src/oneshotscan/evaluation/photo_geometry_metrics.py": "8daf57ad40c27af6d25cc09427404e969dfb9b68a92496448b402742bd539a3a",
+    "src/oneshotscan/evaluation/photo_photometry.py": "6b65d0874e1fd04173692e703591966d65d218ad2eb68d2b71ea444bc4eb98a2",
+    "src/oneshotscan/evaluation/text_evaluation.py": "911871ee825fbc6ca3a92a13dcd7d67191eac1c01e928f819b35efb442385107",
+    "src/oneshotscan/evaluation/visuals.py": "0d79b0a808c1765a0aff2fa92ddc57f0bb06c645cf648d64b0e433d45fd7dddd",
+    "src/oneshotscan/geometry/__init__.py": "bda7e03b3f6c1c7a0fd1ee1b5b9fa5ff54abf1c7f9ab1d6757425ce58a46b057",
+    "src/oneshotscan/geometry/calibration.py": "b922c74fbf5cebfd0be987f2eae61c87bc83714305a72c3de5a247f353a82622",
+    "src/oneshotscan/geometry/camera.py": "ef77b55bb83c2143a831151d9f095d4744b9752bc8c4b072a9eb191923db104a",
+    "src/oneshotscan/geometry/cloud.py": "ea44fc3330b5c24ea8abc50260bd90baa449c66ef72df3b7a8bd521b42f2c1ac",
+    "src/oneshotscan/geometry/compact_grid.py": "90d85f530dca5645aef94d6a8c1e98f5c4dd68a3631ba1ab5f551224c9207c4f",
+    "src/oneshotscan/geometry/compact_grid_training.py": "6ad6bd60d864009951d9aaa2a4dadb785c23b64e40875c1f2910cc8bb10c39b1",
+    "src/oneshotscan/geometry/foreground.py": "6553db1a66e6e9382636ee4e32b688f8f307eba67c607aa4c9311915dbc03b53",
+    "src/oneshotscan/geometry/forward_inference.py": "18ea677a5f08a162c67bef676fd235ec43e7bf43983c55261b135eb1b44b19fa",
+    "src/oneshotscan/geometry/forward_query.py": "a09a481621324f9b97e4bbb20d1d39bff15ffa82e9bc280a9965fe99af740672",
+    "src/oneshotscan/geometry/forward_training.py": "57c243f28e0fc826afacd48c1c188eda71a365fca0aad1abe048e5f12c05d90f",
+    "src/oneshotscan/geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+    "src/oneshotscan/geometry/grid_reprojection.py": "467c97c77e260249615f9c75db562248ff06e449aa1382c049bb7e70fc6c4bf8",
+    "src/oneshotscan/geometry/interpolation.py": "a1e2e92cd4e021ff11977c355a5fd739a0918547023290de1616dc97b62c6517",
+    "src/oneshotscan/geometry/latent_query.py": "b279b370089f7bb337dcdf64ecee76efddee58c20c13064abd890ff948b0cf31",
+    "src/oneshotscan/geometry/latent_query_training.py": "ddd8531625ce7f28b1e1562846bafd17adc680be7ff8bb35126e69c03c28e8e7",
+    "src/oneshotscan/geometry/render.py": "bc6d1da5770b41377f2b808a308df2eea8f616e652ed61282f463dcd3739b136",
+    "src/oneshotscan/geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+    "src/oneshotscan/geometry/rgb_grid.py": "3d482bf6ffed44d7ffdb2357763580a14320e2fa7cb1a9c52278d9f94a2bedfb",
+    "src/oneshotscan/geometry/rgb_rectification.py": "987dcd55f800de5aca4412d94e180358b9a55310019919e5715a925fe22ded1c",
+    "src/oneshotscan/geometry/surface.py": "2ed8f1223ec2b4d44327ef2c1116f10cde7a3d64fb59966e7a3439565bcf520d",
+    "src/oneshotscan/geometry/tensor_sampling.py": "03bf2dd5a65f5554ebda384c591cdb0d11def5c6a4187b58e3f2de8f44efe7b7",
+    "src/oneshotscan/lighting/__init__.py": "8624525a528916e26317b1972a03b9ed53ee78d3ce83f9381a9d3b3822e33994",
+    "src/oneshotscan/lighting/conditioned_illumination.py": "ced53f9d72c3473a837195bab5dddde37f3812259b2914db83c1af82c157d436",
+    "src/oneshotscan/lighting/experiment.py": "6a06223fbf8697ad41eea1e5f7277d6deacfec526b7bd3182b7fb3caf6f07266",
+    "src/oneshotscan/lighting/illumination.py": "6ffd849913013451157d539d52da93559155279c34c22371aaa87307239965c3",
+    "src/oneshotscan/lighting/illumination_data_v2.py": "9cf8ad10075a1bfb023dabea511a75de6875b8525d90ca29aab2bb00b3b30a21",
+    "src/oneshotscan/lighting/illumination_inference.py": "61aad8e2d32a89484e8e37fb36b53a4754299d1072618cd87b7186356e7458fd",
+    "src/oneshotscan/lighting/illumination_model.py": "21c1d3f47a1426416db740cebcae0adb7501da8fd6333ad110c6aa2e4f399558",
+    "src/oneshotscan/lighting/illumination_native.py": "62293aff98871b7e8ac07ebcef15c640cf98d631c4dccb84f2efec39689be7dc",
+    "src/oneshotscan/lighting/illumination_paper.py": "0078976701b83cd736c2cb5bba8b7a0ec0fcd9c7e0e799acc18e1ebbfc44ace4",
+    "src/oneshotscan/lighting/illumination_shadow.py": "02b49c07027c6ca89124b8ce6fb2daf822c15f45742c490b8d8700d21b857392",
+    "src/oneshotscan/lighting/illumination_shadow_data.py": "2dc54307252d51d9bf8d488d18978c63b7a0767bd214c07a866337d24c1185b2",
+    "src/oneshotscan/lighting/illumination_shadow_inference.py": "c453f7057c0c281b295d8b290d63a2df33bd8d619bdf64512e255d5a9d156f96",
+    "src/oneshotscan/lighting/lighting_stages_training.py": "9e7d2df28fec8c114dbc0ee0698c15519b74853fa80b21c1f68764705cdf26e5",
+    "src/oneshotscan/lighting/mobile_correction.py": "1663bf59e69efca80130c8ea900ee6066b4c92f1ed9805031a6ab0367d4977ea",
+    "src/oneshotscan/lighting/mobile_correction_training.py": "71cfb04437fbd997889e72cf4a929b517885451330c2e5f70159edd159e8a518",
+    "src/oneshotscan/lighting/paired_data.py": "cb92360ffef4df32ec7af1d6f4748de35639a514d911ba631837227fcfce5967",
+    "src/oneshotscan/lighting/photo_training.py": "3e5171d8892c1aa51628fa343a4ca1a48c8a51e449f7b54e60ad952b9e2fdc7c",
+    "src/oneshotscan/lighting/prepare_pairs.py": "99cff9a9d57218b7ca32f4a6a627d777ac6dd7a5cb4ae26e95f8b326f3012640",
+    "src/oneshotscan/lighting/raw_sh.py": "936976cee9b1339c7e658a423947673bf0e18f9516de9d175834a7b11806e6e8",
+    "src/oneshotscan/lighting/roi_correction.py": "45a9a18b81bef72c0238b505b905a8de375749c6e0de1fe18a8e72fb6570b4de",
+    "src/oneshotscan/lighting/spherical_lighting.py": "d56405229638ea703253c7b51b6994d6c32178de9fabc31f01614ac75b1ad0e6",
+    "src/oneshotscan/pipeline/__init__.py": "828a29979a9d42c84c5740b3a54041c02014bd8241ccc6c9f5ffb79749bae3f4",
+    "src/oneshotscan/pipeline/restoration.py": "13cc1d1116cdcf83273aa0461cd72287eeaf9367d5796a499a56035afc2d6baa",
+    "src/oneshotscan/pipeline/scanner.py": "a50bfa5c552f78ab6f6a7cb05756db56a706e232dc94fcd00d9099b414c6613c",
+    "src/oneshotscan/roi/__init__.py": "f5c89acd90e475a7e6795f9b42e5ae28b782ef7918740b5a3f2adcfbee6479db",
+    "src/oneshotscan/roi/model.py": "fc5b03f85db4e7e844e77e4f3a57601dc8dd8df676eae44dc6ae2133ee7c3a74",
+    "src/oneshotscan/roi/sampling.py": "ff14e2ee9555e715002882ef83a691eeec90da750a97084cb5eb1f3707bd6140",
+    "src/oneshotscan/roi/supervision.py": "aa86af5bd018d5c02f19f3c5eba46fbbdfcbcc8766b435ce08588794b7b36fdc",
+    "src/oneshotscan/roi/training.py": "eab68f4321bc98ec9037f85687e14749a68acad80c328b12bca6bf8a06f8d0d1"
+  },
+  "stages": {
+    "aspect": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 0.9792901109904051,
+        "mobile_latency_measured": false,
+        "p95_ms": 1.0187632404267788,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 127063,
+        "file": "aspect.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 1,
+          "Cast": 2,
+          "Clip": 13,
+          "Concat": 2,
+          "Constant": 37,
+          "Conv": 9,
+          "Gemm": 4,
+          "Greater": 1,
+          "Mul": 2,
+          "ReduceMean": 1,
+          "Slice": 2,
+          "Squeeze": 1,
+          "Tanh": 1
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "log_ratio": {
+              "allclose": true,
+              "max_absolute_error": 2.9802322387695312e-08,
+              "mean_absolute_error": 2.9802322387695312e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "e04b10bf9c686918ba324f89f970e7235fcbf4773efe09568b2f73cac5eb3794"
+      },
+      "resources": {
+        "conv_linear_macs": 16623744,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            256,
+            256
+          ],
+          [
+            1,
+            1,
+            256,
+            256
+          ],
+          [
+            1,
+            65
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 1048576,
+        "mac_breakdown": {
+          "conv2d": 16609280,
+          "linear": 14464
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1
+          ]
+        ],
+        "parameter_bytes": 114884,
+        "parameters": 28721
+      }
+    },
+    "boundary": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 30.657495954073966,
+        "mobile_latency_measured": false,
+        "p95_ms": 31.633992143906653,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 471402,
+        "file": "boundary.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "AveragePool": 3,
+          "Clip": 14,
+          "Concat": 6,
+          "Constant": 40,
+          "Conv": 15,
+          "Resize": 3,
+          "Shape": 3,
+          "Slice": 3
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "logits": {
+              "allclose": true,
+              "max_absolute_error": 5.7220458984375e-06,
+              "mean_absolute_error": 6.437745014409302e-07
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "871467dea1f2d9e7e7e5502fa0ccfe3ffc81108ecbc168c2e87d818b5a26c141"
+      },
+      "resources": {
+        "conv_linear_macs": 1589555200,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            320,
+            320
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 6553600,
+        "mac_breakdown": {
+          "conv2d": 1589555200
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            1,
+            320,
+            320
+          ]
+        ],
+        "parameter_bytes": 458948,
+        "parameters": 114737
+      }
+    },
+    "correction-1200x848": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 346.2684110272676,
+        "mobile_latency_measured": false,
+        "p95_ms": 354.347431845963,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 4272268,
+        "file": "correction-1200x848.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 8,
+          "AveragePool": 1,
+          "Clip": 48,
+          "Concat": 10,
+          "Constant": 151,
+          "Conv": 33,
+          "Div": 1,
+          "Einsum": 1,
+          "Exp": 3,
+          "Expand": 1,
+          "Gather": 3,
+          "LessOrEqual": 2,
+          "Mul": 24,
+          "Pow": 2,
+          "ReduceL2": 1,
+          "Resize": 5,
+          "Shape": 6,
+          "Slice": 6,
+          "Sub": 5,
+          "Tanh": 3,
+          "Unsqueeze": 8,
+          "Where": 2
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "field": {
+              "allclose": true,
+              "max_absolute_error": 3.5762786865234375e-07,
+              "mean_absolute_error": 2.352055162191391e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "09105dfdbd749935c55d53d0ff375f7aad0bcc6a5f04fefb62f7619c107c18c1"
+      },
+      "resources": {
+        "conv_linear_macs": 644406400,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            1200,
+            848
+          ],
+          [
+            1,
+            3,
+            1200,
+            848
+          ],
+          [
+            1,
+            1,
+            1200,
+            848
+          ],
+          [
+            1,
+            8,
+            1200,
+            848
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            1,
+            1,
+            1200,
+            848
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 32563200,
+        "mac_breakdown": {
+          "conv2d": 644406400
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            3,
+            1200,
+            848
+          ]
+        ],
+        "parameter_bytes": 152740,
+        "parameters": 38185
+      }
+    },
+    "correction-848x1200": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 356.0581459896639,
+        "mobile_latency_measured": false,
+        "p95_ms": 358.9266177965328,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 4272268,
+        "file": "correction-848x1200.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 8,
+          "AveragePool": 1,
+          "Clip": 48,
+          "Concat": 10,
+          "Constant": 151,
+          "Conv": 33,
+          "Div": 1,
+          "Einsum": 1,
+          "Exp": 3,
+          "Expand": 1,
+          "Gather": 3,
+          "LessOrEqual": 2,
+          "Mul": 24,
+          "Pow": 2,
+          "ReduceL2": 1,
+          "Resize": 5,
+          "Shape": 6,
+          "Slice": 6,
+          "Sub": 5,
+          "Tanh": 3,
+          "Unsqueeze": 8,
+          "Where": 2
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "field": {
+              "allclose": true,
+              "max_absolute_error": 3.5762786865234375e-07,
+              "mean_absolute_error": 2.3922084418732664e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "04ea2bfb46e83a1f40336fcf6379a656cd9a4ea100adf8800fe496a0e7f482e8"
+      },
+      "resources": {
+        "conv_linear_macs": 644406400,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            848,
+            1200
+          ],
+          [
+            1,
+            3,
+            848,
+            1200
+          ],
+          [
+            1,
+            1,
+            848,
+            1200
+          ],
+          [
+            1,
+            8,
+            848,
+            1200
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            1,
+            1,
+            848,
+            1200
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 32563200,
+        "mac_breakdown": {
+          "conv2d": 644406400
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            3,
+            848,
+            1200
+          ]
+        ],
+        "parameter_bytes": 152740,
+        "parameters": 38185
+      }
+    },
+    "lighting-original-rgb": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 1.0304410243406892,
+        "mobile_latency_measured": false,
+        "p95_ms": 1.0564020369201899,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 84030,
+        "file": "lighting-original-rgb.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Clip": 11,
+          "Concat": 2,
+          "Constant": 36,
+          "Conv": 11,
+          "Gemm": 1,
+          "Mul": 1,
+          "ReduceMean": 1,
+          "Reshape": 1,
+          "Resize": 1,
+          "Shape": 1,
+          "Slice": 3,
+          "Softplus": 1,
+          "Tanh": 1
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "coefficients": {
+              "allclose": true,
+              "max_absolute_error": 1.4901161193847656e-07,
+              "mean_absolute_error": 1.9928578425336768e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "6151bbfeb6f90166a92440f9adfb4f79956253004ab421ed24d793bbf51723e6"
+      },
+      "resources": {
+        "conv_linear_macs": 14923456,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            320,
+            320
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 1048576,
+        "mac_breakdown": {
+          "conv2d": 14921728,
+          "linear": 1728
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            3,
+            9
+          ]
+        ],
+        "parameter_bytes": 74092,
+        "parameters": 18523
+      }
+    },
+    "query-decoder": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 2.1592070115730166,
+        "mobile_latency_measured": false,
+        "p95_ms": 2.179038221947849,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 591045,
+        "file": "query-decoder.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 18,
+          "Cast": 2,
+          "Clip": 6,
+          "Concat": 4,
+          "Constant": 68,
+          "ConstantOfShape": 5,
+          "Cos": 1,
+          "Equal": 5,
+          "Expand": 5,
+          "Floor": 1,
+          "Gather": 4,
+          "GatherElements": 4,
+          "MatMul": 5,
+          "Mul": 19,
+          "Reshape": 3,
+          "Shape": 3,
+          "Sin": 1,
+          "Slice": 5,
+          "Sub": 4,
+          "Tanh": 1,
+          "Transpose": 1,
+          "Unsqueeze": 10,
+          "Where": 5
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "paper_uv": {
+              "allclose": true,
+              "max_absolute_error": 5.960464477539063e-08,
+              "mean_absolute_error": 2.4341288200743936e-09
+            },
+            "relative_shape": {
+              "allclose": true,
+              "max_absolute_error": 2.086162567138672e-07,
+              "mean_absolute_error": 1.5569265301832383e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "4391b6827f684907e15c47dfbd633dc31805c9389ff705027f9d247d590f9000"
+      },
+      "resources": {
+        "conv_linear_macs": 168787968,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            128
+          ],
+          [
+            1,
+            24,
+            16,
+            16
+          ],
+          [
+            1,
+            4352,
+            2
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 2228224,
+        "mac_breakdown": {
+          "linear": 168787968
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            4352,
+            2
+          ],
+          [
+            1,
+            4352,
+            3
+          ]
+        ],
+        "parameter_bytes": 157204,
+        "parameters": 39301
+      }
+    },
+    "query-encoder": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 4.13076498080045,
+        "mobile_latency_measured": false,
+        "p95_ms": 4.313329933211207,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 5575097,
+        "file": "query-encoder.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 6,
+          "AveragePool": 2,
+          "Cast": 1,
+          "Clip": 27,
+          "Concat": 1,
+          "Constant": 55,
+          "Conv": 29,
+          "Flatten": 2,
+          "Gemm": 3,
+          "Greater": 1,
+          "Mul": 1
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "condition": {
+              "allclose": true,
+              "max_absolute_error": 3.5762786865234375e-07,
+              "mean_absolute_error": 5.009860615245998e-08
+            },
+            "local_features": {
+              "allclose": true,
+              "max_absolute_error": 2.384185791015625e-07,
+              "mean_absolute_error": 3.551447654478087e-09
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "905d8a35d5883bd13f1673830b7aac581e19ae6a7d662fd7f66b3821c417e795"
+      },
+      "resources": {
+        "conv_linear_macs": 237594624,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            256,
+            256
+          ],
+          [
+            1,
+            1,
+            256,
+            256
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 1048576,
+        "mac_breakdown": {
+          "conv2d": 236722176,
+          "linear": 872448
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            128
+          ],
+          [
+            1,
+            24,
+            16,
+            16
+          ]
+        ],
+        "parameter_bytes": 5543724,
+        "parameters": 1385931
+      }
+    },
+    "roi": {
+      "desktop_latency": {
+        "cuda_memory_scope": "process allocator peak; includes resident models and inputs",
+        "cuda_peak_allocated_bytes": null,
+        "device": "cpu",
+        "device_name": "CPU",
+        "includes_preprocessing_or_geometry": false,
+        "median_ms": 3.1699540559202433,
+        "mobile_latency_measured": false,
+        "p95_ms": 3.203320410102606,
+        "repetitions": 5,
+        "warmup": 2
+      },
+      "export": {
+        "bytes": 59083,
+        "file": "roi.onnx",
+        "format": "ONNX float32, fixed input shapes, opset 17",
+        "integer_quantization_validated": false,
+        "onnxruntime_provider": "CPUExecutionProvider",
+        "operators": {
+          "Add": 1,
+          "AveragePool": 1,
+          "Cast": 1,
+          "Clip": 13,
+          "Concat": 6,
+          "Constant": 41,
+          "Conv": 14,
+          "Greater": 1,
+          "Mul": 3,
+          "Resize": 3,
+          "Shape": 3,
+          "Sigmoid": 1,
+          "Slice": 3
+        },
+        "parity": {
+          "atol": 0.0002,
+          "outputs": {
+            "heatmap": {
+              "allclose": true,
+              "max_absolute_error": 5.066394805908203e-07,
+              "mean_absolute_error": 7.794255907356273e-08
+            }
+          },
+          "result": "pass",
+          "rtol": 0.0002
+        },
+        "phone_delegate_validated": false,
+        "sha256": "cd78464479bccf1fa7727bc2fb61957d8e3fe4c4df687dc27b416065d38f4f53"
+      },
+      "resources": {
+        "conv_linear_macs": 38019072,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            3,
+            256,
+            256
+          ],
+          [
+            1,
+            1,
+            256,
+            256
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 2359296,
+        "mac_breakdown": {
+          "conv2d": 38019072
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            1,
+            256,
+            256
+          ]
+        ],
+        "parameter_bytes": 46852,
+        "parameters": 11713
+      }
+    }
+  },
+  "unique_model_parameters": 1637111
+}

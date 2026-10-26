@@ -173,7 +173,9 @@ def test_boundary_sampling_covers_curves_without_annotation_or_aspect_inputs():
         boundary_queries(np.zeros_like(mask))
 
 
-def test_forward_predictor_uses_one_encoder_pass_and_no_background_pixels(tmp_path):
+def test_forward_predictor_uses_one_encoder_pass_and_no_background_pixels(
+    tmp_path, monkeypatch
+):
     from oneshotscan.geometry.forward_inference import ForwardQueryPredictor
     from oneshotscan.roi.model import ForegroundROINet, ROIConfig, save_roi_checkpoint
 
@@ -192,18 +194,58 @@ def test_forward_predictor_uses_one_encoder_pass_and_no_background_pixels(tmp_pa
     rgb = np.random.default_rng(71).random((80, 100, 3), dtype=np.float32)
     mask = np.zeros((80, 100), dtype=bool)
     mask[8:72, 12:88] = True
-    calls = []
-    handle = predictor.model.image_encoder.register_forward_hook(
-        lambda *args: calls.append(1)
+    from oneshotscan.geometry.compact_grid import transform_points
+    from oneshotscan.roi.model import predict_roi
+
+    queried = []
+    original_query = predictor.model.query_chunks
+
+    def capture_queries(image, foreground, image_xy):
+        paper_uv, shape = original_query(image, foreground, image_xy)
+        queried.append((image_xy[0].cpu().numpy(), paper_uv[0].cpu().numpy()))
+        return paper_uv, shape
+
+    monkeypatch.setattr(predictor.model, "query_chunks", capture_queries)
+    image_calls = []
+    boundary_calls = []
+    handles = [
+        predictor.model.image_encoder.register_forward_hook(
+            lambda *args: image_calls.append(1)
+        ),
+        predictor.model.boundary_encoder.register_forward_hook(
+            lambda *args: boundary_calls.append(1)
+        ),
+    ]
+    roi_prediction = predict_roi(predictor.roi, rgb, {"mask": mask})
+    first = predictor.predict(rgb, {"mask": mask}, roi_prediction=roi_prediction)
+
+    for handle in handles:
+        handle.remove()
+
+    assert len(image_calls) == len(boundary_calls) == len(queried) == 1
+    image_xy, paper_uv = queried[0]
+    np.testing.assert_array_equal(
+        first["image_query_xy"],
+        transform_points(image_xy, roi_prediction["foreground"].unit_to_photo),
     )
-    first = predictor.predict(rgb, {"mask": mask})
-    handle.remove()
-    assert len(calls) == 1
+    np.testing.assert_array_equal(first["predicted_paper_uv"], paper_uv)
+    assert first["image_query_xy"].shape == (1024 + 256, 2)
+    assert first["xy"].shape == (13, 11, 2)
+    assert np.unique(image_xy[:1024, 0]).size > 500
+    assert first["diagnostics"]["sampling_seed"] == 131
+    assert first["diagnostics"]["roi_sampling_fraction"] == 0.75
+    assert first["diagnostics"]["uniform_sampling_fraction"] == 0.25
     changed = rgb.copy()
     changed[~mask] = 1 - changed[~mask]
     second = predictor.predict(changed, {"mask": mask})
 
-    for key in ("xy", "shape_canonical", "roi_heatmap", "predicted_paper_uv"):
+    for key in (
+        "xy",
+        "shape_canonical",
+        "roi_heatmap",
+        "image_query_xy",
+        "predicted_paper_uv",
+    ):
         np.testing.assert_array_equal(first[key], second[key])
 
     assert first["diagnostics"]["query_direction"] == "IMAGE xy to PAPER uv"

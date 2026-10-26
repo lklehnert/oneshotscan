@@ -75,6 +75,50 @@ def test_correction_prior_never_receives_scoring_mask(tmp_path, monkeypatch):
     assert all(torch.equal(mask, batch["scan_valid"]) for mask in received)
 
 
+@pytest.mark.parametrize("ablation", [None, "sh", "roi", "geometry"])
+def test_conditioning_ablations_change_only_the_requested_input(tmp_path, ablation):
+    _, batch = batch_fixture(tmp_path)
+    batch["geometry"] = torch.rand_like(batch["geometry"])
+    batch["roi"] = torch.rand_like(batch["roi"])
+    originals = {
+        name: value.clone()
+        for name, value in batch.items()
+        if isinstance(value, torch.Tensor)
+    }
+    sh = RawRGBLightingNet().eval()
+    received = {}
+
+    class CaptureInputs(torch.nn.Module):
+        def forward(self, image, prior, support, geometry, coefficients, roi):
+            received.update(geometry=geometry, coefficients=coefficients, roi=roi)
+            return torch.ones_like(image)
+
+    with torch.no_grad():
+        expected_coefficients = sh(batch["original_rgb"])
+        correction_fields(CaptureInputs(), sh, batch, ablation=ablation)
+
+    if ablation == "sh":
+        expected_coefficients[:, :, 1:] = 0
+
+    torch.testing.assert_close(received["coefficients"], expected_coefficients)
+    expected_roi = (
+        batch["scan_valid"][:, None].to(batch["roi"].dtype)
+        if ablation == "roi"
+        else batch["roi"]
+    )
+    torch.testing.assert_close(received["roi"], expected_roi)
+    expected_geometry = batch["geometry"].clone()
+
+    if ablation == "geometry":
+        expected_geometry[:, :7] = 0
+        expected_geometry[:, 2] = 1
+
+    torch.testing.assert_close(received["geometry"], expected_geometry)
+
+    for name, value in originals.items():
+        torch.testing.assert_close(batch[name], value, rtol=0, atol=0)
+
+
 def test_lighting_validation_keeps_rejected_captures_and_reports_ablations(tmp_path):
     dataset, _ = batch_fixture(tmp_path)
     sh = RawRGBLightingNet().eval()
@@ -89,7 +133,14 @@ def test_lighting_validation_keeps_rejected_captures_and_reports_ablations(tmp_p
     assert result["unavailable_reference"] == 0
     assert len(result["records"]) == 2
     methods = result["methods"]
-    assert set(methods) == {"uncorrected", "corrected", "without_sh", "without_roi"}
+    assert set(methods) == {
+        "uncorrected",
+        "corrected",
+        "classical_prior",
+        "without_sh",
+        "without_roi",
+        "without_geometry",
+    }
     expected = (methods["corrected"]["accepted_balanced_mae"] + 1) / 2
     assert result["selection_score"] == pytest.approx(expected)
     assert sh_result["selection_score"] == pytest.approx(
@@ -192,3 +243,62 @@ def test_correction_selected_checkpoint_matches_runtime_gain_replay(tmp_path):
         corrected, (batch["image"] * gain).clamp(0, 1), rtol=0, atol=0
     )
     assert file_hash(tmp_path / "best.pt")
+
+
+def test_complete_lighting_evaluator_preserves_matching_checkpoint_contract(tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    from oneshotscan.lighting.experiment import save_selected
+
+    script = Path(__file__).resolve().parents[1] / "scripts/evaluate_photo_lighting.py"
+    specification = importlib.util.spec_from_file_location(
+        "photo_lighting_evaluation", script
+    )
+    runner = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(runner)
+    manifest, _ = cache_manifest(tmp_path)
+    configuration = json.loads(manifest.read_text())
+    configuration["configuration"]["geometry_model_sha256"] = {"fixture": "metadata"}
+    manifest.write_text(json.dumps(configuration))
+    sh_directory = tmp_path / "sh"
+    correction_directory = tmp_path / "correction"
+    sh_directory.mkdir()
+    correction_directory.mkdir()
+    metadata = {
+        "training_sources": ["uvdoc-raw"],
+        "pair_manifest_sha256": file_hash(manifest),
+    }
+    save_selected(
+        sh_directory, RawRGBLightingNet(), metadata, 3, {"selection_score": 0.2}
+    )
+    correction_metadata = {
+        **metadata,
+        "sh_checkpoint_sha256": file_hash(sh_directory / "best.pt"),
+    }
+    save_selected(
+        correction_directory,
+        ROICorrectionNet(),
+        correction_metadata,
+        2,
+        {"selection_score": 0.1},
+    )
+    output = tmp_path / "evaluation"
+    report = runner.evaluate(
+        manifest,
+        sh_directory / "best.pt",
+        correction_directory / "best.pt",
+        output,
+    )
+    assert report["correction"]["capture_variants"] == 2
+    assert report["correction"]["rejected_upstream"] == 1
+    assert not report["protocol"]["ground_truth_in_model_inputs"]
+    assert (output / "report.json").is_file()
+
+    with pytest.raises(FileExistsError):
+        runner.evaluate(
+            manifest,
+            sh_directory / "best.pt",
+            correction_directory / "best.pt",
+            output,
+        )

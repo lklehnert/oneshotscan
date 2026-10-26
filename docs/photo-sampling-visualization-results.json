@@ -1,0 +1,167 @@
+{
+  "schema": "oneshotscan-photo-query-visualization-results-v1",
+  "capture_input": "ordinary unmarked RGB photo only",
+  "model_inference_rerun": false,
+  "image_resizing_applied": false,
+  "queries": {
+    "interior_count": 4096,
+    "boundary_count": 256,
+    "roi_mixture_weight": 0.75,
+    "uniform_mixture_weight": 0.25,
+    "sampling_seed": 131,
+    "locations": "predictions.npz:image_query_xy",
+    "predictions": "predictions.npz:predicted_paper_uv"
+  },
+  "existing_evaluation_files_hashed_before_and_after": 398,
+  "all_existing_evaluation_files_unchanged": true,
+  "evaluations": [
+    {
+      "evaluation": "artifacts/oneshotscan-photo-native-eval-v2",
+      "source_report_sha256": "a5542dfc569c51d97b9b4cfe741a9733e8fcee09048a8043271c3e67e4304877",
+      "accepted_examples_annotated": 10,
+      "visualizations": [
+        {
+          "id": "08_00000_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00000_1/sampling-visualization.json",
+          "receipt_sha256": "1497d371e3c0017253de1aa632b0c087105965f2f1084226211c870b66d5ab9b"
+        },
+        {
+          "id": "08_00002_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00002_1/sampling-visualization.json",
+          "receipt_sha256": "312801c8d998bc7df97003e5e924d80cb5364f20226293aff41205b1148353d1"
+        },
+        {
+          "id": "08_00003_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00003_1/sampling-visualization.json",
+          "receipt_sha256": "d3569a2ee18b355e042193968588e59896b337ba5fffc7934b821a49735de8f8"
+        },
+        {
+          "id": "08_00004_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00004_1/sampling-visualization.json",
+          "receipt_sha256": "5fce4653250c1e9bca510cbbc40ffb22bc76c36c00d541c286118f2e21724524"
+        },
+        {
+          "id": "08_00005_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00005_1/sampling-visualization.json",
+          "receipt_sha256": "f87870361dff6aabf5bd5933f2411746139e95c9448ce19be541dc45715be9c3"
+        },
+        {
+          "id": "08_00006_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00006_1/sampling-visualization.json",
+          "receipt_sha256": "33226b6b82083d75065111c81288cea986b78f917733f2b921fce89c6753ba24"
+        },
+        {
+          "id": "08_00009_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00009_1/sampling-visualization.json",
+          "receipt_sha256": "63c9d1f49a303219846a10cabd0a7fc0825558b2a2652919ad6690e18fa56bbc"
+        },
+        {
+          "id": "08_00010_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00010_1/sampling-visualization.json",
+          "receipt_sha256": "bba6d96c42857a94b276d09ef15070076d0031884b7ee68b4c3ddc71589f7ed5"
+        },
+        {
+          "id": "08_00016_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/08_00016_1/sampling-visualization.json",
+          "receipt_sha256": "d9ba055de8788312ff2238db1228de7dfe7609377158db0e8ea5d002cac25ba6"
+        },
+        {
+          "id": "10_00041_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v2/examples/10_00041_1/sampling-visualization.json",
+          "receipt_sha256": "8588aa4bb2050b92e4fb84395913514a8b454ab7d9a096d86a5e719d7ca2e825"
+        }
+      ]
+    },
+    {
+      "evaluation": "artifacts/oneshotscan-photo-native-eval-v3",
+      "source_report_sha256": "e9224812ee82ade88fbac86609ffaf245548c6ad6702b8b9314e2d6ff1487638",
+      "accepted_examples_annotated": 14,
+      "visualizations": [
+        {
+          "id": "08_00000_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00000_1/sampling-visualization.json",
+          "receipt_sha256": "79b6530e0d634b0b0f4a2a11abaf995d8571f5cfac347ebea60e140334bd6c95"
+        },
+        {
+          "id": "08_00001_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00001_1/sampling-visualization.json",
+          "receipt_sha256": "878fcaa4f5856c86b6630b3c0a5701c0789b07c2049468cb107a548ec5647655"
+        },
+        {
+          "id": "08_00002_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00002_1/sampling-visualization.json",
+          "receipt_sha256": "df90042732d4e5826e23219d164bf93784ba7b35dd1c3354b8ff42db6558086f"
+        },
+        {
+          "id": "08_00003_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00003_1/sampling-visualization.json",
+          "receipt_sha256": "375518a4f79e4268391a0280e0f16516d283da435c9f93bd1747cd62f9d97c49"
+        },
+        {
+          "id": "08_00004_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00004_1/sampling-visualization.json",
+          "receipt_sha256": "8b27e519e21c2bc60b99fc3c6cd1e58f3faf07d4a97e6cb490dad1f49f8db875"
+        },
+        {
+          "id": "08_00005_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00005_1/sampling-visualization.json",
+          "receipt_sha256": "181aef3f7a7f5c4c9807828a75dd76c6814f17f997ce39ef4dd950579df8cbb3"
+        },
+        {
+          "id": "08_00006_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00006_1/sampling-visualization.json",
+          "receipt_sha256": "03b30e856e176c91a7dfae3919097c5a78bc0b22af09d5c310941ed74d5f5b4a"
+        },
+        {
+          "id": "08_00007_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00007_1/sampling-visualization.json",
+          "receipt_sha256": "e93fc913b3dabc0bbf95ba030ae307f05edfc6fc479859832cc409dc0fe185b2"
+        },
+        {
+          "id": "08_00009_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00009_1/sampling-visualization.json",
+          "receipt_sha256": "a8a2e4d135b9a59490807b550cea4136d264c9d3e050de350952c6a5fd7286c0"
+        },
+        {
+          "id": "08_00010_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00010_1/sampling-visualization.json",
+          "receipt_sha256": "54a3d4e6bda8546151bd265a759492ec2727ec44de36930961bc2771597d3c26"
+        },
+        {
+          "id": "08_00016_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00016_1/sampling-visualization.json",
+          "receipt_sha256": "3a6b03e90be0e013d89a93b4fc85d70772992ae4dbad122c4e6787034be61931"
+        },
+        {
+          "id": "08_00018_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00018_1/sampling-visualization.json",
+          "receipt_sha256": "85c94384c3dc5a17f706ebeead6c813ed4b7b52817ee856e8a7be8b40ef5eefa"
+        },
+        {
+          "id": "08_00038_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/08_00038_1/sampling-visualization.json",
+          "receipt_sha256": "f5442489f55543f19ece118663f517967fad58cb049803b428dc121bd75ad50a"
+        },
+        {
+          "id": "10_00041_1",
+          "receipt_path": "artifacts/oneshotscan-photo-native-eval-v3/examples/10_00041_1/sampling-visualization.json",
+          "receipt_sha256": "3fb44f7bc32ce12e9084959c3c30c7684feff37d62ea089106669eecff697547"
+        }
+      ]
+    }
+  ],
+  "gallery": {
+    "path": "docs/examples/photo-only-native-v2/gallery.json",
+    "sha256": "b97022c0c0b75b7dd8a87d4f50bd593e2f36c349451c42ca38f3486029b002ad",
+    "columns": [
+      "Original photo",
+      "ROI heatmap",
+      "Sampled query points",
+      "Rectified scan",
+      "Raw illumination field",
+      "Corrected scan"
+    ],
+    "accepted_examples": 6,
+    "rejected_inputs": 1
+  }
+}

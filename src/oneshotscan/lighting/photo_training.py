@@ -58,6 +58,9 @@ def sh_forward(model, batch):
 
 
 def correction_fields(model, sh, batch, *, ablation=None):
+    if ablation not in (None, "sh", "roi", "geometry"):
+        raise ValueError("Unknown lighting-conditioning ablation")
+
     with torch.no_grad():
         prior, support = shadow_prior(batch["image"], batch["scan_valid"])
         coefficients = sh(batch["original_rgb"])
@@ -67,11 +70,17 @@ def correction_fields(model, sh, batch, *, ablation=None):
         coefficients[:, :, 1:] = 0
 
     roi = batch["roi"]
+    geometry = batch["geometry"]
 
     if ablation == "roi":
         roi = batch["scan_valid"][:, None].to(roi.dtype)
 
-    return model(batch["image"], prior, support, batch["geometry"], coefficients, roi)
+    if ablation == "geometry":
+        geometry = geometry.clone()
+        geometry[:, :7] = 0
+        geometry[:, 2] = 1
+
+    return model(batch["image"], prior, support, geometry, coefficients, roi)
 
 
 def correction_forward(model, sh, batch):
@@ -164,7 +173,7 @@ def balanced_score(regions):
     return float(np.mean(values))
 
 
-def evaluate_correction(model, sh, dataset, *, ablations=False):
+def evaluate_correction(model, sh, dataset, *, ablations=False, baseline=None):
     device = next(model.parameters()).device
     records = []
 
@@ -175,11 +184,22 @@ def evaluate_correction(model, sh, dataset, *, ablations=False):
         methods = {"uncorrected": batch["image"], "corrected": corrected}
 
         if ablations:
-            for name in ("sh", "roi"):
+            prior, _ = shadow_prior(batch["image"], batch["scan_valid"])
+            methods["classical_prior"], _ = corrected_shadow_pixels(
+                batch["image"], prior, model.config
+            )
+
+            for name in ("sh", "roi", "geometry"):
                 alternative = correction_fields(model, sh, batch, ablation=name)
                 methods["without_" + name], _ = corrected_shadow_pixels(
                     batch["image"], alternative, model.config
                 )
+
+        if baseline is not None:
+            initial_field = correction_fields(baseline, sh, batch)
+            methods["warm_start_with_current_conditioning"], _ = (
+                corrected_shadow_pixels(batch["image"], initial_field, baseline.config)
+            )
 
         for index, identifier in enumerate(batch["id"]):
             measured = {

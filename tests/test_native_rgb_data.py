@@ -109,3 +109,30 @@ def test_native_capture_protocol_preserves_equal_pixel_scales(tmp_path):
     assert not native_validation_composition(dataset, 0, tmp_path)[-1][
         "isotropic_augmentation"
     ]
+
+
+def test_native_reference_is_scoring_only_and_preserves_capture_pixels(tmp_path):
+    dataset, _ = pages(tmp_path)
+    ordinary = native_validation_composition(
+        dataset, 0, tmp_path, isotropic_augmentation=True
+    )
+    image, mask, xy, reference, receipt = native_validation_composition(
+        dataset,
+        0,
+        tmp_path,
+        isotropic_augmentation=True,
+        return_reference=True,
+    )
+    np.testing.assert_array_equal(image, ordinary[0])
+    np.testing.assert_array_equal(mask, ordinary[1])
+    np.testing.assert_array_equal(xy, ordinary[2])
+    assert receipt == ordinary[-1]
+    support = reference["support"]
+    assert support.dtype == np.bool_
+    assert support.any()
+    assert not reference["physical_albedo_reference"]
+    assert not (support & (mask < 1 - 1e-6)).any()
+    recovered = reference["target_rgb"] * reference["illumination_rgb"] / 0.97
+    np.testing.assert_allclose(recovered[support], image[support], atol=1e-7)
+    assert reference["target_rgb"].shape == image.shape
+    assert reference["illumination_rgb"].shape == image.shape

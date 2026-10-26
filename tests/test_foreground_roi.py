@@ -54,6 +54,33 @@ def test_full_mask_bounds_and_projected_heatmap_support():
     assert (projected[mask] > 0).all()
 
 
+@pytest.mark.parametrize("scale", [1, 2, 6])
+@pytest.mark.parametrize("landscape", [False, True])
+def test_native_foreground_keeps_training_frame_padding(scale, landscape):
+    height, width = 320 * scale, 180 * scale
+    mask = np.zeros((height, width), dtype=bool)
+    mask[80 * scale : 240 * scale, 40 * scale : 140 * scale] = True
+    photo = np.full((height, width, 3), 0.7, dtype=np.float32)
+
+    if landscape:
+        photo = np.rot90(photo).copy()
+        mask = np.rot90(mask).copy()
+
+    foreground = isolate_foreground(photo, {"mask": mask}, input_size=256)
+    rows, columns = np.nonzero(mask)
+    expected_margin = 2 * scale
+    assert columns.min() - foreground.unit_to_photo[0, 2] == expected_margin
+    assert rows.min() - foreground.unit_to_photo[1, 2] == expected_margin
+    expected_extent = np.array([np.ptp(columns), np.ptp(rows)]) + 2 * expected_margin
+    np.testing.assert_array_equal(
+        np.diag(foreground.unit_to_photo)[:2], expected_extent
+    )
+    np.testing.assert_array_equal(foreground.rgb[~foreground.mask], 0)
+    projected = foreground.heatmap_to_photo(np.ones((256, 256), np.float32), mask)
+    assert (projected[mask] > 0).all()
+    assert (projected[~mask] == 0).all()
+
+
 def test_roi_is_smooth_positive_inside_exactly_zero_outside_and_ignores_background(
     tmp_path,
 ):

@@ -36,7 +36,13 @@ def native_source_hw(pages, index, rgb_root):
 
 
 def native_validation_composition(
-    pages, index, rgb_root, *, intrinsics=None, isotropic_augmentation=False
+    pages,
+    index,
+    rgb_root,
+    *,
+    intrinsics=None,
+    isotropic_augmentation=False,
+    return_reference=False,
 ):
     """Render at capture resolution using original blank RGB and texture pixels.
 
@@ -76,6 +82,10 @@ def native_validation_composition(
 
     image = np.rot90(image, turns).copy()
     mask = np.rot90(mask, turns).copy()
+
+    if return_reference:
+        reference_blank = np.rot90(blank, turns).copy()
+
     height, width = source_hw
 
     for _ in range(turns):
@@ -100,7 +110,36 @@ def native_validation_composition(
     mask = cv2.warpAffine(mask, transform, (width, height))
     xy = xy @ transform[:, :2].T + transform[:, 2]
     gain = float(rng.uniform(0.7, 1.15))
-    image = np.clip(image * gain, 0, 1).astype(np.float32)
+    exposed = image * gain
+
+    if return_reference:
+        reference_blank = cv2.warpAffine(
+            reference_blank,
+            transform,
+            (width, height),
+            borderValue=tuple(map(float, background)),
+        )
+        illumination = reference_blank * gain
+        support = (
+            (mask >= 1 - 1e-6)
+            & (reference_blank.min(axis=-1) > 0.03)
+            & (reference_blank.max(axis=-1) < 0.99)
+            & (exposed.max(axis=-1) < 0.995)
+        )
+        target = np.ones_like(image)
+        target[support] = np.clip(
+            0.97 * exposed[support] / np.maximum(illumination[support], 1e-6),
+            0,
+            1,
+        )
+        reference = {
+            "target_rgb": target,
+            "illumination_rgb": illumination.astype(np.float32),
+            "support": support,
+            "physical_albedo_reference": False,
+        }
+
+    image = np.clip(exposed, 0, 1).astype(np.float32)
     receipt = {
         "source_rgb_sha256": file_hash(path),
         "source_rgb_hw": list(source_hw),
@@ -118,5 +157,8 @@ def native_validation_composition(
 
     if calibration is not None:
         result += (np.vstack((transform, [0, 0, 1])) @ calibration,)
+
+    if return_reference:
+        result += (reference,)
 
     return (*result, receipt)

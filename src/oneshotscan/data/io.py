@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from numpy.typing import NDArray
-from PIL import Image
+from PIL import Image, ImageOps
 from scipy.io import loadmat
 
 from oneshotscan.geometry.grid import GridSpec, resize_points
@@ -18,7 +18,8 @@ TEST_ONLY_SOURCES = {"docunet", "warpdoc", "warpdoc-r", "uvdoc-benchmark"}
 
 def read_rgb(path: str | Path) -> NDArray:
     with Image.open(path) as image:
-        return np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
+        displayed = ImageOps.exif_transpose(image).convert("RGB")
+        return np.asarray(displayed, dtype=np.float32) / 255.0
 
 
 def write_rgb(path: str | Path, image: NDArray) -> None:

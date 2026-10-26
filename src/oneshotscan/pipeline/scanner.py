@@ -173,6 +173,10 @@ class GeometryScanner:
             "mobile_latency_measured": False,
             "illumination_stages_applied": False,
         }
+
+        if self.grid_backend == "forward":
+            diagnostics["coordinate_queries"] = grid["diagnostics"]
+
         return {
             "restoration": restored,
             "boundary": boundary,
@@ -276,6 +280,10 @@ def save_scan(directory, result):
             arrays[key] = result["grid"][key]
 
     np.savez_compressed(directory / "predictions.npz", **arrays)
+
+    if "image_query_xy" in arrays:
+        write_json(directory / "sampling.json", result["grid"]["diagnostics"])
+
     write_json(directory / "scan.json", result["diagnostics"])
     write_json(
         directory / "lighting.json",
