@@ -192,18 +192,6 @@ def test_cli_writes_separate_reproducible_outputs_and_keeps_source_bytes(
         normalize_scan_file(source, output)
 
     arguments = parser().parse_args(
-        [
-            "infer-uvdoc",
-            "--checkpoint",
-            "unused",
-            "--image",
-            "unused",
-            "--source",
-            "unused",
-            "--output",
-            "unused",
-            "--normalize-illumination",
-        ]
+        ["normalize-illumination", "--image", "scan.png", "--output", "result"]
     )
-    assert arguments.normalize_illumination
-    assert arguments.illumination_max_gain == 8
+    assert arguments.max_gain == 8

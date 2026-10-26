@@ -5,14 +5,15 @@ from PIL import Image
 import pytest
 
 from oneshotscan.geometry.interpolation import BackwardMap
-from oneshotscan.markers.marker_graph import uv_paper_mask
 from oneshotscan.pipeline.restoration import save_restoration
 from oneshotscan.geometry.resample import (
     bilinear_samples,
     masked_bilinear_samples,
     resample,
 )
-from test_page_extent import page_fixture, restore
+from oneshotscan.geometry.rgb_rectification import rgb_backward_map
+from oneshotscan.pipeline.restoration import Restoration
+from test_rgb_rectification import page
 
 
 def test_masked_bilinear_excludes_background_without_discarding_edge_content():
@@ -31,51 +32,6 @@ def test_masked_bilinear_excludes_background_without_discarding_edge_content():
 
     with pytest.raises(ValueError, match="Source mask"):
         masked_bilinear_samples(source, xy, mask.astype(float))
-
-
-@pytest.mark.parametrize("filter_name", ["bilinear", "anisotropic"])
-def test_all_four_page_edges_sample_paper_only_and_keep_content(filter_name, tmp_path):
-    source, marker, graph, rows, columns = page_fixture()
-    mask = uv_paper_mask(marker)
-    source[:] = [1, 0, 1]
-    source[mask] = [0.2, 0.5, 0.8]
-    # Include distinct content on the first and last visible paper pixels.
-    source[20, 30:70] = [0, 0, 0]
-    source[100, 30:70] = [0, 0, 0]
-    source[30:90, 20] = [0, 0, 0]
-    source[30:90, 80] = [0, 0, 0]
-    first = restore(source, marker, graph, rows, columns, filter_name=filter_name)
-    changed_background = source.copy()
-    changed_background[~mask] = [0, 1, 0]
-    second = restore(
-        changed_background, marker, graph, rows, columns, filter_name=filter_name
-    )
-
-    np.testing.assert_array_equal(first.result.image, second.result.image)
-    assert first.result.valid.all()
-    assert first.diagnostics["observed_paper_footprint_coverage"] == 1
-    assert first.diagnostics["boundary_guard_native_px"] == 1
-
-    for edge in (
-        first.result.image[0],
-        first.result.image[-1],
-        first.result.image[:, 0],
-        first.result.image[:, -1],
-    ):
-        assert (edge.mean(axis=-1) < 0.1).any()
-
-    save_restoration(tmp_path / "scan", first)
-
-    with np.load(tmp_path / "scan/backward-map.npz") as arrays:
-        reconstructed_map = BackwardMap(
-            arrays["xy"], arrays["valid"], arrays["support"], {}, arrays["source_mask"]
-        )
-
-    reproduced = resample(source, reconstructed_map, filter_name=filter_name)
-    expected = np.rint(reproduced.image * 255).astype(np.uint8)
-    np.testing.assert_array_equal(
-        np.asarray(Image.open(tmp_path / "scan/restored.png")), expected
-    )
 
 
 def test_without_source_support_legacy_sampling_remains_identical():
@@ -100,3 +56,46 @@ def test_uncertainty_ring_clamps_to_real_edge_pixels_but_large_gaps_stay_invalid
 
     np.testing.assert_array_equal(valid, [True, True, False, False])
     np.testing.assert_allclose(sampled[:2], [[0.1, 0.3, 0.7]] * 2)
+
+
+@pytest.mark.parametrize("filter_name", ["bilinear", "anisotropic"])
+def test_all_four_page_edges_sample_paper_only_and_keep_content(filter_name, tmp_path):
+    source, boundary, grid = page()
+    mask = boundary["mask"]
+    source[:] = [1, 0, 1]
+    source[mask] = [0.2, 0.5, 0.8]
+    source[20, 30:120] = 0
+    source[180, 30:120] = 0
+    source[30:170, 20] = 0
+    source[30:170, 130] = 0
+    backward = rgb_backward_map(boundary, grid, (321, 221))
+    first = resample(source, backward, filter_name=filter_name)
+    changed = source.copy()
+    changed[~mask] = [0, 1, 0]
+    second = resample(changed, backward, filter_name=filter_name)
+
+    np.testing.assert_array_equal(first.image, second.image)
+    assert first.valid.all()
+    assert backward.diagnostics["predicted_mask_footprint_coverage"] == 1
+
+    for edge in (
+        first.image[0],
+        first.image[-1],
+        first.image[:, 0],
+        first.image[:, -1],
+    ):
+        assert (edge.mean(axis=-1) < 0.1).any()
+
+    restored = Restoration(first, backward, grid.reshape(-1, 2), backward.diagnostics)
+    save_restoration(tmp_path / "scan", restored)
+
+    with np.load(tmp_path / "scan/backward-map.npz") as arrays:
+        replay_map = BackwardMap(
+            arrays["xy"], arrays["valid"], arrays["support"], {}, arrays["source_mask"]
+        )
+
+    replay = resample(source, replay_map, filter_name=filter_name)
+    expected = np.rint(replay.image * 255).astype(np.uint8)
+    np.testing.assert_array_equal(
+        np.asarray(Image.open(tmp_path / "scan/restored.png")), expected
+    )

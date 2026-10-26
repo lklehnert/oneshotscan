@@ -10,7 +10,7 @@ from oneshotscan.geometry.resample import (
     interpolate_visible_dots,
     resample,
 )
-from oneshotscan.markers.synthetic import generate_sample, strip_mesh
+from synthetic_fixture import generate_sample, strip_mesh
 
 
 def plane():

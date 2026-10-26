@@ -339,7 +339,7 @@ def train_compact(
                 Path(__file__),
                 Path(__file__).with_name("compact_grid.py"),
                 Path(__file__).with_name("grid_reprojection.py"),
-                (Path(__file__).resolve().parents[1] / "markers/model.py"),
+                (Path(__file__).resolve().parent / "tensor_sampling.py"),
             )
         },
         "train_geometries": [entry["geometry_id"] for entry in training.pages.entries],

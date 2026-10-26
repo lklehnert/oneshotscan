@@ -1,17 +1,13 @@
-import json
-
 import numpy as np
 import pytest
 
-from oneshotscan.cli import main
-from oneshotscan.data.io import load_sample, read_manifest
 from oneshotscan.geometry.grid import GridSpec, Observation
 from oneshotscan.pipeline.restoration import (
     restore_material,
     restore_projected,
     save_restoration,
 )
-from oneshotscan.markers.synthetic import generate_sample
+from synthetic_fixture import generate_sample
 
 
 def test_material_pipeline_resamples_only_original_pixels(tmp_path):
@@ -75,133 +71,3 @@ def test_projected_pipeline_rejects_missing_depth():
             sample.projector_xy,
             128,
         )
-
-
-def test_cli_generation_is_geometry_disjoint_and_reproducible(tmp_path, capsys):
-    output = tmp_path / "dataset"
-    status = main(
-        [
-            "generate",
-            "--output",
-            str(output),
-            "--train",
-            "2",
-            "--validation",
-            "1",
-            "--test",
-            "1",
-            "--variants",
-            "2",
-            "--image-size",
-            "64",
-            "--rows",
-            "3",
-            "--cols",
-            "3",
-        ]
-    )
-    report = json.loads(capsys.readouterr().out)
-    entries = read_manifest(output / "manifest.json")
-    sample = load_sample(output / entries[0]["path"])
-
-    assert status == 0
-    assert report["samples"] == 8
-    assert report["geometries"] == 4
-    assert sample.unshaded_rgb.shape == sample.image.shape
-    assert sample.metadata["shape_seed"] == 1000
-
-
-def test_cli_training_rejects_non_doc3d_uvdoc_data(tmp_path, capsys):
-    pytest.importorskip("torch")
-    output = tmp_path / "dataset"
-    main(
-        [
-            "generate",
-            "--output",
-            str(output),
-            "--train",
-            "1",
-            "--validation",
-            "1",
-            "--test",
-            "0",
-            "--image-size",
-            "64",
-            "--rows",
-            "3",
-            "--cols",
-            "3",
-        ]
-    )
-    capsys.readouterr()
-    run = tmp_path / "forbidden-run"
-
-    with pytest.raises(SystemExit) as error:
-        main(
-            [
-                "train",
-                "--manifest",
-                str(output / "manifest.json"),
-                "--output",
-                str(run),
-                "--steps",
-                "2",
-                "--batch-size",
-                "2",
-                "--image-size",
-                "64",
-                "--rows",
-                "3",
-                "--cols",
-                "3",
-                "--feature-channels",
-                "8",
-            ]
-        )
-
-    assert error.value.code == 2
-    assert "restricted to Doc3D and UVDoc" in capsys.readouterr().err
-    assert not run.exists()
-
-
-def test_projected_benchmark_records_successes_and_rejections_explicitly(
-    tmp_path, capsys
-):
-    from oneshotscan.markers.projected_evaluation import projected_benchmark
-
-    output = tmp_path / "projected"
-    main(
-        [
-            "generate",
-            "--output",
-            str(output),
-            "--train",
-            "0",
-            "--validation",
-            "0",
-            "--test",
-            "2",
-            "--mode",
-            "projected",
-            "--occlusion-probability",
-            "0",
-            "--image-size",
-            "64",
-            "--rows",
-            "3",
-            "--cols",
-            "3",
-        ]
-    )
-    capsys.readouterr()
-    report = projected_benchmark(
-        output / "manifest.json", tmp_path / "report", output_width=64
-    )
-    summary = report["summary"]["oracle_marker_coordinates"]
-
-    assert summary["samples"] == 2
-    assert summary["successful"] + summary["rejected"] == 2
-    assert report["coverage"] == "illuminated patch only"
-    assert all(
-        record["status"] in {"ok", "rejected"} for record in report["per_sample"]
-    )

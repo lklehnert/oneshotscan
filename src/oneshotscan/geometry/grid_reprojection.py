@@ -5,7 +5,7 @@ import math
 import torch
 from torch.nn import functional as F
 
-from oneshotscan.markers.model import sample_tensor_field
+from oneshotscan.geometry.tensor_sampling import sample_tensor_field
 
 
 DENSE_HW = (89, 61)

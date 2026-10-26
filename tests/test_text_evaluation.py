@@ -10,7 +10,6 @@ from oneshotscan.evaluation.text_evaluation import (
     OCR_ENVIRONMENT,
     codepoint_edit_distance,
     digital_texture_reference,
-    evaluate_uv_text,
     normalized_text,
     ocr_engine_receipt,
     ocr_image,
@@ -145,14 +144,3 @@ def test_ocr_engine_pins_installed_binary_and_language_without_model_training():
     assert engine["page_segmentation_mode"] == 3
     assert "evaluation only" in engine["role"]
     assert "not human transcripts" in FROZEN_OCR["reference_limitation"]
-
-
-def test_text_test_opt_in_is_checked_before_files_or_ocr(tmp_path):
-    output = tmp_path / "must-not-exist"
-
-    with pytest.raises(ValueError, match="frozen-test opt-in"):
-        evaluate_uv_text(
-            "absent", "absent", "absent", "absent", "absent", "absent", output
-        )
-
-    assert not output.exists()

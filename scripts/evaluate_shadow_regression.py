@@ -9,7 +9,11 @@ import numpy as np
 from PIL import Image
 import torch
 
-from evaluate_illumination import compositing_reference, pixel_metrics, summarize
+from oneshotscan.evaluation.composition_photometry import (
+    compositing_reference,
+    pixel_metrics,
+    summarize,
+)
 from oneshotscan.data.io import read_rgb, write_json, write_rgb
 from oneshotscan.geometry.interpolation import BackwardMap
 from oneshotscan.lighting.illumination import (

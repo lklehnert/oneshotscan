@@ -120,23 +120,3 @@ def test_cli_requires_normalization_when_a_checkpoint_is_supplied():
     )
 
     assert arguments.checkpoint == "unet.pt"
-
-    with pytest.raises(SystemExit) as raised:
-        main(
-            [
-                "infer-uvdoc",
-                "--checkpoint",
-                "missing.pt",
-                "--image",
-                "missing.png",
-                "--source",
-                "missing.png",
-                "--output",
-                "unused",
-                "--canonical-orientation",
-                "--illumination-checkpoint",
-                "unet.pt",
-            ]
-        )
-
-    assert raised.value.code == 2

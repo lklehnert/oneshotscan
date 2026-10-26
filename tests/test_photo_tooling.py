@@ -235,3 +235,114 @@ def test_geometry_evaluator_counts_boundary_failures_without_lighting(
     assert not report["protocol"]["camera_intrinsics_used"]
     assert report["relative_aspect_error_all_captures"]["median"] == 24
     assert report["material_lines"]["rejected_captures"] == 1
+
+
+def test_raw_sh_and_roi_correction_float_exports_match_outputs(tmp_path):
+    pytest.importorskip("onnx")
+    pytest.importorskip("onnxruntime")
+    from oneshotscan.lighting.mobile_correction import MobileCorrectionConfig
+    from oneshotscan.lighting.roi_correction import ROICorrectionNet
+
+    raw = RawRGBLightingNet(RawSHConfig(input_size=128, width=8)).eval()
+    correction = ROICorrectionNet(
+        config=MobileCorrectionConfig(width=8, detail_width=4)
+    ).eval()
+    image = torch.rand(1, 3, 96, 64)
+    geometry = torch.rand(1, 8, 96, 64)
+    stages = (
+        StageInputs("raw-sh", raw, (image,), ("original_photo",), ("coefficients",)),
+        StageInputs(
+            "roi-correction",
+            correction,
+            (
+                image,
+                torch.full_like(image, 0.7),
+                torch.ones(1, 1, 96, 64),
+                geometry,
+                torch.rand(1, 3, 9),
+                torch.rand(1, 1, 96, 64),
+            ),
+            ("scan", "prior", "support", "geometry", "coefficients", "roi"),
+            ("illumination_field",),
+        ),
+    )
+
+    for stage in stages:
+        report = export_stage(stage, tmp_path / (stage.name + ".onnx"))
+        assert report["parity"]["result"] == "pass"
+        assert not report["phone_delegate_validated"]
+        assert not report["integer_quantization_validated"]
+
+
+def test_high_resolution_lighting_bounds_network_work_and_preserves_native_gain(
+    monkeypatch,
+):
+    import oneshotscan.lighting.roi_correction as module
+    from oneshotscan.lighting.mobile_correction import MobileCorrectionConfig
+
+    received = {}
+    monkeypatch.setattr(module, "MAX_CORRECTION_EDGE", 64)
+
+    class SH(torch.nn.Module):
+        config = RawSHConfig(input_size=128, width=8)
+
+        def forward(self, image):
+            received["raw"] = tuple(image.shape)
+            return image.new_ones((1, 3, 9))
+
+    class Correction(torch.nn.Module):
+        config = MobileCorrectionConfig(width=8, detail_width=4)
+
+        def forward(self, image, prior, support, geometry, coefficients, roi):
+            received["correction"] = tuple(image.shape)
+            received["geometry"] = tuple(geometry.shape)
+            received["roi"] = tuple(roi.shape)
+            return torch.full_like(image, 0.6)
+
+    lighting = module.RawLightingStages.__new__(module.RawLightingStages)
+    lighting.sh = SH().eval()
+    lighting.correction = Correction().eval()
+    lighting.device = torch.device("cpu")
+    lighting.hashes = {"purpose": "work-resolution regression fixture"}
+    raw = np.full((151, 113, 3), 0.7, dtype=np.float32)
+    image = np.full((137, 95, 3), 0.4, dtype=np.float32)
+    image_before = image.copy()
+    valid = np.ones(image.shape[:2], dtype=bool)
+    valid[:2] = False
+    roi = valid.astype(np.float32) * 0.3
+    row, column = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 7), indexing="ij")
+    shape = np.stack((column, row, np.zeros_like(row)), axis=-1)
+    result, coefficients = lighting.correct(
+        raw,
+        image,
+        valid,
+        {"xy": shape[..., :2] * 100 + 10, "shape_canonical": shape},
+        roi,
+    )
+
+    assert received["raw"] == (1, 3, 128, 128)
+    assert max(received["correction"][-2:]) == 64
+    assert received["geometry"][-2:] == received["correction"][-2:]
+    assert received["roi"][-2:] == received["correction"][-2:]
+    assert result.image.shape == result.gain.shape == image.shape
+    assert result.diagnostics["maximum_field_network_edge"] == 64
+    assert result.diagnostics["gain_application_hw"] == [137, 95]
+    assert coefficients.shape == (3, 9)
+    np.testing.assert_array_equal(image, image_before)
+    np.testing.assert_array_equal(result.image[~valid], image[~valid])
+    np.testing.assert_array_equal(result.gain[~valid], 1)
+    np.testing.assert_array_equal(result.image, np.clip(image * result.gain, 0, 1))
+
+
+def test_high_resolution_output_sizing_has_no_1200_pixel_cap():
+    from oneshotscan.geometry.rgb_rectification import automatic_output_shape
+    from oneshotscan.lighting.roi_correction import lighting_work_size
+
+    row, column = np.meshgrid(
+        np.linspace(10, 5860, 9), np.linspace(10, 4146, 7), indexing="ij"
+    )
+    grid = np.stack((column, row), axis=-1)
+    shape = automatic_output_shape(210 / 297, grid)
+    assert max(shape) == 5850
+    assert (shape[1] - 1) / (shape[0] - 1) == pytest.approx(210 / 297, abs=1e-4)
+    assert max(lighting_work_size(shape)) == 1200

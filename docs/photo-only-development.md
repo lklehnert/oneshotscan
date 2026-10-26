@@ -77,9 +77,10 @@ reused for subsequent query batches.
 The learned ROI model supplies a smooth foreground heatmap. Sampling retains
 uniform coverage, with 25% of draws uniform and 75% weighted by the predicted
 heatmap. Scores are exactly zero outside the predicted boundary and strictly
-positive everywhere inside it. A matched training experiment compares this
-sampling policy with the uniform baseline using the same corpus, architecture,
-seed, query count and training budget.
+positive everywhere inside it. Two completed training runs use the same corpus,
+architecture, seed, query count and 8,000-step budget. One samples training
+queries uniformly; the other uses the learned heatmap. Both use the same
+heatmap-weighted sampling policy during inference.
 
 Query error measured in normalized paper coordinates does not establish scan
 quality. Evaluation also needs the classically fitted backward map, line
@@ -87,3 +88,70 @@ straightness, full-page coverage and original-pixel replay. The evaluation tools
 report actual input-photo pixel errors separately from errors normalized to a
 320 × 320 coordinate extent. Rejected photographs remain in mapping and aspect
 summaries. End-to-end and phone deployment measurements remain incomplete.
+
+
+### Matched sampling results
+
+The comparison evaluates all 126 validation captures after classical point-cloud
+fitting and full-page rectification. These inputs restore source-frame proportions
+and are letterboxed to 320 × 320 pixels. Mapping errors below are in those input
+pixels. Each rejected capture contributes an error equal to the input diagonal;
+no rejected page is omitted from the pooled mapping summary.
+
+| Training queries | Accepted / 126 | Mapping median / p95, px | Recall within 3 px |
+| --- | ---: | ---: | ---: |
+| Uniform | 125 | 1.163 / 4.048 | 89.41% |
+| Learned ROI mixture | 124 | 1.104 / 4.272 | 89.45% |
+
+The ROI-trained checkpoint reduces the median error and improves the conditional
+p95 line-curvature summaries: horizontal curvature decreases from 4.048 to 3.387,
+and vertical curvature from 4.420 to 3.911. These line measurements use a
+1000-pixel output long edge and equal capture weights among accepted scans with
+usable lines. They are coordinate-trace diagnostics, distinct from UVDoc's
+official raster-line metric.
+
+The uniform-trained checkpoint rejects `08_00018_1`. The ROI-trained checkpoint
+accepts it with a mapping p95 of 5.586 input pixels, but rejects `08_00015_1` and
+`08_00043_1`. The default remains the uniform-trained checkpoint because it has
+fewer rejected pages and a lower all-capture mapping p95. Its inference still
+uses the learned heatmap. Every accepted scan in both runs exactly reproduces
+resampling of the original input pixels.
+
+The split has been used repeatedly for development and checkpoint selection.
+These results do not measure generalization to independent phone photographs.
+[`photo-forward-query-results.json`](photo-forward-query-results.json) records
+the source-report hashes, protocols, rejected IDs and deep-fold measurements.
+
+## High-resolution processing
+
+The query encoders run on a bounded working image and share their features across
+coordinate batches. The classical rectifier chooses output dimensions from the
+predicted aspect ratio and observed source sampling. It has no 1200-pixel output
+cap. For example, its sizing regression retains a 5850-pixel long edge when the
+predicted source grid supports that sampling density. This verifies output sizing;
+it does not establish optical resolution or a physical DPI value.
+
+The original-photo SH predictor receives a 256 × 256 working image. The
+geometry/SH/ROI-conditioned correction network works at a maximum long edge of
+1200 pixels. Its illumination field is resized to the native scan dimensions,
+and the gains multiply the native resampled RGB pixels. Increasing the scan
+resolution therefore does not increase the learned correction network's input
+size. Dense maps, native image arrays and gain application still consume memory
+and computation proportional to output pixel count. Peak phone memory, mobile
+GPU compatibility, INT8 quality and the single-digit-second target remain
+unmeasured.
+
+## Maintained source
+
+The package separates `boundary/`, `aspect/`, `roi/`, `geometry/`, `lighting/`,
+`pipeline/`, `data/`, `evaluation/` and `deployment/`. The obsolete marker detector,
+its training variants and marker-assisted inference commands have been removed
+from the maintained package. The CLI exposes ordinary-photo scanning,
+illumination normalization and UVDoc data preparation.
+
+Shared interpolation and resampling remain in `geometry/`. UVDoc reference-mask
+preparation is in `data/uvdoc_mask.py` and is used for supervision only. The
+synthetic strip renderer now lives in the test fixtures. Tests retain four-edge
+content coverage, background-free interpolation, saved-map replay, gain replay,
+OCR calculations and file-integrity checks. Historical reports and frozen
+archives remain unchanged and continue to describe their original experiments.

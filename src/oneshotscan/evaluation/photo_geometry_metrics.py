@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from oneshotscan.markers.evaluation import _inverse_points
+from oneshotscan.evaluation.inverse_map import inverse_points
 from oneshotscan.geometry.resample import bilinear_samples
 
 
@@ -46,7 +46,7 @@ def material_line_metrics(backward, reference_xy):
         source, _ = bilinear_samples(
             reference, uv * (np.array(reference.shape[1::-1]) - 1)
         )
-        recovered, converged = _inverse_points(backward, source, uv * scale)
+        recovered, converged = inverse_points(backward, source, uv * scale)
         recovered = recovered.reshape(9, 65, 2) * normalization
         converged = converged.reshape(9, 65)
         perpendicular = 1 if direction == "horizontal" else 0

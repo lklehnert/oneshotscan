@@ -11,7 +11,6 @@ from scipy.io import loadmat
 
 from oneshotscan.geometry.grid import GridSpec, resize_points
 from oneshotscan.geometry.resample import as_float_image
-from oneshotscan.markers.synthetic import SyntheticSample
 
 SCHEMA_VERSION = 1
 TEST_ONLY_SOURCES = {"docunet", "warpdoc", "warpdoc-r", "uvdoc-benchmark"}
@@ -83,7 +82,7 @@ class Sample:
             )
 
     @classmethod
-    def from_synthetic(cls, value: SyntheticSample, spec: GridSpec) -> "Sample":
+    def from_synthetic(cls, value, spec: GridSpec) -> "Sample":
         metadata = {
             **value.metadata,
             "source_dataset": "synthetic-strip",

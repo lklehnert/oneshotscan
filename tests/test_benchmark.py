@@ -2,11 +2,9 @@ import json
 from pathlib import Path
 import zlib
 
-import numpy as np
 import pytest
 
-from oneshotscan.markers.benchmark import derive_benchmark_sample, import_benchmark
-from oneshotscan.markers.benchmark_assets import (
+from oneshotscan.data.benchmark_assets import (
     BENCHMARK_PROFILE,
     FREEZE_SCHEMA,
     FROZEN_INFERENCE,
@@ -18,7 +16,6 @@ from oneshotscan.markers.benchmark_assets import (
     verify_downloaded_members,
 )
 from oneshotscan.data.io import read_manifest, write_json
-from oneshotscan.geometry.grid import resize_points
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -144,7 +141,7 @@ def test_freeze_requires_unchanged_sources_artifacts_and_uvdoc_policy(tmp_path):
 
     write_json(freeze_path, freeze)
     changed = json.loads(freeze_path.read_text())
-    changed["project_source_sha256"]["src/oneshotscan/markers/model.py"] = "changed"
+    changed["project_source_sha256"]["src/oneshotscan/data/io.py"] = "changed"
     write_json(freeze_path, changed)
 
     with pytest.raises(ValueError, match="source differs"):
@@ -162,9 +159,6 @@ def test_test_opt_in_is_required_before_files_or_network(tmp_path):
 
     with pytest.raises(ValueError, match="frozen-test opt-in"):
         download_benchmark("absent", "absent", "absent", output, budget_bytes=1)
-
-    with pytest.raises(ValueError, match="frozen-test opt-in"):
-        import_benchmark("absent", "absent", "absent", "absent", output)
 
     assert not output.exists()
 
@@ -187,67 +181,6 @@ def test_raw_member_crc_is_rechecked_before_derivation(tmp_path):
 
     with pytest.raises(ValueError, match="indexed CRC"):
         verify_downloaded_members(plan, tmp_path)
-
-
-def numerical_geometry():
-    row, column = np.meshgrid(np.arange(89), np.arange(61), indexing="ij")
-    grid = np.stack((16 + 3.4 * column, 16 + 3.6 * row), axis=-1)
-    xyz = np.dstack((column * 0.003, row * 0.003, np.zeros_like(column)))
-    source = np.random.default_rng(17).random((360, 240, 3), dtype=np.float32)
-    blank = np.full_like(source, 0.8)
-    segmentation = np.ones((360, 240), dtype=bool)
-    return source, blank, grid, xyz, segmentation
-
-
-def test_benchmark_rendering_preserves_rgb_and_does_not_crop_labels_twice():
-    appearance = PROJECT / "artifacts/quality-diagnosis/uvdoc-train-appearance-v1.npz"
-
-    if not appearance.is_file():
-        pytest.skip("The UVDoc training-only appearance artifact is not installed")
-
-    source, blank, grid, xyz, segmentation = numerical_geometry()
-    original = source.copy()
-    sample, marker, visible, annotations = derive_benchmark_sample(
-        "00000",
-        "09_00000_1_0_0",
-        {},
-        source,
-        blank,
-        grid,
-        xyz,
-        segmentation,
-        appearance,
-    )
-    rows, columns = np.array([4, 84]), np.array([3, 57])
-    expected = resize_points(grid, source.shape[:2], (512, 512))
-
-    assert marker.shape == source.shape
-    assert visible.shape == segmentation.shape
-    assert sample.metadata["source_dataset"] == "uvdoc-benchmark"
-    assert sample.metadata["geometry_id"] == "uvdoc-raw-09-00000"
-    assert not sample.metadata["source_rgb_pixels_changed"]
-    np.testing.assert_array_equal(source, original)
-    np.testing.assert_array_equal(annotations["xy"], expected)
-    np.testing.assert_allclose(sample.xy[[0, -1]], expected[rows, columns])
-
-
-def test_renderer_rejects_unrecognized_segmentation_before_loading_appearance():
-    source, blank, grid, xyz, segmentation = numerical_geometry()
-    invalid = segmentation.astype(float)
-    invalid[0, 0] = 2
-
-    with pytest.raises(ValueError, match="Unexpected native benchmark"):
-        derive_benchmark_sample(
-            "00000",
-            "09_00000_1_0_0",
-            {},
-            source,
-            blank,
-            grid,
-            xyz,
-            invalid,
-            "absent",
-        )
 
 
 @pytest.mark.parametrize("split", ["train", "validation"])

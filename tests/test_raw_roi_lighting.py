@@ -1,6 +1,7 @@
 import hashlib
 import inspect
 
+import cv2
 import numpy as np
 import pytest
 import torch
@@ -122,8 +123,9 @@ def test_raw_lighting_pixel_gain_replay_invalid_pixels_and_exact_stage_inputs(
 
     assert len(received) == 1
     assert len(received[0]) == 1
+    expected_raw = cv2.resize(original, (128, 128), interpolation=cv2.INTER_LINEAR)
     np.testing.assert_array_equal(
-        received[0][0][0].numpy().transpose(1, 2, 0), original
+        received[0][0][0].numpy().transpose(1, 2, 0), expected_raw
     )
     np.testing.assert_array_equal(scan, source_copy)
     np.testing.assert_array_equal(result.image, np.clip(scan * result.gain, 0, 1))

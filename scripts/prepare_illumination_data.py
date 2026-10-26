@@ -13,7 +13,7 @@ import numpy as np
 
 from oneshotscan.data.io import read_rgb, write_json, write_rgb
 from oneshotscan.geometry.grid import resize_points
-from oneshotscan.markers.marker_graph import uv_paper_mask
+from oneshotscan.data.uvdoc_mask import uv_paper_mask
 from oneshotscan.data.remote_zip import RangeReader, read_member
 from oneshotscan.geometry.resample import bilinear_samples
 

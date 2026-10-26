@@ -11,7 +11,7 @@ from oneshotscan.geometry.interpolation import (
 )
 from oneshotscan.geometry.grid import GridSpec, Observation
 from oneshotscan.geometry.surface import flatten_isometric_grid, refine_material_surface
-from oneshotscan.markers.synthetic import strip_mesh
+from synthetic_fixture import strip_mesh
 
 
 def test_confidence_weighted_affine_completion_keeps_missing_status():

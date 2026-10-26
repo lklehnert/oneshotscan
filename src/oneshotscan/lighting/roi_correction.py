@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import time
 
+import cv2
 import numpy as np
 import torch
 from torch import nn
@@ -27,6 +28,15 @@ from oneshotscan.lighting.spherical_lighting import (
 
 
 SCHEMA = "oneshotscan-geometry-raw-sh-roi-correction-v1"
+MAX_CORRECTION_EDGE = 1200
+
+
+def lighting_work_size(image_hw):
+    if len(image_hw) != 2 or min(image_hw) < 2:
+        raise ValueError("Lighting needs two positive image dimensions")
+
+    scale = min(1.0, MAX_CORRECTION_EDGE / max(image_hw))
+    return tuple(max(16, round(side * scale)) for side in image_hw)
 
 
 class ROICorrectionNet(nn.Module):
@@ -159,8 +169,19 @@ class RawLightingStages:
             )
 
         started = time.perf_counter()
-        context, geometry_diagnostics = geometry_context(
-            grid_prediction, image.shape[:2]
+        work_hw = lighting_work_size(image.shape[:2])
+        context, geometry_diagnostics = geometry_context(grid_prediction, work_hw)
+        work_rgb = cv2.resize(image, work_hw[::-1], interpolation=cv2.INTER_AREA)
+        work_valid = (
+            cv2.resize(
+                valid.astype(np.float32), work_hw[::-1], interpolation=cv2.INTER_AREA
+            )
+            >= 1 - 1e-6
+        )
+        work_roi = cv2.resize(roi, work_hw[::-1], interpolation=cv2.INTER_LINEAR)
+        raw_hw = (self.sh.config.input_size, self.sh.config.input_size)
+        raw_rgb = cv2.resize(
+            original_photo, raw_hw[::-1], interpolation=cv2.INTER_LINEAR
         )
 
         def rgb_tensor(array):
@@ -168,12 +189,12 @@ class RawLightingStages:
                 self.device
             )
 
-        scan_tensor = rgb_tensor(image)
-        present = torch.from_numpy(valid.copy())[None].to(self.device)
+        scan_tensor = rgb_tensor(work_rgb)
+        present = torch.from_numpy(work_valid.copy())[None].to(self.device)
 
         with torch.inference_mode():
             prior, support = shadow_prior(scan_tensor, present)
-            coefficients = self.sh(rgb_tensor(original_photo))
+            coefficients = self.sh(rgb_tensor(raw_rgb))
             field = (
                 self.correction(
                     scan_tensor,
@@ -181,17 +202,23 @@ class RawLightingStages:
                     support,
                     rgb_tensor(context),
                     coefficients,
-                    torch.from_numpy(roi * valid)[None, None].to(self.device),
+                    torch.from_numpy(work_roi * work_valid)[None, None].to(self.device),
                 )[0]
                 .cpu()
                 .numpy()
                 .transpose(1, 2, 0)
             )
 
-        confidence = support[0, 0].cpu().numpy()
+        field = cv2.resize(
+            field, image.shape[1::-1], interpolation=cv2.INTER_LINEAR
+        ).astype(np.float32)
+        confidence = cv2.resize(
+            support[0, 0].cpu().numpy(),
+            image.shape[1::-1],
+            interpolation=cv2.INTER_LINEAR,
+        )
         confidence[~valid] = 0
 
-        field = np.asarray(field, dtype=np.float32)
         config = self.correction.config
         gain = np.clip(
             config.paper_white / np.maximum(field, config.minimum_field),
@@ -218,6 +245,11 @@ class RawLightingStages:
             "geometry_changed": False,
             "model_sha256": self.hashes,
             "mobile_latency_measured": False,
+            "field_network_hw": list(work_hw),
+            "maximum_field_network_edge": MAX_CORRECTION_EDGE,
+            "raw_photo_network_hw": list(raw_hw),
+            "gain_application_hw": list(image.shape[:2]),
+            "field_upsampling": "bilinear to native scan resolution",
         }
         limited = valid & (
             (config.paper_white / np.maximum(field, config.minimum_field)).max(axis=-1)

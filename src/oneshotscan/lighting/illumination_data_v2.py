@@ -11,7 +11,7 @@ from PIL import Image
 
 from oneshotscan.data.io import read_rgb, write_json, write_rgb
 from oneshotscan.geometry.grid import resize_points
-from oneshotscan.markers.marker_graph import uv_paper_mask
+from oneshotscan.data.uvdoc_mask import uv_paper_mask
 from oneshotscan.geometry.resample import bilinear_samples
 
 

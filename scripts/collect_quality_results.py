@@ -8,7 +8,7 @@ import platform
 
 import cv2
 
-from oneshotscan.markers.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.data.benchmark_assets import file_sha256, verify_benchmark_freeze
 from oneshotscan.data.io import write_json
 
 

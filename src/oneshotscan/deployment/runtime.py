@@ -1,4 +1,4 @@
-"""Float ONNX export and bounded resource accounting for the five RGB stages."""
+"""Float ONNX export and bounded resource accounting for photo-only stages."""
 
 from collections import Counter
 from dataclasses import dataclass

@@ -1,1 +1,0 @@
-"""Markers components for oneshotscan."""

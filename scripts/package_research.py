@@ -7,7 +7,7 @@ import os
 from pathlib import Path, PurePosixPath
 import zipfile
 
-from oneshotscan.markers.benchmark_assets import file_sha256, verify_benchmark_freeze
+from oneshotscan.data.benchmark_assets import file_sha256, verify_benchmark_freeze
 
 
 def archive_name(name):
@@ -198,7 +198,6 @@ def package(root, wheel, output):
     )
     helpers = (
         "collect_quality_results.py",
-        "profile_hybrid.py",
         "prepare_frozen_ocr_cache.py",
         "package_research.py",
     )

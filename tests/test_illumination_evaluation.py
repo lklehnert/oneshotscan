@@ -1,15 +1,9 @@
-import importlib.util
-from pathlib import Path
-
 import numpy as np
 import pytest
 
 pytest.importorskip("torch")
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/evaluate_illumination.py"
-specification = importlib.util.spec_from_file_location("lighting_evaluation", SCRIPT)
-evaluation = importlib.util.module_from_spec(specification)
-specification.loader.exec_module(evaluation)
+from oneshotscan.evaluation import composition_photometry as evaluation
 
 
 def test_encoded_reference_uses_registered_blank_only_for_scoring():
@@ -47,16 +41,3 @@ def test_photometric_metrics_keep_pixel_and_capture_denominators_explicit():
         assert result["pooled_mae"] == pytest.approx(0.1)
         assert result["pooled_rmse"] == pytest.approx(0.1)
         assert result["ink_mae"] is None
-
-
-def test_consumed_regression_requires_opt_in_before_loading_assets(tmp_path):
-    with pytest.raises(ValueError, match="explicit regression"):
-        evaluation.evaluate(
-            Path("missing"),
-            Path("missing"),
-            Path("missing"),
-            Path("missing"),
-            tmp_path / "must-not-exist",
-        )
-
-    assert not (tmp_path / "must-not-exist").exists()
