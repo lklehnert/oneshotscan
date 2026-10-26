@@ -21,6 +21,7 @@ from oneshotscan.geometry.forward_query import (
     ForwardQueryConfig,
     ImageToPaperNet,
     SCHEMA,
+    load_forward_checkpoint,
     save_forward_checkpoint,
 )
 from oneshotscan.geometry.latent_query import material_queries, sample_latent_field
@@ -60,36 +61,116 @@ def training_queries(batch, count, *, roi_model=None, generator=None):
     )
 
 
-def forward_training_loss(model, batch, image_xy, *, device):
+def supported_mean(values, support):
+    """Average only observed coordinates, including their vector channels."""
+    values = torch.where(support[..., None], values, torch.zeros_like(values))
+    count = support.sum().clamp_min(1) * values.shape[-1]
+    return values.sum() / count
+
+
+def forward_training_loss(model, batch, image_xy, *, device, loss_mode="standard"):
     image_xy = image_xy.to(device)
     height, width = batch["material_uv"].shape[-2:]
-    neighbors = torch.cat(
-        (
-            image_xy,
-            (image_xy + image_xy.new_tensor([1 / (width - 1), 0])).clamp_max(1),
-            (image_xy + image_xy.new_tensor([0, 1 / (height - 1)])).clamp_max(1),
-        ),
-        dim=1,
-    )
+    if loss_mode not in {"standard", "jacobian"}:
+        raise ValueError("Unknown coordinate training loss")
+
+    scales = (1,) if loss_mode == "standard" else (1, 4, 12)
+    parts = [image_xy]
+
+    for scale in scales:
+        parts.extend(
+            (
+                (image_xy + image_xy.new_tensor([scale / (width - 1), 0])).clamp_max(1),
+                (image_xy + image_xy.new_tensor([0, scale / (height - 1)])).clamp_max(
+                    1
+                ),
+            )
+        )
+
+    neighbors = torch.cat(parts, dim=1)
     material = batch["material_uv"].to(device)
     expected_uv = sample_latent_field(material, neighbors).detach().clamp(0, 1)
+    support_field = batch.get("label_support", batch["mask"]).to(device).float()
+    support = sample_latent_field(support_field, neighbors)[..., 0] >= 1 - 1e-6
+    expected_uv = torch.where(
+        support[..., None], expected_uv, torch.zeros_like(expected_uv)
+    )
     shape_field = batch["canonical_xyz"].permute(0, 3, 1, 2).to(device)
     expected_shape = sample_latent_field(shape_field, expected_uv).detach()
     predicted_uv, predicted_shape = model(
         batch["image"].to(device), batch["mask"].to(device), neighbors
     )
-    position = F.smooth_l1_loss(predicted_uv, expected_uv, beta=0.02)
-    shape = F.smooth_l1_loss(predicted_shape, expected_shape, beta=0.02)
-    origin, right, down = predicted_uv.chunk(3, dim=1)
-    expected_origin, expected_right, expected_down = expected_uv.chunk(3, dim=1)
-    increments = F.l1_loss(right - origin, expected_right - expected_origin)
-    increments = increments + F.l1_loss(down - origin, expected_down - expected_origin)
+    position = supported_mean(
+        F.smooth_l1_loss(predicted_uv, expected_uv, beta=0.02, reduction="none"),
+        support,
+    )
+    shape = supported_mean(
+        F.smooth_l1_loss(predicted_shape, expected_shape, beta=0.02, reduction="none"),
+        support,
+    )
+    predicted_parts = predicted_uv.split(image_xy.shape[1], dim=1)
+    expected_parts = expected_uv.split(image_xy.shape[1], dim=1)
+    origin, right, down = predicted_parts[:3]
+    expected_origin, expected_right, expected_down = expected_parts[:3]
+    support_parts = support.split(image_xy.shape[1], dim=1)
+    increments = supported_mean(
+        ((right - origin) - (expected_right - expected_origin)).abs(),
+        support_parts[0] & support_parts[1],
+    )
+    increments = increments + supported_mean(
+        ((down - origin) - (expected_down - expected_origin)).abs(),
+        support_parts[0] & support_parts[2],
+    )
     loss = position + 0.5 * increments + 0.2 * shape
-    return loss, {
+    metrics = {
         "position": float(position.detach()),
         "increments": float(increments.detach()),
         "shape": float(shape.detach()),
     }
+
+    if loss_mode == "jacobian":
+        derivative_terms = []
+
+        for number, scale in enumerate(scales):
+            for axis in (0, 1):
+                index = 1 + 2 * number + axis
+                # Normalize by query spacing so the derivative term does not
+                # vanish merely because neighboring queries are close together.
+                spacing = scale / ((width if axis == 0 else height) - 1)
+                derivative_terms.append(
+                    supported_mean(
+                        F.smooth_l1_loss(
+                            (predicted_parts[index] - origin) / spacing,
+                            (expected_parts[index] - expected_origin) / spacing,
+                            beta=0.2,
+                            reduction="none",
+                        ),
+                        support_parts[0] & support_parts[index],
+                    )
+                )
+
+        derivative = torch.stack(derivative_terms).mean()
+        source_field = batch["canonical_xy"].permute(0, 3, 1, 2).to(device)
+        predicted_source = sample_latent_field(source_field, predicted_uv)
+        expected_source = sample_latent_field(source_field, expected_uv).detach()
+        cycle = supported_mean(
+            F.smooth_l1_loss(
+                predicted_source / 320,
+                expected_source / 320,
+                beta=0.01,
+                reduction="none",
+            ),
+            support,
+        )
+        loss = loss + 0.01 * derivative + 0.5 * cycle
+        metrics.update(
+            {
+                "normalized_derivative": float(derivative.detach()),
+                "source_cycle": float(cycle.detach()),
+            }
+        )
+
+    return loss, metrics
 
 
 def evaluate_forward(model, dataset):
@@ -163,6 +244,11 @@ def train_forward(
     queries=512,
     seed=131,
     image_backbone="residual",
+    pyramid_context=False,
+    fold_checkpoint=None,
+    loss_mode="standard",
+    init_checkpoint=None,
+    learning_rate=0.001,
     resume=False,
 ):
     output = Path(output)
@@ -186,7 +272,24 @@ def train_forward(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    config = ForwardQueryConfig(image_backbone=image_backbone)
+    fold_detector = None
+    fold_metadata = None
+
+    if fold_checkpoint is not None:
+        fold_detector, fold_metadata = load_roi_checkpoint(fold_checkpoint)
+
+        if fold_metadata.get("target_mode") != "normal-turn":
+            raise ValueError("The third encoder requires physical-fold supervision")
+
+    config = ForwardQueryConfig(
+        image_backbone=image_backbone,
+        pyramid_context=pyramid_context,
+        fold_latent=64 if fold_detector is not None else 0,
+        fold_width=12 if fold_detector is None else fold_detector.config.width,
+        fold_smoothing_kernel=(
+            3 if fold_detector is None else fold_detector.config.smoothing_kernel
+        ),
+    )
     training = ForegroundPages(
         manifest, "train", input_size=config.input_size, seed=seed
     )
@@ -198,6 +301,13 @@ def train_forward(
         seed=seed,
     )
     model = ImageToPaperNet(config).cuda()
+
+    if init_checkpoint is not None:
+        initialize_forward(model, init_checkpoint)
+
+    if fold_detector is not None:
+        model.fold_detector.load_state_dict(fold_detector.state_dict(), strict=True)
+
     roi = None
 
     if roi_checkpoint is not None:
@@ -213,7 +323,14 @@ def train_forward(
 
         roi.cuda().eval().requires_grad_(False)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
+    if not 0 < learning_rate <= 0.01 or loss_mode not in {"standard", "jacobian"}:
+        raise ValueError("Invalid coordinate learning rate or loss mode")
+
+    optimizer = torch.optim.AdamW(
+        (p for p in model.parameters() if p.requires_grad),
+        lr=learning_rate,
+        weight_decay=1e-4,
+    )
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, steps, eta_min=5e-5
     )
@@ -227,7 +344,22 @@ def train_forward(
         "seed": seed,
         "steps": steps,
         "queries_per_page": queries,
-        "neighbor_queries_per_origin": 2,
+        "neighbor_queries_per_origin": 2 if loss_mode == "standard" else 6,
+        "loss_mode": loss_mode,
+        "learning_rate": learning_rate,
+        "initial_checkpoint_sha256": (
+            None
+            if init_checkpoint is None
+            else hashlib.sha256(Path(init_checkpoint).read_bytes()).hexdigest()
+        ),
+        "fold_checkpoint_sha256": (
+            None
+            if fold_checkpoint is None
+            else hashlib.sha256(Path(fold_checkpoint).read_bytes()).hexdigest()
+        ),
+        "fold_condition": (
+            "RGB-predicted field; frozen detector" if fold_metadata else None
+        ),
         "sampling": (
             "uniform foreground" if roi is None else "25% uniform + 75% learned ROI"
         ),
@@ -317,7 +449,7 @@ def train_forward(
             model.train()
             optimizer.zero_grad(set_to_none=True)
             loss, components = forward_training_loss(
-                model, batch, image_xy, device="cuda"
+                model, batch, image_xy, device="cuda", loss_mode=loss_mode
             )
 
             if not torch.isfinite(loss):
@@ -390,12 +522,51 @@ def train_forward(
         "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(),
         "page_compositions_seen": pages_seen,
         "origin_queries_sampled": pages_seen * queries,
-        "coordinate_evaluations": pages_seen * queries * 3,
+        "coordinate_evaluations": pages_seen
+        * queries
+        * (3 if loss_mode == "standard" else 7),
         "training_rejections": rejections,
         "parameters": metadata["parameters"],
     }
     write_json(output / "run.json", result)
     return result
+
+
+def initialize_forward(model, checkpoint):
+    """Copy compatible trained weights and explicitly initialize new branches."""
+    previous, _ = load_forward_checkpoint(checkpoint)
+    source = previous.state_dict()
+    target = model.state_dict()
+    copied = []
+
+    for name, value in source.items():
+        if name in target and target[name].shape == value.shape:
+            target[name] = value
+            copied.append(name)
+
+    if "condition.weight" not in copied:
+        old_weight = source["condition.weight"]
+        new_weight = target["condition.weight"]
+
+        if old_weight.shape[0] != new_weight.shape[0] or (
+            old_weight.shape[1] > new_weight.shape[1]
+        ):
+            raise ValueError("Incompatible warm-start conditioning dimensions")
+
+        new_weight.zero_()
+        new_weight[:, : old_weight.shape[1]] = old_weight
+
+    model.load_state_dict(target, strict=True)
+
+    if model.fold_projection is not None and "fold_projection.weight" not in source:
+        nn = torch.nn
+        nn.init.zeros_(model.fold_projection.weight)
+        nn.init.zeros_(model.fold_projection.bias)
+
+    if len(copied) < len(source) - 1:
+        raise ValueError("Warm start would discard existing coordinate weights")
+
+    return copied
 
 
 def main():
@@ -410,6 +581,13 @@ def main():
         "--image-backbone", choices=("depthwise", "residual"), default="residual"
     )
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--pyramid-context", action="store_true")
+    parser.add_argument("--fold")
+    parser.add_argument(
+        "--loss-mode", choices=("standard", "jacobian"), default="standard"
+    )
+    parser.add_argument("--init")
+    parser.add_argument("--learning-rate", type=float, default=0.001)
     args = parser.parse_args()
     result = train_forward(
         args.manifest,
@@ -419,6 +597,11 @@ def main():
         steps=args.steps,
         queries=args.queries,
         image_backbone=args.image_backbone,
+        pyramid_context=args.pyramid_context,
+        fold_checkpoint=args.fold,
+        loss_mode=args.loss_mode,
+        init_checkpoint=args.init,
+        learning_rate=args.learning_rate,
         resume=args.resume,
     )
     print(

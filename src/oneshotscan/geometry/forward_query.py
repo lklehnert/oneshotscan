@@ -5,8 +5,10 @@ from pathlib import Path
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from oneshotscan.geometry.latent_query import PageEncoder, sample_latent_field
+from oneshotscan.roi.model import ForegroundROINet, ROIConfig
 
 
 SCHEMA = "oneshotscan-image-to-paper-query-v1"
@@ -21,6 +23,10 @@ class ForwardQueryConfig:
     fourier_bands: int = 4
     local_channels: int = 24
     image_backbone: str = "residual"
+    pyramid_context: bool = False
+    fold_latent: int = 0
+    fold_width: int = 12
+    fold_smoothing_kernel: int = 3
 
     def __post_init__(self):
         dimensions = (
@@ -40,6 +46,12 @@ class ForwardQueryConfig:
             or self.fourier_bands > 8
             or self.local_channels > 128
             or self.image_backbone not in {"depthwise", "residual"}
+            or type(self.pyramid_context) is not bool
+            or type(self.fold_latent) is not int
+            or not 0 <= self.fold_latent <= 128
+            or type(self.fold_width) is not int
+            or not 8 <= self.fold_width <= 32
+            or self.fold_smoothing_kernel not in (1, 3, 5, 7)
         ):
             raise ValueError("Invalid forward-query dimensions or image backbone")
 
@@ -65,11 +77,39 @@ class ImageToPaperNet(nn.Module):
             residual=config.image_backbone == "residual",
         )
         self.condition = nn.Linear(
-            config.boundary_latent + config.image_latent, config.hidden
+            config.boundary_latent + config.image_latent + config.fold_latent,
+            config.hidden,
         )
         self.local_projection = nn.Sequential(
             nn.Conv2d(96, config.local_channels, 1), nn.ReLU6()
         )
+        self.fine_projection = (
+            nn.Conv2d(24, config.local_channels, 1) if config.pyramid_context else None
+        )
+
+        if self.fine_projection is not None:
+            nn.init.zeros_(self.fine_projection.weight)
+            nn.init.zeros_(self.fine_projection.bias)
+
+        self.fold_detector = None
+        self.fold_encoder = None
+        self.fold_projection = None
+
+        if config.fold_latent:
+            self.fold_detector = ForegroundROINet(
+                ROIConfig(
+                    input_size=config.input_size,
+                    width=config.fold_width,
+                    smoothing_kernel=config.fold_smoothing_kernel,
+                )
+            )
+            self.fold_detector.requires_grad_(False)
+            self.fold_detector.eval()
+            self.fold_encoder = PageEncoder(
+                1, (8, 16, 24, 32), config.fold_latent, config.input_size
+            )
+            self.fold_projection = nn.Conv2d(1, config.local_channels, 1)
+
         self.local_condition = nn.Linear(config.local_channels, config.hidden)
         self.coordinate = nn.Linear(2 + 4 * config.fourier_bands, config.hidden)
         self.decoder = nn.Sequential(
@@ -88,6 +128,14 @@ class ImageToPaperNet(nn.Module):
         nn.init.normal_(self.decoder[-1].weight, std=0.001)
         nn.init.zeros_(self.decoder[-1].bias)
 
+    def train(self, mode=True):
+        super().train(mode)
+
+        if self.fold_detector is not None:
+            self.fold_detector.eval()
+
+        return self
+
     def encode(self, rgb, mask):
         if not torch.jit.is_tracing() and (
             rgb.ndim != 4
@@ -99,9 +147,46 @@ class ImageToPaperNet(nn.Module):
 
         mask = (mask > 0.5).to(rgb.dtype)
         boundary = self.boundary_encoder(mask)
-        appearance, spatial = self.image_encoder(rgb * mask, return_spatial=True)
-        condition = self.condition(torch.cat((boundary, appearance), dim=-1))
-        return condition, self.local_projection(spatial)
+        if self.fine_projection is None:
+            appearance, spatial = self.image_encoder(rgb * mask, return_spatial=True)
+            local = self.local_projection(spatial)
+        else:
+            spatial = rgb * mask
+            fine = None
+
+            for number, block in enumerate(self.image_encoder.blocks):
+                spatial = block(spatial)
+
+                if number == 1:
+                    fine = self.fine_projection(spatial)
+
+            spatial = self.image_encoder.context(spatial)
+            appearance = self.image_encoder.projection(self.image_encoder.pool(spatial))
+            local = fine + F.interpolate(
+                self.local_projection(spatial),
+                size=fine.shape[-2:],
+                mode="bilinear",
+                align_corners=True,
+            )
+
+        vectors = [boundary, appearance]
+
+        if self.fold_detector is not None:
+            # Geometry training sees only RGB-predicted folds, including on
+            # validation captures. Annotation crease fields are never inputs.
+            with torch.no_grad():
+                fold_field = self.fold_detector(rgb, mask)
+
+            vectors.append(self.fold_encoder(fold_field))
+            local = local + F.interpolate(
+                self.fold_projection(fold_field),
+                size=local.shape[-2:],
+                mode="bilinear",
+                align_corners=True,
+            )
+
+        condition = self.condition(torch.cat(vectors, dim=-1))
+        return condition, local
 
     def decode(self, encoding, image_xy):
         condition, local = encoding

@@ -48,6 +48,10 @@ class QueryEncoder(nn.Module):
         self.image_encoder = model.image_encoder
         self.condition = model.condition
         self.local_projection = model.local_projection
+        self.fine_projection = model.fine_projection
+        self.fold_detector = model.fold_detector
+        self.fold_encoder = model.fold_encoder
+        self.fold_projection = model.fold_projection
 
     def forward(self, foreground_rgb, foreground_mask):
         return ImageToPaperNet.encode(self, foreground_rgb, foreground_mask)

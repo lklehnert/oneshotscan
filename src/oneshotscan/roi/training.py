@@ -16,10 +16,18 @@ from oneshotscan.data.foreground import ForegroundPages, collate_foregrounds
 from oneshotscan.data.io import write_json
 from oneshotscan.data.training_state import BatchOrder, restore_progress, save_progress
 from oneshotscan.roi.model import ForegroundROINet, ROIConfig, save_roi_checkpoint
+from oneshotscan.roi.folds import fold_importance_target
 from oneshotscan.roi.supervision import importance_target, roi_loss
 
 
 class ImportancePages(ForegroundPages):
+    def __init__(self, *args, target_mode="coordinate", **kwargs):
+        if target_mode not in {"coordinate", "normal-turn"}:
+            raise ValueError("Unknown ROI supervision target")
+
+        self.target_mode = target_mode
+        super().__init__(*args, **kwargs)
+
     def item(self, index):
         item = super().item(index)
 
@@ -27,11 +35,18 @@ class ImportancePages(ForegroundPages):
             return item
 
         try:
-            target, valid = importance_target(
+            arguments = (
                 item["material_uv"].permute(1, 2, 0).numpy(),
                 item["label_support"][0].numpy(),
                 item["mask"][0].numpy(),
             )
+
+            if self.target_mode == "normal-turn":
+                target, valid = fold_importance_target(
+                    *arguments, item["canonical_xyz"].numpy()
+                )
+            else:
+                target, valid = importance_target(*arguments)
         except ValueError as error:
             return {"id": item["id"], "rejected": True, "reason": str(error)}
 
@@ -82,13 +97,23 @@ def evaluate_roi(model, dataset):
         "mean_mse_including_rejections": float(np.mean([r["mse"] for r in records])),
         "accepted_uniform_kl": float(np.mean([r["uniform_kl"] for r in accepted])),
         "boundary_input": "predicted from ordinary RGB",
-        "target": "annotation-derived curvature/compression proxy; not human saliency",
+        "target": dataset.target_mode,
+        "target_role": "annotation supervision only; prediction uses foreground RGB",
         "records": records,
     }
 
 
 def train_roi(
-    manifest, boundary_checkpoint, output, *, steps=4000, seed=131, resume=False
+    manifest,
+    boundary_checkpoint,
+    output,
+    *,
+    steps=4000,
+    seed=131,
+    resume=False,
+    target_mode="coordinate",
+    smoothing_kernel=7,
+    width=12,
 ):
     output = Path(output)
 
@@ -111,11 +136,17 @@ def train_roi(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    training = ImportancePages(manifest, "train", seed=seed)
+    training = ImportancePages(manifest, "train", seed=seed, target_mode=target_mode)
     validation = ImportancePages(
-        manifest, "validation", seed=seed, boundary_checkpoint=boundary_checkpoint
+        manifest,
+        "validation",
+        seed=seed,
+        boundary_checkpoint=boundary_checkpoint,
+        target_mode=target_mode,
     )
-    model = ForegroundROINet(ROIConfig()).cuda()
+    model = ForegroundROINet(
+        ROIConfig(width=width, smoothing_kernel=smoothing_kernel)
+    ).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, steps, eta_min=5e-5
@@ -126,6 +157,7 @@ def train_roi(
         Path(__file__),
         source_root / "roi/model.py",
         source_root / "roi/supervision.py",
+        source_root / "roi/folds.py",
         source_root / "roi/sampling.py",
         source_root / "data/foreground.py",
         source_root / "data/training_state.py",
@@ -136,6 +168,9 @@ def train_roi(
         "schema": "oneshotscan-roi-training-v1",
         "seed": seed,
         "steps": steps,
+        "target_mode": target_mode,
+        "smoothing_kernel": smoothing_kernel,
+        "width": width,
         "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
         "boundary_checkpoint_sha256": hashlib.sha256(
             Path(boundary_checkpoint).read_bytes()
@@ -282,9 +317,21 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--steps", type=int, default=4000)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--target-mode", choices=("coordinate", "normal-turn"), default="coordinate"
+    )
+    parser.add_argument("--smoothing-kernel", type=int, default=7)
+    parser.add_argument("--width", type=int, default=12)
     args = parser.parse_args()
     result = train_roi(
-        args.manifest, args.boundary, args.output, steps=args.steps, resume=args.resume
+        args.manifest,
+        args.boundary,
+        args.output,
+        steps=args.steps,
+        resume=args.resume,
+        target_mode=args.target_mode,
+        smoothing_kernel=args.smoothing_kernel,
+        width=args.width,
     )
     print(
         json.dumps(

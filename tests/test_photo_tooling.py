@@ -29,11 +29,20 @@ def load_script(name):
     return module
 
 
-def test_cached_query_exports_partition_parameters_and_match_full_forward(tmp_path):
+@pytest.mark.parametrize(
+    "pyramid_context,fold_latent", [(False, 0), (True, 0), (True, 16)]
+)
+def test_cached_query_exports_partition_parameters_and_match_full_forward(
+    tmp_path, pyramid_context, fold_latent
+):
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
     module = load_script("export_photo_models")
-    model = ImageToPaperNet(ForwardQueryConfig(input_size=128)).eval()
+    model = ImageToPaperNet(
+        ForwardQueryConfig(
+            input_size=128, pyramid_context=pyramid_context, fold_latent=fold_latent
+        )
+    ).eval()
     encoder = module.QueryEncoder(model).eval()
     decoder = module.QueryDecoder(model).eval()
     rgb = torch.rand(1, 3, 128, 128)

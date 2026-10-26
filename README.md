@@ -117,17 +117,25 @@ Phone GPU delegates, INT8 accuracy and the target of fewer than ten seconds per
 scan remain unqualified. Dense maps and native scan arrays also need memory
 qualification at 500-dpi-sized outputs.
 
-The models train only on UVDoc and Doc3D. The current mixed corpus contains 774
-UVDoc training captures and four non-black public Doc3D examples. Broader Doc3D
-coverage still requires matching RGB, backward-map and world-coordinate assets.
+The models train only on UVDoc and Doc3D. The selected checkpoints use 774
+UVDoc training captures and four non-black public Doc3D examples. New geometry
+experiments use a broader corpus with 453 additional matched Doc3D RGB,
+backward-map, world-coordinate and UV samples. Import rejected 187 acquired
+samples with predominantly black backgrounds. All 126 validation captures retain
+their previous content hashes. The [fold and coordinate experiments](docs/fold-geometry-development.md)
+record the acquisition, supervision changes and failed trials; the selected
+scanner remains unchanged.
+
 The development split has been used repeatedly for model selection. The lighting
 references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The current CPU validation runtime passes 404 regression tests; 14 CUDA-only
-tests are skipped. Dataset quality measurements, failed scans, conditioning
-ablations and export measurements are reported separately:
+The current CPU/export validation runtime passes 421 regression tests, with 15
+CUDA-only tests skipped. The focused GPU suite passes all 23 tests, including
+coordinate-loss and fold-conditioning checks. Dataset quality measurements,
+failed scans, conditioning ablations and export measurements are reported
+separately:
 
 - [Photo-only development report](docs/photo-only-development.md)
 - [Native-resolution quality receipt](docs/photo-native-results.json)

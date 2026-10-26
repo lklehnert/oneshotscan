@@ -81,7 +81,12 @@ def read_index(path):
         meshes[mesh] = split
         identifiers.add(identifier)
 
-        for key in ("image", "backward_map", "world_coordinates"):
+        keys = ["image", "backward_map", "world_coordinates"]
+
+        if "uv" in item:
+            keys.append("uv")
+
+        for key in keys:
             safe_path(path.parent, item[key])
 
     return payload
@@ -171,6 +176,66 @@ def supported_world_grid(world, xy):
     return values, int(missing.sum())
 
 
+def native_uv_labels(path, backward, domain, image_hw):
+    """Check declared BM conventions against native UV before using dense labels."""
+    raw = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+
+    if (
+        raw is None
+        or raw.ndim != 3
+        or raw.shape[-1] < 3
+        or raw.shape[:2] != tuple(image_hw)
+        or not np.isfinite(raw).all()
+    ):
+        raise ValueError("Doc3D UV requires finite image-aligned EXR channels")
+
+    # The author distribution read through OpenCV stores support/V/U. The V
+    # channel points upward; our paper coordinates point down from the top edge.
+    support = raw[..., 0] > 0.5
+    material = np.stack((raw[..., 2], 1 - raw[..., 1]), axis=-1)
+    rows = np.arange(12, backward.shape[0] - 12, 12)
+    columns = np.arange(12, backward.shape[1] - 12, 12)
+    row, column = np.meshgrid(rows, columns, indexing="ij")
+    sampled, valid = masked_bilinear_samples(
+        material, backward[row, column].reshape(-1, 2), support
+    )
+
+    if domain == "one-step-to-one":
+        expected = np.stack(
+            (
+                (column + 1) / backward.shape[1],
+                (row + 1) / backward.shape[0],
+            ),
+            axis=-1,
+        ).reshape(-1, 2)
+    elif domain == "zero-to-one":
+        expected = np.stack(
+            (
+                column / (backward.shape[1] - 1),
+                row / (backward.shape[0] - 1),
+            ),
+            axis=-1,
+        ).reshape(-1, 2)
+    else:
+        raise ValueError("Unknown Doc3D material-coordinate domain")
+
+    errors = np.linalg.norm(sampled[valid] - expected[valid], axis=-1)
+
+    if len(errors) < 0.9 * len(expected) or np.quantile(errors, 0.95) > 0.003:
+        raise ValueError("Native UV disagrees with the declared BM convention")
+
+    return (
+        material.astype(np.float32),
+        support,
+        {
+            "scored_nodes": len(errors),
+            "supported_fraction": float(valid.mean()),
+            "paper_uv_median": float(np.median(errors)),
+            "paper_uv_p95": float(np.quantile(errors, 0.95)),
+        },
+    )
+
+
 def prepare_doc3d_subset(index, output, *, limit=1000):
     """Import existing local files and skip scenes with nearly black backgrounds."""
     index, output = Path(index).resolve(), Path(output)
@@ -206,6 +271,20 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
         backward = (backward - offset + 0.5) * np.asarray(
             image.shape[1::-1]
         ) / reference[::-1] - 0.5
+        dense_material = None
+        dense_support = None
+        uv_agreement = None
+
+        if "uv" in item:
+            paths["uv"] = safe_path(index.parent, item["uv"])
+            try:
+                dense_material, dense_support, uv_agreement = native_uv_labels(
+                    paths["uv"], backward, payload["bm_uv_domain"], image.shape[:2]
+                )
+            except ValueError as error:
+                rejected.append({"id": identifier, "reason": str(error)})
+                continue
+
         backward = complete_material_domain(backward, payload["bm_uv_domain"])
         bounds = np.asarray(image.shape[1::-1], dtype=float)
 
@@ -283,12 +362,31 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
         relative = f"samples/doc3d-{identifier}.npz"
         destination = output / relative
         destination.parent.mkdir(exist_ok=True)
+        fields = {}
+
+        if dense_material is not None:
+            resized_support = cv2.resize(
+                dense_support.astype(np.float32),
+                INPUT_HW[::-1],
+                interpolation=cv2.INTER_LINEAR,
+            )
+            material = cv2.resize(
+                dense_material * dense_support[..., None],
+                INPUT_HW[::-1],
+                interpolation=cv2.INTER_LINEAR,
+            ) / np.maximum(resized_support[..., None], 1e-6)
+            visible &= resized_support >= 1 - 1e-6
+            fields["material_uv"] = np.where(visible[..., None], material, 0).astype(
+                np.float32
+            )
+
         np.savez_compressed(
             destination,
             rgb=np.rint(np.clip(rgb, 0, 1) * 255).astype(np.uint8),
             visible=visible,
             xy=xy.astype(np.float32),
             xyz=xyz,
+            **fields,
         )
         records.append(
             {
@@ -301,6 +399,12 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
                 "source_sha256": {key: file_hash(path) for key, path in paths.items()},
                 "black_background_fraction": black_fraction,
                 "world_boundary_extrapolated_nodes": extrapolated,
+                "native_uv_agreement": uv_agreement,
+                "material_uv_source": (
+                    "native dense UV EXR"
+                    if dense_material is not None
+                    else "rasterized material lattice"
+                ),
             }
         )
 
