@@ -61,15 +61,20 @@ for the workload, exclusions and quality/speed trade-off.
 The green boundary and magenta grid in the first column are predicted from the
 unmarked photograph and drawn afterward. The third column displays the saved
 illumination field directly. Files are copied from measured outputs without
-additional enhancement. These low-resolution UVDoc compositions are development
-examples, not independently captured phone photographs.
+additional enhancement. These four compositions use the original 1080 × 1920
+UVDoc RGB captures and source-resolution document textures. Their scans have
+long edges of 861–1044 pixels. The images in the table retain those dimensions;
+they were not enlarged from the earlier 320 × 320 examples. The quantitative
+table above still describes the 126 low-resolution development compositions.
+These synthesized examples do not establish performance on independent phone
+photographs.
 
 | Original with predicted grid/boundary | Geometric rectification | Raw illumination field | Illumination-corrected scan |
 | --- | --- | --- | --- |
-| ![08_00000 RGB with predicted grid](docs/examples/rgb-global-v3/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-global-v3/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-global-v3/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-global-v3/08_00000_1-corrected.png) |
-| ![08_00002 RGB with predicted grid](docs/examples/rgb-global-v3/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-global-v3/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-global-v3/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-global-v3/08_00002_1-corrected.png) |
-| ![08_00009 RGB with predicted grid](docs/examples/rgb-global-v3/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-global-v3/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-global-v3/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-global-v3/08_00009_1-corrected.png) |
-| ![08_00018 RGB with predicted grid](docs/examples/rgb-global-v3/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-global-v3/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-global-v3/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-global-v3/08_00018_1-corrected.png) |
+| ![08_00000 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-native-global-v4/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-native-global-v4/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-native-global-v4/08_00000_1-corrected.png) |
+| ![08_00002 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-native-global-v4/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-native-global-v4/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-native-global-v4/08_00002_1-corrected.png) |
+| ![08_00009 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-native-global-v4/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-native-global-v4/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-native-global-v4/08_00009_1-corrected.png) |
+| ![08_00018 RGB with predicted grid](docs/examples/rgb-native-global-v4/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-native-global-v4/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-native-global-v4/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-native-global-v4/08_00018_1-corrected.png) |
 
 `08_00000` and `08_00002` show relatively regular pages, though the illustration
 in `08_00000` leaks into the estimated illumination. The colored flyer in
@@ -77,6 +82,11 @@ in `08_00000` leaks into the estimated illumination. The colored flyer in
 the illumination field. The deep fold in `08_00018` is not flattened correctly;
 lighting correction also leaves a dark edge and color errors. These failures
 are included in the development metrics.
+
+The jointly trained boundary/RGB encoder experiments are documented in
+[`docs/rgb-query-experiments.md`](docs/rgb-query-experiments.md). The three initial
+query models remain experimental because none improved the selected scanner's
+complete-pipeline mapping error.
 
 ## Scan a photograph
 
@@ -119,6 +129,11 @@ and intrinsics alone do not identify absolute physical size, such as A4 versus
 A3. Captured text orientation is preserved; automatic upright text rotation is
 not implemented.
 
+The current dense-map implementation caps the output long edge at 1200 pixels.
+Source-supported output at up to 500 dpi still requires a memory-bounded
+resampling path and higher-resolution validation. The native examples above
+improve the available detail but do not qualify that target.
+
 The output includes `restored.png`, `backward-map.npz`, `predictions.npz`,
 `scan.json`, and `photometric/` with the corrected image, raw illumination field
 and gain data. Unsafe boundary/grid combinations raise an error instead of
@@ -139,7 +154,7 @@ permitted training sources.
 - [Pipeline, data, ablations and deployment measurements](docs/rgb-pipeline.md)
 - [Machine-readable development evidence](docs/rgb-validation.json)
 - [Selected model assets and limits](docs/rgb-selection.json)
-- [Measured gallery provenance](docs/examples/rgb-global-v3/provenance.json)
+- [Measured gallery provenance](docs/examples/rgb-native-global-v4/provenance.json)
 
 Earlier marker-assisted experiments used information absent from an ordinary
 photograph. Their metrics and gallery are retained in the

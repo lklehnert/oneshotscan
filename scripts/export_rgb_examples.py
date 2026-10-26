@@ -117,6 +117,8 @@ def export(evaluation, destination, *, identifiers=EXAMPLE_IDS):
                 "intrinsics_sha256": sha256(directory / "intrinsics.json"),
                 "relative_aspect_error": record["relative_aspect_error"],
                 "map_error_source_px": record["map_error_source_px"],
+                "material_lines": record.get("material_lines"),
+                "native_composition": record.get("native_composition"),
                 "source_pixel_replay_exact": record["source_pixel_replay_exact"],
                 "gain_replay_exact": record["illumination_gain_replay_exact"],
             }
@@ -125,6 +127,8 @@ def export(evaluation, destination, *, identifiers=EXAMPLE_IDS):
     provenance = {
         "schema": "oneshotscan-readme-rgb-examples-v1",
         "role": "development examples from UVDoc RGB compositions",
+        "native_rgb_composition": protocol.get("native_rgb_composition", False),
+        "metric_frame": protocol.get("metric_frame"),
         "inference_inputs": protocol["input_contract"],
         "input_overlay": "predicted grid and boundary added after inference for display",
         "raw_illumination_layer": "saved encoded-RGB illumination field; no heatmap coloring",

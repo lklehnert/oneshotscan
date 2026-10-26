@@ -275,9 +275,54 @@ Both commands require fresh output directories. Gallery files are copied from
 measured outputs without enhancement. The first-column prediction overlay is
 created after inference, and the raw illumination field is displayed directly.
 The selected gallery's hashes and model identities are recorded in
-[`examples/rgb-global-v3/provenance.json`](examples/rgb-global-v3/provenance.json).
+[`examples/rgb-native-global-v4/provenance.json`](examples/rgb-native-global-v4/provenance.json).
 
 The original RGB baseline report and gallery remain under their earlier
 artifact paths. Historical marker-assisted results are documented separately
 in [`historical-marker-readme.md`](historical-marker-readme.md); their measurements
 do not establish ordinary-photo accuracy.
+
+
+## Source-native development examples
+
+The README gallery uses the original 1080 × 1920 UVDoc blank-page RGB captures
+and document textures at their stored resolution. The composition adapter
+renders the document texture at that capture resolution. It transforms camera
+intrinsics through the same quarter-turn and affine operations as the image.
+Each capture's hash must match the prepared corpus. Geometry labels define the
+composition and evaluation reference; the scanner receives only the resulting
+RGB image and camera matrix.
+
+| Capture | Input height × width | Scan height × width | Mapping p95, 320-square normalized px |
+| --- | --- | --- | ---: |
+| `08_00000_1` | 1920 × 1080 | 968 × 676 | 1.397 |
+| `08_00002_1` | 1080 × 1920 | 603 × 861 | 3.648 |
+| `08_00009_1` | 1080 × 1920 | 688 × 1044 | 12.262 |
+| `08_00018_1` | 1920 × 1080 | 974 × 631 | 9.694 |
+
+All four scans passed source-pixel and illumination-gain replay. Their
+high-resolution PNG files are copied byte-for-byte into the gallery. The four
+captures were selected for illustration, including the known flyer and deep-fold
+failures; their scores must not be presented as a full development-set result.
+The 126-case results earlier in this report use 320 × 320 inputs.
+
+Reproduce this gallery in fresh output directories:
+
+```bash
+PYTHONPATH=src python scripts/evaluate_photo_scanner.py \
+    --manifest data/oneshotscan-rgb-doc3d-v3/manifest.json \
+    --camera-metadata data/uvdoc-raw-development/samples/sample_metadata \
+    --native-rgb-root data/uvdoc-raw-development/samples/rgb \
+    --only-id 08_00000_1 --only-id 08_00002_1 \
+    --only-id 08_00009_1 --only-id 08_00018_1 \
+    --output artifacts/another-native-validation
+
+PYTHONPATH=src python scripts/export_rgb_examples.py \
+    --evaluation artifacts/another-native-validation \
+    --destination artifacts/another-native-gallery \
+    --id 08_00000_1 --id 08_00002_1 --id 08_00009_1 --id 08_00018_1
+```
+
+The reference scanner still caps output at a 1200-pixel long edge. It has not
+validated source-supported 500 dpi scans, memory-bounded high-resolution
+resampling or mobile delegate execution.

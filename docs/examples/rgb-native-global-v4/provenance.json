@@ -1,0 +1,443 @@
+{
+  "examples": [
+    {
+      "displays": {
+        "corrected": {
+          "copied_byte_for_byte": true,
+          "file": "08_00000_1-corrected.png",
+          "sha256": "93d7c34fbdcf48c47e8763148f607ab16300fb91c27bc8d3ebf78cdb663b11f7",
+          "size_wh": [
+            676,
+            968
+          ]
+        },
+        "illumination": {
+          "copied_byte_for_byte": true,
+          "file": "08_00000_1-illumination.png",
+          "sha256": "c90a19497f294ecba565a0bba087e6a7141bb183442648c189e57103712a5e1b",
+          "size_wh": [
+            676,
+            968
+          ]
+        },
+        "input": {
+          "copied_byte_for_byte": true,
+          "file": "08_00000_1-input.png",
+          "sha256": "e51c193b192013319104a0bec2df8670cfacb700f1f5c62d750dc73b85668a09",
+          "size_wh": [
+            1080,
+            1920
+          ]
+        },
+        "scan": {
+          "copied_byte_for_byte": true,
+          "file": "08_00000_1-scan.png",
+          "sha256": "0842280dae0c8c69716843f81eec3766b345632316520f50b248125dcdb028f8",
+          "size_wh": [
+            676,
+            968
+          ]
+        }
+      },
+      "gain_replay_exact": true,
+      "id": "08_00000_1",
+      "intrinsics_sha256": "7735757df69f98c5122bbb691507588e1720981d5af0f865cd5c3881ab246a04",
+      "map_error_source_px": {
+        "maximum": 1.7365508410324433,
+        "median": 0.7236553192453126,
+        "p95": 1.3965176999001163
+      },
+      "material_lines": {
+        "horizontal": {
+          "axis_std_mean": 2.5357948529434897,
+          "detrended_rms_mean": 0.6030204160176464,
+          "detrended_rms_p95": 1.3897738963783617,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        },
+        "line_count_per_direction": 9,
+        "minimum_usable_line_coverage": 0.9,
+        "normalization": "output coordinates scaled to a 1000-pixel long edge",
+        "official_uvdoc_raster_line_metric": false,
+        "points_per_line": 65,
+        "protocol": "annotated coordinate lines inverted through the predicted map",
+        "vertical": {
+          "axis_std_mean": 0.5124378344926042,
+          "detrended_rms_mean": 0.47679436359796984,
+          "detrended_rms_p95": 0.8805066432726679,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        }
+      },
+      "native_composition": {
+        "affine": [
+          [
+            0.8067687153816223,
+            0.0,
+            104.248291015625
+          ],
+          [
+            0.0,
+            0.8624820113182068,
+            131.94851684570312
+          ]
+        ],
+        "composition_hw": [
+          1920,
+          1080
+        ],
+        "exposure_gain": 0.7971646081255025,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 0,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "c0f3aca837dcbfb5ba52237e371dfc2e51b480ce03bce92d0e1d381445e81018",
+        "texture_hw": [
+          1651,
+          1275
+        ],
+        "texture_sha256": "0732c094b821823878f470ac11f0ff683e747206934c7d0710e064d6d5c73b29"
+      },
+      "raw_input_sha256": "eda422dcb741bc0d044bfa9378a92326dedf74fbb9fd48a203bb14988eb240e9",
+      "relative_aspect_error": 0.00850367546081543,
+      "source_pixel_replay_exact": true
+    },
+    {
+      "displays": {
+        "corrected": {
+          "copied_byte_for_byte": true,
+          "file": "08_00002_1-corrected.png",
+          "sha256": "e50a815ac99219e03c8b119be73c03804970a3504f5ff82ba257177dd585431b",
+          "size_wh": [
+            861,
+            603
+          ]
+        },
+        "illumination": {
+          "copied_byte_for_byte": true,
+          "file": "08_00002_1-illumination.png",
+          "sha256": "49050d1e6fc8c70f83637c362705d58c61c155f25b0e6a3fca4aa90b8718b55f",
+          "size_wh": [
+            861,
+            603
+          ]
+        },
+        "input": {
+          "copied_byte_for_byte": true,
+          "file": "08_00002_1-input.png",
+          "sha256": "5025814b1a6d6254a16e4f07313669c50bacdd605d382b297a8024e693da31f7",
+          "size_wh": [
+            1920,
+            1080
+          ]
+        },
+        "scan": {
+          "copied_byte_for_byte": true,
+          "file": "08_00002_1-scan.png",
+          "sha256": "b5f336e14a6b15a6f5c6920894a53133e89c512e5caf5071c073c8f98fe7926a",
+          "size_wh": [
+            861,
+            603
+          ]
+        }
+      },
+      "gain_replay_exact": true,
+      "id": "08_00002_1",
+      "intrinsics_sha256": "f3973ee6f5fb8c62ebc3f15b049158f8536f3f53dda6d8604685807fe6cbeb2d",
+      "map_error_source_px": {
+        "maximum": 3.950264164521612,
+        "median": 2.21324062521641,
+        "p95": 3.647994796513733
+      },
+      "material_lines": {
+        "horizontal": {
+          "axis_std_mean": 0.8774828584187461,
+          "detrended_rms_mean": 0.6320148369105513,
+          "detrended_rms_p95": 0.952226150309962,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        },
+        "line_count_per_direction": 9,
+        "minimum_usable_line_coverage": 0.9,
+        "normalization": "output coordinates scaled to a 1000-pixel long edge",
+        "official_uvdoc_raster_line_metric": false,
+        "points_per_line": 65,
+        "protocol": "annotated coordinate lines inverted through the predicted map",
+        "vertical": {
+          "axis_std_mean": 2.7201830707077916,
+          "detrended_rms_mean": 1.0091112002352203,
+          "detrended_rms_p95": 1.6198034160759724,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        }
+      },
+      "native_composition": {
+        "affine": [
+          [
+            0.7425055503845215,
+            0.0,
+            247.06593322753906
+          ],
+          [
+            0.0,
+            0.8532854914665222,
+            79.15248107910156
+          ]
+        ],
+        "composition_hw": [
+          1080,
+          1920
+        ],
+        "exposure_gain": 0.7036536061125448,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 3,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "3500c57e8afa14cf78eb175de5bcff99a396d92f6a68672a47dbf612cfd53829",
+        "texture_hw": [
+          1651,
+          1275
+        ],
+        "texture_sha256": "758e8027543782daef6d07769db7ae79b4548e6290641ab6fa5265a945625d39"
+      },
+      "raw_input_sha256": "75e0cf092f0fba36b9c7f16cb166f1373b6cdd49969a7acd191535be565e1b3e",
+      "relative_aspect_error": 0.010158181190490723,
+      "source_pixel_replay_exact": true
+    },
+    {
+      "displays": {
+        "corrected": {
+          "copied_byte_for_byte": true,
+          "file": "08_00009_1-corrected.png",
+          "sha256": "8f03cd6bfde4eb7c8c2c96fe814be8ce3318fd3f4b7442c4a9338032fcd31254",
+          "size_wh": [
+            1044,
+            688
+          ]
+        },
+        "illumination": {
+          "copied_byte_for_byte": true,
+          "file": "08_00009_1-illumination.png",
+          "sha256": "fbb7043cb9b8cf0bfcf2ae21e42a153fde28d6b54371fb8807829369405c73ba",
+          "size_wh": [
+            1044,
+            688
+          ]
+        },
+        "input": {
+          "copied_byte_for_byte": true,
+          "file": "08_00009_1-input.png",
+          "sha256": "93ddec9c64d619f2712608fe987830baaf55e6256c46338fc00dfac699f15ba8",
+          "size_wh": [
+            1920,
+            1080
+          ]
+        },
+        "scan": {
+          "copied_byte_for_byte": true,
+          "file": "08_00009_1-scan.png",
+          "sha256": "3c27dd717637723ec592bcd8a531a4f3c01cf3a089d338be7ce35210e7c20183",
+          "size_wh": [
+            1044,
+            688
+          ]
+        }
+      },
+      "gain_replay_exact": true,
+      "id": "08_00009_1",
+      "intrinsics_sha256": "2fda45536bc9dc1c3c5d831ab47664e35eb5604a8b1dc545cce81e6817d056f7",
+      "map_error_source_px": {
+        "maximum": 16.64838151698976,
+        "median": 6.575609309630452,
+        "p95": 12.26196051351586
+      },
+      "material_lines": {
+        "horizontal": {
+          "axis_std_mean": 6.306338761428752,
+          "detrended_rms_mean": 3.1010242675572672,
+          "detrended_rms_p95": 4.353769932768983,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        },
+        "line_count_per_direction": 9,
+        "minimum_usable_line_coverage": 0.9,
+        "normalization": "output coordinates scaled to a 1000-pixel long edge",
+        "official_uvdoc_raster_line_metric": false,
+        "points_per_line": 65,
+        "protocol": "annotated coordinate lines inverted through the predicted map",
+        "vertical": {
+          "axis_std_mean": 15.83763677356371,
+          "detrended_rms_mean": 1.4137569855568148,
+          "detrended_rms_p95": 2.3117198615304493,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        }
+      },
+      "native_composition": {
+        "affine": [
+          [
+            0.8576382398605347,
+            0.0,
+            136.59613037109375
+          ],
+          [
+            0.0,
+            0.8733822703361511,
+            68.31027221679688
+          ]
+        ],
+        "composition_hw": [
+          1080,
+          1920
+        ],
+        "exposure_gain": 0.8968135137602765,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 3,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "aa9b360bd31b0b39dc9faee5ace14270ec1073d86a5004cf5380bb65218d975d",
+        "texture_hw": [
+          1651,
+          1275
+        ],
+        "texture_sha256": "23c8b5770ad5b060b09f79cad1f21e5e2197b881258fd18a71160619a897cf81"
+      },
+      "raw_input_sha256": "6e5a157e7561e753cbfbd5a7fa756fa180cc338f084c8370e6b6a4f59c7335f5",
+      "relative_aspect_error": 0.06620848178863525,
+      "source_pixel_replay_exact": true
+    },
+    {
+      "displays": {
+        "corrected": {
+          "copied_byte_for_byte": true,
+          "file": "08_00018_1-corrected.png",
+          "sha256": "d6b4aa4c3c2a689f79aae8e0f07e650f5bf23586b9f9eb289dadc21b02cd848b",
+          "size_wh": [
+            631,
+            974
+          ]
+        },
+        "illumination": {
+          "copied_byte_for_byte": true,
+          "file": "08_00018_1-illumination.png",
+          "sha256": "f39ede40fcb7fa49ee0e8bd46b209d96da107006039c4194b728955163b0a80e",
+          "size_wh": [
+            631,
+            974
+          ]
+        },
+        "input": {
+          "copied_byte_for_byte": true,
+          "file": "08_00018_1-input.png",
+          "sha256": "cb8cc5bf3b725b504b54c8e5101c197499219cbe85e5ca44a72070917078fe93",
+          "size_wh": [
+            1080,
+            1920
+          ]
+        },
+        "scan": {
+          "copied_byte_for_byte": true,
+          "file": "08_00018_1-scan.png",
+          "sha256": "dfb0450eaa6da6e83af27525249845e1606ebc36e41269a4e165d353e6b9e115",
+          "size_wh": [
+            631,
+            974
+          ]
+        }
+      },
+      "gain_replay_exact": true,
+      "id": "08_00018_1",
+      "intrinsics_sha256": "7c6395a8db0e9b5dcf97279db8c2f2ad10953437318cd7f580c31ad9bcc53000",
+      "map_error_source_px": {
+        "maximum": 10.763585550485972,
+        "median": 5.230436047459681,
+        "p95": 9.693985732956607
+      },
+      "material_lines": {
+        "horizontal": {
+          "axis_std_mean": 13.042422992790916,
+          "detrended_rms_mean": 2.4083267180307146,
+          "detrended_rms_p95": 3.951218829160762,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        },
+        "line_count_per_direction": 9,
+        "minimum_usable_line_coverage": 0.9,
+        "normalization": "output coordinates scaled to a 1000-pixel long edge",
+        "official_uvdoc_raster_line_metric": false,
+        "points_per_line": 65,
+        "protocol": "annotated coordinate lines inverted through the predicted map",
+        "vertical": {
+          "axis_std_mean": 5.159934458974518,
+          "detrended_rms_mean": 3.315486764263195,
+          "detrended_rms_p95": 6.345655883365447,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        }
+      },
+      "native_composition": {
+        "affine": [
+          [
+            0.7662802934646606,
+            0.0,
+            126.0917739868164
+          ],
+          [
+            0.0,
+            0.7906402945518494,
+            200.88064575195312
+          ]
+        ],
+        "composition_hw": [
+          1920,
+          1080
+        ],
+        "exposure_gain": 0.9821049855876656,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 2,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "84cbfed6dde2af754dfb89eba3e41f0f671b2cd1dd00e237d50cc59453c90194",
+        "texture_hw": [
+          1650,
+          1275
+        ],
+        "texture_sha256": "aa05f6330f8763be2a70f58af2c4c50c8106430293b30695765aee71d0fa1ecf"
+      },
+      "raw_input_sha256": "74f37eb1bc72111238b6a37944d4f81a245065fa1941de69912318bfe38ca403",
+      "relative_aspect_error": 0.08223503828048706,
+      "source_pixel_replay_exact": true
+    }
+  ],
+  "inference_inputs": [
+    "unmarked RGB photograph",
+    "photo-pixel pinhole intrinsics"
+  ],
+  "input_overlay": "predicted grid and boundary added after inference for display",
+  "metric_frame": "320-square normalized input pixels",
+  "mobile_latency_measured": false,
+  "model_sha256": {
+    "aspect": "f3f017db6a5ea2d62bab7a58a1de6cccb8654e3b61712cb0f50882ee86239c7f",
+    "boundary": "d0b8d8fcecf9e8a246d88ab55dbd9fade3538e7afab94d6e5bfb45118c29c094",
+    "conditioned_correction": "2992b549b629437ae84f5488e6814b4bb74e7b21713030378f7802b4e5f178b9",
+    "grid": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
+    "spherical_lighting": "4c68872016ff5171a0e70aefa855ce7b408b6e038651f634050111c5e8af7a4d"
+  },
+  "native_rgb_composition": true,
+  "raw_illumination_layer": "saved encoded-RGB illumination field; no heatmap coloring",
+  "role": "development examples from UVDoc RGB compositions",
+  "schema": "oneshotscan-readme-rgb-examples-v1",
+  "source_report_sha256": "0e10098eb0b29843b966ca0958b0825e90076ba215c3f573b4ee1badda0aade7"
+}

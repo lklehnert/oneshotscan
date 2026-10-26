@@ -32,11 +32,11 @@ from oneshotscan.grid_reprojection import grid_training_loss
 from oneshotscan.rgb_data import RGBPages
 
 
-def resize_label(grid):
+def resize_label(grid, grid_hw=GRID_HW):
     tensor = torch.from_numpy(
         np.asarray(grid, dtype=np.float32).transpose(2, 0, 1).copy()
     )[None]
-    return F.interpolate(tensor, size=GRID_HW, mode="bilinear", align_corners=True)[0]
+    return F.interpolate(tensor, size=grid_hw, mode="bilinear", align_corners=True)[0]
 
 
 def canonical_labels(xy, xyz):
@@ -55,9 +55,13 @@ class GridPages(Dataset):
         device="cpu",
         seed=131,
         input_size=INPUT_SIZE,
+        grid_hw=GRID_HW,
     ):
         validate_input_size(input_size)
         self.input_size = input_size
+        self.grid_hw = CompactGridConfig(
+            grid_rows=grid_hw[0], grid_cols=grid_hw[1]
+        ).grid_hw
         self.pages = RGBPages(manifest, split, seed=seed)
         self.split = split
         self.rng = np.random.default_rng(seed + 1)
@@ -86,9 +90,9 @@ class GridPages(Dataset):
         target = transform_points(xy, np.linalg.inv(homography))
         return {
             "image": torch.from_numpy(prepared.transpose(2, 0, 1).copy()),
-            "xy": resize_label(target),
-            "xyz": resize_label(xyz),
-            "source_xy": resize_label(xy),
+            "xy": resize_label(target, self.grid_hw),
+            "xyz": resize_label(xyz, self.grid_hw),
+            "source_xy": resize_label(xy, self.grid_hw),
             "homography": torch.from_numpy(homography.astype(np.float32)),
         }
 
@@ -126,8 +130,24 @@ def evaluate_compact(model, dataset, *, device):
                 (xy, xyz), batch["xy"].to(device), batch["xyz"].to(device)
             )
             losses.append(float(loss))
-            nominal = xy.cpu().numpy().transpose(0, 2, 3, 1)
-            truth = batch["source_xy"].numpy().transpose(0, 2, 3, 1)
+            # Compare every architecture at the same material coordinates.
+            # A denser output must not change the scoring distribution.
+            nominal = (
+                F.interpolate(xy, size=GRID_HW, mode="bilinear", align_corners=True)
+                .cpu()
+                .numpy()
+                .transpose(0, 2, 3, 1)
+            )
+            truth = (
+                F.interpolate(
+                    batch["source_xy"],
+                    size=GRID_HW,
+                    mode="bilinear",
+                    align_corners=True,
+                )
+                .numpy()
+                .transpose(0, 2, 3, 1)
+            )
 
             for predicted, expected, homography in zip(
                 nominal, truth, batch["homography"].numpy(), strict=True
@@ -153,21 +173,37 @@ def evaluate_compact(model, dataset, *, device):
         "relative_shape_mae": float(np.mean(shapes)) if shapes else None,
         "mean_batch_loss": float(np.mean(losses)) if losses else None,
         "metric_frame": "320-square RGB composition pixels",
+        "metric_grid_hw": list(GRID_HW),
+        "prediction_grid_hw": list(model.config.grid_hw),
         "boundary_input": "predicted from ordinary RGB; never annotation boundary",
         "rejected_node_error_for_selection_px": 320,
     }
 
 
-def initialize_compact_training(model, checkpoint_path, manifest_hash, boundary_hash):
-    """Load only architecture- and corpus-matched weights, with no optimizer state."""
+def initialize_compact_training(
+    model,
+    checkpoint_path,
+    manifest_hash,
+    boundary_hash,
+    *,
+    allow_spatial_transfer=False,
+):
+    """Transfer matched weights, optionally regenerating spatial-only buffers."""
     initial, metadata = load_compact_grid(checkpoint_path)
     sources = set(metadata.get("training_sources", []))
 
     if not sources or not sources <= {"doc3d", "uvdoc", "uvdoc-raw"}:
         raise ValueError("Grid initialization needs Doc3D/UVDoc-only provenance")
 
+    initial_config = initial.config.to_dict()
+    target_config = model.config.to_dict()
+
+    if allow_spatial_transfer:
+        for name in ("input_size", "grid_rows", "grid_cols"):
+            initial_config[name] = target_config[name]
+
     if (
-        initial.config != model.config
+        initial_config != target_config
         or metadata.get("manifest_sha256") != manifest_hash
         or metadata.get("boundary_checkpoint_sha256") != boundary_hash
     ):
@@ -190,7 +226,10 @@ def train_compact(
     detail=False,
     input_size=INPUT_SIZE,
     global_context=False,
+    grid_rows=GRID_HW[0],
+    grid_cols=GRID_HW[1],
     initial_checkpoint=None,
+    allow_spatial_transfer=False,
     learning_rate=0.001,
     reprojection_weight=0.0,
 ):
@@ -200,6 +239,8 @@ def train_compact(
         detail=detail,
         input_size=input_size,
         global_context=global_context,
+        grid_rows=grid_rows,
+        grid_cols=grid_cols,
     )
 
     if output.exists() or output.is_symlink():
@@ -218,6 +259,12 @@ def train_compact(
             "Grid steps and learning rate must be positive; loss weight nonnegative"
         )
 
+    if not isinstance(allow_spatial_transfer, bool):
+        raise ValueError("Spatial transfer must be a boolean")
+
+    if allow_spatial_transfer and initial_checkpoint is None:
+        raise ValueError("Spatial transfer requires an initial checkpoint")
+
     if not torch.cuda.is_available():
         raise ValueError("Compact grid training needs CUDA")
 
@@ -230,7 +277,9 @@ def train_compact(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    training = GridPages(manifest, "train", seed=seed, input_size=input_size)
+    training = GridPages(
+        manifest, "train", seed=seed, input_size=input_size, grid_hw=config.grid_hw
+    )
     validation = GridPages(
         manifest,
         "validation",
@@ -238,11 +287,16 @@ def train_compact(
         device="cuda",
         seed=seed,
         input_size=input_size,
+        grid_hw=config.grid_hw,
     )
     model = CompactGridNet(config).cuda()
     initial_hash = (
         initialize_compact_training(
-            model, initial_checkpoint, manifest_hash, boundary_hash
+            model,
+            initial_checkpoint,
+            manifest_hash,
+            boundary_hash,
+            allow_spatial_transfer=allow_spatial_transfer,
         )
         if initial_checkpoint is not None
         else None
@@ -270,6 +324,7 @@ def train_compact(
         "manifest_sha256": manifest_hash,
         "boundary_checkpoint_sha256": boundary_hash,
         "initial_checkpoint_sha256": initial_hash,
+        "allow_spatial_transfer": allow_spatial_transfer,
         "initialization": (
             "matched weights; fresh optimizer" if initial_hash else "from scratch"
         ),
@@ -393,7 +448,10 @@ def main():
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--global-context", action="store_true")
     parser.add_argument("--input-size", type=int, default=INPUT_SIZE)
+    parser.add_argument("--grid-rows", type=int, default=GRID_HW[0])
+    parser.add_argument("--grid-cols", type=int, default=GRID_HW[1])
     parser.add_argument("--initial-checkpoint")
+    parser.add_argument("--allow-spatial-transfer", action="store_true")
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--reprojection-weight", type=float, default=0.0)
     arguments = parser.parse_args()

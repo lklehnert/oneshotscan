@@ -76,8 +76,8 @@ class GeometryScanner:
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA scanning requested but unavailable")
 
-        if grid_backend not in {"reference", "compact"}:
-            raise ValueError("Grid backend must be reference or compact")
+        if grid_backend not in {"reference", "compact", "query"}:
+            raise ValueError("Grid backend must be reference, compact or query")
 
         require_assets(assets)
         self.device = device
@@ -88,10 +88,17 @@ class GeometryScanner:
         self.boundary.to(device).eval()
         self.aspect.to(device).eval()
 
-        if grid_backend == "compact":
-            from oneshotscan.compact_grid import CompactGridPredictor
+        if grid_backend in {"compact", "query"}:
+            if grid_backend == "compact":
+                from oneshotscan.compact_grid import CompactGridPredictor
 
-            self.grid = CompactGridPredictor(assets.grid, device=device)
+                predictor = CompactGridPredictor
+            else:
+                from oneshotscan.latent_query import QueryGridPredictor
+
+                predictor = QueryGridPredictor
+
+            self.grid = predictor(assets.grid, device=device)
             require_provenance(self.grid.metadata, "Grid")
         else:
             self.grid = RGBGridPredictor(assets.grid, device=device)
@@ -155,6 +162,7 @@ class GeometryScanner:
 def grid_backend_name(backend):
     return {
         "compact": "compact ordinary-RGB grid",
+        "query": "joint boundary/image encoders with continuous material queries",
         "reference": "published UVDoc RGB reference",
     }[backend]
 
@@ -167,14 +175,16 @@ class PhotoScanner:
     an error; no random model or marker-assisted fallback is substituted.
     """
 
-    def __init__(self, assets=ScanModelAssets(), *, device="cpu"):
+    def __init__(
+        self, assets=ScanModelAssets(), *, device="cpu", grid_backend="compact"
+    ):
         from oneshotscan.conditioned_illumination import LightingStages
 
         require_assets(assets)
         self.geometry = GeometryScanner(
             ModelAssets(assets.boundary, assets.aspect, assets.grid),
             device=device,
-            grid_backend="compact",
+            grid_backend=grid_backend,
         )
         self.lighting = LightingStages(
             assets.lighting, assets.correction, device=device

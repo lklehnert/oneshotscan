@@ -51,8 +51,8 @@
     }
   },
   "gallery": {
-    "path": "docs/examples/rgb-global-v3/provenance.json",
-    "sha256": "11ff7b051fea95430b7c762ff56f944c38d3c6b6d5f9b52c1d76c4474537a5dc"
+    "path": "docs/examples/rgb-native-global-v4/provenance.json",
+    "sha256": "0d67a6124f467d69fe7a3ed1cd38dc110b354210b438f4f90cc5d7777aec9ac2"
   },
   "limits": [
     "development compositions, not independent phone photographs",
@@ -61,6 +61,14 @@
     "absolute physical page size needs a scale reference",
     "phone latency, GPU delegates, INT8 and peak memory unmeasured"
   ],
+  "previous_low_resolution_gallery": {
+    "path": "docs/examples/rgb-global-v3/provenance.json",
+    "sha256": "11ff7b051fea95430b7c762ff56f944c38d3c6b6d5f9b52c1d76c4474537a5dc"
+  },
+  "query_experiment_evidence": {
+    "path": "docs/rgb-query-experiments.json",
+    "sha256": "65494ccc5f6bc420a04f388540923e0965522be7998ffe22c2bcb1151d5e57ed"
+  },
   "reports": {
     "complete_pipeline": {
       "path": "artifacts/oneshotscan-photo-validation-v5-global16000/report.json",
@@ -69,6 +77,14 @@
     "deployment": {
       "path": "artifacts/oneshotscan-five-stage-export-v3-global/report.json",
       "sha256": "afbc38caf3214a0e19b246e6d089001881c72e21c6560f28cf1145608dd014dc"
+    },
+    "line_and_photometric_diagnostics": {
+      "path": "artifacts/oneshotscan-photo-lines-global16000-v2/report.json",
+      "sha256": "3af92bae41bd90934bdf176cc92f8746dca5314f3e3b925f3b0fe6f6474a40b9"
+    },
+    "native_gallery": {
+      "path": "artifacts/oneshotscan-native-global-development/report.json",
+      "sha256": "0e10098eb0b29843b966ca0958b0825e90076ba215c3f573b4ee1badda0aade7"
     },
     "paper_formats": {
       "path": "artifacts/oneshotscan-paper-formats-v5-global/report.json",
@@ -92,10 +108,10 @@
     "uses_test_selection": false
   },
   "source_sha256": {
-    "scripts/export_rgb_examples.py": "b395544f520111749f9b7dd34290b2a87b4cf8801054d6765523373f5c71d4b3",
-    "src/oneshotscan/compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
+    "scripts/export_rgb_examples.py": "e9080311ee1f5ea450ab3ecb1c56811f86cb1ef5b9b63a74bebc57680e858bb9",
+    "src/oneshotscan/compact_grid.py": "966fcabe2de07bfd0955a84ad6becf64a01e7b96b3b5179ca4fbc2fb9ca484c5",
     "src/oneshotscan/conditioned_illumination.py": "2a2d7db035a5b166d6de1b28ed3a2611fd43ca37d0f1124825f9ff7ecbe8afa9",
     "src/oneshotscan/mobile_correction.py": "e1756bb197919778ca3ef27af727ca0382ca2ea98985ec1663804d1c68719433",
-    "src/oneshotscan/scanner.py": "1b5a98194823d1bf7d6a098bbb76fb2a13c2d4d984eb72e813245289c1fc63d4"
+    "src/oneshotscan/scanner.py": "0bd643a81699b7f2a014ca8bbbd948ec2c7cdb886f005b969d167833be3ad8cf"
   }
 }

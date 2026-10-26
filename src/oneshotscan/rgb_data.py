@@ -247,18 +247,21 @@ class RGBPages(Dataset):
     def __len__(self):
         return len(self.entries)
 
-    def composition(self, index, *, intrinsics=None):
+    def composition(self, index, *, intrinsics=None, return_reference=False):
         """Compose RGB and optionally transform a known source-pixel calibration.
 
         Calibration follows the same quarter-turn and affine image operations.
         It does not depend on the page annotation or the selected texture.
         Existing training callers receive the original image/mask/xy tuple.
+        Optional reference fields describe the known UVDoc RGB composition for
+        scoring after inference. Native Doc3D images have no such reference.
         """
         sample = self.samples[index]
         rng = (
             self.rng if self.split == "train" else np.random.default_rng(10000 + index)
         )
         visible = sample["visible"]
+        reference = None
 
         if self.entries[index]["source_dataset"] == "doc3d":
             blank = sample["rgb"].astype(np.float32) / 255
@@ -278,6 +281,17 @@ class RGBPages(Dataset):
                 visible
             ]
 
+            if return_reference:
+                reference = {
+                    "target_rgb": 0.97 * (0.75 * texture + 0.25 * blank),
+                    "illumination_rgb": blank.copy(),
+                    "support": (
+                        visible
+                        & (blank.min(axis=-1) > 0.03)
+                        & (blank.max(axis=-1) < 0.995)
+                    ).astype(np.float32),
+                }
+
         xy = sample["xy"].copy()
         mask = visible.astype(np.float32)
 
@@ -293,6 +307,12 @@ class RGBPages(Dataset):
 
         image = np.rot90(image, turns).copy()
         mask = np.rot90(mask, turns).copy()
+
+        if reference is not None:
+            reference = {
+                name: np.rot90(value, turns).copy() for name, value in reference.items()
+            }
+
         height, width = INPUT_HW
 
         for _ in range(turns):
@@ -318,11 +338,29 @@ class RGBPages(Dataset):
         gain = rng.uniform(0.7, 1.15)
         image = np.clip(image * gain, 0, 1).astype(np.float32)
 
+        if reference is not None:
+            reference = {
+                name: cv2.warpAffine(value, transform, INPUT_HW[::-1])
+                for name, value in reference.items()
+            }
+            reference["illumination_rgb"] *= gain
+            reference["support"] = (reference["support"] >= 1.0 - 1e-6) & (
+                image.max(axis=-1) < 0.995
+            )
+            reference["scope"] = (
+                "known encoded-RGB composition; physical albedo unavailable"
+            )
+
+        result = (image, mask, xy)
+
         if calibration is not None:
             affine = np.vstack((transform, [0, 0, 1]))
-            return image, mask, xy, affine @ calibration
+            result += (affine @ calibration,)
 
-        return image, mask, xy
+        if return_reference:
+            result += (reference,)
+
+        return result
 
     def __getitem__(self, index):
         import torch

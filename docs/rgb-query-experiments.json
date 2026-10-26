@@ -1,0 +1,1164 @@
+{
+  "adaptive_inference_sampling_implemented": false,
+  "capture_inputs": [
+    "unmarked RGB photograph",
+    "photo-pixel pinhole intrinsics"
+  ],
+  "experiments": [
+    {
+      "best_step": 8000,
+      "checkpoint": {
+        "path": "artifacts/oneshotscan-query-uniform-8000/best.pt",
+        "sha256": "4ab54bc331b3d452ca0a228a3920d9060ae8dc3be94282e0f66144e5f23c8fb1"
+      },
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.8104124375310816,
+        "captures": 126,
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.6929422422752995,
+          "p95": 6.174872635628374
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.556682587941716,
+          "p95": 5.986653655387868
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 125,
+          "horizontal": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.759833315342063,
+            "curvature_rms_p95": 3.3019080175694597,
+            "mean_point_coverage": 0.9999316239316239
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 1,
+          "vertical": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.8336173081943055,
+            "curvature_rms_p95": 4.286684792083721,
+            "mean_point_coverage": 1.0
+          }
+        },
+        "rejected": 1
+      },
+      "config": {
+        "boundary_latent": 32,
+        "fourier_bands": 4,
+        "grid_cols": 61,
+        "grid_rows": 89,
+        "hidden": 128,
+        "image_latent": 512,
+        "input_size": 256,
+        "local_channels": 24,
+        "local_context": false
+      },
+      "derived_query_counts": {
+        "derivation": "DataLoader batch_size=8, drop_last=False; 778 pages per 98 batches",
+        "origin_queries_sampled": 32519168,
+        "page_compositions_seen": 63514,
+        "training_coordinate_evaluations": 97557504
+      },
+      "difficult_capture_08_00018_1": {
+        "boundary_iou": 0.9948235141868065,
+        "camera_metadata_sha256": "6b6430f2ad2a2d614c2bcb85dfd4a9a80a93a1ed01924f42bf83d92ee495af55",
+        "grid_error_source_px": {
+          "maximum": 13.107050159426153,
+          "median": 7.073047450548542,
+          "p95": 12.22679633881854
+        },
+        "id": "08_00018_1",
+        "illumination_gain_replay_exact": true,
+        "input_hw": [
+          320,
+          320
+        ],
+        "map_error_source_px": {
+          "maximum": 13.105363116925515,
+          "median": 7.029405690562633,
+          "p95": 12.13166300371868
+        },
+        "map_recall_3px": 0.19783349675491432,
+        "material_lines": {
+          "horizontal": {
+            "axis_std_mean": 13.46384404908864,
+            "detrended_rms_mean": 3.104533685723043,
+            "detrended_rms_p95": 5.3767347421027605,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          },
+          "line_count_per_direction": 9,
+          "minimum_usable_line_coverage": 0.9,
+          "normalization": "output coordinates scaled to a 1000-pixel long edge",
+          "official_uvdoc_raster_line_metric": false,
+          "points_per_line": 65,
+          "protocol": "annotated coordinate lines inverted through the predicted map",
+          "vertical": {
+            "axis_std_mean": 5.755304839218375,
+            "detrended_rms_mean": 3.806885903682021,
+            "detrended_rms_p95": 7.2361334357579645,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          }
+        },
+        "native_composition": null,
+        "output_hw": [
+          180,
+          117
+        ],
+        "predicted_page_footprint_coverage": 1.0,
+        "predicted_page_mask_precision": 0.9974373945763592,
+        "predicted_width_over_height": 0.6471568627577701,
+        "reference_width_over_height": 0.7058552503585815,
+        "relative_aspect_error": 0.08315926790237427,
+        "source_pixel_replay_exact": true,
+        "status": "ok",
+        "timing_ms": {
+          "aspect": 0.6422700826078653,
+          "boundary": 37.11784491315484,
+          "complete_pipeline": 517.3983349232003,
+          "geometric_resampling": 451.8792749149725,
+          "geometry_total": 496.42856093123555,
+          "grid": 6.789171020500362,
+          "illumination": 20.62664006371051
+        },
+        "true_page_mask_recall": 0.9973726889393448
+      },
+      "evaluation": {
+        "path": "artifacts/oneshotscan-photo-lines-query-uniform8000/report.json",
+        "sha256": "4753d22cb90ede28f1fe69254bf5dbb385a0d3929fa2077a104375090ae98d69"
+      },
+      "isolated_validation": {
+        "all_node_recall_3px": 0.7870228139045343,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004296498067560606,
+        "metric_frame": "320-square RGB composition pixels",
+        "metric_grid_hw": [
+          45,
+          31
+        ],
+        "prediction_grid_hw": [
+          89,
+          61
+        ],
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.008754327893257141,
+        "source_pixel_median": 1.6917031739300215,
+        "source_pixel_p95": 6.011810627669201
+      },
+      "name": "uniform",
+      "parameters": 942577,
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "resources": {
+        "conv_linear_macs": 208558464,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            4,
+            256,
+            256
+          ],
+          [
+            1,
+            5429,
+            2
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 2779648,
+        "mac_breakdown": {
+          "conv2d": 13805568,
+          "linear": 194752896
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            5429,
+            2
+          ],
+          [
+            1,
+            5429,
+            3
+          ]
+        ],
+        "parameter_bytes": 3770308,
+        "parameters": 942577
+      },
+      "seed": 131,
+      "source_snapshot_verified": true,
+      "steps": 8000,
+      "training": {
+        "path": "artifacts/oneshotscan-query-uniform-8000/run.json",
+        "sha256": "e8bd90a03fcfec6bb271ed3daba3b294e80ab45fb6c62da3fcb0ba88761e8638"
+      }
+    },
+    {
+      "best_step": 7000,
+      "checkpoint": {
+        "path": "artifacts/oneshotscan-query-curvature-8000/best.pt",
+        "sha256": "7e0167a5ae59125922122b4750c757319ff6dae6908f11e9f07d713ac9fd5ae7"
+      },
+      "complete_pipeline": {
+        "accepted": 124,
+        "all_capture_map_recall_3px": 0.7968866150684333,
+        "captures": 126,
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.6842731714319306,
+          "p95": 6.92171180360097
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5351781050396678,
+          "p95": 6.676037306733185
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 124,
+          "horizontal": {
+            "captures_with_usable_lines": 124,
+            "curvature_rms_median": 1.660432575205561,
+            "curvature_rms_p95": 3.342238339444471,
+            "mean_point_coverage": 0.999972429004687
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 2,
+          "vertical": {
+            "captures_with_usable_lines": 124,
+            "curvature_rms_median": 1.7077679251220457,
+            "curvature_rms_p95": 4.23754538001103,
+            "mean_point_coverage": 0.9999862145023435
+          }
+        },
+        "rejected": 2
+      },
+      "config": {
+        "boundary_latent": 32,
+        "fourier_bands": 4,
+        "grid_cols": 61,
+        "grid_rows": 89,
+        "hidden": 128,
+        "image_latent": 512,
+        "input_size": 256,
+        "local_channels": 24,
+        "local_context": false
+      },
+      "derived_query_counts": {
+        "derivation": "DataLoader batch_size=8, drop_last=False; 778 pages per 98 batches",
+        "origin_queries_sampled": 32519168,
+        "page_compositions_seen": 63514,
+        "training_coordinate_evaluations": 97557504
+      },
+      "difficult_capture_08_00018_1": {
+        "boundary_iou": 0.9948235141868065,
+        "camera_metadata_sha256": "6b6430f2ad2a2d614c2bcb85dfd4a9a80a93a1ed01924f42bf83d92ee495af55",
+        "grid_error_source_px": {
+          "maximum": 12.981996662516348,
+          "median": 6.7229110345078436,
+          "p95": 11.801253272639633
+        },
+        "id": "08_00018_1",
+        "illumination_gain_replay_exact": true,
+        "input_hw": [
+          320,
+          320
+        ],
+        "map_error_source_px": {
+          "maximum": 12.985262285394496,
+          "median": 6.725279994029595,
+          "p95": 11.858431010786532
+        },
+        "map_recall_3px": 0.2041835924732689,
+        "material_lines": {
+          "horizontal": {
+            "axis_std_mean": 11.500069715652424,
+            "detrended_rms_mean": 2.648908905912324,
+            "detrended_rms_p95": 3.751724531180093,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          },
+          "line_count_per_direction": 9,
+          "minimum_usable_line_coverage": 0.9,
+          "normalization": "output coordinates scaled to a 1000-pixel long edge",
+          "official_uvdoc_raster_line_metric": false,
+          "points_per_line": 65,
+          "protocol": "annotated coordinate lines inverted through the predicted map",
+          "vertical": {
+            "axis_std_mean": 6.386970727011282,
+            "detrended_rms_mean": 4.131929668576461,
+            "detrended_rms_p95": 8.046097698752781,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          }
+        },
+        "native_composition": null,
+        "output_hw": [
+          182,
+          118
+        ],
+        "photometry": {
+          "geometry_accuracy_included": false,
+          "methods": {
+            "corrected": {
+              "all": {
+                "absolute_error_sum": 6117.055777195608,
+                "mae": 0.09940128661817073,
+                "pixels": 20513,
+                "rmse": 0.11461921692638193,
+                "squared_error_sum": 808.4726056929093
+              },
+              "colored_ink": {
+                "absolute_error_sum": 1299.0073028153456,
+                "mae": 0.18908403243309252,
+                "pixels": 2290,
+                "rmse": 0.20984306661919183,
+                "squared_error_sum": 302.514353617967
+              },
+              "ink": {
+                "absolute_error_sum": 1499.722454059493,
+                "mae": 0.16385037190642335,
+                "pixels": 3051,
+                "rmse": 0.19158272105921295,
+                "squared_error_sum": 335.951153744363
+              },
+              "paper": {
+                "absolute_error_sum": 2330.6473705691433,
+                "mae": 0.07698002941501993,
+                "pixels": 10092,
+                "rmse": 0.07928687488281468,
+                "squared_error_sum": 190.32730461440983
+              },
+              "shadow_boundary": {
+                "absolute_error_sum": 1155.5342007717445,
+                "mae": 0.0948247333638392,
+                "pixels": 4062,
+                "rmse": 0.1095637160596482,
+                "squared_error_sum": 146.28327718667518
+              },
+              "shadow_paper": {
+                "absolute_error_sum": 189.34160313159975,
+                "mae": 0.11170596054961637,
+                "pixels": 565,
+                "rmse": 0.11236095731213178,
+                "squared_error_sum": 21.399349114127297
+              }
+            },
+            "uncorrected": {
+              "all": {
+                "absolute_error_sum": 17285.941675970626,
+                "mae": 0.28089409441119656,
+                "pixels": 20513,
+                "rmse": 0.2992672012308804,
+                "squared_error_sum": 5511.485624004274
+              },
+              "colored_ink": {
+                "absolute_error_sum": 1187.7146985137188,
+                "mae": 0.17288423559151656,
+                "pixels": 2290,
+                "rmse": 0.18101849491501648,
+                "squared_error_sum": 225.11406809391616
+              },
+              "ink": {
+                "absolute_error_sum": 1740.4555229925927,
+                "mae": 0.190151373647175,
+                "pixels": 3051,
+                "rmse": 0.20529687713691913,
+                "squared_error_sum": 385.76973144715356
+              },
+              "paper": {
+                "absolute_error_sum": 8043.910543132464,
+                "mae": 0.2656860398709362,
+                "pixels": 10092,
+                "rmse": 0.2744788390818677,
+                "squared_error_sum": 2280.9524558485246
+              },
+              "shadow_boundary": {
+                "absolute_error_sum": 3854.1043586633937,
+                "mae": 0.3162731297114224,
+                "pixels": 4062,
+                "rmse": 0.3374996890284486,
+                "squared_error_sum": 1388.059004589134
+              },
+              "shadow_paper": {
+                "absolute_error_sum": 661.9240757698847,
+                "mae": 0.39051567892028594,
+                "pixels": 565,
+                "rmse": 0.3907129068667526,
+                "squared_error_sum": 258.7528956288937
+              }
+            }
+          },
+          "scope": "known encoded-RGB composition at the predicted source map; physical albedo and human transcripts are unavailable",
+          "scored_pixels": 20513,
+          "scored_valid_fraction": 0.9551592475321289,
+          "support_policy": "all bilinear taps supported; edge-clamped/renormalized samples excluded",
+          "valid_scan_pixels": 21476
+        },
+        "predicted_page_footprint_coverage": 1.0,
+        "predicted_page_mask_precision": 0.9974373945763592,
+        "predicted_width_over_height": 0.6471568627577701,
+        "reference_width_over_height": 0.7058552503585815,
+        "relative_aspect_error": 0.08315926790237427,
+        "source_pixel_replay_exact": true,
+        "status": "ok",
+        "timing_ms": {
+          "aspect": 0.6926130736246705,
+          "boundary": 44.34831498656422,
+          "complete_pipeline": 518.5928909340873,
+          "geometric_resampling": 446.73774600960314,
+          "geometry_total": 498.8206790294498,
+          "grid": 7.042004959657788,
+          "illumination": 19.359895959496498
+        },
+        "true_page_mask_recall": 0.9973726889393448
+      },
+      "evaluation": {
+        "path": "artifacts/oneshotscan-photo-lines-query-curvature8000-v2/report.json",
+        "sha256": "b0f8019fc2d2a0b017fcfa437a18d368726dae7d921f76779b55f02496d04da2"
+      },
+      "isolated_validation": {
+        "all_node_recall_3px": 0.7770779996586448,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004523015406448394,
+        "metric_frame": "320-square RGB composition pixels",
+        "metric_grid_hw": [
+          45,
+          31
+        ],
+        "prediction_grid_hw": [
+          89,
+          61
+        ],
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.009686226025223732,
+        "source_pixel_median": 1.671312662887124,
+        "source_pixel_p95": 6.093125961499882
+      },
+      "name": "curvature",
+      "parameters": 942577,
+      "rejected_ids": [
+        "08_00017_1",
+        "10_00033_1"
+      ],
+      "resources": {
+        "conv_linear_macs": 208558464,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            4,
+            256,
+            256
+          ],
+          [
+            1,
+            5429,
+            2
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 2779648,
+        "mac_breakdown": {
+          "conv2d": 13805568,
+          "linear": 194752896
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            5429,
+            2
+          ],
+          [
+            1,
+            5429,
+            3
+          ]
+        ],
+        "parameter_bytes": 3770308,
+        "parameters": 942577
+      },
+      "seed": 131,
+      "source_snapshot_verified": true,
+      "steps": 8000,
+      "training": {
+        "path": "artifacts/oneshotscan-query-curvature-8000/run.json",
+        "sha256": "90ba8577fdfc100b56fd4bb7f95f62ef1816f16339f3d070f8b455e9a748ba3f"
+      }
+    },
+    {
+      "best_step": 7000,
+      "checkpoint": {
+        "path": "artifacts/oneshotscan-query-spatial-8000/best.pt",
+        "sha256": "8ef3d637a536b9d0aa550c2d9ffaf5be97248c6710fa3126bdea3fc0a37de856"
+      },
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.8056628357090607,
+        "captures": 126,
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.6369830453663181,
+          "p95": 6.196254323692976
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5129785740175072,
+          "p95": 5.962883843233392
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 125,
+          "horizontal": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.652163175961336,
+            "curvature_rms_p95": 3.5248540547294076,
+            "mean_point_coverage": 1.0
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 1,
+          "vertical": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.6531275027416181,
+            "curvature_rms_p95": 4.371141488027615,
+            "mean_point_coverage": 0.9999863247863248
+          }
+        },
+        "rejected": 1
+      },
+      "config": {
+        "boundary_latent": 32,
+        "fourier_bands": 4,
+        "grid_cols": 61,
+        "grid_rows": 89,
+        "hidden": 128,
+        "image_latent": 512,
+        "input_size": 256,
+        "local_channels": 24,
+        "local_context": true
+      },
+      "derived_query_counts": {
+        "derivation": "DataLoader batch_size=8, drop_last=False; 778 pages per 98 batches",
+        "origin_queries_sampled": 32519168,
+        "page_compositions_seen": 63514,
+        "training_coordinate_evaluations": 97557504
+      },
+      "difficult_capture_08_00018_1": {
+        "boundary_iou": 0.9948235141868065,
+        "camera_metadata_sha256": "6b6430f2ad2a2d614c2bcb85dfd4a9a80a93a1ed01924f42bf83d92ee495af55",
+        "grid_error_source_px": {
+          "maximum": 13.240082831517139,
+          "median": 6.406616865624355,
+          "p95": 12.243638839909377
+        },
+        "id": "08_00018_1",
+        "illumination_gain_replay_exact": true,
+        "input_hw": [
+          320,
+          320
+        ],
+        "map_error_source_px": {
+          "maximum": 13.237549576746085,
+          "median": 6.262170152901557,
+          "p95": 12.051247384262348
+        },
+        "map_recall_3px": 0.22286034458607648,
+        "material_lines": {
+          "horizontal": {
+            "axis_std_mean": 12.910871436846138,
+            "detrended_rms_mean": 2.787572487530791,
+            "detrended_rms_p95": 4.8093499624969045,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          },
+          "line_count_per_direction": 9,
+          "minimum_usable_line_coverage": 0.9,
+          "normalization": "output coordinates scaled to a 1000-pixel long edge",
+          "official_uvdoc_raster_line_metric": false,
+          "points_per_line": 65,
+          "protocol": "annotated coordinate lines inverted through the predicted map",
+          "vertical": {
+            "axis_std_mean": 5.623007104367474,
+            "detrended_rms_mean": 3.3915107903406656,
+            "detrended_rms_p95": 6.231065575299941,
+            "point_coverage": 1.0,
+            "usable_lines": 9
+          }
+        },
+        "native_composition": null,
+        "output_hw": [
+          180,
+          117
+        ],
+        "photometry": {
+          "geometry_accuracy_included": false,
+          "methods": {
+            "corrected": {
+              "all": {
+                "absolute_error_sum": 6005.021337298633,
+                "mae": 0.09964524985561252,
+                "pixels": 20088,
+                "rmse": 0.11508146091363639,
+                "squared_error_sum": 798.1209068195576
+              },
+              "colored_ink": {
+                "absolute_error_sum": 1286.0946322650016,
+                "mae": 0.1867152485866727,
+                "pixels": 2296,
+                "rmse": 0.2078623230614994,
+                "squared_error_sum": 297.6080619606275
+              },
+              "ink": {
+                "absolute_error_sum": 1477.8718148697483,
+                "mae": 0.1634994816760425,
+                "pixels": 3013,
+                "rmse": 0.19171835729178016,
+                "squared_error_sum": 332.23683791631174
+              },
+              "paper": {
+                "absolute_error_sum": 2249.003979570373,
+                "mae": 0.07699168051659898,
+                "pixels": 9737,
+                "rmse": 0.07932392552457875,
+                "squared_error_sum": 183.80394182713127
+              },
+              "shadow_boundary": {
+                "absolute_error_sum": 1157.4336155551937,
+                "mae": 0.09542696146056506,
+                "pixels": 4043,
+                "rmse": 0.11108007411920585,
+                "squared_error_sum": 149.65709738569555
+              },
+              "shadow_paper": {
+                "absolute_error_sum": 183.23136224974158,
+                "mae": 0.11206811146773185,
+                "pixels": 545,
+                "rmse": 0.11285562121633999,
+                "squared_error_sum": 20.823999677606025
+              }
+            },
+            "uncorrected": {
+              "all": {
+                "absolute_error_sum": 16960.657463741107,
+                "mae": 0.28143929151302777,
+                "pixels": 20088,
+                "rmse": 0.2999746134157274,
+                "squared_error_sum": 5422.8421005701
+              },
+              "colored_ink": {
+                "absolute_error_sum": 1187.6135282141024,
+                "mae": 0.17241775961296493,
+                "pixels": 2296,
+                "rmse": 0.18052060252168817,
+                "squared_error_sum": 224.46399449485648
+              },
+              "ink": {
+                "absolute_error_sum": 1722.063038821739,
+                "mae": 0.19051477362780606,
+                "pixels": 3013,
+                "rmse": 0.20597680020149925,
+                "squared_error_sum": 383.49261123786374
+              },
+              "paper": {
+                "absolute_error_sum": 7757.492388893695,
+                "mae": 0.26556750501159476,
+                "pixels": 9737,
+                "rmse": 0.2743643036864665,
+                "squared_error_sum": 2198.880550693412
+              },
+              "shadow_boundary": {
+                "absolute_error_sum": 3848.8358999259635,
+                "mae": 0.317325080379748,
+                "pixels": 4043,
+                "rmse": 0.33876238701443634,
+                "squared_error_sum": 1391.9234924450125
+              },
+              "shadow_paper": {
+                "absolute_error_sum": 639.032077640939,
+                "mae": 0.3908453074256507,
+                "pixels": 545,
+                "rmse": 0.3910413492423416,
+                "squared_error_sum": 250.01330569623804
+              }
+            }
+          },
+          "scope": "known encoded-RGB composition at the predicted source map; physical albedo and human transcripts are unavailable",
+          "scored_pixels": 20088,
+          "scored_valid_fraction": 0.9538461538461539,
+          "support_policy": "all bilinear taps supported; edge-clamped/renormalized samples excluded",
+          "valid_scan_pixels": 21060
+        },
+        "predicted_page_footprint_coverage": 1.0,
+        "predicted_page_mask_precision": 0.9974373945763592,
+        "predicted_width_over_height": 0.6471568627577701,
+        "reference_width_over_height": 0.7058552503585815,
+        "relative_aspect_error": 0.08315926790237427,
+        "source_pixel_replay_exact": true,
+        "status": "ok",
+        "timing_ms": {
+          "aspect": 0.6870049983263016,
+          "boundary": 27.150035020895302,
+          "complete_pipeline": 504.2392659233883,
+          "geometric_resampling": 450.2388690598309,
+          "geometry_total": 485.93538301065564,
+          "grid": 7.859473931603134,
+          "illumination": 17.93038402684033
+        },
+        "true_page_mask_recall": 0.9973726889393448
+      },
+      "evaluation": {
+        "path": "artifacts/oneshotscan-photo-lines-query-spatial8000/report.json",
+        "sha256": "532c35dda85955246cfab3b17624a0359526f801d9a6c807e359c24bd022a40a"
+      },
+      "isolated_validation": {
+        "all_node_recall_3px": 0.7902144848381407,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.0043107417586725205,
+        "metric_frame": "320-square RGB composition pixels",
+        "metric_grid_hw": [
+          45,
+          31
+        ],
+        "prediction_grid_hw": [
+          89,
+          61
+        ],
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.008955868892371655,
+        "source_pixel_median": 1.6356175329271654,
+        "source_pixel_p95": 5.975886512506084
+      },
+      "name": "spatial",
+      "parameters": 948105,
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "resources": {
+        "conv_linear_macs": 225826176,
+        "excluded_arithmetic": [
+          "pooling and morphology",
+          "interpolation",
+          "normalization",
+          "activations",
+          "elementwise arithmetic",
+          "SH basis evaluation",
+          "classical geometry"
+        ],
+        "input_shapes": [
+          [
+            1,
+            4,
+            256,
+            256
+          ],
+          [
+            1,
+            5429,
+            2
+          ]
+        ],
+        "largest_observed_module_output_tensor_bytes": 2779648,
+        "mac_breakdown": {
+          "conv2d": 14395392,
+          "linear": 211430784
+        },
+        "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
+        "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
+        "output_shapes": [
+          [
+            1,
+            5429,
+            2
+          ],
+          [
+            1,
+            5429,
+            3
+          ]
+        ],
+        "parameter_bytes": 3792420,
+        "parameters": 948105
+      },
+      "seed": 131,
+      "source_snapshot_verified": true,
+      "steps": 8000,
+      "training": {
+        "path": "artifacts/oneshotscan-query-spatial-8000/run.json",
+        "sha256": "2cdc2fa9a39f68ef84ccf0f67641270c197a063ce108c39a1a86d2e9b805a09c"
+      }
+    }
+  ],
+  "image_reconstruction_loss": false,
+  "independent_test": false,
+  "int8_validated": false,
+  "learned_sampling_heatmap_implemented": false,
+  "line_metrics_are_official_uvdoc": false,
+  "manifest": {
+    "path": "data/oneshotscan-rgb-doc3d-v3/manifest.json",
+    "sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e"
+  },
+  "phone_latency_measured": false,
+  "quality_decision": "Keep all three query candidates experimental; retain the existing compact global model.",
+  "reference": {
+    "difficult_capture_08_00018_1": {
+      "boundary_iou": 0.9948235141868065,
+      "camera_metadata_sha256": "6b6430f2ad2a2d614c2bcb85dfd4a9a80a93a1ed01924f42bf83d92ee495af55",
+      "grid_error_source_px": {
+        "maximum": 11.468079480776504,
+        "median": 5.533206679333442,
+        "p95": 10.330371053252676
+      },
+      "id": "08_00018_1",
+      "illumination_gain_replay_exact": true,
+      "input_hw": [
+        320,
+        320
+      ],
+      "map_error_source_px": {
+        "maximum": 11.556387329326036,
+        "median": 5.658264505122206,
+        "p95": 10.343228216608235
+      },
+      "map_recall_3px": 0.21879815100154082,
+      "material_lines": {
+        "horizontal": {
+          "axis_std_mean": 12.148790448464176,
+          "detrended_rms_mean": 2.674667126382476,
+          "detrended_rms_p95": 4.275758739184172,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        },
+        "line_count_per_direction": 9,
+        "minimum_usable_line_coverage": 0.9,
+        "normalization": "output coordinates scaled to a 1000-pixel long edge",
+        "official_uvdoc_raster_line_metric": false,
+        "points_per_line": 65,
+        "protocol": "annotated coordinate lines inverted through the predicted map",
+        "vertical": {
+          "axis_std_mean": 4.5273453806319885,
+          "detrended_rms_mean": 3.1030976823665415,
+          "detrended_rms_p95": 6.215406984330636,
+          "point_coverage": 1.0,
+          "usable_lines": 9
+        }
+      },
+      "native_composition": null,
+      "output_hw": [
+        183,
+        119
+      ],
+      "photometry": {
+        "geometry_accuracy_included": false,
+        "methods": {
+          "corrected": {
+            "all": {
+              "absolute_error_sum": 6143.857069444895,
+              "mae": 0.0988298598823295,
+              "pixels": 20722,
+              "rmse": 0.11330203455938354,
+              "squared_error_sum": 798.0467644601952
+            },
+            "colored_ink": {
+              "absolute_error_sum": 1270.9096884718158,
+              "mae": 0.1842699272831399,
+              "pixels": 2299,
+              "rmse": 0.20369894510607764,
+              "squared_error_sum": 286.17901585685695
+            },
+            "ink": {
+              "absolute_error_sum": 1463.5036369215093,
+              "mae": 0.15947517019957602,
+              "pixels": 3059,
+              "rmse": 0.18588392212176885,
+              "squared_error_sum": 317.09134388344324
+            },
+            "paper": {
+              "absolute_error_sum": 2344.687033847942,
+              "mae": 0.07700121621832322,
+              "pixels": 10150,
+              "rmse": 0.07937701370677035,
+              "squared_error_sum": 191.8566287873964
+            },
+            "shadow_boundary": {
+              "absolute_error_sum": 1155.102261679208,
+              "mae": 0.09414036362503732,
+              "pixels": 4090,
+              "rmse": 0.10867970087505917,
+              "squared_error_sum": 144.92437348072696
+            },
+            "shadow_paper": {
+              "absolute_error_sum": 195.49460389224183,
+              "mae": 0.11196712708604915,
+              "pixels": 582,
+              "rmse": 0.11260033316470738,
+              "squared_error_sum": 22.137245960290215
+            }
+          },
+          "uncorrected": {
+            "all": {
+              "absolute_error_sum": 17543.568651881265,
+              "mae": 0.2822052030351199,
+              "pixels": 20722,
+              "rmse": 0.3007112884111518,
+              "squared_error_sum": 5621.502224939815
+            },
+            "colored_ink": {
+              "absolute_error_sum": 1197.9738579332216,
+              "mae": 0.17369491923056715,
+              "pixels": 2299,
+              "rmse": 0.18174407684342683,
+              "squared_error_sum": 227.81418259851614
+            },
+            "ink": {
+              "absolute_error_sum": 1753.2974189790841,
+              "mae": 0.191053440010797,
+              "pixels": 3059,
+              "rmse": 0.2061208983937775,
+              "squared_error_sum": 389.892413773496
+            },
+            "paper": {
+              "absolute_error_sum": 8077.1565411419415,
+              "mae": 0.2652596565235449,
+              "pixels": 10150,
+              "rmse": 0.2743579473895699,
+              "squared_error_sum": 2292.0410263576587
+            },
+            "shadow_boundary": {
+              "absolute_error_sum": 3867.9354897986555,
+              "mae": 0.3152351662427592,
+              "pixels": 4090,
+              "rmse": 0.3365034155184326,
+              "squared_error_sum": 1389.3879120038548
+            },
+            "shadow_paper": {
+              "absolute_error_sum": 681.2107401647589,
+              "mae": 0.3901550630955091,
+              "pixels": 582,
+              "rmse": 0.390353776047088,
+              "squared_error_sum": 266.0486190479884
+            }
+          }
+        },
+        "scope": "known encoded-RGB composition at the predicted source map; physical albedo and human transcripts are unavailable",
+        "scored_pixels": 20722,
+        "scored_valid_fraction": 0.9515543922487028,
+        "support_policy": "all bilinear taps supported; edge-clamped/renormalized samples excluded",
+        "valid_scan_pixels": 21777
+      },
+      "predicted_page_footprint_coverage": 1.0,
+      "predicted_page_mask_precision": 0.9974373945763592,
+      "predicted_width_over_height": 0.6471568627577701,
+      "reference_width_over_height": 0.7058552503585815,
+      "relative_aspect_error": 0.08315926790237427,
+      "source_pixel_replay_exact": true,
+      "status": "ok",
+      "timing_ms": {
+        "aspect": 0.6708520231768489,
+        "boundary": 37.02549799345434,
+        "complete_pipeline": 128.82394692860544,
+        "geometric_resampling": 55.54975103586912,
+        "geometry_total": 108.01449709106237,
+        "grid": 14.76839603856206,
+        "illumination": 20.454378915019333
+      },
+      "true_page_mask_recall": 0.9973726889393448
+    },
+    "evaluation": {
+      "path": "artifacts/oneshotscan-photo-lines-global16000-v2/report.json",
+      "sha256": "3af92bae41bd90934bdf176cc92f8746dca5314f3e3b925f3b0fe6f6474a40b9"
+    },
+    "metrics": {
+      "accepted": 125,
+      "all_capture_map_recall_3px": 0.8243707157420562,
+      "captures": 126,
+      "grid_error_source_px_all_captures": {
+        "maximum": 320.0,
+        "median": 1.53927195986059,
+        "p95": 5.642419766273101
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 320.0,
+        "median": 1.5031273541152457,
+        "p95": 5.531059790176651
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 125,
+        "horizontal": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.5971965850334109,
+          "curvature_rms_p95": 3.448014632740088,
+          "mean_point_coverage": 1.0
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 1,
+        "vertical": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.5660819586349273,
+          "curvature_rms_p95": 4.2134655522254,
+          "mean_point_coverage": 1.0
+        }
+      },
+      "rejected": 1
+    }
+  },
+  "regression": {
+    "cuda_query_tests_passed": true,
+    "junit": {
+      "path": "artifacts/oneshotscan-query-regression-v1/tests.xml",
+      "sha256": "b06aae9147e0e9d1d1b75b7c08c8fb749e2e48a4b4ced2ed62d96eb2408c91f8"
+    },
+    "passed": 545,
+    "skipped": 0,
+    "tensorflow_export_regression_tests_passed": true
+  },
+  "resource_scope": "Conv2d/Linear MACs for one encoder pass and the complete 89x61 lattice; not measured phone latency or peak memory.",
+  "schema": "oneshotscan-joint-encoder-query-experiments-v1",
+  "selected_pipeline_conditional_photometry": {
+    "accepted_scans": 125,
+    "accepted_without_reference": 0,
+    "captures": 126,
+    "captures_with_reference": 125,
+    "captures_with_scored_pixels": 125,
+    "error_denominator": "supported pixels of accepted scans; rejection counts reported separately",
+    "methods": {
+      "corrected": {
+        "all": {
+          "absolute_error_sum": 868392.1191800031,
+          "mae": 0.09004308909701464,
+          "pixels": 3214728,
+          "rmse": 0.10760065736618273,
+          "squared_error_sum": 111659.41206845027
+        },
+        "colored_ink": {
+          "absolute_error_sum": 142358.5686920776,
+          "mae": 0.1515983356517139,
+          "pixels": 313017,
+          "rmse": 0.17649600751812622,
+          "squared_error_sum": 29252.22808185248
+        },
+        "ink": {
+          "absolute_error_sum": 223312.49473105452,
+          "mae": 0.14811516568739336,
+          "pixels": 502565,
+          "rmse": 0.18333257338926262,
+          "squared_error_sum": 50674.88405411629
+        },
+        "paper": {
+          "absolute_error_sum": 413719.45004042453,
+          "mae": 0.07210151842465755,
+          "pixels": 1912671,
+          "rmse": 0.07541455258611432,
+          "squared_error_sum": 32634.115443852344
+        },
+        "shadow_boundary": {
+          "absolute_error_sum": 166251.71451511412,
+          "mae": 0.08388874147250805,
+          "pixels": 660604,
+          "rmse": 0.10291479539526871,
+          "squared_error_sum": 20990.27283693663
+        },
+        "shadow_paper": {
+          "absolute_error_sum": 97445.86406321904,
+          "mae": 0.0812859694738994,
+          "pixels": 399601,
+          "rmse": 0.08403582820293781,
+          "squared_error_sum": 8465.971267659574
+        }
+      },
+      "uncorrected": {
+        "all": {
+          "absolute_error_sum": 2687796.699908997,
+          "mae": 0.2786961239964933,
+          "pixels": 3214728,
+          "rmse": 0.30059337008056214,
+          "squared_error_sum": 871413.4977441842
+        },
+        "colored_ink": {
+          "absolute_error_sum": 185202.48274089067,
+          "mae": 0.19722302914420056,
+          "pixels": 313017,
+          "rmse": 0.2197622656398039,
+          "squared_error_sum": 45351.89380991556
+        },
+        "ink": {
+          "absolute_error_sum": 271054.48355987895,
+          "mae": 0.17978071397721618,
+          "pixels": 502565,
+          "rmse": 0.20201766892988995,
+          "squared_error_sum": 61530.74955101811
+        },
+        "paper": {
+          "absolute_error_sum": 1717186.9449920445,
+          "mae": 0.29926508444509353,
+          "pixels": 1912671,
+          "rmse": 0.31678037835036327,
+          "squared_error_sum": 575808.5034700579
+        },
+        "shadow_boundary": {
+          "absolute_error_sum": 572569.3784756261,
+          "mae": 0.2889120554702596,
+          "pixels": 660604,
+          "rmse": 0.3125941440161523,
+          "squared_error_sum": 193652.9555280764
+        },
+        "shadow_paper": {
+          "absolute_error_sum": 509400.46792335727,
+          "mae": 0.42492425187737876,
+          "pixels": 399601,
+          "rmse": 0.4268420472937798,
+          "squared_error_sum": 218414.87362792887
+        }
+      }
+    },
+    "rejected_scans": 1,
+    "scope": "known encoded-RGB composition at the predicted source map; physical albedo and human transcripts are unavailable",
+    "scored_pixels": 3214728,
+    "valid_scan_pixels": 3457254
+  },
+  "selected_scanner_changed": false,
+  "training_sources": [
+    "doc3d",
+    "uvdoc-raw"
+  ]
+}

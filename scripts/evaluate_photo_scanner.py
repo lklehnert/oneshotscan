@@ -15,6 +15,15 @@ from oneshotscan.aspect_training import material_dimensions
 from oneshotscan.calibration import UVDOC_CAPTURE_SOURCE, uvdoc_intrinsics
 from oneshotscan.compact_grid_training import canonical_labels, resize_label
 from oneshotscan.data import read_rgb, write_json, write_rgb
+from oneshotscan.native_rgb_data import native_source_hw, native_validation_composition
+from oneshotscan.photo_geometry_metrics import (
+    material_line_metrics,
+    summarize_material_lines,
+)
+from oneshotscan.photo_photometry import (
+    score_photo_photometry,
+    summarize_photo_photometry,
+)
 from oneshotscan.resample import bilinear_samples, resample
 from oneshotscan.rgb_data import INPUT_HW, RGBPages
 from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
@@ -61,9 +70,12 @@ def evaluate(
     device="cpu",
     limit=None,
     grid_checkpoint=None,
+    grid_backend="compact",
     aspect_checkpoint=None,
     correction_checkpoint=None,
     save_ids=(),
+    native_rgb_root=None,
+    only_ids=(),
 ):
     manifest, camera_metadata, output = map(Path, (manifest, camera_metadata, output))
 
@@ -75,6 +87,21 @@ def evaluate(
 
     if count < 1:
         raise ValueError("Photo-scanner evaluation needs validation photographs")
+
+    indices = list(range(count))
+
+    if only_ids:
+        selected_ids = set(only_ids)
+        available = {pages.entries[index]["id"] for index in indices}
+
+        if selected_ids - available:
+            raise ValueError(
+                "Selected captures must belong to the evaluated validation split"
+            )
+
+        indices = [
+            index for index in indices if pages.entries[index]["id"] in selected_ids
+        ]
 
     # Model loading and camera metadata are independent of geometry labels.
     assets = ScanModelAssets()
@@ -89,14 +116,14 @@ def evaluate(
         assets = replace(assets, correction=Path(correction_checkpoint))
 
     requested_examples = set(save_ids)
-    available_ids = {entry["id"] for entry in pages.entries[:count]}
+    available_ids = {pages.entries[index]["id"] for index in indices}
 
     if requested_examples - available_ids:
         raise ValueError(
             "Requested examples must belong to the evaluated validation split"
         )
 
-    scanner = PhotoScanner(assets, device=device)
+    scanner = PhotoScanner(assets, device=device, grid_backend=grid_backend)
     output.mkdir(parents=True)
     records, grid_errors, map_errors, aspect_errors, timings = [], [], [], [], []
     metric_y, metric_x = np.meshgrid(
@@ -111,10 +138,15 @@ def evaluate(
         "input_contract": ["unmarked RGB photograph", "photo-pixel pinhole intrinsics"],
         "calibration_source": UVDOC_CAPTURE_SOURCE,
         "image_formation": "UVDoc ordinary RGB compositions with disjoint texture families",
-        "metric_frame": "320-square composed input pixels",
+        "native_rgb_composition": native_rgb_root is not None,
+        "pixels_upscaled_from_320_composition": False,
+        "metric_frame": "320-square normalized input pixels",
         "metric_grid_hw": list(METRIC_HW),
+        "line_metric": "inverse annotated coordinate traces; 1000-pixel output long edge",
+        "official_uvdoc_line_metric": False,
         "failed_capture_error_px": 320.0,
         "device": device,
+        "grid_backend": grid_backend,
         "model_sha256": {**scanner.geometry.hashes, **scanner.lighting.hashes},
         "source_sha256": sha256(__file__),
         "pipeline_source_sha256": {
@@ -130,7 +162,7 @@ def evaluate(
     }
     write_json(output / "protocol.json", protocol)
 
-    for index in range(count):
+    for index in indices:
         entry = pages.entries[index]
 
         if entry["source_dataset"] != "uvdoc-raw":
@@ -138,11 +170,33 @@ def evaluate(
 
         metadata_path = camera_metadata / (entry["id"] + ".json")
         metadata = json.loads(metadata_path.read_text())
-        intrinsics = uvdoc_intrinsics(metadata, INPUT_HW)
-        image, target_mask, annotation_xy, camera = pages.composition(
-            index, intrinsics=intrinsics
+        source_hw = (
+            native_source_hw(pages, index, native_rgb_root)
+            if native_rgb_root is not None
+            else INPUT_HW
         )
-        record = {"id": entry["id"], "camera_metadata_sha256": sha256(metadata_path)}
+        intrinsics = uvdoc_intrinsics(metadata, source_hw)
+        receipt = None
+        reference_fields = None
+
+        if native_rgb_root is None:
+            image, target_mask, annotation_xy, camera, reference_fields = (
+                pages.composition(index, intrinsics=intrinsics, return_reference=True)
+            )
+        else:
+            image, target_mask, annotation_xy, camera, receipt = (
+                native_validation_composition(
+                    pages, index, native_rgb_root, intrinsics=intrinsics
+                )
+            )
+
+        metric_scale = np.asarray(INPUT_HW[::-1]) / np.asarray(image.shape[1::-1])
+        record = {
+            "id": entry["id"],
+            "camera_metadata_sha256": sha256(metadata_path),
+            "input_hw": list(image.shape[:2]),
+            "native_composition": receipt,
+        }
 
         try:
             # Only these two capture inputs reach any of the five stages.
@@ -161,9 +215,12 @@ def evaluate(
         width, height = material_dimensions(shape)
         ratio = width / height
         aspect_error = abs(result["aspect"]["width_over_height"] / ratio - 1)
-        predicted_grid = result["grid"]["xy"]
+        # Keep scoring coordinates fixed when the prediction lattice changes.
+        predicted_grid = resize_label(result["grid"]["xy"]).numpy().transpose(1, 2, 0)
         expected_grid = resize_label(truth).numpy().transpose(1, 2, 0)
-        errors = np.linalg.norm(predicted_grid - expected_grid, axis=-1)
+        errors = np.linalg.norm(
+            (predicted_grid - expected_grid) * metric_scale, axis=-1
+        )
         grid_errors.extend(errors.ravel())
         backward = result["restoration"].backward
         query = material * (np.asarray(backward.valid.shape[::-1]) - 1)
@@ -172,7 +229,7 @@ def evaluate(
         reference, _ = bilinear_samples(
             truth, material * (np.asarray(truth.shape[1::-1]) - 1)
         )
-        dense_error = np.linalg.norm(mapped - reference, axis=-1)
+        dense_error = np.linalg.norm((mapped - reference) * metric_scale, axis=-1)
         dense_error[~inside | (valid < 0.999)] = 320
         map_errors.extend(dense_error)
         aspect_errors.append(aspect_error)
@@ -187,6 +244,16 @@ def evaluate(
         gain_replay = np.clip(replay.image * corrected.gain, 0, 1)
         gain_replay[~corrected.valid] = replay.image[~corrected.valid]
         gain_exact = np.array_equal(gain_replay, corrected.image)
+
+        if reference_fields is not None:
+            photometry, _, _ = score_photo_photometry(
+                result["restoration"].result.image,
+                corrected.image,
+                result["restoration"].result.valid,
+                backward,
+                reference_fields,
+            )
+            record["photometry"] = photometry
 
         if not source_exact or not gain_exact:
             raise AssertionError(
@@ -205,6 +272,7 @@ def evaluate(
             grid_error_source_px=distribution(errors.ravel()),
             map_error_source_px=distribution(dense_error),
             map_recall_3px=float((dense_error <= 3).mean()),
+            material_lines=material_line_metrics(backward, truth),
             output_hw=list(backward.valid.shape),
             timing_ms=result["diagnostics"]["timing_ms"],
             source_pixel_replay_exact=source_exact,
@@ -214,7 +282,7 @@ def evaluate(
             ],
         )
 
-        if index < 8 or entry["id"] in requested_examples:
+        if len(records) < 8 or entry["id"] in requested_examples:
             example = output / "examples" / entry["id"]
             save_scan(example, result)
             write_rgb(example / "input.png", image)
@@ -237,6 +305,8 @@ def evaluate(
         "map_error_source_px_all_captures": distribution(map_errors),
         "all_capture_map_recall_3px": float((np.asarray(map_errors) <= 3).mean()),
         "relative_aspect_error_accepted": distribution(aspect_errors),
+        "material_lines": summarize_material_lines(records),
+        "photometry": summarize_photo_photometry(records),
         "complete_pipeline_ms_accepted": distribution(timings),
         "all_source_replay_exact": all(
             item["source_pixel_replay_exact"] for item in accepted
@@ -257,7 +327,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--native-rgb-root", type=Path)
+    parser.add_argument("--only-id", action="append", default=[], dest="only_ids")
     parser.add_argument("--grid-checkpoint", type=Path)
+    parser.add_argument(
+        "--grid-backend", choices=("compact", "query"), default="compact"
+    )
     parser.add_argument("--correction-checkpoint", type=Path)
     parser.add_argument("--aspect-checkpoint", type=Path)
     parser.add_argument("--save-id", action="append", default=[], dest="save_ids")

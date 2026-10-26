@@ -34,9 +34,19 @@ class CompactGridConfig:
     detail: bool = False
     input_size: int = INPUT_SIZE
     global_context: bool = False
+    grid_rows: int = GRID_HW[0]
+    grid_cols: int = GRID_HW[1]
 
     def __post_init__(self):
         validate_input_size(self.input_size)
+
+        for dimension in (self.grid_rows, self.grid_cols):
+            if (
+                not isinstance(dimension, int)
+                or isinstance(dimension, bool)
+                or not 3 <= dimension <= 257
+            ):
+                raise ValueError("Grid dimensions must be integers from 3 through 257")
 
         if (
             not isinstance(self.width, int)
@@ -55,6 +65,10 @@ class CompactGridConfig:
 
         if self.global_context and self.input_size % 64:
             raise ValueError("Global context needs an input size divisible by 64")
+
+    @property
+    def grid_hw(self):
+        return self.grid_rows, self.grid_cols
 
     def to_dict(self):
         return asdict(self)
@@ -88,10 +102,11 @@ class GridBlock(nn.Module):
 class GlobalGridHead(nn.Module):
     """Connect all 4 x 4 page regions to a coarse residual lattice."""
 
-    def __init__(self, channels, input_size):
+    def __init__(self, channels, input_size, grid_hw=GRID_HW):
         super().__init__()
         # The stride-16 context is exactly partitioned into 4 x 4 bins.
         # Fixed pooling also permits deterministic CUDA backward execution.
+        self.grid_hw = tuple(grid_hw)
         self.pool = nn.AvgPool2d(input_size // 64)
         self.hidden = nn.Linear(channels * 16, 128)
         self.activation = nn.ReLU6()
@@ -103,7 +118,9 @@ class GlobalGridHead(nn.Module):
         pooled = self.pool(feature).flatten(1)
         residual = self.output(self.activation(self.hidden(pooled)))
         lattice = residual.reshape(-1, 5, 9, 7)
-        return F.interpolate(lattice, size=GRID_HW, mode="bilinear", align_corners=True)
+        return F.interpolate(
+            lattice, size=self.grid_hw, mode="bilinear", align_corners=True
+        )
 
 
 class CompactGridNet(nn.Module):
@@ -142,8 +159,8 @@ class CompactGridNet(nn.Module):
         self.xy_head = nn.Conv2d(decoder_width, 2, 1)
         self.shape_head = nn.Conv2d(decoder_width, 3, 1)
         row, column = torch.meshgrid(
-            torch.linspace(0, 1, GRID_HW[0]),
-            torch.linspace(0, 1, GRID_HW[1]),
+            torch.linspace(0, 1, config.grid_rows),
+            torch.linspace(0, 1, config.grid_cols),
             indexing="ij",
         )
         self.register_buffer(
@@ -163,7 +180,7 @@ class CompactGridNet(nn.Module):
         nn.init.zeros_(self.shape_head.weight)
         nn.init.zeros_(self.shape_head.bias)
         self.global_head = (
-            GlobalGridHead(context_width, config.input_size)
+            GlobalGridHead(context_width, config.input_size, config.grid_hw)
             if config.global_context
             else None
         )
@@ -195,7 +212,7 @@ class CompactGridNet(nn.Module):
 
         feature = self.refine(self.fusion(torch.cat(features, dim=1)))
         feature = F.interpolate(
-            feature, size=GRID_HW, mode="bilinear", align_corners=True
+            feature, size=self.config.grid_hw, mode="bilinear", align_corners=True
         )
         xy_logits = self.xy_head(feature)
         shape = self.shape_head(feature)

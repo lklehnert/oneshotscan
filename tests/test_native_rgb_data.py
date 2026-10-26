@@ -1,0 +1,91 @@
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from oneshotscan.calibration import rotate_intrinsics
+from oneshotscan.data import write_rgb
+from oneshotscan.grid import GridSpec, resize_points
+from oneshotscan.native_rgb_data import (
+    native_source_hw,
+    native_validation_composition,
+)
+from oneshotscan.rgb_data import INPUT_HW, file_hash
+
+
+def pages(tmp_path):
+    row, column = np.mgrid[:96, :64]
+    blank = np.stack((column % 2, row % 2, (row + column) % 2), axis=-1)
+    path = tmp_path / "sample.png"
+    write_rgb(path, 0.7 + 0.1 * blank)
+    xy = GridSpec(9, 7).uv().reshape(9, 7, 2) * [140, 180] + [90, 70]
+    texture = np.full((120, 80, 3), 0.8, dtype=np.float32)
+    dataset = SimpleNamespace(
+        split="validation",
+        samples=[{"xy": xy}],
+        entries=[
+            {
+                "id": "sample",
+                "source_dataset": "uvdoc-raw",
+                "source_rgb_sha256": file_hash(path),
+            }
+        ],
+        texture_pixels=[texture],
+        textures=[{"sha256": "test-texture-fixture"}],
+    )
+    return dataset, xy
+
+
+def test_native_composition_preserves_resolution_and_camera_coordinates(tmp_path):
+    dataset, xy = pages(tmp_path)
+    calibration = np.array([[90, 0, 31.5], [0, 91, 47.5], [0, 0, 1]])
+    image, mask, predicted_xy, camera, receipt = native_validation_composition(
+        dataset, 0, tmp_path, intrinsics=calibration
+    )
+    turns = receipt["quarter_turns_ccw"]
+    expected_camera, expected_hw = rotate_intrinsics(calibration, (96, 64), turns)
+    transform = np.asarray(receipt["affine"])
+    expected_xy = resize_points(xy, INPUT_HW, (96, 64))
+    height, width = 96, 64
+
+    for _ in range(turns):
+        expected_xy = np.stack(
+            (expected_xy[..., 1], width - 1 - expected_xy[..., 0]), axis=-1
+        )
+        height, width = width, height
+
+    expected_xy = expected_xy @ transform[:, :2].T + transform[:, 2]
+    assert image.shape == (*expected_hw, 3)
+    assert mask.shape == expected_hw
+    assert native_source_hw(dataset, 0, tmp_path) == (96, 64)
+    np.testing.assert_allclose(predicted_xy, expected_xy)
+    np.testing.assert_allclose(
+        camera, np.vstack((transform, [0, 0, 1])) @ expected_camera
+    )
+    assert receipt["source_rgb_hw"] == [96, 64]
+    assert not receipt["pixels_upscaled_from_320_composition"]
+    assert np.isfinite(image).all()
+    assert mask.sum() > 50
+
+    repeated = native_validation_composition(dataset, 0, tmp_path)
+    np.testing.assert_array_equal(repeated[0], image)
+    np.testing.assert_array_equal(repeated[2], predicted_xy)
+
+
+def test_native_compositions_reject_modified_capture_or_other_dataset(tmp_path):
+    dataset, _ = pages(tmp_path)
+    dataset.entries[0]["source_rgb_sha256"] = "changed"
+
+    with pytest.raises(ValueError, match="differs"):
+        native_source_hw(dataset, 0, tmp_path)
+
+    dataset.entries[0]["source_dataset"] = "doc3d"
+
+    with pytest.raises(ValueError, match="held-out UVDoc"):
+        native_source_hw(dataset, 0, tmp_path)
+
+    dataset.entries[0]["source_dataset"] = "uvdoc-raw"
+    dataset.split = "train"
+
+    with pytest.raises(ValueError, match="held-out UVDoc"):
+        native_source_hw(dataset, 0, tmp_path)
