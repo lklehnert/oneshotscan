@@ -17,12 +17,27 @@ INPUT_SIZE = 256
 GRID_HW = (45, 31)
 
 
+def validate_input_size(input_size):
+    if (
+        not isinstance(input_size, int)
+        or isinstance(input_size, bool)
+        or input_size < 128
+        or input_size > 512
+        or input_size % 16
+    ):
+        raise ValueError("Grid input size must be a multiple of 16 from 128 to 512")
+
+
 @dataclass(frozen=True)
 class CompactGridConfig:
     width: int = 24
     detail: bool = False
+    input_size: int = INPUT_SIZE
+    global_context: bool = False
 
     def __post_init__(self):
+        validate_input_size(self.input_size)
+
         if (
             not isinstance(self.width, int)
             or isinstance(self.width, bool)
@@ -34,6 +49,12 @@ class CompactGridConfig:
 
         if not isinstance(self.detail, bool):
             raise ValueError("Grid detail must be a boolean")
+
+        if not isinstance(self.global_context, bool):
+            raise ValueError("Global context must be a boolean")
+
+        if self.global_context and self.input_size % 64:
+            raise ValueError("Global context needs an input size divisible by 64")
 
     def to_dict(self):
         return asdict(self)
@@ -62,6 +83,27 @@ class GridBlock(nn.Module):
 
     def forward(self, image):
         return self.layers(image)
+
+
+class GlobalGridHead(nn.Module):
+    """Connect all 4 x 4 page regions to a coarse residual lattice."""
+
+    def __init__(self, channels, input_size):
+        super().__init__()
+        # The stride-16 context is exactly partitioned into 4 x 4 bins.
+        # Fixed pooling also permits deterministic CUDA backward execution.
+        self.pool = nn.AvgPool2d(input_size // 64)
+        self.hidden = nn.Linear(channels * 16, 128)
+        self.activation = nn.ReLU6()
+        self.output = nn.Linear(128, 5 * 9 * 7)
+        nn.init.zeros_(self.output.weight)
+        nn.init.zeros_(self.output.bias)
+
+    def forward(self, feature):
+        pooled = self.pool(feature).flatten(1)
+        residual = self.output(self.activation(self.hidden(pooled)))
+        lattice = residual.reshape(-1, 5, 9, 7)
+        return F.interpolate(lattice, size=GRID_HW, mode="bilinear", align_corners=True)
 
 
 class CompactGridNet(nn.Module):
@@ -107,7 +149,7 @@ class CompactGridNet(nn.Module):
         self.register_buffer(
             "nominal", torch.stack((column, row))[None], persistent=False
         )
-        side = INPUT_SIZE // 4
+        side = config.input_size // 4
         detail_y, detail_x = torch.meshgrid(
             torch.linspace(-1, 1, side), torch.linspace(-1, 1, side), indexing="ij"
         )
@@ -120,12 +162,28 @@ class CompactGridNet(nn.Module):
         nn.init.zeros_(self.xy_head.bias)
         nn.init.zeros_(self.shape_head.weight)
         nn.init.zeros_(self.shape_head.bias)
+        self.global_head = (
+            GlobalGridHead(context_width, config.input_size)
+            if config.global_context
+            else None
+        )
 
     def forward(self, image):
+        if not torch.jit.is_tracing():
+            expected = (4, self.config.input_size, self.config.input_size)
+
+            if image.ndim != 4 or tuple(image.shape[1:]) != expected:
+                raise ValueError(
+                    "Grid input must be NCHW RGB plus mask at its configured size"
+                )
+
         feature = self.stem(image)
         shallow = self.encoder[0](feature)
         middle = self.encoder[1](shallow)
         feature = self.context(self.encoder[2](middle))
+        global_residual = (
+            self.global_head(feature) if self.global_head is not None else None
+        )
         fine = shallow if self.config.detail else middle
         feature = F.interpolate(
             feature, size=fine.shape[-2:], mode="bilinear", align_corners=False
@@ -139,8 +197,14 @@ class CompactGridNet(nn.Module):
         feature = F.interpolate(
             feature, size=GRID_HW, mode="bilinear", align_corners=True
         )
-        xy = self.nominal + 0.35 * torch.tanh(self.xy_head(feature))
+        xy_logits = self.xy_head(feature)
         shape = self.shape_head(feature)
+
+        if global_residual is not None:
+            xy_logits = xy_logits + global_residual[:, :2]
+            shape = shape + global_residual[:, 2:]
+
+        xy = self.nominal + 0.35 * torch.tanh(xy_logits)
         return xy, shape
 
 
@@ -155,7 +219,8 @@ def transform_points(points, homography):
     return mapped[..., :2] / mapped[..., 2:]
 
 
-def prepare_page(photo, boundary):
+def prepare_page(photo, boundary, *, input_size=INPUT_SIZE):
+    validate_input_size(input_size)
     photo = as_float_image(photo)
     corners = np.asarray(boundary["corners_xy"], dtype=np.float32)
     mask = np.asarray(boundary["mask"])
@@ -175,20 +240,20 @@ def prepare_page(photo, boundary):
 
     unit = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=np.float32)
     page_to_photo = cv2.getPerspectiveTransform(unit, corners)
-    photo_to_pixels = np.diag([INPUT_SIZE - 1, INPUT_SIZE - 1, 1]) @ np.linalg.inv(
+    photo_to_pixels = np.diag([input_size - 1, input_size - 1, 1]) @ np.linalg.inv(
         page_to_photo
     )
     prepared = cv2.warpPerspective(
         photo,
         photo_to_pixels,
-        (INPUT_SIZE, INPUT_SIZE),
+        (input_size, input_size),
         flags=cv2.INTER_LINEAR,
         borderMode=cv2.BORDER_REPLICATE,
     )
     prepared_mask = cv2.warpPerspective(
         mask.astype(np.float32),
         photo_to_pixels,
-        (INPUT_SIZE, INPUT_SIZE),
+        (input_size, input_size),
         flags=cv2.INTER_LINEAR,
     )
     tensor = np.concatenate((prepared, prepared_mask[..., None]), axis=-1)
@@ -221,7 +286,9 @@ class CompactGridPredictor:
         if not np.isfinite(aspect_ratio) or aspect_ratio <= 0:
             raise ValueError("Grid prediction needs a positive page ratio")
 
-        prepared, homography = prepare_page(photo, boundary)
+        prepared, homography = prepare_page(
+            photo, boundary, input_size=self.model.config.input_size
+        )
         tensor = torch.from_numpy(prepared.transpose(2, 0, 1).copy())[None].to(
             self.device
         )

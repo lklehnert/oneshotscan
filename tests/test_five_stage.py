@@ -144,7 +144,7 @@ def test_capture_api_has_only_photo_and_intrinsics_and_missing_models_fail(tmp_p
 def test_selected_mobile_profile_is_an_installation_default_only():
     assets = ScanModelAssets()
 
-    assert assets.grid.parent.name == "oneshotscan-compact-grid-detail-8000"
+    assert assets.grid.parent.name == "oneshotscan-compact-grid-global-16000"
     assert assets.aspect.parent.name == "oneshotscan-aspect-5000"
     assert assets.correction.parent.name == "oneshotscan-mobile-correction-6000"
     assert all(path.name == "best.pt" for path in vars(assets).values())

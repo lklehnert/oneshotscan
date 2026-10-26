@@ -17,11 +17,13 @@ from oneshotscan.compact_grid import (
     CompactGridConfig,
     CompactGridNet,
     GRID_HW,
+    INPUT_SIZE,
     SCHEMA,
     canonical_shape,
     compact_grid_loss,
     prepare_page,
     transform_points,
+    validate_input_size,
 )
 from oneshotscan.data import write_json
 from oneshotscan.rgb_data import RGBPages
@@ -42,8 +44,17 @@ def canonical_labels(xy, xyz):
 
 class GridPages(Dataset):
     def __init__(
-        self, manifest, split, *, boundary_checkpoint=None, device="cpu", seed=131
+        self,
+        manifest,
+        split,
+        *,
+        boundary_checkpoint=None,
+        device="cpu",
+        seed=131,
+        input_size=INPUT_SIZE,
     ):
+        validate_input_size(input_size)
+        self.input_size = input_size
         self.pages = RGBPages(manifest, split, seed=seed)
         self.split = split
         self.rng = np.random.default_rng(seed + 1)
@@ -67,9 +78,8 @@ class GridPages(Dataset):
                 except ValueError as error:
                     self.rejections.append({"id": entry["id"], "reason": str(error)})
 
-    @staticmethod
-    def item(image, boundary, xy, xyz):
-        prepared, homography = prepare_page(image, boundary)
+    def item(self, image, boundary, xy, xyz):
+        prepared, homography = prepare_page(image, boundary, input_size=self.input_size)
         target = transform_points(xy, np.linalg.inv(homography))
         return {
             "image": torch.from_numpy(prepared.transpose(2, 0, 1).copy()),
@@ -154,9 +164,16 @@ def train_compact(
     seed=131,
     width=24,
     detail=False,
+    input_size=INPUT_SIZE,
+    global_context=False,
 ):
     output = Path(output)
-    config = CompactGridConfig(width=width, detail=detail)
+    config = CompactGridConfig(
+        width=width,
+        detail=detail,
+        input_size=input_size,
+        global_context=global_context,
+    )
 
     if output.exists() or output.is_symlink():
         raise FileExistsError("Compact grid training requires a fresh run directory")
@@ -171,13 +188,14 @@ def train_compact(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    training = GridPages(manifest, "train", seed=seed)
+    training = GridPages(manifest, "train", seed=seed, input_size=input_size)
     validation = GridPages(
         manifest,
         "validation",
         boundary_checkpoint=boundary_checkpoint,
         device="cuda",
         seed=seed,
+        input_size=input_size,
     )
     model = CompactGridNet(config).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
@@ -305,6 +323,8 @@ def main():
     parser.add_argument("--seed", type=int, default=131)
     parser.add_argument("--width", type=int, default=24)
     parser.add_argument("--detail", action="store_true")
+    parser.add_argument("--global-context", action="store_true")
+    parser.add_argument("--input-size", type=int, default=INPUT_SIZE)
     arguments = parser.parse_args()
     report = train_compact(**vars(arguments))
     print(

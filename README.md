@@ -38,8 +38,8 @@ capture metadata and followed the image's resize, rotation and affine transform.
 | Measurement | Selected-profile development result |
 | --- | ---: |
 | Accepted complete-pipeline scans | 125 / 126 |
-| Source-map error, median / p95 | 1.50 / 5.60 input px |
-| Mapping recall within 3 input px, including the rejected capture | 80.40% |
+| Source-map error, median / p95 | 1.50 / 5.53 input px |
+| Mapping recall within 3 input px, including the rejected capture | 82.44% |
 | Relative aspect error, median / p95 among accepted captures | 1.17% / 8.30% |
 | Original-pixel and illumination-gain replay | Exact for all 125 accepted scans |
 
@@ -48,7 +48,7 @@ The rejected capture has a grid fold at the boundary. Accepted scans can still
 have large local errors; passing the geometric safety checks does not establish
 accurate flattening.
 
-The selected models contain 432,662 parameters. At a 1200 × 848 lighting workload,
+The selected models contain 866,641 parameters. At a 1200 × 848 lighting workload,
 convolution and linear layers require about 2.53 billion multiply–accumulate
 operations (MACs). Seven fixed-shape float ONNX graphs cover the five stages,
 including portrait and landscape lighting shapes, and pass the recorded
@@ -66,10 +66,10 @@ examples, not independently captured phone photographs.
 
 | Original with predicted grid/boundary | Geometric rectification | Raw illumination field | Illumination-corrected scan |
 | --- | --- | --- | --- |
-| ![08_00000 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-mobile-v2/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-mobile-v2/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-mobile-v2/08_00000_1-corrected.png) |
-| ![08_00002 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-mobile-v2/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-mobile-v2/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-mobile-v2/08_00002_1-corrected.png) |
-| ![08_00009 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-mobile-v2/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-mobile-v2/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-mobile-v2/08_00009_1-corrected.png) |
-| ![08_00018 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-mobile-v2/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-mobile-v2/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-mobile-v2/08_00018_1-corrected.png) |
+| ![08_00000 RGB with predicted grid](docs/examples/rgb-global-v3/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-global-v3/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-global-v3/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-global-v3/08_00000_1-corrected.png) |
+| ![08_00002 RGB with predicted grid](docs/examples/rgb-global-v3/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-global-v3/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-global-v3/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-global-v3/08_00002_1-corrected.png) |
+| ![08_00009 RGB with predicted grid](docs/examples/rgb-global-v3/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-global-v3/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-global-v3/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-global-v3/08_00009_1-corrected.png) |
+| ![08_00018 RGB with predicted grid](docs/examples/rgb-global-v3/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-global-v3/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-global-v3/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-global-v3/08_00018_1-corrected.png) |
 
 `08_00000` and `08_00002` show relatively regular pages, though the illustration
 in `08_00000` leaks into the estimated illumination. The colored flyer in
@@ -139,7 +139,7 @@ permitted training sources.
 - [Pipeline, data, ablations and deployment measurements](docs/rgb-pipeline.md)
 - [Machine-readable development evidence](docs/rgb-validation.json)
 - [Selected model assets and limits](docs/rgb-selection.json)
-- [Measured gallery provenance](docs/examples/rgb-mobile-v2/provenance.json)
+- [Measured gallery provenance](docs/examples/rgb-global-v3/provenance.json)
 
 Earlier marker-assisted experiments used information absent from an ordinary
 photograph. Their metrics and gallery are retained in the

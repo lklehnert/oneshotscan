@@ -1,0 +1,200 @@
+{
+  "capture_inputs": [
+    "ordinary RGB photograph",
+    "photo-pixel pinhole intrinsics"
+  ],
+  "metric_frame": "320-square unmarked RGB input pixels",
+  "runs": {
+    "detail_16000": {
+      "best_step": 15000,
+      "complete_pipeline": {
+        "accepted": 124,
+        "all_capture_map_recall_3px": 0.8207958223366544,
+        "all_gain_replay_exact": true,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "complete_pipeline_ms_accepted": {
+          "maximum": 307.900229934603,
+          "median": 70.26986696291715,
+          "p95": 80.12334153754637
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4408569827227742,
+          "p95": 5.816573210265613
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.4048537496541775,
+          "p95": 5.650250976679107
+        },
+        "rejected": 2,
+        "relative_aspect_error_accepted": {
+          "maximum": 0.12999820709228516,
+          "median": 0.011708736419677734,
+          "p95": 0.08300328850746154
+        }
+      },
+      "config": {
+        "detail": true,
+        "global_context": false,
+        "input_size": 256,
+        "width": 48
+      },
+      "grid_checkpoint_sha256": "4b6eaebd6da2fd5e61f70931b25649c7ceb586408add2a925565b0ebfb534d53",
+      "isolated_grid_validation": {
+        "all_node_recall_3px": 0.8191727826136428,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.0042152897658525035,
+        "metric_frame": "320-square RGB composition pixels",
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.008799050934612751,
+        "source_pixel_median": 1.4289670760790942,
+        "source_pixel_p95": 5.198278121412635
+      },
+      "parameters": 256475,
+      "pipeline_report": "artifacts/oneshotscan-photo-validation-v5-detail16000/report.json",
+      "pipeline_report_sha256": "536829ad2cccdc9d00d91069817b1c31762a3e742997b08630899c58ca0be7d2",
+      "rejected_ids": [
+        "08_00017_1",
+        "10_00033_1"
+      ],
+      "seed": 131,
+      "steps": 16000,
+      "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
+      "training_report": "artifacts/oneshotscan-compact-grid-detail-16000/run.json",
+      "training_report_sha256": "bef45891af2e31daab1f259dc361b5b24c8006d384aa8630577a3689b3e2618f"
+    },
+    "detail_8000": {
+      "best_step": 8000,
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.8039541352330258,
+        "all_gain_replay_exact": true,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "complete_pipeline_ms_accepted": {
+          "maximum": 274.59297701716423,
+          "median": 69.74648707546294,
+          "p95": 79.58562364801764
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5561469827027135,
+          "p95": 5.738014686001539
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5048499110785998,
+          "p95": 5.596178224310138
+        },
+        "rejected": 1,
+        "relative_aspect_error_accepted": {
+          "maximum": 0.12999820709228516,
+          "median": 0.011733174324035645,
+          "p95": 0.08295129537582398
+        }
+      },
+      "config": {
+        "detail": true,
+        "width": 48
+      },
+      "grid_checkpoint_sha256": "176694944c5d2f6434fe1087cb013258d8f47e769728faad52cb0467849d7384",
+      "isolated_grid_validation": {
+        "all_node_recall_3px": 0.7900153609831029,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004637639343854971,
+        "metric_frame": "320-square RGB composition pixels",
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.009379738010466099,
+        "source_pixel_median": 1.55510555161434,
+        "source_pixel_p95": 5.572696765387322
+      },
+      "parameters": 256475,
+      "pipeline_report": "artifacts/oneshotscan-photo-validation-v3-mobile/report.json",
+      "pipeline_report_sha256": "d3aad05da99638149ce1b1da45dfd76bc7e6f02750a0a15f122e053283d0e004",
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "seed": 131,
+      "steps": 8000,
+      "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
+      "training_report": "artifacts/oneshotscan-compact-grid-detail-8000/run.json",
+      "training_report_sha256": "12f7cbb8eec5a54d7b29452114748894550eab2da499e474c4cc5d5d85bf18e8"
+    },
+    "global_16000": {
+      "best_step": 11000,
+      "complete_pipeline": {
+        "accepted": 125,
+        "all_capture_map_recall_3px": 0.824367010037272,
+        "all_gain_replay_exact": true,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "complete_pipeline_ms_accepted": {
+          "maximum": 278.73874397482723,
+          "median": 70.52110589575022,
+          "p95": 80.43299524579197
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5392971249013727,
+          "p95": 5.642726157536032
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 320.0,
+          "median": 1.5030176418549857,
+          "p95": 5.530955369911098
+        },
+        "rejected": 1,
+        "relative_aspect_error_accepted": {
+          "maximum": 0.12999820709228516,
+          "median": 0.011733174324035645,
+          "p95": 0.08295129537582398
+        }
+      },
+      "config": {
+        "detail": true,
+        "global_context": true,
+        "input_size": 256,
+        "width": 48
+      },
+      "grid_checkpoint_sha256": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
+      "isolated_grid_validation": {
+        "all_node_recall_3px": 0.8189224554815953,
+        "boundary_input": "predicted from ordinary RGB; never annotation boundary",
+        "boundary_rejected": 0,
+        "boundary_rejections": [],
+        "captures": 126,
+        "evaluated_captures": 126,
+        "mean_batch_loss": 0.004329318922827952,
+        "metric_frame": "320-square RGB composition pixels",
+        "rejected_node_error_for_selection_px": 320,
+        "relative_shape_mae": 0.00871964916586876,
+        "source_pixel_median": 1.538336863532395,
+        "source_pixel_p95": 5.484694682819423
+      },
+      "parameters": 690454,
+      "pipeline_report": "artifacts/oneshotscan-photo-validation-v5-global16000/report.json",
+      "pipeline_report_sha256": "3e9ec1db775b4ee0cc18f6932e04732c07cbbed84f2be7992a849e2c8c69e6c6",
+      "rejected_ids": [
+        "08_00017_1"
+      ],
+      "seed": 131,
+      "steps": 16000,
+      "training_manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
+      "training_report": "artifacts/oneshotscan-compact-grid-global-16000/run.json",
+      "training_report_sha256": "c883ecc0fc88b5058a839465124a268b64afdd717700294f5f3edf36881b7b21"
+    }
+  },
+  "schema": "oneshotscan-rgb-grid-development-ablation-v1",
+  "scope": "126 repeatedly used development compositions; no independent test selection",
+  "selection": "global-context 16000-step candidate selected by complete-pipeline development mapping and rejection counts; isolated grid p95 favors the local control"
+}

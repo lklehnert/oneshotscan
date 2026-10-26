@@ -45,7 +45,7 @@ def geometry_stages(scanner, photo, intrinsics, result):
         result["boundary"]["contour_xy"], result["boundary"]["corners_xy"]
     )
     features = aspect_features(samples, intrinsics, profile=aspect.config.profile)
-    page, _ = prepare_page(photo, result["boundary"])
+    page, _ = prepare_page(photo, result["boundary"], input_size=grid.config.input_size)
     return [
         StageInputs(
             "boundary", boundary, (image_tensor(small),), ("photo",), ("logits",)

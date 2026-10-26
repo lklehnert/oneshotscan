@@ -13,8 +13,8 @@
       "sha256": "2992b549b629437ae84f5488e6814b4bb74e7b21713030378f7802b4e5f178b9"
     },
     "grid": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-compact-grid-detail-8000/best.pt",
-      "sha256": "176694944c5d2f6434fe1087cb013258d8f47e769728faad52cb0467849d7384"
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-compact-grid-global-16000/best.pt",
+      "sha256": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9"
     },
     "spherical_lighting": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-sh-3000/best.pt",
@@ -51,8 +51,8 @@
     }
   },
   "gallery": {
-    "path": "docs/examples/rgb-mobile-v2/provenance.json",
-    "sha256": "22e7bf0bfeb02c61f4ee30f4898ee50057f10437e2fe9b952c662c9aac20f14d"
+    "path": "docs/examples/rgb-global-v3/provenance.json",
+    "sha256": "11ff7b051fea95430b7c762ff56f944c38d3c6b6d5f9b52c1d76c4474537a5dc"
   },
   "limits": [
     "development compositions, not independent phone photographs",
@@ -63,16 +63,16 @@
   ],
   "reports": {
     "complete_pipeline": {
-      "path": "artifacts/oneshotscan-photo-validation-v3-mobile/report.json",
-      "sha256": "d3aad05da99638149ce1b1da45dfd76bc7e6f02750a0a15f122e053283d0e004"
+      "path": "artifacts/oneshotscan-photo-validation-v5-global16000/report.json",
+      "sha256": "3e9ec1db775b4ee0cc18f6932e04732c07cbbed84f2be7992a849e2c8c69e6c6"
     },
     "deployment": {
-      "path": "artifacts/oneshotscan-five-stage-export-v2-mobile/report.json",
-      "sha256": "ee314439c7ffbdf7a20a7415f95e9f60fb0ca107eeed3e8ba1df13629149be8c"
+      "path": "artifacts/oneshotscan-five-stage-export-v3-global/report.json",
+      "sha256": "afbc38caf3214a0e19b246e6d089001881c72e21c6560f28cf1145608dd014dc"
     },
     "paper_formats": {
-      "path": "artifacts/oneshotscan-paper-formats-v4/report.json",
-      "sha256": "93e97f45478c28ee8f158e42cfedfba32dd0987b396b005a4f0f574cf6c804fe"
+      "path": "artifacts/oneshotscan-paper-formats-v5-global/report.json",
+      "sha256": "a85fb7e2d3e735bae8a9349501ff621eebffc6e2e119bbf4983b8e22067bbb46"
     }
   },
   "resources": {
@@ -81,21 +81,21 @@
     "largest_tensor_is_peak_memory": false,
     "phone_delegate_validated": false,
     "phone_latency_measured": false,
-    "total_conv_linear_macs": 2530219360,
-    "total_parameters": 432662
+    "total_conv_linear_macs": 2530652896,
+    "total_parameters": 866641
   },
   "schema": "oneshotscan-selected-rgb-mobile-profile-v1",
   "selection": {
     "aspect": "original retained after negative projective-feature pipeline ablation",
     "correction": "mobile field model trades about 11% isolated error for lower computation",
-    "grid": "detail configuration reduces validation mapping p95",
+    "grid": "global-context 16000-step candidate selected by complete-pipeline development mapping and rejection counts; isolated grid p95 favors the local control",
     "uses_test_selection": false
   },
   "source_sha256": {
     "scripts/export_rgb_examples.py": "b395544f520111749f9b7dd34290b2a87b4cf8801054d6765523373f5c71d4b3",
-    "src/oneshotscan/compact_grid.py": "b53df5759f002ad8a18f1441c8906799f3a2314b6e06de6a05c8933026cd434d",
+    "src/oneshotscan/compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
     "src/oneshotscan/conditioned_illumination.py": "2a2d7db035a5b166d6de1b28ed3a2611fd43ca37d0f1124825f9ff7ecbe8afa9",
     "src/oneshotscan/mobile_correction.py": "e1756bb197919778ca3ef27af727ca0382ca2ea98985ec1663804d1c68719433",
-    "src/oneshotscan/scanner.py": "476a8a5e477ccaf9207eb07e69263aa194e324ed75faad00c097faff31651d08"
+    "src/oneshotscan/scanner.py": "1b5a98194823d1bf7d6a098bbb76fb2a13c2d4d984eb72e813245289c1fc63d4"
   }
 }

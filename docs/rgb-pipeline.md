@@ -10,8 +10,9 @@ The boundary network segments the page from RGB. The aspect network receives
 sampled boundary coordinates, calibrated corner rays and a planar aspect
 estimate. The compact grid network receives the RGB image and predicted
 boundary, then returns a 45 × 31 image-coordinate grid and a relative 3D field.
-The selected grid model retains stride-four features, coordinate channels and
-dilated context blocks to reduce localization tails.
+The selected grid model combines stride-four features, coordinate channels and
+dilated context blocks with a global residual head. The head pools sixteen page
+regions and predicts a coarse lattice adjustment.
 
 Classical geometry extends the learned map to the predicted boundary, checks
 cell orientation and overlap, and creates a backward sampling map. The filter
@@ -45,12 +46,12 @@ The selected profile uses these checkpoints under `artifacts/`:
 | --- | --- | ---: |
 | Boundary | `oneshotscan-rgb-boundary-3000` | 114,737 |
 | Aspect | `oneshotscan-aspect-5000` | 13,377 |
-| Point grid and relative shape | `oneshotscan-compact-grid-detail-8000` | 256,475 |
+| Point grid and relative shape | `oneshotscan-compact-grid-global-16000` | 690,454 |
 | Spherical-harmonic lighting | `oneshotscan-sh-3000` | 13,555 |
 | Mobile illumination correction | `oneshotscan-mobile-correction-6000` | 34,518 |
 
-Each checkpoint is named `best.pt`. The five models contain 432,662 parameters,
-requiring about 1.73 MB for float32 parameters before serialization overhead.
+Each checkpoint is named `best.pt`. The five models contain 866,641 parameters,
+requiring about 3.47 MB for float32 parameters before serialization overhead.
 Paths, hashes, reports and the quality/speed trade-off are recorded in
 [`rgb-selection.json`](rgb-selection.json).
 
@@ -60,7 +61,7 @@ For the CLI, copy the selected checkpoints into an installation directory:
 mkdir -p models
 cp artifacts/oneshotscan-rgb-boundary-3000/best.pt models/boundary.pt
 cp artifacts/oneshotscan-aspect-5000/best.pt models/aspect.pt
-cp artifacts/oneshotscan-compact-grid-detail-8000/best.pt models/grid.pt
+cp artifacts/oneshotscan-compact-grid-global-16000/best.pt models/grid.pt
 cp artifacts/oneshotscan-sh-3000/best.pt models/lighting.pt
 cp artifacts/oneshotscan-mobile-correction-6000/best.pt models/correction.pt
 export ONESHOTSCAN_MODELS=models
@@ -103,7 +104,7 @@ Calibration does not depend on the page annotations.
 
 ## Complete-pipeline development measurement
 
-`artifacts/oneshotscan-photo-validation-v3-mobile/` exercised all five selected
+`artifacts/oneshotscan-photo-validation-v5-global16000/` exercised all five selected
 stages on the 126 validation compositions. The scanner call was exactly
 `scanner.scan(image, intrinsics)`. Geometry annotations entered the scoring path
 after inference.
@@ -112,9 +113,9 @@ after inference.
 | --- | ---: |
 | Captures / accepted scans | 126 / 125 |
 | Rejected scans | 1 (`08_00017_1`, grid fold at boundary) |
-| Grid localization median / p95, all captures | 1.556 / 5.738 input px |
-| Backward-map median / p95 error, all captures | 1.505 / 5.596 input px |
-| Mapping recall within 3 input px, all captures | 80.3954% |
+| Grid localization median / p95, all captures | 1.539 / 5.643 input px |
+| Backward-map median / p95 error, all captures | 1.503 / 5.531 input px |
+| Mapping recall within 3 input px, all captures | 82.4367% |
 | Relative aspect error median / p95, accepted captures | 1.1733% / 8.2951% |
 | Exact original-pixel replay | 125 / 125 accepted scans |
 | Exact illumination-gain replay | 125 / 125 accepted scans |
@@ -129,7 +130,7 @@ not prove that segmentation recovered every true page pixel. Hard accepted
 cases still have substantial geometric errors. The gallery includes a colored
 flyer (`08_00009_1`) and a deep fold (`08_00018_1`) that illustrate these errors.
 
-The measured complete-pipeline median was 69.75 ms on the desktop RTX 3070 for
+The measured complete-pipeline median was 70.52 ms on the desktop RTX 3070 for
 these small inputs and outputs, excluding model loading. This timing does not
 measure performance on a phone or on a high-resolution capture.
 
@@ -141,11 +142,27 @@ as complete-pipeline lighting accuracy.
 
 ## Controlled ablations
 
-Grid controls used the same mixed corpus, seed and 8,000-step budget. A wider
-stride-eight model reduced isolated grid p95 from 6.587 to 6.372 input px. The
-selected detail model reduced it to 5.573 px. In complete-pipeline evaluation,
-the detail grid reduced mapping p95 from 6.639 to 5.596 px and increased 3 px
-mapping recall from 78.03% to 80.40%. The rejection count remained one.
+The initial grid controls used the same mixed corpus, seed and 8,000-step
+budget. A wider stride-eight model reduced isolated grid p95 from 6.587 to
+6.372 input px. The stride-four detail model reduced it to 5.573 px. Its
+complete-pipeline mapping p95 was 5.596 px, with 80.40% mapping recall at 3 px.
+
+A matched 16,000-step comparison added a global residual head to the detail
+model. The local control had better isolated grid p95, but its complete map
+rejected an additional capture. The global model is selected using the complete
+pipeline measurements below. The earlier 8,000-step profile remains available
+with lower parameter storage.
+
+| Grid configuration | Accepted / 126 | Mapping p95, input px | Mapping recall at 3 px |
+| --- | ---: | ---: | ---: |
+| Detail, 8,000 steps | 125 | 5.596 | 80.3954% |
+| Detail, 16,000 steps | 124 | 5.650 | 82.0796% |
+| Global detail, 16,000 steps | 125 | 5.531 | 82.4367% |
+
+The selected profile improves mapping recall by 2.04 percentage points over the
+8,000-step profile. It adds 433,979 parameters and 433,536 counted MACs. The
+strong-fold failures remain visible in the gallery. Training and pipeline
+reports are linked in [`rgb-grid-ablation.json`](rgb-grid-ablation.json).
 
 An aspect model with additional projective features improved its separate
 synthetic-pose p95 relative error from 22.54% to 21.35% under matched training.
@@ -166,22 +183,22 @@ failed exports remain in their original artifact directories.
 
 ## Deployment measurements
 
-`artifacts/oneshotscan-five-stage-export-v2-mobile/` contains seven float ONNX
+`artifacts/oneshotscan-five-stage-export-v3-global/` contains seven float ONNX
 graphs: boundary, aspect, grid, and portrait/landscape versions of both lighting
 stages. Actual trained-model comparisons passed the unchanged absolute and
 relative tolerances of `2e-4`. The correction field's maximum absolute
-PyTorch/ONNX Runtime difference was `1.49e-7` for portrait and `1.19e-7` for
+PyTorch/ONNX Runtime difference was `2.38e-7` for portrait and `1.79e-7` for
 landscape on the recorded input.
 
 | Stage and workload | Counted MACs | Desktop CPU median |
 | --- | ---: | ---: |
-| Boundary, RGB 320 × 320 | 1,589,555,200 | 30.28 ms |
-| Aspect, 73 features | 13,216 | 0.027 ms |
-| Grid, four channels at 256 × 256 | 356,310,912 | 8.72 ms |
-| SH lighting, internal 128 × 96 | 4,158,912 | 2.09 ms |
-| Correction, 1200 × 848 | 580,181,120 | 235.33 ms |
+| Boundary, RGB 320 × 320 | 1,589,555,200 | 30.17 ms |
+| Aspect, 73 features | 13,216 | 0.025 ms |
+| Grid, four channels at 256 × 256 | 356,744,448 | 9.35 ms |
+| SH lighting, internal 128 × 96 | 4,158,912 | 2.13 ms |
+| Correction, 1200 × 848 | 580,181,120 | 236.79 ms |
 
-The total is 2,530,219,360 MACs for these five workloads. Counts include
+The total is 2,530,652,896 MACs for these five workloads. Counts include
 convolution, transposed-convolution and linear layers. They exclude pooling,
 morphology, interpolation, normalization, activation functions, SH basis
 arithmetic, classical geometry and image I/O. Timings use the desktop CPU and
@@ -206,7 +223,7 @@ quarter-turns are included in training and calibrated development evaluation.
 Captured text orientation is preserved; OCR-based upright rotation is not
 implemented.
 
-A controlled stress run in `artifacts/oneshotscan-paper-formats-v4/` physically
+A controlled stress run in `artifacts/oneshotscan-paper-formats-v5-global/` physically
 rescaled three held-out UVDoc meshes to four aspect ratios: DIN-A, US Letter,
 US Legal and Tabloid. Each was rendered in portrait and landscape with a known
 camera, UVDoc texture and observed background. There were no marker inputs.
@@ -230,7 +247,7 @@ PYTHONPATH=src python scripts/evaluate_photo_scanner.py \
     --device cuda --output artifacts/another-photo-validation
 
 PYTHONPATH=src python scripts/export_rgb_examples.py \
-    --evaluation artifacts/oneshotscan-photo-validation-v3-mobile \
+    --evaluation artifacts/oneshotscan-photo-validation-v5-global16000 \
     --destination artifacts/another-rgb-gallery \
     --id 08_00000_1 --id 08_00002_1 --id 08_00009_1 --id 08_00018_1
 ```
@@ -239,7 +256,7 @@ Both commands require fresh output directories. Gallery files are copied from
 measured outputs without enhancement. The first-column prediction overlay is
 created after inference, and the raw illumination field is displayed directly.
 The selected gallery's hashes and model identities are recorded in
-[`examples/rgb-mobile-v2/provenance.json`](examples/rgb-mobile-v2/provenance.json).
+[`examples/rgb-global-v3/provenance.json`](examples/rgb-global-v3/provenance.json).
 
 The original RGB baseline report and gallery remain under their earlier
 artifact paths. Historical marker-assisted results are documented separately

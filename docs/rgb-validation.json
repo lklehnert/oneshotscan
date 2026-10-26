@@ -1,24 +1,24 @@
 {
   "complete_pipeline": {
     "accepted": 125,
-    "all_capture_map_recall_3px": 0.8039541352330258,
+    "all_capture_map_recall_3px": 0.824367010037272,
     "all_gain_replay_exact": true,
     "all_source_replay_exact": true,
     "captures": 126,
     "complete_pipeline_ms_accepted": {
-      "maximum": 274.59297701716423,
-      "median": 69.74648707546294,
-      "p95": 79.58562364801764
+      "maximum": 278.73874397482723,
+      "median": 70.52110589575022,
+      "p95": 80.43299524579197
     },
     "grid_error_source_px_all_captures": {
       "maximum": 320.0,
-      "median": 1.5561469827027135,
-      "p95": 5.738014686001539
+      "median": 1.5392971249013727,
+      "p95": 5.642726157536032
     },
     "map_error_source_px_all_captures": {
       "maximum": 320.0,
-      "median": 1.5048499110785998,
-      "p95": 5.596178224310138
+      "median": 1.5030176418549857,
+      "p95": 5.530955369911098
     },
     "protocol": {
       "calibration_source": "https://github.com/tanguymagne/UVDoc-Dataset/blob/main/capture/collection/realsense_capture.py",
@@ -33,8 +33,8 @@
       "installation_assets": {
         "aspect": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-aspect-5000/best.pt",
         "boundary": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-rgb-boundary-3000/best.pt",
-        "correction": "artifacts/oneshotscan-mobile-correction-6000/best.pt",
-        "grid": "artifacts/oneshotscan-compact-grid-detail-8000/best.pt",
+        "correction": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-mobile-correction-6000/best.pt",
+        "grid": "artifacts/oneshotscan-compact-grid-global-16000/best.pt",
         "lighting": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-sh-3000/best.pt"
       },
       "manifest_sha256": "09d143d18496e7dc1bf0fd1a53692cb307e2e597540eb6ba9d46d052bdd9608e",
@@ -48,7 +48,7 @@
         "aspect": "f3f017db6a5ea2d62bab7a58a1de6cccb8654e3b61712cb0f50882ee86239c7f",
         "boundary": "d0b8d8fcecf9e8a246d88ab55dbd9fade3538e7afab94d6e5bfb45118c29c094",
         "conditioned_correction": "2992b549b629437ae84f5488e6814b4bb74e7b21713030378f7802b4e5f178b9",
-        "grid": "176694944c5d2f6434fe1087cb013258d8f47e769728faad52cb0467849d7384",
+        "grid": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
         "spherical_lighting": "4c68872016ff5171a0e70aefa855ce7b408b6e038651f634050111c5e8af7a4d"
       },
       "pipeline_source_sha256": {
@@ -67,8 +67,8 @@
         "src/oneshotscan/coded_data.py": "87e0bb577294f6d9d19f86e203c538a8a6e4ad5257978985f436ae808fedd077",
         "src/oneshotscan/coded_reference.py": "3ad6012d2db43e089e5fab1ccff30cc2eba5f1922673be5686f49162ab0b2d1c",
         "src/oneshotscan/coded_synthesis.py": "bce332ddece48489572ba02883a1d2b4f4574f7997b8cbf7816cbbb2839d6f74",
-        "src/oneshotscan/compact_grid.py": "b53df5759f002ad8a18f1441c8906799f3a2314b6e06de6a05c8933026cd434d",
-        "src/oneshotscan/compact_grid_training.py": "3e133dee4071290ca0272d713efcf047a22df98cd3fb593157c54ce6a2c8b2fb",
+        "src/oneshotscan/compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
+        "src/oneshotscan/compact_grid_training.py": "c579c8ca8906a51aa4316a64929c1e39cd751a947825fb4ae6bc8f4aa1b91c16",
         "src/oneshotscan/conditioned_illumination.py": "2a2d7db035a5b166d6de1b28ed3a2611fd43ca37d0f1124825f9ff7ecbe8afa9",
         "src/oneshotscan/correspondence.py": "defd4e417540abfaab86549b7a34bf63045cf85d4e82c06aea0077c9e054a170",
         "src/oneshotscan/cycle_consensus.py": "b64eb8ce490ed51f86b79f4958d93cd30f9d128b23a837f889bb53bf66e42624",
@@ -77,6 +77,7 @@
         "src/oneshotscan/doc3d_data.py": "71c754070b4383d00c30d916649c9886a469529b59543a1df025502c6465c019",
         "src/oneshotscan/evaluation.py": "9c801beb9e01201136ecbfa4c3b4f9b5d639a47017577f0ef4e4cdcc008e0e87",
         "src/oneshotscan/export.py": "e3f1f8c1537b61583e52b978baf2e6d2acb9d366965ec6d528734e4417705531",
+        "src/oneshotscan/format_geometry.py": "e9504cbecd43eb0b9755363154fecbf39bd7bc78f4afbac65db52fef8fe58c76",
         "src/oneshotscan/framing.py": "4ff8a7631a32b633a5fafc5b116005cd450d4cb43556d7ccc2447707e623311c",
         "src/oneshotscan/geometry.py": "9609ca78a1ab1695b66b7705c8ce62f405781b639471ee70aa9a2af997f4ba54",
         "src/oneshotscan/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
@@ -115,7 +116,7 @@
         "src/oneshotscan/rgb_grid.py": "c434fe7ff05b555d843fb2ca4f5f52d3bfc24c909fcc687ce6df4f49afbccffc",
         "src/oneshotscan/rgb_rectification.py": "2db0b72394f263db3dbec450627d5a2a0d3734bdad9ad63bd2a452a68c0b4a9d",
         "src/oneshotscan/robustness.py": "16a42e289e8b7166b97d2c0b770a74a53d6dc7d5bee16948d0e280db1bf08524",
-        "src/oneshotscan/scanner.py": "eb3c05714b49123a21cca8fad36eb973a8e8eeb1b616130644ff7504a34637c3",
+        "src/oneshotscan/scanner.py": "476a8a5e477ccaf9207eb07e69263aa194e324ed75faad00c097faff31651d08",
         "src/oneshotscan/spherical_lighting.py": "1d30ac0f666c544fa9ec8aa8d2e8c6da26c1f06061d70d4b3464e34ea24096b1",
         "src/oneshotscan/surface.py": "5cfdb8de50296fff2cbddf63e4a36bb96b58d91f3a1c25d7e840d3196eed9b7b",
         "src/oneshotscan/synthetic.py": "e8b4844ba7dd6b4caf8df6607f60d6a9fe70b0bfb5ff61d022b6def6eb49e3eb",
@@ -128,8 +129,10 @@
       },
       "requested_examples": [
         "08_00009_1",
+        "08_00010_1",
+        "08_00017_1",
         "08_00018_1",
-        "08_00025_1"
+        "08_00049_1"
       ],
       "role": "development evaluation; not an independent test or phone benchmark",
       "schema": "oneshotscan-rgb-five-stage-validation-v1",
@@ -147,43 +150,43 @@
     "all_exports_float_parity": true,
     "buckets": {
       "1200x848": {
-        "cpu_preparation_and_sh_ms": 361.96360795293003,
+        "cpu_preparation_and_sh_ms": 351.7108779633418,
         "quality_evaluation": false,
         "scope": "resizing, geometry features, observed prior and SH; one un-warmed CPU call"
       },
       "848x1200": {
-        "cpu_preparation_and_sh_ms": 358.5245059803128,
+        "cpu_preparation_and_sh_ms": 355.69536697585136,
         "quality_evaluation": false,
         "scope": "resizing, geometry features, observed prior and SH; one un-warmed CPU call"
       }
     },
     "deployment_limit": "Phone GPU delegate support, quantization, thermal behavior and end-to-end latency require hardware validation. MACs omit morphology and other listed operations.",
-    "input_image_sha256": "9b84083f29549444b35a8dcf41c54e1c060829f9b37c9517d61c1daacaa4ccc2",
+    "input_image_sha256": "dc680795ed89c5e94e3da99690357567dcffe7d4731179f51bfcacc8b14311ba",
     "integer_quantization_validated": false,
-    "intrinsics_sha256": "b3c3514e350ad1e11cc213a405acdee6cd29763ae0f4ee608734ea9f171e500b",
+    "intrinsics_sha256": "9954075f85db30b088d4dedb2d6056f6e3b4adb725e4b376001433d66b4d220f",
     "lighting_workload": "native field evaluation on a resized development scan, not a quality measurement",
     "mobile_latency_measured": false,
     "model_sha256": {
       "aspect": "f3f017db6a5ea2d62bab7a58a1de6cccb8654e3b61712cb0f50882ee86239c7f",
       "boundary": "d0b8d8fcecf9e8a246d88ab55dbd9fade3538e7afab94d6e5bfb45118c29c094",
       "conditioned_correction": "2992b549b629437ae84f5488e6814b4bb74e7b21713030378f7802b4e5f178b9",
-      "grid": "176694944c5d2f6434fe1087cb013258d8f47e769728faad52cb0467849d7384",
+      "grid": "c61fd431afa500184e437f815f51a26beef854412dd414aaec368851e74962d9",
       "spherical_lighting": "4c68872016ff5171a0e70aefa855ce7b408b6e038651f634050111c5e8af7a4d"
     },
     "phone_delegate_validated": false,
     "schema": "oneshotscan-five-stage-deployment-v1",
     "scope": "trained float graph export and desktop workload measurements",
     "source_pipeline_timing_ms": {
-      "aspect": 0.879319035448134,
-      "boundary": 44.23379199579358,
-      "complete_pipeline": 140.9878859994933,
-      "geometric_resampling": 51.48320901207626,
-      "geometry_total": 112.19987599179149,
-      "grid": 15.603555948473513,
-      "illumination": 27.92972791939974
+      "aspect": 0.9894389659166336,
+      "boundary": 42.04358800780028,
+      "complete_pipeline": 137.99533701967448,
+      "geometric_resampling": 51.040031015872955,
+      "geometry_total": 110.7545830309391,
+      "grid": 16.681525041349232,
+      "illumination": 26.641929056495428
     },
     "source_sha256": {
-      "scripts/export_photo_models.py": "a265ffed51400386f9d2a4e460d4445a3b8865c7a5a63818ac915a78b71c49c4",
+      "scripts/export_photo_models.py": "6e87273f8cac7cecf11fd667429c0f89aea228a63d2676de69ab3490f651f579",
       "src/oneshotscan/__init__.py": "cbf0aa2a33cc10de48c87e0688a0a025299a63a2e04e55f3b1536ebace9156f1",
       "src/oneshotscan/__main__.py": "f75987079faf17d46b4520dba1ba8fdc60c0bca41b0d6fb49b1a6c69593f76a2",
       "src/oneshotscan/aspect_model.py": "da2cb2b4993961ae5af4ef7c5a76a3545127ccf9a25713031f699be75d48e101",
@@ -199,8 +202,8 @@
       "src/oneshotscan/coded_data.py": "87e0bb577294f6d9d19f86e203c538a8a6e4ad5257978985f436ae808fedd077",
       "src/oneshotscan/coded_reference.py": "3ad6012d2db43e089e5fab1ccff30cc2eba5f1922673be5686f49162ab0b2d1c",
       "src/oneshotscan/coded_synthesis.py": "bce332ddece48489572ba02883a1d2b4f4574f7997b8cbf7816cbbb2839d6f74",
-      "src/oneshotscan/compact_grid.py": "b53df5759f002ad8a18f1441c8906799f3a2314b6e06de6a05c8933026cd434d",
-      "src/oneshotscan/compact_grid_training.py": "3e133dee4071290ca0272d713efcf047a22df98cd3fb593157c54ce6a2c8b2fb",
+      "src/oneshotscan/compact_grid.py": "38a5614172d254a60f56b380ee643185e59448ef8bd8bb54650a159af3546341",
+      "src/oneshotscan/compact_grid_training.py": "c579c8ca8906a51aa4316a64929c1e39cd751a947825fb4ae6bc8f4aa1b91c16",
       "src/oneshotscan/conditioned_illumination.py": "2a2d7db035a5b166d6de1b28ed3a2611fd43ca37d0f1124825f9ff7ecbe8afa9",
       "src/oneshotscan/correspondence.py": "defd4e417540abfaab86549b7a34bf63045cf85d4e82c06aea0077c9e054a170",
       "src/oneshotscan/cycle_consensus.py": "b64eb8ce490ed51f86b79f4958d93cd30f9d128b23a837f889bb53bf66e42624",
@@ -209,6 +212,7 @@
       "src/oneshotscan/doc3d_data.py": "71c754070b4383d00c30d916649c9886a469529b59543a1df025502c6465c019",
       "src/oneshotscan/evaluation.py": "9c801beb9e01201136ecbfa4c3b4f9b5d639a47017577f0ef4e4cdcc008e0e87",
       "src/oneshotscan/export.py": "e3f1f8c1537b61583e52b978baf2e6d2acb9d366965ec6d528734e4417705531",
+      "src/oneshotscan/format_geometry.py": "e9504cbecd43eb0b9755363154fecbf39bd7bc78f4afbac65db52fef8fe58c76",
       "src/oneshotscan/framing.py": "4ff8a7631a32b633a5fafc5b116005cd450d4cb43556d7ccc2447707e623311c",
       "src/oneshotscan/geometry.py": "9609ca78a1ab1695b66b7705c8ce62f405781b639471ee70aa9a2af997f4ba54",
       "src/oneshotscan/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
@@ -247,7 +251,7 @@
       "src/oneshotscan/rgb_grid.py": "c434fe7ff05b555d843fb2ca4f5f52d3bfc24c909fcc687ce6df4f49afbccffc",
       "src/oneshotscan/rgb_rectification.py": "2db0b72394f263db3dbec450627d5a2a0d3734bdad9ad63bd2a452a68c0b4a9d",
       "src/oneshotscan/robustness.py": "16a42e289e8b7166b97d2c0b770a74a53d6dc7d5bee16948d0e280db1bf08524",
-      "src/oneshotscan/scanner.py": "eb3c05714b49123a21cca8fad36eb973a8e8eeb1b616130644ff7504a34637c3",
+      "src/oneshotscan/scanner.py": "476a8a5e477ccaf9207eb07e69263aa194e324ed75faad00c097faff31651d08",
       "src/oneshotscan/spherical_lighting.py": "1d30ac0f666c544fa9ec8aa8d2e8c6da26c1f06061d70d4b3464e34ea24096b1",
       "src/oneshotscan/surface.py": "5cfdb8de50296fff2cbddf63e4a36bb96b58d91f3a1c25d7e840d3196eed9b7b",
       "src/oneshotscan/synthetic.py": "e8b4844ba7dd6b4caf8df6607f60d6a9fe70b0bfb5ff61d022b6def6eb49e3eb",
@@ -266,9 +270,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 0.027453061193227768,
+          "median_ms": 0.024524983018636703,
           "mobile_latency_measured": false,
-          "p95_ms": 0.03063553012907505,
+          "p95_ms": 0.025850976817309856,
           "repetitions": 5,
           "warmup": 2
         },
@@ -293,8 +297,8 @@
             "outputs": {
               "log_ratio": {
                 "allclose": true,
-                "max_absolute_error": 2.9802322387695312e-08,
-                "mean_absolute_error": 2.9802322387695312e-08
+                "max_absolute_error": 0.0,
+                "mean_absolute_error": 0.0
               }
             },
             "result": "pass",
@@ -342,9 +346,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 30.275839962996542,
+          "median_ms": 30.1655629882589,
           "mobile_latency_measured": false,
-          "p95_ms": 32.48749005142599,
+          "p95_ms": 31.098373630084097,
           "repetitions": 5,
           "warmup": 2
         },
@@ -370,7 +374,7 @@
               "logits": {
                 "allclose": true,
                 "max_absolute_error": 5.245208740234375e-06,
-                "mean_absolute_error": 7.42381787404156e-07
+                "mean_absolute_error": 7.56668150643236e-07
               }
             },
             "result": "pass",
@@ -423,9 +427,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 235.32724508550018,
+          "median_ms": 236.7879640078172,
           "mobile_latency_measured": false,
-          "p95_ms": 237.84810604993254,
+          "p95_ms": 238.18047062959522,
           "repetitions": 5,
           "warmup": 2
         },
@@ -464,8 +468,8 @@
             "outputs": {
               "field": {
                 "allclose": true,
-                "max_absolute_error": 1.4901161193847656e-07,
-                "mean_absolute_error": 2.8288630335211004e-09
+                "max_absolute_error": 2.384185791015625e-07,
+                "mean_absolute_error": 3.2972284754742116e-09
               }
             },
             "result": "pass",
@@ -541,9 +545,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 233.08999196160585,
+          "median_ms": 228.75982197001576,
           "mobile_latency_measured": false,
-          "p95_ms": 234.74449114874005,
+          "p95_ms": 231.01823460310698,
           "repetitions": 5,
           "warmup": 2
         },
@@ -582,8 +586,8 @@
             "outputs": {
               "field": {
                 "allclose": true,
-                "max_absolute_error": 1.1920928955078125e-07,
-                "mean_absolute_error": 2.7976237018778138e-09
+                "max_absolute_error": 1.7881393432617188e-07,
+                "mean_absolute_error": 3.360434429450605e-09
               }
             },
             "result": "pass",
@@ -659,31 +663,35 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 8.718439028598368,
+          "median_ms": 9.349180967547,
           "mobile_latency_measured": false,
-          "p95_ms": 8.751480025239289,
+          "p95_ms": 10.564165050163865,
           "repetitions": 5,
           "warmup": 2
         },
         "export": {
-          "bytes": 1078504,
+          "bytes": 2818203,
           "file": "grid.onnx",
           "format": "ONNX float32, fixed input shapes, opset 17",
           "integer_quantization_validated": false,
           "onnxruntime_provider": "CPUExecutionProvider",
           "operators": {
-            "Add": 1,
-            "Clip": 21,
-            "Concat": 3,
-            "Constant": 56,
+            "Add": 3,
+            "AveragePool": 1,
+            "Clip": 22,
+            "Concat": 4,
+            "Constant": 71,
             "ConstantOfShape": 1,
             "Conv": 23,
             "Equal": 1,
             "Expand": 1,
+            "Flatten": 1,
+            "Gemm": 2,
             "Mul": 2,
-            "Resize": 2,
-            "Shape": 2,
-            "Slice": 2,
+            "Reshape": 1,
+            "Resize": 3,
+            "Shape": 3,
+            "Slice": 5,
             "Tanh": 1,
             "Where": 1
           },
@@ -692,23 +700,23 @@
             "outputs": {
               "relative_shape": {
                 "allclose": true,
-                "max_absolute_error": 5.304813385009766e-06,
-                "mean_absolute_error": 1.0164546558932205e-07
+                "max_absolute_error": 6.755813956260681e-06,
+                "mean_absolute_error": 1.0838723708647375e-07
               },
               "xy": {
                 "allclose": true,
-                "max_absolute_error": 7.748603820800781e-07,
-                "mean_absolute_error": 1.784550457609497e-08
+                "max_absolute_error": 9.5367431640625e-07,
+                "mean_absolute_error": 2.3437924908414004e-08
               }
             },
             "result": "pass",
             "rtol": 0.0002
           },
           "phone_delegate_validated": false,
-          "sha256": "bfe733af2674f799b1cda5e6e81e15c7dab9be1bba83c0c62e44db1aa911574b"
+          "sha256": "5a29bcc77c45a52e4afd5ad05b0f1901d5ec5277eb09020aafa32e8af14332b1"
         },
         "resources": {
-          "conv_linear_macs": 356310912,
+          "conv_linear_macs": 356744448,
           "excluded_arithmetic": [
             "pooling and morphology",
             "interpolation",
@@ -728,7 +736,8 @@
           ],
           "largest_observed_module_output_tensor_bytes": 3964928,
           "mac_breakdown": {
-            "conv2d": 356310912
+            "conv2d": 356310912,
+            "linear": 433536
           },
           "mac_scope": "Conv2d, Linear and ConvTranspose2d only; transposed convolutions use input contributions, including padded contributions",
           "memory_scope": "largest individual module-output tensor, not live activation sum, workspace, allocator peak or process memory",
@@ -746,8 +755,8 @@
               31
             ]
           ],
-          "parameter_bytes": 1025900,
-          "parameters": 256475
+          "parameter_bytes": 2761816,
+          "parameters": 690454
         }
       },
       "lighting-1200x848": {
@@ -757,9 +766,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 2.094252035021782,
+          "median_ms": 2.132207970134914,
           "mobile_latency_measured": false,
-          "p95_ms": 2.1892621647566557,
+          "p95_ms": 2.184915402904153,
           "repetitions": 5,
           "warmup": 2
         },
@@ -789,8 +798,8 @@
             "outputs": {
               "coefficients": {
                 "allclose": true,
-                "max_absolute_error": 2.384185791015625e-07,
-                "mean_absolute_error": 7.081500909946583e-08
+                "max_absolute_error": 4.76837158203125e-07,
+                "mean_absolute_error": 1.2546984685791864e-07
               }
             },
             "result": "pass",
@@ -855,9 +864,9 @@
           "device": "cpu",
           "device_name": "CPU",
           "includes_preprocessing_or_geometry": false,
-          "median_ms": 2.1474859677255154,
+          "median_ms": 2.1647129906341434,
           "mobile_latency_measured": false,
-          "p95_ms": 2.175509254448116,
+          "p95_ms": 2.219235384836793,
           "repetitions": 5,
           "warmup": 2
         },
@@ -888,7 +897,7 @@
               "coefficients": {
                 "allclose": true,
                 "max_absolute_error": 4.172325134277344e-07,
-                "mean_absolute_error": 6.996560841798782e-08
+                "mean_absolute_error": 7.816210941032127e-08
               }
             },
             "result": "pass",
@@ -950,8 +959,9 @@
     "torch_version": "2.7.1+cpu"
   },
   "evidence_scope": "development selection and controlled development format stress",
+  "grid_ablation_record": "docs/rgb-grid-ablation.json",
   "independent_test": false,
-  "paper_format_report_sha256": "93e97f45478c28ee8f158e42cfedfba32dd0987b396b005a4f0f574cf6c804fe",
+  "paper_format_report_sha256": "a85fb7e2d3e735bae8a9349501ff621eebffc6e2e119bbf4983b8e22067bbb46",
   "paper_format_summary": {
     "landscape": {
       "accepted": 12,

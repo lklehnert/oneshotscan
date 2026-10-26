@@ -46,6 +46,7 @@ def install_fixture(monkeypatch, module):
 
     class Scanner:
         def __init__(self, assets, *, device):
+            pages.selected_assets = assets
             self.geometry = SimpleNamespace(hashes={}, aspect=Aspect())
             self.lighting = SimpleNamespace(hashes={})
 
@@ -107,3 +108,19 @@ def test_mismatched_geometry_order_fails_before_creating_output(tmp_path, monkey
 
     assert not output.exists()
     assert not received
+
+
+def test_candidate_grid_is_installation_configuration_only(tmp_path, monkeypatch):
+    module = evaluator_module()
+    pages, _, received = install_fixture(monkeypatch, module)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    checkpoint = tmp_path / "candidate-grid.pt"
+
+    module.evaluate(manifest, tmp_path / "candidate", grid_checkpoint=checkpoint)
+
+    assert pages.selected_assets.grid == checkpoint
+    assert pages.selected_assets.aspect == module.ScanModelAssets().aspect
+    assert pages.selected_assets.correction.name == "best.pt"
+    assert len(received) == 2
+    assert all(len(item) == 2 for item in received)

@@ -27,7 +27,7 @@ from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
 VALIDATION_INDICES = (0, 20, 60)
 
 
-def evaluate(manifest, output, *, device="cpu"):
+def evaluate(manifest, output, *, device="cpu", grid_checkpoint=None):
     if output.exists() or output.is_symlink():
         raise FileExistsError("Paper-format evaluation needs a fresh output directory")
 
@@ -46,6 +46,9 @@ def evaluate(manifest, output, *, device="cpu"):
         grid=Path("artifacts/oneshotscan-compact-grid-detail-8000/best.pt"),
         correction=Path("artifacts/oneshotscan-mobile-correction-6000/best.pt"),
     )
+    if grid_checkpoint is not None:
+        assets = replace(assets, grid=Path(grid_checkpoint))
+
     scanner = PhotoScanner(assets, device=device)
     protocol = {
         "role": "controlled development stress cases, not real-photo or independent-test evidence",
@@ -180,6 +183,7 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--grid-checkpoint", type=Path)
     arguments = vars(parser.parse_args())
     torch.set_num_threads(2)
     cv2.setNumThreads(2)
