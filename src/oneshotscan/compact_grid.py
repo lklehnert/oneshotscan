@@ -1,5 +1,6 @@
 """Compact model 3: residual page coordinates after a classical corner warp."""
 
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import cv2
@@ -16,11 +17,42 @@ INPUT_SIZE = 256
 GRID_HW = (45, 31)
 
 
+@dataclass(frozen=True)
+class CompactGridConfig:
+    width: int = 24
+    detail: bool = False
+
+    def __post_init__(self):
+        if (
+            not isinstance(self.width, int)
+            or isinstance(self.width, bool)
+            or self.width < 8
+            or self.width > 96
+            or self.width % 8
+        ):
+            raise ValueError("Grid width must be a multiple of eight from 8 through 96")
+
+        if not isinstance(self.detail, bool):
+            raise ValueError("Grid detail must be a boolean")
+
+    def to_dict(self):
+        return asdict(self)
+
+
 class GridBlock(nn.Module):
-    def __init__(self, source, destination, stride=1):
+    def __init__(self, source, destination, stride=1, dilation=1):
         super().__init__()
         self.layers = nn.Sequential(
-            nn.Conv2d(source, source, 3, stride, 1, groups=source, bias=False),
+            nn.Conv2d(
+                source,
+                source,
+                3,
+                stride,
+                dilation,
+                dilation=dilation,
+                groups=source,
+                bias=False,
+            ),
             nn.BatchNorm2d(source),
             nn.ReLU6(),
             nn.Conv2d(source, destination, 1, bias=False),
@@ -33,21 +65,40 @@ class GridBlock(nn.Module):
 
 
 class CompactGridNet(nn.Module):
-    def __init__(self):
+    def __init__(self, config=CompactGridConfig()):
         super().__init__()
+        self.config = config
+        width = config.width
+        stem_width = max(8, 2 * width // 3)
+        fine_width, context_width = 2 * width, 4 * width
+        decoder_width = max(8, 8 * width // 3)
         self.stem = nn.Sequential(
-            nn.Conv2d(4, 16, 3, 2, 1, bias=False),
-            nn.BatchNorm2d(16),
+            nn.Conv2d(4, stem_width, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(stem_width),
             nn.ReLU6(),
         )
         self.encoder = nn.ModuleList(
-            [GridBlock(16, 24, 2), GridBlock(24, 48, 2), GridBlock(48, 96, 2)]
+            [
+                GridBlock(stem_width, width, 2),
+                GridBlock(width, fine_width, 2),
+                GridBlock(fine_width, context_width, 2),
+            ]
         )
-        self.context = nn.Sequential(*[GridBlock(96, 96) for _ in range(4)])
-        self.fusion = GridBlock(96 + 48, 64)
-        self.refine = nn.Sequential(GridBlock(64, 64), GridBlock(64, 64))
-        self.xy_head = nn.Conv2d(64, 2, 1)
-        self.shape_head = nn.Conv2d(64, 3, 1)
+        dilations = (1, 2, 4, 8) if config.detail else (1, 1, 1, 1)
+        self.context = nn.Sequential(
+            *[
+                GridBlock(context_width, context_width, dilation=dilation)
+                for dilation in dilations
+            ]
+        )
+        fusion_channels = context_width + (width + 2 if config.detail else fine_width)
+        self.fusion = GridBlock(fusion_channels, decoder_width)
+        self.refine = nn.Sequential(
+            GridBlock(decoder_width, decoder_width),
+            GridBlock(decoder_width, decoder_width),
+        )
+        self.xy_head = nn.Conv2d(decoder_width, 2, 1)
+        self.shape_head = nn.Conv2d(decoder_width, 3, 1)
         row, column = torch.meshgrid(
             torch.linspace(0, 1, GRID_HW[0]),
             torch.linspace(0, 1, GRID_HW[1]),
@@ -56,6 +107,15 @@ class CompactGridNet(nn.Module):
         self.register_buffer(
             "nominal", torch.stack((column, row))[None], persistent=False
         )
+        side = INPUT_SIZE // 4
+        detail_y, detail_x = torch.meshgrid(
+            torch.linspace(-1, 1, side), torch.linspace(-1, 1, side), indexing="ij"
+        )
+        self.register_buffer(
+            "detail_coordinates",
+            torch.stack((detail_x, detail_y))[None],
+            persistent=False,
+        )
         nn.init.zeros_(self.xy_head.weight)
         nn.init.zeros_(self.xy_head.bias)
         nn.init.zeros_(self.shape_head.weight)
@@ -63,13 +123,19 @@ class CompactGridNet(nn.Module):
 
     def forward(self, image):
         feature = self.stem(image)
-        feature = self.encoder[0](feature)
-        fine = self.encoder[1](feature)
-        feature = self.context(self.encoder[2](fine))
+        shallow = self.encoder[0](feature)
+        middle = self.encoder[1](shallow)
+        feature = self.context(self.encoder[2](middle))
+        fine = shallow if self.config.detail else middle
         feature = F.interpolate(
             feature, size=fine.shape[-2:], mode="bilinear", align_corners=False
         )
-        feature = self.refine(self.fusion(torch.cat((feature, fine), dim=1)))
+        features = [feature, fine]
+
+        if self.config.detail:
+            features.append(self.detail_coordinates.expand(image.shape[0], -1, -1, -1))
+
+        feature = self.refine(self.fusion(torch.cat(features, dim=1)))
         feature = F.interpolate(
             feature, size=GRID_HW, mode="bilinear", align_corners=True
         )
@@ -135,7 +201,7 @@ def load_compact_grid(path):
     if checkpoint.get("schema") != SCHEMA:
         raise ValueError("Expected a compact ordinary-RGB grid checkpoint")
 
-    model = CompactGridNet()
+    model = CompactGridNet(CompactGridConfig(**checkpoint.get("config", {})))
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     return model.eval(), checkpoint["metadata"]
 

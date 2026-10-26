@@ -112,12 +112,36 @@ def load_conditioned_checkpoint(path):
     return model.eval(), checkpoint["metadata"]
 
 
+def load_correction_checkpoint(path):
+    """Load one of the explicitly supported, field-only correction schemas."""
+    from oneshotscan.mobile_correction import (
+        SCHEMA as MOBILE_SCHEMA,
+        MobileCorrectionConfig,
+        MobileCorrectionNet,
+    )
+
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    schema = checkpoint.get("schema")
+
+    if schema == MOBILE_SCHEMA:
+        model = MobileCorrectionNet(MobileCorrectionConfig(**checkpoint["config"]))
+    elif schema == SCHEMA:
+        model = ConditionedCorrectionNet(
+            paper_config=PaperShadowConfig(**checkpoint["paper_config"])
+        )
+    else:
+        raise ValueError("Expected a supported geometry/SH correction checkpoint")
+
+    model.load_state_dict(checkpoint["state_dict"], strict=True)
+    return model.eval(), checkpoint["metadata"]
+
+
 class LightingStages:
     """Run models 4 and 5 after geometric resampling, with no reference images."""
 
     def __init__(self, sh_checkpoint, correction_checkpoint, *, device="cpu"):
         self.sh, self.sh_metadata = load_sh_checkpoint(sh_checkpoint)
-        self.correction, self.correction_metadata = load_conditioned_checkpoint(
+        self.correction, self.correction_metadata = load_correction_checkpoint(
             correction_checkpoint
         )
         self.device = torch.device(device)
@@ -187,8 +211,16 @@ class LightingStages:
             > self.correction.config.max_gain
         ).any(axis=-1) & valid
         values = coefficients[0].cpu().numpy()
+        from oneshotscan.mobile_correction import MobileCorrectionNet
+
+        mobile = isinstance(self.correction, MobileCorrectionNet)
         diagnostics = {
-            "backend": "geometry/SH-conditioned paper-aware correction",
+            "backend": (
+                "mobile continuous geometry/SH-conditioned field"
+                if mobile
+                else "geometry/SH-conditioned paper-aware correction"
+            ),
+            "correction_architecture": type(self.correction).__name__,
             "correction_space": "encoded",
             "model_sha256": self.hashes,
             "spherical_harmonic_basis": list(BASIS_NAMES),

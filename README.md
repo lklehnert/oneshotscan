@@ -6,9 +6,11 @@ ratio and point grid, rectifies the original image pixels, then corrects
 illumination. The point grid shown in examples is a visualization of a model
 prediction added after inference.
 
-The current implementation is a Python research pipeline. Its deployment target
-is a few seconds on a mid-range phone using available CPU/GPU acceleration.
-Phone latency and delegate compatibility have not been measured.
+The implementation is a Python research pipeline. Its deployment target is a
+few seconds on a mid-range phone using available CPU/GPU acceleration. Phone
+latency and delegate compatibility remain unmeasured. The current results use
+composed development images and still contain visible geometric and lighting
+errors.
 
 ## Five-model pipeline
 
@@ -23,53 +25,58 @@ Phone latency and delegate compatibility have not been measured.
 Between stages 3 and 4, classical geometry constructs a boundary-constrained
 backward map. A paper-support-aware filter samples the original photograph.
 The illumination stage applies a bounded gain field to those pixels. Both the
-map and gain field are saved for replay.
-
-All five trained stages are connected. The current models still leave geometric
-and photometric errors, and their results are limited to development data. The
-relative surface and lighting coefficients have not been established as unique
-physical reconstructions.
+map and gain field are saved for replay. Missing model assets cause an error;
+there is no marker-assisted or randomly initialized fallback.
 
 ## Current RGB-only results
 
-The first complete run used 126 UVDoc development geometries with disjoint
-training/validation texture families. The inputs were ordinary RGB compositions
-without a marker channel. Camera calibration came from the recorded capture
-metadata, transformed with the image's resize, rotation and affine augmentation.
+The selected profile was evaluated on 126 UVDoc development geometries, with
+geometry and texture families separated from training. Inputs were 320 × 320
+RGB compositions without a marker channel. Camera calibration came from the
+capture metadata and followed the image's resize, rotation and affine transform.
 
-| Measurement | Development result |
-| --- | --- |
+| Measurement | Selected-profile development result |
+| --- | ---: |
 | Accepted complete-pipeline scans | 125 / 126 |
-| Source-map error, median / p95 | 1.57 / 6.64 input px |
-| Mapping recall within 3 input px, including the rejected capture | 78.03% |
+| Source-map error, median / p95 | 1.50 / 5.60 input px |
+| Mapping recall within 3 input px, including the rejected capture | 80.40% |
 | Relative aspect error, median / p95 among accepted captures | 1.17% / 8.30% |
 | Original-pixel and illumination-gain replay | Exact for all 125 accepted scans |
 
-These measurements use 320 × 320 composed inputs and include a fixed error
-penalty for the rejected capture. They do not establish quality on arbitrary
-phone photographs, document sizes or lighting. See the
-[RGB pipeline report](docs/rgb-pipeline.md) for the protocol, training data,
-remaining gaps and artifact locations.
+A rejected scan contributes a fixed 320 px penalty to mapping and grid metrics.
+The rejected capture has a grid fold at the boundary. Accepted scans can still
+have large local errors; passing the geometric safety checks does not establish
+accurate flattening.
+
+The selected models contain 432,662 parameters. At a 1200 × 848 lighting workload,
+convolution and linear layers require about 2.53 billion multiply–accumulate
+operations (MACs). Seven fixed-shape float ONNX graphs cover the five stages,
+including portrait and landscape lighting shapes, and pass the recorded
+PyTorch/ONNX Runtime comparisons. INT8 accuracy and mobile GPU delegates have
+not been qualified. See [deployment measurements](docs/rgb-pipeline.md#deployment-measurements)
+for the workload, exclusions and quality/speed trade-off.
 
 ### Development examples
 
-The green outline and magenta grid in the first column are predicted from the
+The green boundary and magenta grid in the first column are predicted from the
 unmarked photograph and drawn afterward. The third column displays the saved
-illumination field directly. These examples are UVDoc RGB compositions at
-320 × 320 input resolution; they retain visible warp, sharpness and lighting
-errors.
+illumination field directly. Files are copied from measured outputs without
+additional enhancement. These low-resolution UVDoc compositions are development
+examples, not independently captured phone photographs.
 
 | Original with predicted grid/boundary | Geometric rectification | Raw illumination field | Illumination-corrected scan |
 | --- | --- | --- | --- |
-| ![08_00000 RGB with predicted grid](docs/examples/rgb/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb/08_00000_1-corrected.png) |
-| ![08_00002 RGB with predicted grid](docs/examples/rgb/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb/08_00002_1-corrected.png) |
-| ![08_00005 RGB with predicted grid](docs/examples/rgb/08_00005_1-input.png) | ![08_00005 rectification](docs/examples/rgb/08_00005_1-scan.png) | ![08_00005 illumination field](docs/examples/rgb/08_00005_1-illumination.png) | ![08_00005 corrected scan](docs/examples/rgb/08_00005_1-corrected.png) |
-| ![08_00007 RGB with predicted grid](docs/examples/rgb/08_00007_1-input.png) | ![08_00007 rectification](docs/examples/rgb/08_00007_1-scan.png) | ![08_00007 illumination field](docs/examples/rgb/08_00007_1-illumination.png) | ![08_00007 corrected scan](docs/examples/rgb/08_00007_1-corrected.png) |
+| ![08_00000 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00000_1-input.png) | ![08_00000 rectification](docs/examples/rgb-mobile-v2/08_00000_1-scan.png) | ![08_00000 illumination field](docs/examples/rgb-mobile-v2/08_00000_1-illumination.png) | ![08_00000 corrected scan](docs/examples/rgb-mobile-v2/08_00000_1-corrected.png) |
+| ![08_00002 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00002_1-input.png) | ![08_00002 rectification](docs/examples/rgb-mobile-v2/08_00002_1-scan.png) | ![08_00002 illumination field](docs/examples/rgb-mobile-v2/08_00002_1-illumination.png) | ![08_00002 corrected scan](docs/examples/rgb-mobile-v2/08_00002_1-corrected.png) |
+| ![08_00009 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00009_1-input.png) | ![08_00009 rectification](docs/examples/rgb-mobile-v2/08_00009_1-scan.png) | ![08_00009 illumination field](docs/examples/rgb-mobile-v2/08_00009_1-illumination.png) | ![08_00009 corrected scan](docs/examples/rgb-mobile-v2/08_00009_1-corrected.png) |
+| ![08_00018 RGB with predicted grid](docs/examples/rgb-mobile-v2/08_00018_1-input.png) | ![08_00018 rectification](docs/examples/rgb-mobile-v2/08_00018_1-scan.png) | ![08_00018 illumination field](docs/examples/rgb-mobile-v2/08_00018_1-illumination.png) | ![08_00018 corrected scan](docs/examples/rgb-mobile-v2/08_00018_1-corrected.png) |
 
-The color illustration in `08_00000` remains visible in the estimated lighting
-field, showing imperfect separation of print and illumination. `08_00002` and
-`08_00005` retain visible text curvature. The asymmetric page in `08_00007` is
-accepted, but its predicted grid remains an approximation.
+`08_00000` and `08_00002` show relatively regular pages, though the illustration
+in `08_00000` leaks into the estimated illumination. The colored flyer in
+`08_00009` retains geometric distortion and has substantial print leakage into
+the illumination field. The deep fold in `08_00018` is not flattened correctly;
+lighting correction also leaves a dark edge and color errors. These failures
+are included in the development metrics.
 
 ## Scan a photograph
 
@@ -82,9 +89,10 @@ python3 -m venv .venv
 
 Install the five trained model assets once as `boundary.pt`, `aspect.pt`,
 `grid.pt`, `lighting.pt` and `correction.pt` in the directory named by
-`ONESHOTSCAN_MODELS`. The training-run locations for the current baseline are
-listed in [the pipeline report](docs/rgb-pipeline.md#model-assets).
-Model installation is separate from the two capture inputs.
+`ONESHOTSCAN_MODELS`. Selected checkpoint paths and hashes are recorded in the
+[pipeline report](docs/rgb-pipeline.md#model-assets) and
+[selection record](docs/rgb-selection.json). Model installation is separate
+from the two capture inputs.
 
 ```bash
 ONESHOTSCAN_MODELS=models PYTHONPATH=src .venv/bin/python -m oneshotscan scan \
@@ -103,9 +111,13 @@ its intrinsic matrix. The current camera model assumes undistorted input.
 
 The scanner selects an output aspect ratio and resolution automatically. It
 accepts portrait and landscape image coordinates without a paper-format
-argument. Broad accuracy across DIN, US Letter, Legal and Tabloid formats still
-needs validation. A photograph and intrinsic matrix alone do not identify an
-absolute physical size such as A4 versus A3.
+argument. A controlled 24-case format experiment exercised DIN-A, US Letter,
+Legal and Tabloid ratios in both orientations; all cases returned a scan.
+Aspect-error p95 was 8.86% for portrait and 10.92% for landscape. This small
+rendered experiment does not establish broad real-photo accuracy. A photograph
+and intrinsics alone do not identify absolute physical size, such as A4 versus
+A3. Captured text orientation is preserved; automatic upright text rotation is
+not implemented.
 
 The output includes `restored.png`, `backward-map.npz`, `predictions.npz`,
 `scan.json`, and `photometric/` with the corrected image, raw illumination field
@@ -115,18 +127,21 @@ silently returning an interior crop.
 ## Development and evidence
 
 ```bash
+.venv/bin/python -m pip install -e '.[test,export]'
 PYTHONPATH=src .venv/bin/python -m pytest -q
 ```
 
-The current CPU-environment run passed 428 tests and skipped nine CUDA-only
-cases. All five models were trained on the remote RTX 3070. The complete RGB
-pipeline has been exercised on the 126 development compositions above.
+All five stages were trained on the remote RTX 3070. Training uses UVDoc plus
+four non-black examples from the public Doc3D author sample. A larger matching
+Doc3D RGB/map/coordinate subset has not been imported. Only Doc3D and UVDoc are
+permitted training sources.
 
-Training currently uses UVDoc plus four non-black examples from the public
-Doc3D author sample. A larger matching Doc3D RGB/map/coordinate subset has not
-yet been imported. Only Doc3D and UVDoc are permitted training sources.
+- [Pipeline, data, ablations and deployment measurements](docs/rgb-pipeline.md)
+- [Machine-readable development evidence](docs/rgb-validation.json)
+- [Selected model assets and limits](docs/rgb-selection.json)
+- [Measured gallery provenance](docs/examples/rgb-mobile-v2/provenance.json)
 
 Earlier marker-assisted experiments used information absent from an ordinary
 photograph. Their metrics and gallery are retained in the
 [historical marker-assisted report](docs/historical-marker-readme.md) and do not
-measure the RGB-only scanner described here.
+measure this RGB-only scanner.

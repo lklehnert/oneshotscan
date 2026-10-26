@@ -1,5 +1,7 @@
 """Model 2: learned proportions from a predicted boundary and calibration."""
 
+from dataclasses import asdict, dataclass
+
 import cv2
 import numpy as np
 import torch
@@ -71,7 +73,7 @@ def boundary_samples(contour, corners):
     return np.concatenate([sample_side(side) for side in sides])
 
 
-def aspect_features(samples, intrinsics):
+def aspect_features(samples, intrinsics, *, profile="boundary"):
     """Calibrated planar reference and boundary-shape features for a learned model.
 
     OpenCV derives H = s*K*[r1, r2, t] for a metric planar parameterization.
@@ -106,24 +108,74 @@ def aspect_features(samples, intrinsics):
             "Aspect feature dimensionality differs from its model contract"
         )
 
+    if profile == "projective":
+        # The added unit-square coordinates expose boundary departures from
+        # the corner plane; normalized calibrated columns describe its pose.
+        homogeneous = np.c_[samples, np.ones(len(samples))]
+        unit_points = homogeneous @ np.linalg.inv(homography).T
+
+        if np.any(np.abs(unit_points[:, 2]) < 1e-8):
+            raise ValueError("The aspect boundary crosses the reference plane horizon")
+
+        unit_points = unit_points[:, :2] / unit_points[:, 2:]
+        pose = basis / np.maximum(np.linalg.norm(basis, axis=0), 1e-9)
+        features = np.r_[features, unit_points.ravel(), pose.ravel()]
+    elif profile != "boundary":
+        raise ValueError("Aspect feature profile must be boundary or projective")
+
+    if not np.isfinite(features).all():
+        raise ValueError("Aspect features contain nonfinite calibrated coordinates")
+
     return features.astype(np.float32)
 
 
+@dataclass(frozen=True)
+class AspectConfig:
+    profile: str = "boundary"
+    width: int = 96
+
+    def __post_init__(self):
+        if self.profile not in {"boundary", "projective"}:
+            raise ValueError("Aspect feature profile must be boundary or projective")
+
+        if (
+            not isinstance(self.width, int)
+            or isinstance(self.width, bool)
+            or self.width < 24
+            or self.width > 384
+            or self.width % 8
+        ):
+            raise ValueError("Aspect width must be a multiple of eight from 24 to 384")
+
+    @property
+    def feature_count(self):
+        return FEATURE_COUNT + (
+            4 * SIDE_SAMPLES * 2 + 9 if self.profile == "projective" else 0
+        )
+
+    def to_dict(self):
+        return asdict(self)
+
+
 class AspectNet(nn.Module):
-    def __init__(self):
+    def __init__(self, config=AspectConfig()):
         super().__init__()
+        self.config = config
+        middle = 2 * config.width // 3
         self.layers = nn.Sequential(
-            nn.Linear(FEATURE_COUNT, 96),
+            nn.Linear(config.feature_count, config.width),
             nn.ReLU(),
-            nn.Linear(96, 64),
+            nn.Linear(config.width, middle),
             nn.ReLU(),
-            nn.Linear(64, 1),
+            nn.Linear(middle, 1),
         )
         nn.init.zeros_(self.layers[-1].weight)
         nn.init.zeros_(self.layers[-1].bias)
 
     def forward(self, features):
-        return features[:, -1] + 0.7 * torch.tanh(self.layers(features).squeeze(-1))
+        return features[:, FEATURE_COUNT - 1] + 0.7 * torch.tanh(
+            self.layers(features).squeeze(-1)
+        )
 
 
 def load_aspect_checkpoint(path):
@@ -132,14 +184,14 @@ def load_aspect_checkpoint(path):
     if checkpoint.get("schema") != SCHEMA:
         raise ValueError("Expected an oneshotscan calibrated aspect checkpoint")
 
-    model = AspectNet()
+    model = AspectNet(AspectConfig(**checkpoint.get("config", {})))
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     return model.eval(), checkpoint["metadata"]
 
 
 def predict_aspect(model, boundary, intrinsics):
     samples = boundary_samples(boundary["contour_xy"], boundary["corners_xy"])
-    features = aspect_features(samples, intrinsics)
+    features = aspect_features(samples, intrinsics, profile=model.config.profile)
     tensor = torch.from_numpy(features)[None].to(next(model.parameters()).device)
     model.eval()
 
@@ -153,7 +205,7 @@ def predict_aspect(model, boundary, intrinsics):
 
     return {
         "width_over_height": ratio,
-        "calibrated_planar_baseline": float(np.exp(features[-1])),
+        "calibrated_planar_baseline": float(np.exp(features[FEATURE_COUNT - 1])),
         "physical_size_mm": None,
         "scope": "relative proportions under a learned paper-deformation prior",
     }

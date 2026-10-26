@@ -35,9 +35,9 @@ class ModelAssets:
 class ScanModelAssets(ModelAssets):
     """Five installation-level assets, independent of an individual capture."""
 
-    grid: Path = PROJECT / "artifacts/oneshotscan-compact-grid-doc3d-8000/best.pt"
+    grid: Path = PROJECT / "artifacts/oneshotscan-compact-grid-detail-8000/best.pt"
     lighting: Path = PROJECT / "artifacts/oneshotscan-sh-3000/best.pt"
-    correction: Path = PROJECT / "artifacts/oneshotscan-correction-2000/best.pt"
+    correction: Path = PROJECT / "artifacts/oneshotscan-mobile-correction-6000/best.pt"
 
     @classmethod
     def from_directory(cls, directory):

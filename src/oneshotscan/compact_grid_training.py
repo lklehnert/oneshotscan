@@ -14,6 +14,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from oneshotscan.boundary_model import load_boundary_checkpoint, predict_boundary
 from oneshotscan.compact_grid import (
+    CompactGridConfig,
     CompactGridNet,
     GRID_HW,
     SCHEMA,
@@ -144,8 +145,18 @@ def evaluate_compact(model, dataset, *, device):
     }
 
 
-def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131):
+def train_compact(
+    manifest,
+    boundary_checkpoint,
+    output,
+    *,
+    steps=8000,
+    seed=131,
+    width=24,
+    detail=False,
+):
     output = Path(output)
+    config = CompactGridConfig(width=width, detail=detail)
 
     if output.exists() or output.is_symlink():
         raise FileExistsError("Compact grid training requires a fresh run directory")
@@ -168,7 +179,7 @@ def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131
         device="cuda",
         seed=seed,
     )
-    model = CompactGridNet().cuda()
+    model = CompactGridNet(config).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, steps, eta_min=0.00005
@@ -183,6 +194,7 @@ def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131
     iterator = iter(loader)
     metadata = {
         "schema": SCHEMA,
+        "config": config.to_dict(),
         "training_sources": sorted(
             {entry["source_dataset"] for entry in training.pages.entries}
         ),
@@ -253,6 +265,7 @@ def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131
                     torch.save(
                         {
                             "schema": SCHEMA,
+                            "config": config.to_dict(),
                             "state_dict": model.state_dict(),
                             "metadata": {
                                 **metadata,
@@ -266,6 +279,7 @@ def train_compact(manifest, boundary_checkpoint, output, *, steps=8000, seed=131
     torch.save(
         {
             "schema": SCHEMA,
+            "config": config.to_dict(),
             "state_dict": model.state_dict(),
             "metadata": {**metadata, "step": steps},
         },
@@ -288,6 +302,9 @@ def main():
     parser.add_argument("--boundary-checkpoint", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--steps", type=int, default=8000)
+    parser.add_argument("--seed", type=int, default=131)
+    parser.add_argument("--width", type=int, default=24)
+    parser.add_argument("--detail", action="store_true")
     arguments = parser.parse_args()
     report = train_compact(**vars(arguments))
     print(

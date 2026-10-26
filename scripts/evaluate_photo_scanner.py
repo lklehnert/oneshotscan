@@ -1,6 +1,7 @@
 """Evaluate the actual five-model photo-plus-calibration development pipeline."""
 
 import argparse
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ from oneshotscan.compact_grid_training import canonical_labels, resize_label
 from oneshotscan.data import read_rgb, write_json, write_rgb
 from oneshotscan.resample import bilinear_samples, resample
 from oneshotscan.rgb_data import INPUT_HW, RGBPages
-from oneshotscan.scanner import PhotoScanner, save_scan
+from oneshotscan.scanner import PhotoScanner, ScanModelAssets, save_scan
 
 
 METRIC_HW = (177, 121)
@@ -52,7 +53,18 @@ def prediction_overlay(image, boundary, grid):
     return preview
 
 
-def evaluate(manifest, camera_metadata, output, *, device="cpu", limit=None):
+def evaluate(
+    manifest,
+    camera_metadata,
+    output,
+    *,
+    device="cpu",
+    limit=None,
+    grid_checkpoint=None,
+    aspect_checkpoint=None,
+    correction_checkpoint=None,
+    save_ids=(),
+):
     manifest, camera_metadata, output = map(Path, (manifest, camera_metadata, output))
 
     if output.exists() or output.is_symlink():
@@ -65,7 +77,26 @@ def evaluate(manifest, camera_metadata, output, *, device="cpu", limit=None):
         raise ValueError("Photo-scanner evaluation needs validation photographs")
 
     # Model loading and camera metadata are independent of geometry labels.
-    scanner = PhotoScanner(device=device)
+    assets = ScanModelAssets()
+
+    if grid_checkpoint is not None:
+        assets = replace(assets, grid=Path(grid_checkpoint))
+
+    if aspect_checkpoint is not None:
+        assets = replace(assets, aspect=Path(aspect_checkpoint))
+
+    if correction_checkpoint is not None:
+        assets = replace(assets, correction=Path(correction_checkpoint))
+
+    requested_examples = set(save_ids)
+    available_ids = {entry["id"] for entry in pages.entries[:count]}
+
+    if requested_examples - available_ids:
+        raise ValueError(
+            "Requested examples must belong to the evaluated validation split"
+        )
+
+    scanner = PhotoScanner(assets, device=device)
     output.mkdir(parents=True)
     records, grid_errors, map_errors, aspect_errors, timings = [], [], [], [], []
     metric_y, metric_x = np.meshgrid(
@@ -86,6 +117,14 @@ def evaluate(manifest, camera_metadata, output, *, device="cpu", limit=None):
         "device": device,
         "model_sha256": {**scanner.geometry.hashes, **scanner.lighting.hashes},
         "source_sha256": sha256(__file__),
+        "pipeline_source_sha256": {
+            str(source.relative_to(Path(__file__).resolve().parents[1])): sha256(source)
+            for source in sorted(
+                (Path(__file__).resolve().parents[1] / "src/oneshotscan").glob("*.py")
+            )
+        },
+        "installation_assets": {name: str(path) for name, path in vars(assets).items()},
+        "requested_examples": sorted(requested_examples),
         "ground_truth_in_scanner_inputs": False,
         "mobile_latency_measured": False,
     }
@@ -160,6 +199,9 @@ def evaluate(manifest, camera_metadata, output, *, device="cpu", limit=None):
             reference_width_over_height=float(ratio),
             relative_aspect_error=float(aspect_error),
             boundary_iou=intersection / max(union, 1),
+            true_page_mask_recall=intersection / max(int(expected_mask.sum()), 1),
+            predicted_page_mask_precision=intersection
+            / max(int(predicted_mask.sum()), 1),
             grid_error_source_px=distribution(errors.ravel()),
             map_error_source_px=distribution(dense_error),
             map_recall_3px=float((dense_error <= 3).mean()),
@@ -172,7 +214,7 @@ def evaluate(manifest, camera_metadata, output, *, device="cpu", limit=None):
             ],
         )
 
-        if index < 8:
+        if index < 8 or entry["id"] in requested_examples:
             example = output / "examples" / entry["id"]
             save_scan(example, result)
             write_rgb(example / "input.png", image)
@@ -215,6 +257,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--grid-checkpoint", type=Path)
+    parser.add_argument("--correction-checkpoint", type=Path)
+    parser.add_argument("--aspect-checkpoint", type=Path)
+    parser.add_argument("--save-id", action="append", default=[], dest="save_ids")
     arguments = parser.parse_args()
     torch.set_num_threads(2)
     cv2.setNumThreads(2)

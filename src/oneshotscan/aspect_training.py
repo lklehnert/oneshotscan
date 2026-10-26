@@ -11,7 +11,14 @@ from scipy.spatial.transform import Rotation
 import torch
 from torch.nn import functional as F
 
-from oneshotscan.aspect_model import AspectNet, SCHEMA, aspect_features, sample_side
+from oneshotscan.aspect_model import (
+    AspectConfig,
+    AspectNet,
+    FEATURE_COUNT,
+    SCHEMA,
+    aspect_features,
+    sample_side,
+)
 from oneshotscan.data import write_json
 from oneshotscan.rgb_data import load_rgb_manifest, safe_path
 
@@ -52,7 +59,7 @@ def material_dimensions(xyz):
     return width, height
 
 
-def augment_mesh(mesh, rng):
+def augment_mesh(mesh, rng, *, profile="boundary"):
     """Scale a measured surface in its material axes and change virtual camera pose."""
     xyz = mesh.copy()
     requested_ratio = float(np.exp(rng.uniform(np.log(0.42), np.log(2.4))))
@@ -75,7 +82,9 @@ def augment_mesh(mesh, rng):
     if start % 2:
         ratio = 1 / ratio
 
-    return aspect_features(samples, np.eye(3)), np.float32(np.log(ratio))
+    return aspect_features(samples, np.eye(3), profile=profile), np.float32(
+        np.log(ratio)
+    )
 
 
 def evaluate_aspect(model, features, labels):
@@ -84,7 +93,7 @@ def evaluate_aspect(model, features, labels):
         prediction = model(tensor).cpu().numpy()
 
     error = np.abs(np.exp(prediction - labels) - 1)
-    baseline = np.abs(np.exp(features[:, -1] - labels) - 1)
+    baseline = np.abs(np.exp(features[:, FEATURE_COUNT - 1] - labels) - 1)
     return {
         "samples": len(error),
         "median_relative_error": float(np.median(error)),
@@ -96,8 +105,11 @@ def evaluate_aspect(model, features, labels):
     }
 
 
-def train_aspect(manifest, output, *, steps=5000):
+def train_aspect(
+    manifest, output, *, steps=5000, seed=103, profile="boundary", width=96
+):
     manifest, output = Path(manifest), Path(output)
+    config = AspectConfig(profile=profile, width=width)
 
     if output.exists() or output.is_symlink():
         raise FileExistsError("Aspect training requires a fresh output directory")
@@ -105,7 +117,7 @@ def train_aspect(manifest, output, *, steps=5000):
     if steps < 1 or not torch.cuda.is_available():
         raise ValueError("Aspect training requires a positive budget and CUDA")
 
-    torch.manual_seed(103)
+    torch.manual_seed(seed)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     torch.cuda.set_per_process_memory_fraction(0.6)
@@ -117,17 +129,20 @@ def train_aspect(manifest, output, *, steps=5000):
     if training_ids & validation_ids:
         raise ValueError("Aspect training and validation geometries overlap")
 
-    rng = np.random.default_rng(103)
+    rng = np.random.default_rng(seed)
     samples = [
-        augment_mesh(training[index % len(training)], rng) for index in range(24000)
+        augment_mesh(training[index % len(training)], rng, profile=profile)
+        for index in range(24000)
     ]
     train_x, train_y = map(np.asarray, zip(*samples, strict=True))
-    validation_rng = np.random.default_rng(104)
+    validation_rng = np.random.default_rng(seed + 1)
     samples = [
-        augment_mesh(mesh, validation_rng) for mesh in validation for _ in range(16)
+        augment_mesh(mesh, validation_rng, profile=profile)
+        for mesh in validation
+        for _ in range(16)
     ]
     val_x, val_y = map(np.asarray, zip(*samples, strict=True))
-    model = AspectNet().cuda()
+    model = AspectNet(config).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.0001)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, steps, eta_min=0.00005
@@ -137,13 +152,21 @@ def train_aspect(manifest, output, *, steps=5000):
         torch.from_numpy(train_y).cuda(),
     )
     metadata = {
+        "schema": SCHEMA,
+        "config": config.to_dict(),
+        "source_sha256": {
+            name: hashlib.sha256(
+                Path(__file__).with_name(name).read_bytes()
+            ).hexdigest()
+            for name in ("aspect_model.py", "aspect_training.py")
+        },
         "training_sources": sorted(
             {entry["source_dataset"] for entry in training_entries}
         ),
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "train_geometries": sorted(training_ids),
         "validation_geometries": sorted(validation_ids),
-        "seed": 103,
+        "seed": seed,
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
         "steps": steps,
         "augmentation": "material-axis scaling of permitted meshes and calibrated camera poses",
@@ -177,6 +200,7 @@ def train_aspect(manifest, output, *, steps=5000):
                 torch.save(
                     {
                         "schema": SCHEMA,
+                        "config": config.to_dict(),
                         "state_dict": model.state_dict(),
                         "metadata": {**metadata, "step": step},
                     },
@@ -198,6 +222,11 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--steps", type=int, default=5000)
+    parser.add_argument("--seed", type=int, default=103)
+    parser.add_argument(
+        "--profile", choices=("boundary", "projective"), default="boundary"
+    )
+    parser.add_argument("--width", type=int, default=96)
     arguments = parser.parse_args()
     print(json.dumps(train_aspect(**vars(arguments)), indent=2))
 

@@ -10,42 +10,49 @@ The boundary network segments the page from RGB. The aspect network receives
 sampled boundary coordinates, calibrated corner rays and a planar aspect
 estimate. The compact grid network receives the RGB image and predicted
 boundary, then returns a 45 × 31 image-coordinate grid and a relative 3D field.
+The selected grid model retains stride-four features, coordinate channels and
+dilated context blocks to reduce localization tails.
 
 Classical geometry extends the learned map to the predicted boundary, checks
 cell orientation and overlap, and creates a backward sampling map. The filter
 uses a source-paper mask to exclude background taps. A grid that folds at the
-page boundary causes rejection.
+page boundary causes rejection. Mask coverage is checked against the predicted
+segmentation; an incorrect segmentation can still omit true page content.
 
 The rectified RGB, relative shape and valid-pixel mask then feed the lighting
 stages. The fourth network predicts nine real spherical-harmonic coefficients
-per color channel. The fifth network uses the resulting field and relative
-surface context to adjust a paper-aware illumination U-Net. Its output is an
-illumination field; a bounded per-channel gain corrects the scan pixels.
+per color channel. The fifth network receives the estimated lighting and eight
+geometry features alongside RGB and a paper-envelope prior. A low-resolution
+U-Net handles broad illumination, while a shallow native-resolution branch
+predicts local field adjustments. The output is an encoded-RGB illumination
+field. A bounded per-channel gain corrects the scan pixels.
 
 `save_scan` records the original-pixel map, source mask, predicted boundary and
 grid, aspect estimate, relative shape, 27 lighting coefficients, illumination
 field and gain. These records support exact replay of accepted outputs.
+The model predicts a field and does not generate replacement document content.
 
 The relative shape and lighting coefficients are learned approximations.
 Monocular ambiguities, cast shadows, interreflection and print can prevent a
-unique physical decomposition. In particular, the current lighting-field
-examples retain some printed content.
+unique physical decomposition. The development examples retain printed content
+in the estimated lighting field, especially on large colored regions.
 
 ## Model assets
 
-The current development run uses these checkpoints under `artifacts/`:
+The selected profile uses these checkpoints under `artifacts/`:
 
 | Stage | Checkpoint directory | Parameters |
 | --- | --- | ---: |
 | Boundary | `oneshotscan-rgb-boundary-3000` | 114,737 |
 | Aspect | `oneshotscan-aspect-5000` | 13,377 |
-| Point grid and relative shape | `oneshotscan-compact-grid-doc3d-8000` | 71,021 |
+| Point grid and relative shape | `oneshotscan-compact-grid-detail-8000` | 256,475 |
 | Spherical-harmonic lighting | `oneshotscan-sh-3000` | 13,555 |
-| Conditioned illumination correction | `oneshotscan-correction-2000` | 837,973 |
+| Mobile illumination correction | `oneshotscan-mobile-correction-6000` | 34,518 |
 
-Each checkpoint is named `best.pt`. Together the five models contain 1,050,663
-parameters, including the correction model's frozen paper-aware base. That base
-was retained while its geometry/lighting conditioning branch was trained.
+Each checkpoint is named `best.pt`. The five models contain 432,662 parameters,
+requiring about 1.73 MB for float32 parameters before serialization overhead.
+Paths, hashes, reports and the quality/speed trade-off are recorded in
+[`rgb-selection.json`](rgb-selection.json).
 
 For the CLI, copy the selected checkpoints into an installation directory:
 
@@ -53,22 +60,26 @@ For the CLI, copy the selected checkpoints into an installation directory:
 mkdir -p models
 cp artifacts/oneshotscan-rgb-boundary-3000/best.pt models/boundary.pt
 cp artifacts/oneshotscan-aspect-5000/best.pt models/aspect.pt
-cp artifacts/oneshotscan-compact-grid-doc3d-8000/best.pt models/grid.pt
+cp artifacts/oneshotscan-compact-grid-detail-8000/best.pt models/grid.pt
 cp artifacts/oneshotscan-sh-3000/best.pt models/lighting.pt
-cp artifacts/oneshotscan-correction-2000/best.pt models/correction.pt
+cp artifacts/oneshotscan-mobile-correction-6000/best.pt models/correction.pt
 export ONESHOTSCAN_MODELS=models
 ```
 
-The installation is reused across captures. Each call then needs only the
-photograph and its intrinsic matrix. Model weights and datasets are not stored
-in Git.
+The installation is reused across captures. Each call needs only the photograph
+and its intrinsic matrix. Model weights and datasets are not stored in Git.
+The larger correction checkpoint remains available as an installation-level
+alternative. Its portrait float ONNX export failed parity and is not qualified
+for deployment.
 
 ## Training data and calibration
 
 Compact-grid training used 778 samples: 774 UVDoc development geometries and
 four examples from the [Doc3D author's public sample](https://github.com/cvlab-stonybrook/doc3D-dataset).
 One predominantly black-context Doc3D example was rejected. The public sample is
-a pilot subset; it does not provide broad Doc3D coverage.
+a pilot subset; it does not provide broad Doc3D coverage. All four accepted
+Doc3D examples are training samples, so the reported validation scores do not
+measure Doc3D generalization.
 
 UVDoc training uses 132 document textures from 44 families. Validation uses
 126 session-disjoint geometries and 27 textures from nine other families.
@@ -80,7 +91,8 @@ or rendered markers.
 The Doc3D adapter declares backward-map pixel and material-coordinate
 conventions explicitly, removes the world-coordinate file's alpha channel and
 records boundary-coordinate extrapolation. Source files and prepared samples
-are hash-pinned. Only Doc3D and UVDoc are accepted training sources.
+are hash-pinned. Only Doc3D and UVDoc are accepted training sources. The current
+training corpus has not been expanded to the larger Hugging Face release.
 
 For calibrated development evaluation, the
 [UVDoc capture implementation](https://github.com/tanguymagne/UVDoc-Dataset/blob/main/capture/collection/realsense_capture.py)
@@ -91,19 +103,18 @@ Calibration does not depend on the page annotations.
 
 ## Complete-pipeline development measurement
 
-The run in `artifacts/oneshotscan-photo-validation-v1/` exercised all five
-trained stages on the 126 validation compositions. Its scanner call was exactly
+`artifacts/oneshotscan-photo-validation-v3-mobile/` exercised all five selected
+stages on the 126 validation compositions. The scanner call was exactly
 `scanner.scan(image, intrinsics)`. Geometry annotations entered the scoring path
 after inference.
 
-| Measurement | Result |
+| Measurement | Selected profile |
 | --- | ---: |
-| Captures | 126 |
-| Accepted scans | 125 |
+| Captures / accepted scans | 126 / 125 |
 | Rejected scans | 1 (`08_00017_1`, grid fold at boundary) |
-| Grid localization median / p95, all captures | 1.644 / 6.721 input px |
-| Backward-map median / p95 error, all captures | 1.570 / 6.639 input px |
-| Mapping recall within 3 input px, all captures | 78.0299% |
+| Grid localization median / p95, all captures | 1.556 / 5.738 input px |
+| Backward-map median / p95 error, all captures | 1.505 / 5.596 input px |
+| Mapping recall within 3 input px, all captures | 80.3954% |
 | Relative aspect error median / p95, accepted captures | 1.1733% / 8.2951% |
 | Exact original-pixel replay | 125 / 125 accepted scans |
 | Exact illumination-gain replay | 125 / 125 accepted scans |
@@ -111,18 +122,16 @@ after inference.
 The metric frame is the 320 × 320 composed input. Mapping is sampled at a fixed
 177 × 121 material grid. A rejected capture contributes a 320 px error at every
 metric query and grid node, so rejection remains in pooled localization and
-recall denominators. Aspect error is conditional on successful scans and is
-labeled accordingly.
+recall denominators. Aspect error is conditional on successful scans.
 
-Accepted maps cover their own predicted page mask. This is a consistency check,
-not proof that segmentation recovered every true page pixel. The worst accepted
-cases still have substantial geometric errors despite passing map-safety
-checks. General-paper accuracy requires further data and evaluation.
+Accepted maps cover their own predicted page mask. This consistency check does
+not prove that segmentation recovered every true page pixel. Hard accepted
+cases still have substantial geometric errors. The gallery includes a colored
+flyer (`08_00009_1`) and a deep fold (`08_00018_1`) that illustrate these errors.
 
-The measured complete-pipeline median was 76.82 ms on the desktop RTX 3070 for
-these small inputs and outputs. It excludes model loading. That measurement
-does not establish phone performance. GPU delegate support, larger photographs,
-peak memory and thermal behavior remain unmeasured on mobile hardware.
+The measured complete-pipeline median was 69.75 ms on the desktop RTX 3070 for
+these small inputs and outputs, excluding model loading. This timing does not
+measure performance on a phone or on a high-resolution capture.
 
 Models 4 and 5 were trained with reference-derived surface context. Their
 inference context comes from the predicted relative shape. The complete run
@@ -130,21 +139,87 @@ exercises this difference, but it has no photometric ground-truth score for the
 resulting scans. Separate lighting-development scores must not be interpreted
 as complete-pipeline lighting accuracy.
 
+## Controlled ablations
+
+Grid controls used the same mixed corpus, seed and 8,000-step budget. A wider
+stride-eight model reduced isolated grid p95 from 6.587 to 6.372 input px. The
+selected detail model reduced it to 5.573 px. In complete-pipeline evaluation,
+the detail grid reduced mapping p95 from 6.639 to 5.596 px and increased 3 px
+mapping recall from 78.03% to 80.40%. The rejection count remained one.
+
+An aspect model with additional projective features improved its separate
+synthetic-pose p95 relative error from 22.54% to 21.35% under matched training.
+Complete-pipeline aspect p95 increased from 8.295% to 8.333%, with a worse
+median. The original aspect model remains selected. The isolated and pipeline
+measurements cover different pose distributions.
+
+The mobile correction model uses 34,518 parameters, compared with 837,973 in
+the larger conditioned model. On their lighting-development objectives,
+corrected RGB MAE increased from 0.02455 to 0.02723 and balanced texture error
+from 0.03118 to 0.03449. These are approximately 10.9% and 10.6% increases.
+At 1200 × 848, counted correction MACs dropped from 47.84 billion to
+0.580 billion. The smaller model is selected for the phone-oriented profile;
+its color and shadow errors remain visible in the examples.
+
+These are development ablations. The reports for rejected candidates and
+failed exports remain in their original artifact directories.
+
+## Deployment measurements
+
+`artifacts/oneshotscan-five-stage-export-v2-mobile/` contains seven float ONNX
+graphs: boundary, aspect, grid, and portrait/landscape versions of both lighting
+stages. Actual trained-model comparisons passed the unchanged absolute and
+relative tolerances of `2e-4`. The correction field's maximum absolute
+PyTorch/ONNX Runtime difference was `1.49e-7` for portrait and `1.19e-7` for
+landscape on the recorded input.
+
+| Stage and workload | Counted MACs | Desktop CPU median |
+| --- | ---: | ---: |
+| Boundary, RGB 320 × 320 | 1,589,555,200 | 30.28 ms |
+| Aspect, 73 features | 13,216 | 0.027 ms |
+| Grid, four channels at 256 × 256 | 356,310,912 | 8.72 ms |
+| SH lighting, internal 128 × 96 | 4,158,912 | 2.09 ms |
+| Correction, 1200 × 848 | 580,181,120 | 235.33 ms |
+
+The total is 2,530,219,360 MACs for these five workloads. Counts include
+convolution, transposed-convolution and linear layers. They exclude pooling,
+morphology, interpolation, normalization, activation functions, SH basis
+arithmetic, classical geometry and image I/O. Timings use the desktop CPU and
+two library threads, with resident tensors. They are not phone latency bounds.
+
+The largest individual observed module-output tensor was 32,563,200 bytes.
+This is not peak memory: simultaneous live tensors, allocator state, workspaces
+and preprocessing also consume memory. A correction ONNX file is 4,246,268
+bytes and includes shape-dependent constants. The learned parameter count
+alone does not describe deployment storage or memory.
+
+Mobile GPU acceleration may reduce execution time, but operator support and
+fallbacks must be measured on the target runtime. Float ONNX parity does not
+qualify INT8 conversion or GPU delegates. Phone latency, peak memory and thermal
+behavior remain unmeasured. The single-digit-second phone target is still open.
+
 ## Paper format and orientation
 
 The API takes no page-size or orientation argument. Boundary coordinates,
 calibration and the aspect prediction determine the output dimensions. Image
 quarter-turns are included in training and calibrated development evaluation.
-This preserves the document's captured text orientation; an OCR-based upright
-text rotation is not currently performed.
+Captured text orientation is preserved; OCR-based upright rotation is not
+implemented.
 
-Aspect training also projects UVDoc and Doc3D meshes with varied shape ratios
-and virtual calibrated cameras. On that separate synthetic-pose validation, the
-current aspect model's p95 relative error is about 23%. The 8.30% p95 measured
-above covers the narrower natural UVDoc development geometry distribution.
-Neither number establishes reliable performance across all DIN, Letter, Legal
-or Tabloid documents. Absolute paper dimensions remain unobservable without a
-physical scale reference.
+A controlled stress run in `artifacts/oneshotscan-paper-formats-v4/` physically
+rescaled three held-out UVDoc meshes to four aspect ratios: DIN-A, US Letter,
+US Legal and Tabloid. Each was rendered in portrait and landscape with a known
+camera, UVDoc texture and observed background. There were no marker inputs.
+The 24 cases all returned scans. Relative aspect p95 was 8.86% for the twelve
+portrait cases and 10.92% for the twelve landscape cases. The corresponding
+medians were 3.74% and 2.31%.
+
+This small experiment measures a controlled format shift on development
+geometry. It does not establish accuracy on arbitrary real photographs.
+Reference-boundary diagnostics also retain appreciable aspect error on the
+strongest fold, so segmentation accuracy alone cannot remove that ambiguity.
+Absolute paper dimensions remain unobservable without a physical scale
+reference; DIN-A sizes share an aspect ratio.
 
 ## Reproduction
 
@@ -155,18 +230,18 @@ PYTHONPATH=src python scripts/evaluate_photo_scanner.py \
     --device cuda --output artifacts/another-photo-validation
 
 PYTHONPATH=src python scripts/export_rgb_examples.py \
-    --evaluation artifacts/oneshotscan-photo-validation-v1 \
-    --destination artifacts/another-rgb-gallery
+    --evaluation artifacts/oneshotscan-photo-validation-v3-mobile \
+    --destination artifacts/another-rgb-gallery \
+    --id 08_00000_1 --id 08_00002_1 --id 08_00009_1 --id 08_00018_1
 ```
 
 Both commands require fresh output directories. Gallery files are copied from
 measured outputs without enhancement. The first-column prediction overlay is
 created after inference, and the raw illumination field is displayed directly.
-The gallery's hashes and model identities are recorded in
-[`examples/rgb/provenance.json`](examples/rgb/provenance.json).
+The selected gallery's hashes and model identities are recorded in
+[`examples/rgb-mobile-v2/provenance.json`](examples/rgb-mobile-v2/provenance.json).
 
-The CPU-environment suite passed 428 tests with nine CUDA-only skips. A
-historical numerical-parity test loads private copies of its old prototype with
-import names translated to `oneshotscan`; the original experiment files remain
-unchanged. Historical marker-assisted results are documented separately in
-[`historical-marker-readme.md`](historical-marker-readme.md).
+The original RGB baseline report and gallery remain under their earlier
+artifact paths. Historical marker-assisted results are documented separately
+in [`historical-marker-readme.md`](historical-marker-readme.md); their measurements
+do not establish ordinary-photo accuracy.

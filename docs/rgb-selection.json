@@ -1,0 +1,101 @@
+{
+  "assets": {
+    "aspect": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-aspect-5000/best.pt",
+      "sha256": "f3f017db6a5ea2d62bab7a58a1de6cccb8654e3b61712cb0f50882ee86239c7f"
+    },
+    "boundary": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-rgb-boundary-3000/best.pt",
+      "sha256": "d0b8d8fcecf9e8a246d88ab55dbd9fade3538e7afab94d6e5bfb45118c29c094"
+    },
+    "conditioned_correction": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-mobile-correction-6000/best.pt",
+      "sha256": "2992b549b629437ae84f5488e6814b4bb74e7b21713030378f7802b4e5f178b9"
+    },
+    "grid": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-compact-grid-detail-8000/best.pt",
+      "sha256": "176694944c5d2f6434fe1087cb013258d8f47e769728faad52cb0467849d7384"
+    },
+    "spherical_lighting": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-sh-3000/best.pt",
+      "sha256": "4c68872016ff5171a0e70aefa855ce7b408b6e038651f634050111c5e8af7a4d"
+    }
+  },
+  "capture_inputs": [
+    "ordinary unmarked RGB photograph",
+    "photo-pixel pinhole intrinsics"
+  ],
+  "correction_tradeoff": {
+    "balanced_texture_relative_increase": 0.10628250018842644,
+    "complete_pipeline_lighting_mae_measured": false,
+    "corrected_mae_relative_increase": 0.10891694127800511,
+    "larger_correction_validation": {
+      "balanced_texture": 0.031177054199996213,
+      "corrected_mae": 0.024551914184398595,
+      "field_gradient": 0.010827024504246692,
+      "log_field": 0.04202858764412148,
+      "shadow_boundary": 0.02827938779124192,
+      "step": 1000,
+      "texture_gradient": 0.009776517564046478,
+      "total": 0.15530811956832333
+    },
+    "selected_correction_validation": {
+      "balanced_texture": 0.03449062946888189,
+      "corrected_mae": 0.027226033579883357,
+      "field_gradient": 0.01296023799786492,
+      "log_field": 0.047946998812553904,
+      "shadow_boundary": 0.032752019501039904,
+      "step": 3000,
+      "texture_gradient": 0.011451895378293499,
+      "total": 0.1748893621067206
+    }
+  },
+  "gallery": {
+    "path": "docs/examples/rgb-mobile-v2/provenance.json",
+    "sha256": "22e7bf0bfeb02c61f4ee30f4898ee50057f10437e2fe9b952c662c9aac20f14d"
+  },
+  "limits": [
+    "development compositions, not independent phone photographs",
+    "four public Doc3D training examples, no Doc3D validation",
+    "fold errors and lighting/print confusion remain",
+    "absolute physical page size needs a scale reference",
+    "phone latency, GPU delegates, INT8 and peak memory unmeasured"
+  ],
+  "reports": {
+    "complete_pipeline": {
+      "path": "artifacts/oneshotscan-photo-validation-v3-mobile/report.json",
+      "sha256": "d3aad05da99638149ce1b1da45dfd76bc7e6f02750a0a15f122e053283d0e004"
+    },
+    "deployment": {
+      "path": "artifacts/oneshotscan-five-stage-export-v2-mobile/report.json",
+      "sha256": "ee314439c7ffbdf7a20a7415f95e9f60fb0ca107eeed3e8ba1df13629149be8c"
+    },
+    "paper_formats": {
+      "path": "artifacts/oneshotscan-paper-formats-v4/report.json",
+      "sha256": "93e97f45478c28ee8f158e42cfedfba32dd0987b396b005a4f0f574cf6c804fe"
+    }
+  },
+  "resources": {
+    "int8_validated": false,
+    "largest_single_module_output_bytes": 32563200,
+    "largest_tensor_is_peak_memory": false,
+    "phone_delegate_validated": false,
+    "phone_latency_measured": false,
+    "total_conv_linear_macs": 2530219360,
+    "total_parameters": 432662
+  },
+  "schema": "oneshotscan-selected-rgb-mobile-profile-v1",
+  "selection": {
+    "aspect": "original retained after negative projective-feature pipeline ablation",
+    "correction": "mobile field model trades about 11% isolated error for lower computation",
+    "grid": "detail configuration reduces validation mapping p95",
+    "uses_test_selection": false
+  },
+  "source_sha256": {
+    "scripts/export_rgb_examples.py": "b395544f520111749f9b7dd34290b2a87b4cf8801054d6765523373f5c71d4b3",
+    "src/oneshotscan/compact_grid.py": "b53df5759f002ad8a18f1441c8906799f3a2314b6e06de6a05c8933026cd434d",
+    "src/oneshotscan/conditioned_illumination.py": "2a2d7db035a5b166d6de1b28ed3a2611fd43ca37d0f1124825f9ff7ecbe8afa9",
+    "src/oneshotscan/mobile_correction.py": "e1756bb197919778ca3ef27af727ca0382ca2ea98985ec1663804d1c68719433",
+    "src/oneshotscan/scanner.py": "476a8a5e477ccaf9207eb07e69263aa194e324ed75faad00c097faff31651d08"
+  }
+}

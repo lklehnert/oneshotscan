@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from PIL import Image
 
@@ -23,7 +24,7 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def export(evaluation, destination):
+def export(evaluation, destination, *, identifiers=EXAMPLE_IDS):
     evaluation, destination = Path(evaluation), Path(destination)
 
     if destination.exists() or destination.is_symlink():
@@ -42,9 +43,29 @@ def export(evaluation, destination):
         raise ValueError("Examples require the measured five-stage RGB contract")
 
     records = {record["id"]: record for record in report["per_sample"]}
+
+    if isinstance(identifiers, (str, bytes)):
+        raise ValueError("Example identifiers must be a sequence of plain capture IDs")
+
+    identifiers = tuple(identifiers)
+
+    if (
+        not identifiers
+        or any(
+            not isinstance(identifier, str)
+            or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", identifier) is None
+            for identifier in identifiers
+        )
+        or len(set(identifiers)) != len(identifiers)
+    ):
+        raise ValueError("Example identifiers must be nonempty, plain and unique")
+
+    if any(identifier not in records for identifier in identifiers):
+        raise ValueError("Every requested example must belong to the measured report")
+
     pending = []
 
-    for identifier in EXAMPLE_IDS:
+    for identifier in identifiers:
         record = records[identifier]
 
         if (
@@ -120,8 +141,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evaluation", type=Path, required=True)
     parser.add_argument("--destination", type=Path, required=True)
+    parser.add_argument(
+        "--id",
+        action="append",
+        dest="identifiers",
+        help="Select a measured capture; repeat for good and difficult examples",
+    )
     arguments = parser.parse_args()
-    export(arguments.evaluation, arguments.destination)
+    export(
+        arguments.evaluation,
+        arguments.destination,
+        identifiers=(
+            EXAMPLE_IDS if arguments.identifiers is None else arguments.identifiers
+        ),
+    )
 
 
 if __name__ == "__main__":
