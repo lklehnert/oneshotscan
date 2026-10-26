@@ -18,7 +18,7 @@ class Resampled:
     diagnostics: dict
 
 
-def as_float_image(image: NDArray) -> NDArray:
+def as_float_image(image: NDArray, *, copy: bool = True) -> NDArray:
     image = np.asarray(image)
 
     if image.ndim not in {2, 3} or min(image.shape[:2]) < 1:
@@ -29,7 +29,7 @@ def as_float_image(image: NDArray) -> NDArray:
     elif image.dtype == np.uint16:
         result = image.astype(np.float32) / 65535.0
     elif np.issubdtype(image.dtype, np.floating):
-        result = image.astype(np.float32)
+        result = image.astype(np.float32, copy=copy)
     else:
         raise ValueError("Images must be uint8, uint16, or normalized floating point")
 
@@ -76,7 +76,11 @@ def bilinear_samples(image: NDArray, xy: NDArray) -> tuple[NDArray, NDArray]:
 
 
 def masked_bilinear_samples(
-    image: NDArray, xy: NDArray, source_mask: NDArray
+    image: NDArray,
+    xy: NDArray,
+    source_mask: NDArray,
+    *,
+    source_origin_xy: tuple[int, int] = (0, 0),
 ) -> tuple[NDArray, NDArray]:
     """Renormalize existing bilinear taps over observed source support."""
     mask = np.asarray(source_mask)
@@ -98,7 +102,10 @@ def masked_bilinear_samples(
         # Larger gaps remain invalid; this is not a missing-texture interpolator.
         _, nearest = distance_transform_edt(~mask, return_indices=True)
         queries = np.asarray(xy)[outside_edge]
-        indices = np.rint(queries).astype(int)
+        # Round in the original image frame: half-even rounding changes parity
+        # when an odd-valued crop origin is subtracted before rounding.
+        origin = np.asarray(source_origin_xy, dtype=np.int64)
+        indices = np.rint(queries + origin).astype(int) - origin
         indices[:, 0] = indices[:, 0].clip(0, mask.shape[1] - 1)
         indices[:, 1] = indices[:, 1].clip(0, mask.shape[0] - 1)
         row = nearest[0, indices[:, 1], indices[:, 0]]
@@ -279,6 +286,98 @@ def resample(
         else "observed paper pixels; renormalized taps and at most 2px edge clamp"
     )
     return Resampled(sampled.astype(np.float32), valid, diagnostics)
+
+
+def resample_bilinear_tiled(
+    source: NDArray,
+    backward: BackwardMap,
+    *,
+    tile_rows: int = 128,
+    invalid_value: float = 1.0,
+) -> Resampled:
+    """Sample strips with source-space halos and bounded per-strip temporaries.
+
+    The returned image and supplied dense map still require storage proportional
+    to output pixels. Each strip crops its source footprint with a three-pixel
+    halo, which preserves the mask-aware sampler's two-pixel edge support.
+    """
+    if (
+        not isinstance(tile_rows, int)
+        or isinstance(tile_rows, bool)
+        or tile_rows < 1
+        or not 0 <= invalid_value <= 1
+    ):
+        raise ValueError("Tile rows must be a positive integer and fill in [0, 1]")
+
+    source = as_float_image(source, copy=False)
+
+    if backward.source_mask is not None and (
+        backward.source_mask.shape != source.shape[:2]
+    ):
+        raise ValueError("Source mask must match source dimensions")
+
+    height, width = backward.valid.shape
+    image = np.full((height, width, *source.shape[2:]), invalid_value, dtype=np.float32)
+    valid = np.zeros((height, width), dtype=bool)
+    maximum_source_pixels = 0
+    maximum_tile_pixels = 0
+    source_height, source_width = source.shape[:2]
+
+    for start in range(0, height, tile_rows):
+        stop = min(start + tile_rows, height)
+        xy = backward.xy[start:stop]
+        finite = backward.valid[start:stop] & np.isfinite(xy).all(axis=-1)
+
+        if not finite.any():
+            continue
+
+        minimum = np.floor(xy[finite].min(axis=0)).astype(np.int64) - 3
+        maximum = np.ceil(xy[finite].max(axis=0)).astype(np.int64) + 4
+        left, top = np.maximum(minimum, 0)
+        right, bottom = np.minimum(maximum, [source_width, source_height])
+
+        if left >= right or top >= bottom:
+            continue
+
+        region = np.s_[top:bottom, left:right]
+        mask = backward.source_mask
+        local_xy = xy.astype(np.float64) - [left, top]
+        sampled, inside = (
+            bilinear_samples(source[region], local_xy)
+            if mask is None
+            else masked_bilinear_samples(
+                source[region],
+                local_xy,
+                mask[region],
+                source_origin_xy=(int(left), int(top)),
+            )
+        )
+        local_valid = backward.valid[start:stop] & inside
+        sampled[~local_valid] = invalid_value
+        image[start:stop] = sampled
+        valid[start:stop] = local_valid
+        maximum_source_pixels = max(
+            maximum_source_pixels, int((right - left) * (bottom - top))
+        )
+        maximum_tile_pixels = max(maximum_tile_pixels, (stop - start) * width)
+
+    return Resampled(
+        image,
+        valid,
+        {
+            "filter": "bilinear",
+            "evaluation": "source-footprint-cropped row tiles",
+            "tile_rows": tile_rows,
+            "maximum_tile_pixels": maximum_tile_pixels,
+            "maximum_source_roi_pixels": maximum_source_pixels,
+            "valid_fraction": float(valid.mean()),
+            "source_support": (
+                "all source pixels"
+                if backward.source_mask is None
+                else "observed paper pixels; renormalized taps and at most 2px edge clamp"
+            ),
+        },
+    )
 
 
 def interpolate_visible_dots(

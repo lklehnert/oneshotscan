@@ -1,0 +1,290 @@
+{
+  "independent_model_test": false,
+  "measurements": [
+    {
+      "measurement": {
+        "all_output_valid": true,
+        "border_source_replay_max_abs_error": 0.0,
+        "elapsed_seconds": 0.7834936999715865,
+        "execution": "remote Linux CPU, two OpenCV/BLAS threads",
+        "fixture": "known rectangular paper with fine rules on magenta background",
+        "input_hw": [
+          1541,
+          1113
+        ],
+        "map": {
+          "boundary_source": "learned from the same ordinary RGB photo",
+          "dense_map_storage_bytes": 19587360,
+          "extent": "complete predicted page",
+          "grid_source": "learned material-coordinate grid from ordinary RGB",
+          "independently_measured_geometry": false,
+          "invalid_cells": 0,
+          "map_evaluation": "global material coordinates in row tiles",
+          "marker_channel_used": false,
+          "maximum_map_tile_pixels": 134160,
+          "method": "RGB grid interpolation with boundary-curve correction",
+          "nominal_grid_shape": [
+            17,
+            13
+          ],
+          "overlapping_cell_pairs": 0,
+          "predicted_mask_footprint_coverage": 1.0,
+          "tile_rows": 128
+        },
+        "memory_limit": "row tiles bound intermediate map arrays; returned image and dense map remain proportional to output pixels",
+        "output_hw": [
+          1460,
+          1032
+        ],
+        "peak_process_rss_bytes": 299405312,
+        "phone_latency_measured": false,
+        "physical_dpi_verified": false,
+        "predicted_mask_footprint_coverage": 1.0,
+        "random_interior_source_replay_count": 4096,
+        "random_interior_source_replay_max_abs_error": 3.412658089452236e-08,
+        "requested_source_page_long_edge_px": 1460,
+        "retained_arrays_bytes": {
+          "backward_support": 6026880,
+          "backward_valid": 1506720,
+          "backward_xy": 12053760,
+          "output_float32_rgb": 18080640,
+          "output_valid": 1506720,
+          "source_mask": 1715133,
+          "source_uint8": 5145399
+        },
+        "retained_arrays_total_bytes": 46035252,
+        "sampling": {
+          "evaluation": "source-footprint-cropped row tiles",
+          "filter": "bilinear",
+          "maximum_source_roi_pixels": 141576,
+          "maximum_tile_pixels": 132096,
+          "source_support": "observed paper pixels; renormalized taps and at most 2px edge clamp",
+          "tile_rows": 128,
+          "valid_fraction": 1.0
+        },
+        "schema": "oneshotscan-source-native-resampling-measurement-v1",
+        "scope": "classical geometry only; excludes model and quality evaluation",
+        "source_sha256": {
+          "scripts/benchmark_rgb_rectification.py": "100baca01d56b37295544c86d97af69560d086028567f69d636bf845dff25251",
+          "src/oneshotscan/geometry.py": "bf1ef2b36d8d41bf482d4da5068bb7412469443daced58044187826239f9df8b",
+          "src/oneshotscan/resample.py": "3bc86b8143c0e5f40fa27c914be6cceee6c171d000ce25c66a81cb9d4223675e",
+          "src/oneshotscan/rgb_rectification.py": "067c952267e804e8d409d101a9e78384394023278aaf77a49599fa556c5c2e93"
+        },
+        "training_data_used": false,
+        "width_over_height": 0.7068493150684931
+      },
+      "receipt": {
+        "path": "artifacts/oneshotscan-native-resampling-v1/1460.json",
+        "sha256": "3418e09f6c572cb23a48d19ecc85ba39cf27af4ea38c564110a37961b88b5c9c"
+      }
+    },
+    {
+      "measurement": {
+        "all_output_valid": true,
+        "border_source_replay_max_abs_error": 0.0,
+        "elapsed_seconds": 3.3058736940147355,
+        "execution": "remote Linux CPU, two OpenCV/BLAS threads",
+        "fixture": "known rectangular paper with fine rules on magenta background",
+        "input_hw": [
+          3081,
+          2202
+        ],
+        "map": {
+          "boundary_source": "learned from the same ordinary RGB photo",
+          "dense_map_storage_bytes": 82719000,
+          "extent": "complete predicted page",
+          "grid_source": "learned material-coordinate grid from ordinary RGB",
+          "independently_measured_geometry": false,
+          "invalid_cells": 0,
+          "map_evaluation": "global material coordinates in row tiles",
+          "marker_channel_used": false,
+          "maximum_map_tile_pixels": 275730,
+          "method": "RGB grid interpolation with boundary-curve correction",
+          "nominal_grid_shape": [
+            17,
+            13
+          ],
+          "overlapping_cell_pairs": 0,
+          "predicted_mask_footprint_coverage": 1.0,
+          "tile_rows": 128
+        },
+        "memory_limit": "row tiles bound intermediate map arrays; returned image and dense map remain proportional to output pixels",
+        "output_hw": [
+          3000,
+          2121
+        ],
+        "peak_process_rss_bytes": 616169472,
+        "phone_latency_measured": false,
+        "physical_dpi_verified": false,
+        "predicted_mask_footprint_coverage": 1.0,
+        "random_interior_source_replay_count": 4096,
+        "random_interior_source_replay_max_abs_error": 3.412658089452236e-08,
+        "requested_source_page_long_edge_px": 3000,
+        "retained_arrays_bytes": {
+          "backward_support": 25452000,
+          "backward_valid": 6363000,
+          "backward_xy": 50904000,
+          "output_float32_rgb": 76356000,
+          "output_valid": 6363000,
+          "source_mask": 6784362,
+          "source_uint8": 20353086
+        },
+        "retained_arrays_total_bytes": 192575448,
+        "sampling": {
+          "evaluation": "source-footprint-cropped row tiles",
+          "filter": "bilinear",
+          "maximum_source_roi_pixels": 289680,
+          "maximum_tile_pixels": 271488,
+          "source_support": "observed paper pixels; renormalized taps and at most 2px edge clamp",
+          "tile_rows": 128,
+          "valid_fraction": 1.0
+        },
+        "schema": "oneshotscan-source-native-resampling-measurement-v1",
+        "scope": "classical geometry only; excludes model and quality evaluation",
+        "source_sha256": {
+          "scripts/benchmark_rgb_rectification.py": "100baca01d56b37295544c86d97af69560d086028567f69d636bf845dff25251",
+          "src/oneshotscan/geometry.py": "bf1ef2b36d8d41bf482d4da5068bb7412469443daced58044187826239f9df8b",
+          "src/oneshotscan/resample.py": "3bc86b8143c0e5f40fa27c914be6cceee6c171d000ce25c66a81cb9d4223675e",
+          "src/oneshotscan/rgb_rectification.py": "067c952267e804e8d409d101a9e78384394023278aaf77a49599fa556c5c2e93"
+        },
+        "training_data_used": false,
+        "width_over_height": 0.707
+      },
+      "receipt": {
+        "path": "artifacts/oneshotscan-native-resampling-v1/3000.json",
+        "sha256": "401e419ed6203c0735e82dece280c4c32e4c91d830e0f2e79a52d90132888be0"
+      }
+    },
+    {
+      "measurement": {
+        "all_output_valid": true,
+        "border_source_replay_max_abs_error": 0.0,
+        "elapsed_seconds": 13.327964721014723,
+        "execution": "remote Linux CPU, two OpenCV/BLAS threads",
+        "fixture": "known rectangular paper with fine rules on magenta background",
+        "input_hw": [
+          5927,
+          4215
+        ],
+        "map": {
+          "boundary_source": "learned from the same ordinary RGB photo",
+          "dense_map_storage_bytes": 314175732,
+          "extent": "complete predicted page",
+          "grid_source": "learned material-coordinate grid from ordinary RGB",
+          "independently_measured_geometry": false,
+          "invalid_cells": 0,
+          "map_evaluation": "global material coordinates in row tiles",
+          "marker_channel_used": false,
+          "maximum_map_tile_pixels": 537420,
+          "method": "RGB grid interpolation with boundary-curve correction",
+          "nominal_grid_shape": [
+            17,
+            13
+          ],
+          "overlapping_cell_pairs": 0,
+          "predicted_mask_footprint_coverage": 1.0,
+          "tile_rows": 128
+        },
+        "memory_limit": "row tiles bound intermediate map arrays; returned image and dense map remain proportional to output pixels",
+        "output_hw": [
+          5846,
+          4134
+        ],
+        "peak_process_rss_bytes": 1783029760,
+        "phone_latency_measured": false,
+        "physical_dpi_verified": false,
+        "predicted_mask_footprint_coverage": 1.0,
+        "random_interior_source_replay_count": 4096,
+        "random_interior_source_replay_max_abs_error": 3.529529946089127e-08,
+        "requested_source_page_long_edge_px": 5846,
+        "retained_arrays_bytes": {
+          "backward_support": 96669456,
+          "backward_valid": 24167364,
+          "backward_xy": 193338912,
+          "output_float32_rgb": 290008368,
+          "output_valid": 24167364,
+          "source_mask": 24982305,
+          "source_uint8": 74946915
+        },
+        "retained_arrays_total_bytes": 728280684,
+        "sampling": {
+          "evaluation": "source-footprint-cropped row tiles",
+          "filter": "bilinear",
+          "maximum_source_roi_pixels": 563448,
+          "maximum_tile_pixels": 529152,
+          "source_support": "observed paper pixels; renormalized taps and at most 2px edge clamp",
+          "tile_rows": 128,
+          "valid_fraction": 1.0
+        },
+        "schema": "oneshotscan-source-native-resampling-measurement-v1",
+        "scope": "classical geometry only; excludes model and quality evaluation",
+        "source_sha256": {
+          "scripts/benchmark_rgb_rectification.py": "100baca01d56b37295544c86d97af69560d086028567f69d636bf845dff25251",
+          "src/oneshotscan/geometry.py": "bf1ef2b36d8d41bf482d4da5068bb7412469443daced58044187826239f9df8b",
+          "src/oneshotscan/resample.py": "3bc86b8143c0e5f40fa27c914be6cceee6c171d000ce25c66a81cb9d4223675e",
+          "src/oneshotscan/rgb_rectification.py": "067c952267e804e8d409d101a9e78384394023278aaf77a49599fa556c5c2e93"
+        },
+        "training_data_used": false,
+        "width_over_height": 0.7071501881628464
+      },
+      "receipt": {
+        "path": "artifacts/oneshotscan-native-resampling-v1/5846.json",
+        "sha256": "0e7a97b23a155c7305b3d46113a16c36320413536fcaebd65937aa4164c61b86"
+      }
+    }
+  ],
+  "phone_latency_measured": false,
+  "physical_dpi_verified": false,
+  "regression": {
+    "errors": 0,
+    "failures": 0,
+    "path": "artifacts/oneshotscan-native-tiles-regression-v1/tests.xml",
+    "sha256": "5196c03e96610e35a6e94d08ffb7e004f5cdfc006be50ff4ae8f6522c9cde439",
+    "skipped": 0,
+    "tests": 595
+  },
+  "schema": "oneshotscan-source-native-resampling-evidence-v1",
+  "selected_pipeline_reevaluation": {
+    "receipt": {
+      "path": "artifacts/oneshotscan-photo-native-tiles-global16000/report.json",
+      "sha256": "0c027f8176ba5a02049e8ab23bea7457ff3a8ab09ba6eb5b647f7e3571c432ef"
+    },
+    "results": {
+      "accepted": 125,
+      "all_capture_map_recall_3px": 0.8243707157420562,
+      "all_gain_replay_exact": true,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "grid_error_source_px_all_captures": {
+        "maximum": 320.0,
+        "median": 1.53927195986059,
+        "p95": 5.642419766273101
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 320.0,
+        "median": 1.5031273541152457,
+        "p95": 5.531059790176651
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 125,
+        "horizontal": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.5971965850334113,
+          "curvature_rms_p95": 3.448014632740088,
+          "mean_point_coverage": 1.0
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 1,
+        "vertical": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.5660819586349266,
+          "curvature_rms_p95": 4.213465552225401,
+          "mean_point_coverage": 1.0
+        }
+      },
+      "rejected": 1
+    }
+  }
+}

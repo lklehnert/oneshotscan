@@ -19,6 +19,11 @@ from oneshotscan.latent_query_training import (
 )
 
 
+@pytest.fixture(params=("depthwise", "residual"))
+def image_backbone(request):
+    return request.param
+
+
 def small_config():
     return QueryConfig(
         input_size=128,
@@ -50,10 +55,14 @@ def test_continuous_label_sampling_includes_all_edges_and_affine_fields():
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_chunked_queries_encode_each_input_once_and_match_dense_decoding(local_context):
+def test_chunked_queries_encode_each_input_once_and_match_dense_decoding(
+    local_context, image_backbone
+):
     torch.manual_seed(41)
     model = DualEncoderQueryNet(
-        replace(small_config(), local_context=local_context)
+        replace(
+            small_config(), local_context=local_context, image_backbone=image_backbone
+        )
     ).eval()
     image = torch.rand(2, 4, 128, 128)
     queries = material_queries(model.config.grid_hw)
@@ -83,9 +92,11 @@ def test_chunked_queries_encode_each_input_once_and_match_dense_decoding(local_c
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_image_encoder_ignores_pixels_outside_boundary(local_context):
+def test_image_encoder_ignores_pixels_outside_boundary(local_context, image_backbone):
     model = DualEncoderQueryNet(
-        replace(small_config(), local_context=local_context)
+        replace(
+            small_config(), local_context=local_context, image_backbone=image_backbone
+        )
     ).eval()
     image = torch.rand(1, 4, 128, 128)
     image[:, 3] = 0
@@ -100,10 +111,12 @@ def test_image_encoder_ignores_pixels_outside_boundary(local_context):
         )
 
 
-def backward(device, local_context=False):
+def backward(device, local_context=False, image_backbone="depthwise"):
     torch.manual_seed(131)
     model = DualEncoderQueryNet(
-        replace(small_config(), local_context=local_context)
+        replace(
+            small_config(), local_context=local_context, image_backbone=image_backbone
+        )
     ).to(device)
     image = torch.rand(2, 4, 128, 128, device=device)
     targets = material_queries((9, 7), device=device).reshape(1, 9, 7, 2)
@@ -130,12 +143,14 @@ def backward(device, local_context=False):
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_geometry_loss_trains_both_encoders_and_coordinate_decoder(local_context):
-    backward("cpu", local_context)
+def test_geometry_loss_trains_both_encoders_and_coordinate_decoder(
+    local_context, image_backbone
+):
+    backward("cpu", local_context, image_backbone)
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_cuda_backward_uses_deterministic_operations(local_context):
+def test_cuda_backward_uses_deterministic_operations(local_context, image_backbone):
     if not torch.cuda.is_available():
         pytest.skip("CUDA runtime required")
 
@@ -143,7 +158,7 @@ def test_cuda_backward_uses_deterministic_operations(local_context):
     torch.use_deterministic_algorithms(True)
 
     try:
-        backward("cuda", local_context)
+        backward("cuda", local_context, image_backbone)
     finally:
         torch.use_deterministic_algorithms(previous)
 
@@ -194,14 +209,18 @@ def test_checkpoints_record_explicit_query_configuration(tmp_path):
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_batched_uv_decoder_onnx_preserves_predictions(tmp_path, local_context):
+def test_batched_uv_decoder_onnx_preserves_predictions(
+    tmp_path, local_context, image_backbone
+):
     pytest.importorskip("onnx")
     pytest.importorskip("onnxruntime")
 
     from oneshotscan.deployment import StageInputs, export_stage
 
     model = DualEncoderQueryNet(
-        replace(small_config(), local_context=local_context)
+        replace(
+            small_config(), local_context=local_context, image_backbone=image_backbone
+        )
     ).eval()
     stage = StageInputs(
         "dual-encoder-query",
@@ -279,12 +298,35 @@ def test_experimental_backend_is_an_installation_choice(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize("local_context", [False, True])
-def test_queries_reject_nonfinite_and_outside_material_coordinates(local_context):
+def test_queries_reject_nonfinite_and_outside_material_coordinates(
+    local_context, image_backbone
+):
     model = DualEncoderQueryNet(
-        replace(small_config(), local_context=local_context)
+        replace(
+            small_config(), local_context=local_context, image_backbone=image_backbone
+        )
     ).eval()
     image = torch.rand(1, 4, 128, 128)
 
     for value in (-0.1, 1.1, float("nan")):
         with pytest.raises(ValueError, match="inside"):
             model(image, torch.tensor([[[value, 0.5]]]))
+
+
+def test_residual_backbone_checkpoint_preserves_configuration(tmp_path):
+    config = replace(small_config(), local_context=True, image_backbone="residual")
+    model = DualEncoderQueryNet(config).eval()
+    path = tmp_path / "residual.pt"
+    save_query_checkpoint(path, model, {"training_sources": ["uvdoc-raw", "doc3d"]})
+    loaded, metadata = load_query_checkpoint(path)
+    image = torch.rand(1, 4, 128, 128)
+    uv = torch.rand(1, 13, 2)
+
+    with torch.inference_mode():
+        torch.testing.assert_close(loaded(image, uv), model(image, uv))
+
+    assert loaded.config == config
+    assert metadata["training_sources"] == ["uvdoc-raw", "doc3d"]
+
+    with pytest.raises(ValueError, match="Image backbone"):
+        replace(config, image_backbone="unsupported")

@@ -323,6 +323,10 @@ PYTHONPATH=src python scripts/export_rgb_examples.py \
     --id 08_00000_1 --id 08_00002_1 --id 08_00009_1 --id 08_00018_1
 ```
 
-The reference scanner still caps output at a 1200-pixel long edge. It has not
-validated source-supported 500 dpi scans, memory-bounded high-resolution
-resampling or mobile delegate execution.
+The classical rectifier now uses global-coordinate row tiles and has no fixed
+1200-pixel output limit. A known-geometry 5846 × 4134 fixture passed source replay
+and all-border checks. The dense diagnostic map and float32 output still grow
+with output pixels, and the measured remote CPU run took 13.33 seconds with a
+1.66 GiB process peak. Full five-model 500 dpi scans and mobile delegate execution
+remain unqualified. See [source-native rectification](rgb-native-resampling.md)
+for the measurements and their scope.

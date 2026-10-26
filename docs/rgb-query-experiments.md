@@ -44,6 +44,12 @@ comparison with the uniform control isolates this architectural change under
 the same training budget. The added feature projection introduces no separate
 image encoder.
 
+A fourth run replaced the masked-RGB encoder's depthwise blocks with residual
+blocks containing two 3 × 3 convolutions. The boundary encoder stayed lightweight.
+The run retained the 32-element boundary vector, 512-element image vector, local
+image features and uniform coordinate sampling. It trained for 16,000 steps and
+selected step 14,000 by validation p95.
+
 ## Results
 
 | Stage-3 model | Parameters | Accepted / 126 | Mapping p95, input px | Mapping recall within 3 px |
@@ -52,17 +58,20 @@ image encoder.
 | Global vectors, uniform queries, 8,000 steps | 942,577 | 125 | 5.987 | 81.04% |
 | Global vectors, curvature-focused queries, 8,000 steps | 942,577 | 124 | 6.676 | 79.69% |
 | Global vectors plus local features, 8,000 steps | 948,105 | 125 | 5.963 | 80.57% |
+| Residual image encoder plus local features, 16,000 steps | 1,425,232 | 124 | 6.358 | 81.86% |
 
-The three query variants have matched training budgets. The selected compact
-reference had twice that budget, so this table does not establish an
-architecture-only comparison with it. None of these query checkpoints replaces
+The first three query runs share an 8000-step budget. The residual run matches
+the selected compact model's 16,000-step budget, although the heads and losses
+also differ between these architectures. None of these query checkpoints replaces
 the selected scanner assets. Their source maps are less accurate overall, and
 the highlighted deep-fold case also remains worse.
 
 For `08_00018_1`, mapping p95 is 10.343 input pixels with the selected compact
-model, 12.132 with uniform queries and 12.051 with the spatial-context adaptation.
-Increasing the number of output coordinates has not resolved the fold's
-prediction error.
+model, 12.132 with uniform queries, 12.051 with the spatial-context adaptation
+and 12.374 with the residual image encoder. Increasing the number of output
+coordinates has not resolved the fold's prediction error. The residual run's
+isolated node-validation p95 was 5.706 pixels; its full-scanner p95 was 6.358 pixels
+with two rejected captures.
 
 ### Line-distortion diagnostics
 
@@ -79,6 +88,7 @@ coordinate-trace diagnostics differ from UVDoc's official raster-line metric.
 | Uniform queries | 1.760 / 3.302 | 1.834 / 4.287 |
 | Curvature-focused queries | 1.660 / 3.342 | 1.708 / 4.238 |
 | Spatial-context queries | 1.652 / 3.525 | 1.653 / 4.371 |
+| Residual-image queries | 1.694 / 3.599 | 1.744 / 3.859 |
 
 Values summarize per-capture mean residuals among accepted scans with usable
 lines. All models retained more than 99.99% of the traced points on average.
@@ -90,6 +100,12 @@ multiply-accumulates for both encoders and 5,429 coordinate queries; the spatial
 variant requires about 225.8 million. Their float32 parameters occupy 3.77–3.79 MB.
 These counts exclude interpolation, activations and classical rectification.
 They do not establish latency or peak memory on a phone.
+
+The residual variant has 1,425,232 parameters occupying 5.70 MB in float32 and
+requires about 448.2 million counted convolutional and linear
+multiply-accumulates for both encoders and 5429 queries. The resource counts
+exclude interpolation, activations and classical rectification. Phone latency,
+peak mobile memory and INT8 accuracy remain unqualified.
 
 ## Illumination checks
 
@@ -119,6 +135,8 @@ PYTHONPATH=src python -m oneshotscan.latent_query_training \
 Use `--importance-fraction 0.5` for the curvature-focused run or `--local-context`
 for the spatial-context run, with a fresh output directory for each run. CUDA
 training records checkpoint, corpus and source hashes and saves source snapshots.
+For the residual run, use `--local-context --image-backbone residual --steps 16000`
+in a fresh output directory.
 
 ```bash
 PYTHONPATH=src python scripts/evaluate_photo_scanner.py \

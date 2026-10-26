@@ -6,10 +6,10 @@ import cv2
 import numpy as np
 from scipy.spatial import cKDTree
 
-from oneshotscan.geometry import BackwardMap, dense_backward_map
+from oneshotscan.geometry import BackwardMap, BilinearGridMap
 from oneshotscan.grid import GridSpec
 from oneshotscan.pipeline import Restoration
-from oneshotscan.resample import as_float_image, resample
+from oneshotscan.resample import as_float_image, resample_bilinear_tiled
 
 
 @dataclass(frozen=True)
@@ -113,19 +113,35 @@ def boundary_sides(mask, grid):
     return sides
 
 
-def automatic_output_shape(aspect_ratio, grid, *, maximum_edge=1200):
+def automatic_output_shape(aspect_ratio, grid, *, maximum_edge=None):
     """Choose pixel dimensions from predicted proportions and observed sampling."""
     grid = np.asarray(grid)
 
     if not np.isfinite(aspect_ratio) or not 0.2 <= aspect_ratio <= 5:
         raise ValueError("Predicted page aspect ratio is outside [0.2, 5]")
 
-    if grid.ndim != 3 or grid.shape[-1] != 2 or not np.isfinite(grid).all():
+    if (
+        grid.ndim != 3
+        or grid.shape[-1] != 2
+        or min(grid.shape[:2]) < 2
+        or not np.isfinite(grid).all()
+    ):
         raise ValueError("Output sizing requires a finite page grid")
 
     width = np.median(np.linalg.norm(np.diff(grid, axis=1), axis=-1).sum(axis=1))
     height = np.median(np.linalg.norm(np.diff(grid, axis=0), axis=-1).sum(axis=0))
-    long_edge = int(np.clip(max(width, height), 64, maximum_edge))
+    if maximum_edge is not None and (
+        not isinstance(maximum_edge, int)
+        or isinstance(maximum_edge, bool)
+        or maximum_edge < 64
+    ):
+        raise ValueError("Maximum edge must be an integer of at least 64 pixels")
+
+    observed_edge = max(width, height)
+    limited_edge = (
+        observed_edge if maximum_edge is None else min(observed_edge, maximum_edge)
+    )
+    long_edge = max(64, int(limited_edge))
 
     if aspect_ratio >= 1:
         return max(2, round((long_edge - 1) / aspect_ratio) + 1), long_edge
@@ -133,19 +149,10 @@ def automatic_output_shape(aspect_ratio, grid, *, maximum_edge=1200):
     return long_edge, max(2, round((long_edge - 1) * aspect_ratio) + 1)
 
 
-def rgb_backward_map(boundary, grid, output_hw):
-    """Interpolate model outputs; boundary corrections contain no trained weights."""
-    grid = np.asarray(grid, dtype=float)
-    mask = np.asarray(boundary["mask"], dtype=bool)
-    sides = boundary_sides(mask, grid)
-    spec = GridSpec(*grid.shape[:2])
-    original = dense_backward_map(spec, grid.reshape(-1, 2), output_hw)
+def _corrected_tile(interpolator, sides, v, u):
+    original = interpolator.sample(v, u)
     xy = original.xy.astype(float)
-    v, u = np.meshgrid(
-        np.linspace(0, 1, output_hw[0]),
-        np.linspace(0, 1, output_hw[1]),
-        indexing="ij",
-    )
+    grid = interpolator.grid
 
     def grid_edge(edge, parameter):
         return np.stack(
@@ -178,8 +185,46 @@ def rgb_backward_map(boundary, grid, output_hw):
 
     dy, dx = np.gradient(xy, axis=(0, 1))
     determinant = dx[..., 0] * dy[..., 1] - dx[..., 1] * dy[..., 0]
-    orientation = np.sign(np.median(determinant))
-    valid = original.valid & (determinant * orientation > 1e-8)
+    valid = original.valid & (determinant * interpolator.orientation > 1e-8)
+    return xy.astype(np.float32), valid
+
+
+def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
+    """Evaluate the complete material domain in strips with derivative halos."""
+    if (
+        len(output_hw) != 2
+        or any(
+            not isinstance(value, (int, np.integer))
+            or isinstance(value, (bool, np.bool_))
+            or value < 2
+            for value in output_hw
+        )
+        or not isinstance(tile_rows, int)
+        or isinstance(tile_rows, bool)
+        or tile_rows < 1
+    ):
+        raise ValueError("Output dimensions and tile rows must be positive integers")
+
+    grid = np.asarray(grid, dtype=float)
+    mask = np.asarray(boundary["mask"], dtype=bool)
+    sides = boundary_sides(mask, grid)
+    spec = GridSpec(*grid.shape[:2])
+    interpolator = BilinearGridMap.prepare(spec, grid.reshape(-1, 2))
+    xy = np.empty((*output_hw, 2), dtype=np.float32)
+    valid = np.empty(output_hw, dtype=bool)
+    material_u = np.linspace(0, 1, output_hw[1])[None, :]
+    material_v = np.linspace(0, 1, output_hw[0])
+
+    for start in range(0, output_hw[0], tile_rows):
+        stop = min(start + tile_rows, output_hw[0])
+        first = max(0, start - 1)
+        last = min(output_hw[0], stop + 1)
+        v, u = np.broadcast_arrays(material_v[first:last, None], material_u)
+        tile_xy, tile_valid = _corrected_tile(interpolator, sides, v, u)
+        core = slice(start - first, stop - first)
+        xy[start:stop] = tile_xy[core]
+        valid[start:stop] = tile_valid[core]
+
     boundary_valid = np.r_[valid[0], valid[-1], valid[:, 0], valid[:, -1]]
 
     if valid.mean() < 0.98 or not boundary_valid.all():
@@ -200,9 +245,13 @@ def rgb_backward_map(boundary, grid, output_hw):
         valid,
         valid.astype(np.float32),
         {
-            **original.diagnostics,
+            **interpolator.diagnostics,
             "method": "RGB grid interpolation with boundary-curve correction",
             "extent": "complete predicted page",
+            "map_evaluation": "global material coordinates in row tiles",
+            "tile_rows": tile_rows,
+            "maximum_map_tile_pixels": min(output_hw[0], tile_rows + 2) * output_hw[1],
+            "dense_map_storage_bytes": int(xy.nbytes + valid.nbytes * 5),
             "boundary_source": "learned from the same ordinary RGB photo",
             "grid_source": "learned material-coordinate grid from ordinary RGB",
             "predicted_mask_footprint_coverage": coverage,
@@ -215,11 +264,11 @@ def rgb_backward_map(boundary, grid, output_hw):
 
 
 def rectify_rgb(photo, boundary, grid_prediction, aspect_ratio):
-    photo = as_float_image(photo)
+    photo = as_float_image(photo, copy=False)
     grid = grid_prediction["xy"]
     output_hw = automatic_output_shape(aspect_ratio, grid)
     backward = rgb_backward_map(boundary, grid, output_hw)
-    sampled = resample(photo, backward, filter_name="bilinear")
+    sampled = resample_bilinear_tiled(photo, backward)
     return Restoration(
         sampled,
         backward,

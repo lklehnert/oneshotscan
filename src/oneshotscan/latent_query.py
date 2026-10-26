@@ -26,6 +26,7 @@ class QueryConfig:
     grid_cols: int = 61
     local_context: bool = False
     local_channels: int = 24
+    image_backbone: str = "depthwise"
 
     def __post_init__(self):
         dimensions = (
@@ -55,6 +56,9 @@ class QueryConfig:
                 "Local context requires a boolean flag and at most 128 channels"
             )
 
+        if self.image_backbone not in ("depthwise", "residual"):
+            raise ValueError("Image backbone must be depthwise or residual")
+
         if self.fourier_bands > 8:
             raise ValueError("At most eight coordinate frequency bands are supported")
 
@@ -66,21 +70,46 @@ class QueryConfig:
         return asdict(self)
 
 
+class ResidualImageBlock(nn.Module):
+    """Spend the image-encoder budget on spatial feature extraction."""
+
+    def __init__(self, input_channels, output_channels, stride=1):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(input_channels, output_channels, 3, stride=stride, padding=1),
+            nn.ReLU6(),
+            nn.Conv2d(output_channels, output_channels, 3, padding=1),
+        )
+        self.skip = (
+            nn.Identity()
+            if input_channels == output_channels and stride == 1
+            else nn.Conv2d(
+                input_channels, output_channels, 1, stride=stride, bias=False
+            )
+        )
+
+    def forward(self, image):
+        return F.relu6(self.features(image) + self.skip(image))
+
+
 class PageEncoder(nn.Module):
     """Retain sixteen spatial regions in a compact task-specific vector."""
 
-    def __init__(self, input_channels, widths, latent_size, input_size):
+    def __init__(
+        self, input_channels, widths, latent_size, input_size, *, residual=False
+    ):
         super().__init__()
         blocks = []
         previous = input_channels
+        block = ResidualImageBlock if residual else GridBlock
 
         for width in widths:
-            blocks.append(GridBlock(previous, width, stride=2))
+            blocks.append(block(previous, width, stride=2))
             previous = width
 
         self.blocks = nn.Sequential(*blocks)
         self.context = nn.Sequential(
-            GridBlock(previous, previous), GridBlock(previous, previous)
+            block(previous, previous), block(previous, previous)
         )
         self.pool = nn.AvgPool2d(input_size // 64)
         self.projection = nn.Sequential(
@@ -160,6 +189,7 @@ class DualEncoderQueryNet(nn.Module):
             (16, 24, 48, 96),
             config.image_latent,
             config.input_size,
+            residual=config.image_backbone == "residual",
         )
         self.condition = nn.Linear(
             config.boundary_latent + config.image_latent,

@@ -69,6 +69,67 @@ class BackwardMap:
             raise ValueError("Source support must be a two-dimensional boolean mask")
 
 
+@dataclass(frozen=True)
+class BilinearGridMap:
+    """Prepare grid topology once and evaluate global material coordinates in tiles."""
+
+    grid: NDArray
+    cell_valid: NDArray
+    orientation: float
+    diagnostics: dict
+
+    @classmethod
+    def prepare(cls, spec: GridSpec, fitted_xy: NDArray):
+        values = np.asarray(fitted_xy, dtype=float)
+
+        if values.shape != (spec.count, 2) or not np.isfinite(values).all():
+            raise ValueError("A finite, complete fitted grid is required")
+
+        grid = values.reshape(spec.rows, spec.cols, 2)
+        valid, orientation = _cell_validity(grid)
+        valid, overlap_pairs = _reject_overlapping_cells(grid, valid)
+        return cls(
+            grid,
+            valid,
+            orientation,
+            {
+                "method": "bilinear",
+                "invalid_cells": int((~valid).sum()),
+                "overlapping_cell_pairs": overlap_pairs,
+            },
+        )
+
+    def sample(self, v: NDArray, u: NDArray) -> BackwardMap:
+        v, u = np.broadcast_arrays(v, u)
+
+        if (
+            v.ndim != 2
+            or not np.isfinite(v).all()
+            or not np.isfinite(u).all()
+            or np.any((v < 0) | (v > 1) | (u < 0) | (u > 1))
+        ):
+            raise ValueError("Map queries must be finite 2D coordinates in [0, 1]")
+
+        row = v * (self.grid.shape[0] - 1)
+        column = u * (self.grid.shape[1] - 1)
+        cell_row = np.minimum(row.astype(int), self.cell_valid.shape[0] - 1)
+        cell_column = np.minimum(column.astype(int), self.cell_valid.shape[1] - 1)
+        valid = self.cell_valid[cell_row, cell_column]
+        xy = np.stack(
+            [
+                map_coordinates(self.grid[..., axis], [row, column], order=1)
+                for axis in (0, 1)
+            ],
+            axis=-1,
+        )
+        return BackwardMap(
+            xy.astype(np.float32),
+            valid,
+            np.ones(valid.shape, dtype=np.float32),
+            self.diagnostics,
+        )
+
+
 def bending_matrix(spec: GridSpec, creases: Creases | None = None) -> sparse.csr_matrix:
     creases = Creases.none(spec) if creases is None else creases
     creases.validate(spec)

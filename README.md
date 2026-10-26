@@ -129,10 +129,14 @@ and intrinsics alone do not identify absolute physical size, such as A4 versus
 A3. Captured text orientation is preserved; automatic upright text rotation is
 not implemented.
 
-The current dense-map implementation caps the output long edge at 1200 pixels.
-Source-supported output at up to 500 dpi still requires a memory-bounded
-resampling path and higher-resolution validation. The native examples above
-improve the available detail but do not qualify that target.
+The classical rectifier now evaluates the backward map and samples source
+pixels in row strips, without a fixed 1200-pixel limit. A known-geometry fixture
+produced a fully covered 5846 × 4134 image, approximately A4's pixel dimensions at
+500 dpi. Geometry alone took 13.33 seconds and peaked at 1.66 GiB on the remote
+CPU. The retained dense diagnostic map and float32 output still require memory
+proportional to the output pixel count. The full five-model 500 dpi and
+few-second phone targets remain unqualified; see the
+[source-native rectification measurements](docs/rgb-native-resampling.md).
 
 The output includes `restored.png`, `backward-map.npz`, `predictions.npz`,
 `scan.json`, and `photometric/` with the corrected image, raw illumination field

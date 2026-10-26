@@ -126,6 +126,7 @@ def train_queries(
     importance_fraction=0.0,
     learning_rate=0.001,
     local_context=False,
+    image_backbone="depthwise",
 ):
     output = Path(output)
 
@@ -158,7 +159,7 @@ def train_queries(
     torch.cuda.reset_peak_memory_stats()
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    config = QueryConfig(local_context=local_context)
+    config = QueryConfig(local_context=local_context, image_backbone=image_backbone)
     training = GridPages(manifest, "train", seed=seed, grid_hw=config.grid_hw)
     validation = GridPages(
         manifest,
@@ -320,6 +321,9 @@ def main():
     parser.add_argument("--importance-fraction", type=float, default=0.0)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--local-context", action="store_true")
+    parser.add_argument(
+        "--image-backbone", choices=("depthwise", "residual"), default="depthwise"
+    )
     arguments = parser.parse_args()
     report = train_queries(**vars(arguments))
     print(
