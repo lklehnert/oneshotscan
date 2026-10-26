@@ -35,19 +35,21 @@ def native_source_hw(pages, index, rgb_root):
         return image.height, image.width
 
 
-def native_validation_composition(pages, index, rgb_root, *, intrinsics=None):
+def native_validation_composition(
+    pages, index, rgb_root, *, intrinsics=None, isotropic_augmentation=False
+):
     """Render at capture resolution using original blank RGB and texture pixels.
 
-    Geometry annotations define the synthesis and scoring labels. Scanner
-    inference receives the composed RGB and its transformed camera calibration.
-    Validation exposure draws match the low-resolution adapter, including its
-    quarter-turn, affine proportions and exposure multiplier.
+    Geometry annotations define synthesis and scoring labels. The scanner
+    receives only the composed RGB. Optional calibration transformations support
+    synthesis diagnostics. Isotropic augmentation preserves square-pixel capture
+    proportions; the legacy mode independently scales the image axes.
     """
     path = native_rgb_path(pages, index, rgb_root)
     sample = pages.samples[index]
     blank = read_rgb(path)
     source_hw = blank.shape[:2]
-    xy = resize_points(sample["xy"], INPUT_HW, source_hw)
+    xy = resize_points(sample["xy"], getattr(pages, "input_hw", INPUT_HW), source_hw)
     spec = GridSpec(*xy.shape[:2])
     mesh = Mesh(
         np.column_stack((xy.reshape(-1, 2), np.ones(spec.count))),
@@ -81,6 +83,10 @@ def native_validation_composition(pages, index, rgb_root, *, intrinsics=None):
         height, width = width, height
 
     scale_x, scale_y = rng.uniform(0.65, 1.02, 2)
+
+    if isotropic_augmentation:
+        scale_y = scale_x
+
     transform = np.array(
         [
             [scale_x, 0, (width - 1) * (1 - scale_x) / 2],
@@ -106,6 +112,7 @@ def native_validation_composition(pages, index, rgb_root, *, intrinsics=None):
         "quarter_turns_ccw": turns,
         "affine": transform.tolist(),
         "exposure_gain": gain,
+        "isotropic_augmentation": bool(isotropic_augmentation),
     }
     result = (image, mask, xy)
 

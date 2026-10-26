@@ -41,6 +41,8 @@ class RawRGBLightingNet(nn.Module):
     are used to supervise and render irradiance, never as a predictor input.
     """
 
+    SCHEMA = SCHEMA
+
     def __init__(self, config=RawSHConfig()):
         super().__init__()
         self.config = config

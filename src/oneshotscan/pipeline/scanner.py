@@ -1,6 +1,6 @@
 """Ordinary-photo scanning with one capture input and installed model assets."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 import hashlib
 from pathlib import Path
 import time
@@ -28,6 +28,11 @@ class ModelAssets:
     grid: Path = PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
     roi: Path = PROJECT / "artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
 
+    @classmethod
+    def from_directory(cls, directory):
+        root = Path(directory)
+        return cls(**{field.name: root / (field.name + ".pt") for field in fields(cls)})
+
 
 @dataclass(frozen=True)
 class ScanModelAssets(ModelAssets):
@@ -37,12 +42,6 @@ class ScanModelAssets(ModelAssets):
     correction: Path = (
         PROJECT / "artifacts/oneshotscan-raw-sh-roi-correction-8000/best.pt"
     )
-
-    @classmethod
-    def from_directory(cls, directory):
-        root = Path(directory)
-        names = ("boundary", "aspect", "grid", "roi", "lighting", "correction")
-        return cls(**{name: root / (name + ".pt") for name in names})
 
 
 def require_assets(assets):

@@ -32,6 +32,8 @@ SCHEMA = "oneshotscan-geometry-raw-sh-roi-correction-v1"
 class ROICorrectionNet(nn.Module):
     """Keep the mobile gain-field base and add a small ROI-conditioned residual."""
 
+    SCHEMA = SCHEMA
+
     def __init__(self, base=None, *, config=None):
         super().__init__()
         self.base = (

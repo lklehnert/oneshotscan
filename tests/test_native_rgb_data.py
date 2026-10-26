@@ -89,3 +89,23 @@ def test_native_compositions_reject_modified_capture_or_other_dataset(tmp_path):
 
     with pytest.raises(ValueError, match="held-out UVDoc"):
         native_source_hw(dataset, 0, tmp_path)
+
+
+def test_native_capture_protocol_preserves_equal_pixel_scales(tmp_path):
+    dataset, _ = pages(tmp_path)
+    image, mask, xy, receipt = native_validation_composition(
+        dataset, 0, tmp_path, isotropic_augmentation=True
+    )
+    transform = np.asarray(receipt["affine"])
+    assert receipt["isotropic_augmentation"]
+    assert transform[0, 0] == transform[1, 1]
+    assert transform[0, 1] == transform[1, 0] == 0
+    assert mask.shape == image.shape[:2]
+    assert np.isfinite(xy).all()
+    repeated = native_validation_composition(
+        dataset, 0, tmp_path, isotropic_augmentation=True
+    )
+    np.testing.assert_array_equal(image, repeated[0])
+    assert not native_validation_composition(dataset, 0, tmp_path)[-1][
+        "isotropic_augmentation"
+    ]

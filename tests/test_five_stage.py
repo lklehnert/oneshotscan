@@ -167,3 +167,23 @@ def test_sh_backward_is_finite_without_rgb_output():
     assert coefficients.shape == (2, 3, 9)
     assert torch.isfinite(model.head.weight.grad).all()
     assert model.head.weight.grad.abs().sum() > 0
+
+
+def test_geometry_and_complete_installations_resolve_their_own_assets(tmp_path):
+    from oneshotscan.pipeline.scanner import ModelAssets
+
+    geometry = ModelAssets.from_directory(tmp_path)
+    complete = ScanModelAssets.from_directory(tmp_path)
+    assert set(vars(geometry)) == {"boundary", "aspect", "grid", "roi"}
+    assert set(vars(complete)) == {
+        "boundary",
+        "aspect",
+        "grid",
+        "roi",
+        "lighting",
+        "correction",
+    }
+
+    for name, path in vars(geometry).items():
+        assert path == tmp_path / (name + ".pt")
+        assert getattr(complete, name) == path

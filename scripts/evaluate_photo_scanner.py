@@ -9,29 +9,26 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from PIL import Image, ImageDraw
 
-from oneshotscan.aspect.shape import material_dimensions
 from oneshotscan.data.io import write_json, write_rgb
 from oneshotscan.data.native_rgb_data import native_validation_composition
 from oneshotscan.data.rgb_data import RGBPages
-from oneshotscan.evaluation.photo_geometry_metrics import (
-    material_line_metrics,
-    summarize_material_lines,
+from oneshotscan.evaluation.photo_geometry import (
+    ASPECT_REJECTION_ERROR,
+    METRIC_HW,
+    distribution,
+    rejected_errors,
+    score_geometry,
+    summarize_geometry,
 )
+from oneshotscan.evaluation.visuals import prediction_overlay
 from oneshotscan.evaluation.photo_photometry import (
     score_photo_photometry,
     summarize_photo_photometry,
 )
-from oneshotscan.geometry.compact_grid_training import canonical_labels, resize_label
-from oneshotscan.geometry.resample import bilinear_samples, resample
 from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
 
 
-METRIC_HW = (177, 121)
-GRID_HW = (45, 31)
-ASPECT_REJECTION_ERROR = 24.0
-NORMALIZED_REJECTION_ERROR = float(np.hypot(320, 320))
 PROJECT = Path(__file__).resolve().parents[1]
 
 
@@ -39,130 +36,32 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def distribution(values):
-    values = np.asarray(values, dtype=float)
-    return {
-        "median": float(np.median(values)) if len(values) else None,
-        "p95": float(np.quantile(values, 0.95)) if len(values) else None,
-        "maximum": float(np.max(values)) if len(values) else None,
-    }
-
-
-def prediction_overlay(image, boundary, grid):
-    preview = Image.fromarray(np.rint(image * 255).clip(0, 255).astype(np.uint8))
-    draw = ImageDraw.Draw(preview)
-
-    for row in grid[::3]:
-        draw.line([tuple(point) for point in row], fill=(230, 0, 180), width=1)
-
-    for column in grid[:, ::3].transpose(1, 0, 2):
-        draw.line([tuple(point) for point in column], fill=(230, 0, 180), width=1)
-
-    contour = boundary[:: max(1, len(boundary) // 160)]
-    draw.line(
-        [tuple(point) for point in contour] + [tuple(contour[0])], fill=(0, 220, 40)
-    )
-    return preview
-
-
 def score_prediction(result, image, target_mask, annotation_xy, xyz, reference_fields):
-    """Annotations enter this scoring function only after scanner inference."""
-    truth, shape = canonical_labels(annotation_xy, xyz)
-    width, height = material_dimensions(shape)
-    ratio = width / height
-    predicted_grid = resize_label(result["grid"]["xy"]).numpy().transpose(1, 2, 0)
-    expected_grid = resize_label(truth).numpy().transpose(1, 2, 0)
-    metric_scale = 320 / np.asarray(image.shape[1::-1])
-    grid_delta = predicted_grid - expected_grid
-    grid_source = np.linalg.norm(grid_delta, axis=-1)
-    grid_normalized = np.linalg.norm(grid_delta * metric_scale, axis=-1)
-    backward = result["restoration"].backward
-    y, x = np.meshgrid(
-        np.linspace(0, 1, METRIC_HW[0]), np.linspace(0, 1, METRIC_HW[1]), indexing="ij"
-    )
-    material = np.stack((x, y), axis=-1).reshape(-1, 2)
-    mapped, inside = bilinear_samples(
-        backward.xy, material * (np.asarray(backward.valid.shape[::-1]) - 1)
-    )
-    valid, _ = bilinear_samples(
-        backward.valid.astype(float),
-        material * (np.asarray(backward.valid.shape[::-1]) - 1),
-    )
-    reference, _ = bilinear_samples(
-        truth, material * (np.asarray(truth.shape[1::-1]) - 1)
-    )
-    delta = mapped - reference
-    dense_source = np.linalg.norm(delta, axis=-1)
-    dense_normalized = np.linalg.norm(delta * metric_scale, axis=-1)
-    missing = ~inside | (valid < 0.999)
-    dense_source[missing] = np.hypot(*image.shape[:2])
-    dense_normalized[missing] = NORMALIZED_REJECTION_ERROR
-    predicted_mask = result["boundary"]["mask"]
-    expected_mask = target_mask >= 0.5
-    intersection = int((predicted_mask & expected_mask).sum())
-    union = int((predicted_mask | expected_mask).sum())
-    replay = resample(image, backward)
-    source_exact = np.array_equal(replay.image, result["restoration"].result.image)
+    """Score geometry and gains after the scanner has consumed only RGB."""
+    record, errors = score_geometry(result, image, target_mask, annotation_xy, xyz)
+    restored = result["restoration"]
     corrected = result["illumination"]
-    gain_replay = np.clip(replay.image * corrected.gain, 0, 1)
-    gain_replay[~corrected.valid] = replay.image[~corrected.valid]
-    gain_exact = np.array_equal(gain_replay, corrected.image)
+    original = restored.result.image
+    gain_replay = np.clip(original * corrected.gain, 0, 1)
+    gain_replay[~corrected.valid] = original[~corrected.valid]
+    gain_exact = bool(np.array_equal(gain_replay, corrected.image))
 
-    if not source_exact or not gain_exact:
-        raise AssertionError("Source-pixel or illumination-gain replay changed output")
+    if not gain_exact:
+        raise AssertionError("Illumination-gain replay changed the corrected scan")
 
-    record = {
-        "status": "ok",
-        "predicted_width_over_height": result["aspect"]["width_over_height"],
-        "reference_width_over_height": float(ratio),
-        "relative_aspect_error": abs(result["aspect"]["width_over_height"] / ratio - 1),
-        "boundary_iou": intersection / max(union, 1),
-        "true_page_mask_recall": intersection / max(int(expected_mask.sum()), 1),
-        "predicted_page_mask_precision": intersection
-        / max(int(predicted_mask.sum()), 1),
-        "grid_error_source_px": distribution(grid_source.ravel()),
-        "grid_error_320eq_px": distribution(grid_normalized.ravel()),
-        "map_error_source_px": distribution(dense_source),
-        "map_error_320eq_px": distribution(dense_normalized),
-        "map_recall_3_source_px": float((dense_source <= 3).mean()),
-        "map_recall_3_320eq_px": float((dense_normalized <= 3).mean()),
-        "material_lines": material_line_metrics(backward, truth),
-        "output_hw": list(backward.valid.shape),
-        "timing_ms": result["diagnostics"]["timing_ms"],
-        "source_pixel_replay_exact": source_exact,
-        "illumination_gain_replay_exact": gain_exact,
-        "predicted_page_footprint_coverage": backward.diagnostics[
-            "predicted_mask_footprint_coverage"
-        ],
-    }
+    record["illumination_gain_replay_exact"] = gain_exact
 
     if reference_fields is not None:
         photometry, _, _ = score_photo_photometry(
-            result["restoration"].result.image,
+            original,
             corrected.image,
-            result["restoration"].result.valid,
-            backward,
+            restored.result.valid,
+            restored.backward,
             reference_fields,
         )
         record["photometry"] = photometry
 
-    errors = {
-        "grid_source": grid_source.ravel(),
-        "grid_normalized": grid_normalized.ravel(),
-        "dense_source": dense_source,
-        "dense_normalized": dense_normalized,
-    }
     return record, errors
-
-
-def rejected_errors(image):
-    diagonal = float(np.hypot(*image.shape[:2]))
-    return {
-        "grid_source": np.full(np.prod(GRID_HW), diagonal),
-        "grid_normalized": np.full(np.prod(GRID_HW), NORMALIZED_REJECTION_ERROR),
-        "dense_source": np.full(np.prod(METRIC_HW), diagonal),
-        "dense_normalized": np.full(np.prod(METRIC_HW), NORMALIZED_REJECTION_ERROR),
-    }
 
 
 def evaluate(
@@ -319,29 +218,11 @@ def evaluate(
     accepted = [record for record in records if record["status"] == "ok"]
     report = {
         "protocol": protocol,
-        "captures": len(records),
-        "accepted": len(accepted),
-        "rejected": len(records) - len(accepted),
-        "grid_error_source_px_all_captures": distribution(pooled["grid_source"]),
-        "grid_error_320eq_px_all_captures": distribution(pooled["grid_normalized"]),
-        "map_error_source_px_all_captures": distribution(pooled["dense_source"]),
-        "map_error_320eq_px_all_captures": distribution(pooled["dense_normalized"]),
-        "all_capture_map_recall_3_source_px": float(
-            (np.asarray(pooled["dense_source"]) <= 3).mean()
-        ),
-        "all_capture_map_recall_3_320eq_px": float(
-            (np.asarray(pooled["dense_normalized"]) <= 3).mean()
-        ),
-        "relative_aspect_error_all_captures": distribution(
-            [record["relative_aspect_error"] for record in records]
-        ),
-        "material_lines": summarize_material_lines(records),
+        **summarize_geometry(records, pooled),
         "photometry": summarize_photo_photometry(records),
         "complete_pipeline_ms_accepted": distribution(
             [item["timing_ms"]["complete_pipeline"] for item in accepted]
         ),
-        "all_source_replay_exact": bool(accepted)
-        and all(item["source_pixel_replay_exact"] for item in accepted),
         "all_gain_replay_exact": bool(accepted)
         and all(item["illumination_gain_replay_exact"] for item in accepted),
         "per_sample": records,

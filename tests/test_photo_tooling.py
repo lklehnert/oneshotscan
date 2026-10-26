@@ -196,3 +196,42 @@ def test_quality_tool_keeps_rejected_photos_and_passes_only_rgb(tmp_path, monkey
     assert report["relative_aspect_error_all_captures"]["median"] == 24
     assert not report["all_source_replay_exact"]
     assert "camera_metadata" not in inspect.signature(module.evaluate).parameters
+
+
+def test_geometry_evaluator_counts_boundary_failures_without_lighting(
+    tmp_path, monkeypatch
+):
+    module = load_script("evaluate_query_geometry")
+    photo = np.full((140, 100, 3), 0.8, dtype=np.float32)
+    received = []
+
+    class Pages:
+        entries = [{"id": "geometry-fixture"}]
+
+        def __len__(self):
+            return 1
+
+        def composition(self, index):
+            return photo, np.ones(photo.shape[:2]), None
+
+    class Scanner:
+        def __init__(self, assets, *, device):
+            self.hashes = {"grid": "numerical rejection fixture"}
+
+        def scan(self, image):
+            received.append(image)
+            raise ValueError("intentional folded-grid rejection")
+
+    monkeypatch.setattr(module, "validation_pages", lambda *args: Pages())
+    monkeypatch.setattr(module, "GeometryScanner", Scanner)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    report = module.evaluate(manifest, tmp_path / "geometry", frame="square-stress")
+    assert len(received) == 1 and received[0] is photo
+    assert report["rejected"] == report["captures"] == 1
+    assert report["accepted"] == 0
+    assert report["protocol"]["complete_validation_split"]
+    assert not report["protocol"]["illumination_applied"]
+    assert not report["protocol"]["camera_intrinsics_used"]
+    assert report["relative_aspect_error_all_captures"]["median"] == 24
+    assert report["material_lines"]["rejected_captures"] == 1
