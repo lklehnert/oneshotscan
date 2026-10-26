@@ -691,20 +691,13 @@ def _scan(arguments):
     if output.exists() or output.is_symlink():
         raise FileExistsError("Scan output requires a fresh directory")
 
-    intrinsics_path = Path(arguments.intrinsics)
-
-    if intrinsics_path.suffix.lower() == ".json":
-        intrinsics = np.asarray(json.loads(intrinsics_path.read_text()), dtype=float)
-    else:
-        intrinsics = np.load(intrinsics_path, allow_pickle=False)
-
     directory = os.environ.get("ONESHOTSCAN_MODELS")
     assets = (
         ScanModelAssets.from_directory(directory) if directory else ScanModelAssets()
     )
     device = "cuda" if torch.cuda.is_available() else "cpu"
     scanner = PhotoScanner(assets, device=device)
-    result = scanner.scan(read_rgb(arguments.image), intrinsics)
+    result = scanner.scan(read_rgb(arguments.image))
     save_scan(output, result)
     return result["diagnostics"]
 
@@ -715,13 +708,8 @@ def parser() -> argparse.ArgumentParser:
     )
     commands = root.add_subparsers(dest="command", required=True)
 
-    scan = commands.add_parser(
-        "scan", help="Scan one unmarked RGB photo using only its camera intrinsics"
-    )
+    scan = commands.add_parser("scan", help="Scan one unmarked RGB photograph")
     scan.add_argument("--image", required=True)
-    scan.add_argument(
-        "--intrinsics", required=True, help="3x3 matrix in image pixels, NPY or JSON"
-    )
     scan.add_argument("--output", required=True, help="New output directory")
     scan.set_defaults(handler=_scan)
 

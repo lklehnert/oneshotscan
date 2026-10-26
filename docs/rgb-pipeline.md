@@ -1,7 +1,13 @@
-# Ordinary-photo five-model pipeline
+# Historical calibrated five-model pipeline
 
-The primary scanner receives an unmarked RGB image and its 3 × 3 pinhole
-intrinsic matrix. Boundary, grid and lighting annotations are used for training
+This report records the earlier calibrated five-stage baseline. Its scanner used
+both a photograph and camera intrinsics. The current photo-only interface is
+described in the [README](../README.md#pipeline-under-development); its models
+require separate training and validation. The measurements and checkpoint
+receipts below retain their original scope.
+
+The historical baseline scanner received an unmarked RGB image and its 3 × 3
+pinhole intrinsic matrix. Boundary, grid and lighting annotations are used for training
 and scoring. They are not supplied to `PhotoScanner.scan`.
 
 ## Inference and output
@@ -55,20 +61,13 @@ requiring about 3.47 MB for float32 parameters before serialization overhead.
 Paths, hashes, reports and the quality/speed trade-off are recorded in
 [`rgb-selection.json`](rgb-selection.json).
 
-For the CLI, copy the selected checkpoints into an installation directory:
-
-```bash
-mkdir -p models
-cp artifacts/oneshotscan-rgb-boundary-3000/best.pt models/boundary.pt
-cp artifacts/oneshotscan-aspect-5000/best.pt models/aspect.pt
-cp artifacts/oneshotscan-compact-grid-global-16000/best.pt models/grid.pt
-cp artifacts/oneshotscan-sh-3000/best.pt models/lighting.pt
-cp artifacts/oneshotscan-mobile-correction-6000/best.pt models/correction.pt
-export ONESHOTSCAN_MODELS=models
-```
-
-The installation is reused across captures. Each call needs only the photograph
-and its intrinsic matrix. Model weights and datasets are not stored in Git.
+The five checkpoints above describe the historical installation. They are
+incompatible with the current photo-only scanner, which also requires an ROI
+model and uses different aspect and lighting inputs. See the
+[photo-only development report](photo-only-development.md) for the current aspect
+checkpoint and validation limits, and the [README](../README.md#scan-a-photograph)
+for the six-asset installation contract. Model weights and datasets are not stored
+in Git.
 The larger correction checkpoint remains available as an installation-level
 alternative. Its portrait float ONNX export failed parity and is not qualified
 for deployment.

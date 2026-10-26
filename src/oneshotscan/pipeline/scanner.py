@@ -1,21 +1,18 @@
-"""Ordinary-photo scanning with two capture inputs and installed model assets."""
+"""Ordinary-photo scanning with one capture input and installed model assets."""
 
 from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import time
 
+import numpy as np
 import torch
 
-from oneshotscan.aspect.model import (
-    load_aspect_checkpoint,
-    predict_aspect,
-    validate_intrinsics,
-)
+from oneshotscan.aspect.image import load_image_aspect_checkpoint, predict_image_aspect
 from oneshotscan.boundary.model import load_boundary_checkpoint, predict_boundary
-from oneshotscan.geometry.resample import as_float_image
-from oneshotscan.geometry.rgb_grid import RGBGridPredictor
+from oneshotscan.geometry.resample import as_float_image, bilinear_samples
 from oneshotscan.geometry.rgb_rectification import rectify_rgb
+from oneshotscan.roi.model import load_roi_checkpoint, predict_roi
 
 
 PROJECT = Path(__file__).resolve().parents[3]
@@ -24,30 +21,28 @@ ALLOWED_SOURCES = {"doc3d", "uvdoc-raw", "uvdoc"}
 
 @dataclass(frozen=True)
 class ModelAssets:
-    """Geometry-baseline assets; reference weights are a development option."""
+    """Four geometry-stage assets configured independently of each photograph."""
 
     boundary: Path = PROJECT / "artifacts/oneshotscan-rgb-boundary-3000/best.pt"
-    aspect: Path = PROJECT / "artifacts/oneshotscan-aspect-5000/best.pt"
-    grid: Path = PROJECT / "artifacts/uvdoc-rgb-upstream/model/best_model.pkl"
+    aspect: Path = PROJECT / "artifacts/oneshotscan-image-aspect-6000-v2/best.pt"
+    grid: Path = PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
+    roi: Path = PROJECT / "artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
 
 
 @dataclass(frozen=True)
 class ScanModelAssets(ModelAssets):
-    """Five installation-level assets, independent of an individual capture."""
+    """Six installation-level assets; incomplete installations fail explicitly."""
 
-    grid: Path = PROJECT / "artifacts/oneshotscan-compact-grid-global-16000/best.pt"
-    lighting: Path = PROJECT / "artifacts/oneshotscan-sh-3000/best.pt"
-    correction: Path = PROJECT / "artifacts/oneshotscan-mobile-correction-6000/best.pt"
+    lighting: Path = PROJECT / "artifacts/oneshotscan-raw-rgb-sh-4000/best.pt"
+    correction: Path = (
+        PROJECT / "artifacts/oneshotscan-raw-sh-roi-correction-8000/best.pt"
+    )
 
     @classmethod
     def from_directory(cls, directory):
         root = Path(directory)
-        return cls(
-            **{
-                name: root / (name + ".pt")
-                for name in ("boundary", "aspect", "grid", "lighting", "correction")
-            }
-        )
+        names = ("boundary", "aspect", "grid", "roi", "lighting", "correction")
+        return cls(**{name: root / (name + ".pt") for name in names})
 
 
 def require_assets(assets):
@@ -67,41 +62,51 @@ def require_provenance(metadata, stage):
 
 
 class GeometryScanner:
-    """Run boundary, aspect and grid prediction followed by source resampling."""
+    """Boundary, isolated foreground/ROI, independent aspect, queries and warp."""
 
-    def __init__(self, assets=ModelAssets(), *, device="cpu", grid_backend="reference"):
+    def __init__(self, assets=ModelAssets(), *, device="cpu", grid_backend="forward"):
         if device not in {"cpu", "cuda"}:
             raise ValueError("Execution device must be cpu or cuda")
 
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA scanning requested but unavailable")
 
-        if grid_backend not in {"reference", "compact", "query"}:
-            raise ValueError("Grid backend must be reference, compact or query")
+        if grid_backend not in {"forward", "reference", "compact", "query"}:
+            raise ValueError(
+                "Grid backend must be forward, reference, compact or query"
+            )
 
         require_assets(assets)
         self.device = device
         self.boundary, self.boundary_metadata = load_boundary_checkpoint(
             assets.boundary
         )
-        self.aspect, self.aspect_metadata = load_aspect_checkpoint(assets.aspect)
+        self.aspect, self.aspect_metadata = load_image_aspect_checkpoint(assets.aspect)
         self.boundary.to(device).eval()
         self.aspect.to(device).eval()
 
-        if grid_backend in {"compact", "query"}:
+        if grid_backend == "forward":
+            from oneshotscan.geometry.forward_inference import ForwardQueryPredictor
+
+            self.grid = ForwardQueryPredictor(assets.grid, assets.roi, device=device)
+            self.roi = self.grid.roi
+            self.roi_metadata = self.grid.roi_metadata
+        else:
+            self.roi, self.roi_metadata = load_roi_checkpoint(assets.roi)
+            self.roi.to(device).eval()
+
             if grid_backend == "compact":
                 from oneshotscan.geometry.compact_grid import CompactGridPredictor
 
-                predictor = CompactGridPredictor
-            else:
+                self.grid = CompactGridPredictor(assets.grid, device=device)
+            elif grid_backend == "query":
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
-                predictor = QueryGridPredictor
+                self.grid = QueryGridPredictor(assets.grid, device=device)
+            else:
+                from oneshotscan.geometry.rgb_grid import RGBGridPredictor
 
-            self.grid = predictor(assets.grid, device=device)
-            require_provenance(self.grid.metadata, "Grid")
-        else:
-            self.grid = RGBGridPredictor(assets.grid, device=device)
+                self.grid = RGBGridPredictor(assets.grid, device=device)
 
         self.grid_backend = grid_backend
         self.hashes = {
@@ -110,10 +115,13 @@ class GeometryScanner:
         }
         require_provenance(self.boundary_metadata, "Boundary")
         require_provenance(self.aspect_metadata, "Aspect")
+        require_provenance(self.roi_metadata, "ROI")
 
-    def scan(self, photo, intrinsics):
+        if grid_backend != "reference":
+            require_provenance(self.grid.metadata, "Grid")
+
+    def scan(self, photo):
         photo = as_float_image(photo)
-        calibration = validate_intrinsics(intrinsics)
 
         if photo.ndim != 3 or photo.shape[-1] != 3 or min(photo.shape[:2]) < 32:
             raise ValueError("Scanning requires an ordinary RGB photo")
@@ -121,28 +129,44 @@ class GeometryScanner:
         start = time.perf_counter()
         boundary = predict_boundary(self.boundary, photo)
         boundary_at = time.perf_counter()
-        aspect = predict_aspect(self.aspect, boundary, calibration)
+        roi = predict_roi(self.roi, photo, boundary)
+        roi_at = time.perf_counter()
+        aspect = predict_image_aspect(self.aspect, photo, boundary)
         aspect_at = time.perf_counter()
-        grid = self.grid.predict(photo, boundary, aspect["width_over_height"])
+
+        if self.grid_backend == "forward":
+            grid = self.grid.predict(photo, boundary, roi_prediction=roi)
+        else:
+            grid = self.grid.predict(photo, boundary, aspect["width_over_height"])
+
         grid_at = time.perf_counter()
         restored = rectify_rgb(photo, boundary, grid, aspect["width_over_height"])
+        valid = restored.result.valid
+        coordinates = restored.backward.xy.copy()
+        coordinates[~valid] = 0
+        rectified_roi, _ = bilinear_samples(roi["heatmap"], coordinates)
+        rectified_roi = np.clip(rectified_roi, roi["positive_floor"], 1) * valid
         completed = time.perf_counter()
         diagnostics = {
-            "capture_inputs": [
-                "ordinary RGB photo",
-                "camera intrinsics in photo pixels",
-            ],
+            "capture_inputs": ["ordinary unmarked RGB photo"],
             "marker_channel_used": False,
             "ground_truth_used": False,
-            "intrinsics_photo_pixels": calibration.tolist(),
+            "camera_intrinsics_used": False,
+            "camera_intrinsics_predicted": False,
             "aspect": aspect,
             "boundary_confidence": boundary["confidence"],
+            "roi": {
+                "outside_boundary": roi["outside_boundary"],
+                "inside_boundary": roi["inside_boundary"],
+                "uses_aspect_prediction": roi["uses_aspect_prediction"],
+            },
             "grid_backend": grid_backend_name(self.grid_backend),
             "model_sha256": self.hashes,
             "device": self.device,
             "timing_ms": {
                 "boundary": 1000 * (boundary_at - start),
-                "aspect": 1000 * (aspect_at - boundary_at),
+                "foreground_and_roi": 1000 * (roi_at - boundary_at),
+                "aspect": 1000 * (aspect_at - roi_at),
                 "grid": 1000 * (grid_at - aspect_at),
                 "geometric_resampling": 1000 * (completed - grid_at),
                 "geometry_total": 1000 * (completed - start),
@@ -155,47 +179,53 @@ class GeometryScanner:
             "boundary": boundary,
             "grid": grid,
             "aspect": aspect,
+            "roi": roi,
+            "rectified_roi": rectified_roi.astype(np.float32),
             "diagnostics": diagnostics,
         }
 
 
 def grid_backend_name(backend):
     return {
-        "compact": "compact ordinary-RGB grid",
-        "query": "joint boundary/image encoders with continuous material queries",
-        "reference": "published UVDoc RGB reference",
+        "forward": "joint image/boundary encoders: IMAGE xy to PAPER uv, learned ROI sampling",
+        "compact": "compact ordinary-RGB grid comparison",
+        "query": "backward-query comparison: PAPER uv to IMAGE xy",
+        "reference": "published UVDoc RGB reference comparison",
     }[backend]
 
 
 class PhotoScanner:
-    """Boundary -> aspect -> grid -> classical warp -> SH -> correction.
+    """Scan one ordinary photograph with installation-level model configuration.
 
-    Models and execution device are configured once. Each scan receives only
-    the ordinary photo and its intrinsic matrix. Missing trained stages cause
-    an error; no random model or marker-assisted fallback is substituted.
+    Missing stages and incompatible calibrated weights cause an error. The
+    pipeline never supplies artificial camera metadata or random model weights.
     """
 
     def __init__(
-        self, assets=ScanModelAssets(), *, device="cpu", grid_backend="compact"
+        self, assets=ScanModelAssets(), *, device="cpu", grid_backend="forward"
     ):
-        from oneshotscan.lighting.conditioned_illumination import LightingStages
+        from oneshotscan.lighting.roi_correction import RawLightingStages
 
         require_assets(assets)
         self.geometry = GeometryScanner(
-            ModelAssets(assets.boundary, assets.aspect, assets.grid),
+            ModelAssets(assets.boundary, assets.aspect, assets.grid, assets.roi),
             device=device,
             grid_backend=grid_backend,
         )
-        self.lighting = LightingStages(
+        self.lighting = RawLightingStages(
             assets.lighting, assets.correction, device=device
         )
 
-    def scan(self, photo, intrinsics):
+    def scan(self, photo):
         start = time.perf_counter()
-        result = self.geometry.scan(photo, intrinsics)
+        result = self.geometry.scan(photo)
         restored = result["restoration"]
         corrected, coefficients = self.lighting.correct(
-            restored.result.image, restored.result.valid, result["grid"]
+            photo,
+            restored.result.image,
+            restored.result.valid,
+            result["grid"],
+            result["rectified_roi"],
         )
         result["illumination"] = corrected
         result["lighting_coefficients_rgb"] = coefficients
@@ -213,7 +243,7 @@ class PhotoScanner:
 
 
 def save_scan(directory, result):
-    """Save rectification separately from its multiplicative lighting correction."""
+    """Save source-pixel replay, gain-field replay and predicted intermediate maps."""
     from oneshotscan.data.io import write_json
     from oneshotscan.lighting.illumination_shadow_inference import (
         save_shadow_correction,
@@ -225,28 +255,34 @@ def save_scan(directory, result):
     if directory.exists() or directory.is_symlink():
         raise FileExistsError("Scan output requires a fresh directory")
 
-    import numpy as np
-
     shape = result["grid"].get("shape_canonical")
 
     if shape is None:
-        raise ValueError("The complete pipeline needs the compact geometry output")
+        raise ValueError("The complete pipeline needs predicted relative geometry")
 
     save_restoration(directory, result["restoration"])
     save_shadow_correction(directory / "photometric", result["illumination"])
-    np.savez_compressed(
-        directory / "predictions.npz",
-        boundary_xy=result["boundary"]["contour_xy"],
-        boundary_corners_xy=result["boundary"]["corners_xy"],
-        grid_xy=result["grid"]["xy"],
-        shape_canonical=shape,
-        diffuse_coefficients_rgb=result["lighting_coefficients_rgb"],
-    )
+    arrays = {
+        "boundary_xy": result["boundary"]["contour_xy"],
+        "boundary_corners_xy": result["boundary"]["corners_xy"],
+        "grid_xy": result["grid"]["xy"],
+        "shape_canonical": shape,
+        "roi_heatmap_photo": result["roi"]["heatmap"],
+        "roi_heatmap_scan": result["rectified_roi"],
+        "diffuse_coefficients_rgb": result["lighting_coefficients_rgb"],
+    }
+
+    for key in ("image_query_xy", "predicted_paper_uv"):
+        if key in result["grid"]:
+            arrays[key] = result["grid"][key]
+
+    np.savez_compressed(directory / "predictions.npz", **arrays)
     write_json(directory / "scan.json", result["diagnostics"])
     write_json(
         directory / "lighting.json",
         {
             "diffuse_coefficients_rgb": result["lighting_coefficients_rgb"].tolist(),
             "scope": "relative predicted material frame; diffuse degree-two SH",
+            "prediction_input": "original unmarked RGB photo only",
         },
     )

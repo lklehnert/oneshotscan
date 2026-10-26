@@ -269,7 +269,7 @@ def test_query_predictor_preserves_native_photo_coordinates(tmp_path):
 
 def test_experimental_backend_is_an_installation_choice(monkeypatch, tmp_path):
     import inspect
-    import oneshotscan.lighting.conditioned_illumination as lighting_module
+    import oneshotscan.lighting.roi_correction as lighting_module
     import oneshotscan.pipeline.scanner as scanner_module
 
     calls = []
@@ -284,16 +284,15 @@ def test_experimental_backend_is_an_installation_choice(monkeypatch, tmp_path):
 
     monkeypatch.setattr(scanner_module, "require_assets", lambda assets: None)
     monkeypatch.setattr(scanner_module, "GeometryScanner", Geometry)
-    monkeypatch.setattr(lighting_module, "LightingStages", Lighting)
+    monkeypatch.setattr(lighting_module, "RawLightingStages", Lighting)
     assets = scanner_module.ScanModelAssets.from_directory(tmp_path)
     scanner_module.PhotoScanner(assets, grid_backend="query")
     scanner_module.PhotoScanner(assets)
 
-    assert calls == [("cpu", "query"), ("cpu", "compact")]
+    assert calls == [("cpu", "query"), ("cpu", "forward")]
     assert list(inspect.signature(scanner_module.PhotoScanner.scan).parameters) == [
         "self",
         "photo",
-        "intrinsics",
     ]
 
 

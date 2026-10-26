@@ -1,7 +1,6 @@
-"""Export trained RGB stages and profile fixed portrait/landscape lighting buckets."""
+"""Export the photo-only models and measure bounded desktop workloads."""
 
 import argparse
-from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -10,9 +9,9 @@ import time
 import cv2
 import numpy as np
 import torch
+from torch import nn
 
-from oneshotscan.aspect.model import aspect_features, boundary_samples
-from oneshotscan.geometry.compact_grid import prepare_page
+from oneshotscan.aspect.image import prepare_aspect_inputs
 from oneshotscan.data.io import read_rgb, write_json
 from oneshotscan.deployment.runtime import (
     StageInputs,
@@ -20,9 +19,11 @@ from oneshotscan.deployment.runtime import (
     export_stage,
     model_resources,
 )
+from oneshotscan.geometry.forward_query import ImageToPaperNet
+from oneshotscan.geometry.foreground import isolate_foreground
 from oneshotscan.lighting.illumination_shadow import shadow_prior
-from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets
 from oneshotscan.lighting.spherical_lighting import geometry_context
+from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -33,19 +34,67 @@ def sha256(path):
 
 
 def image_tensor(image):
-    return torch.from_numpy(np.ascontiguousarray(image.transpose(2, 0, 1)))[None]
+    values = np.ascontiguousarray(image.transpose(2, 0, 1))
+    return torch.from_numpy(values)[None]
 
 
-def geometry_stages(scanner, photo, intrinsics, result):
-    boundary = scanner.geometry.boundary
-    aspect = scanner.geometry.aspect
-    grid = scanner.geometry.grid.model
+class QueryEncoder(nn.Module):
+    """Export the shared encoding once, with only its own parameters registered."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.config = model.config
+        self.boundary_encoder = model.boundary_encoder
+        self.image_encoder = model.image_encoder
+        self.condition = model.condition
+        self.local_projection = model.local_projection
+
+    def forward(self, foreground_rgb, foreground_mask):
+        return ImageToPaperNet.encode(self, foreground_rgb, foreground_mask)
+
+
+class QueryDecoder(nn.Module):
+    """Export batched queries against cached image and boundary features."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.local_condition = model.local_condition
+        self.coordinate = model.coordinate
+        self.decoder = model.decoder
+        self.register_buffer("frequencies", model.frequencies)
+
+    def forward(self, condition, local_features, image_xy):
+        return ImageToPaperNet.decode(self, (condition, local_features), image_xy)
+
+
+def geometry_stages(scanner, photo, result):
+    geometry = scanner.geometry
+    boundary = geometry.boundary
+    aspect = geometry.aspect
+    query = geometry.grid.model
     small = cv2.resize(photo, (320, 320), interpolation=cv2.INTER_AREA)
-    samples = boundary_samples(
-        result["boundary"]["contour_xy"], result["boundary"]["corners_xy"]
+    aspect_inputs = tuple(
+        value[None]
+        for value in prepare_aspect_inputs(
+            photo, result["boundary"], input_size=aspect.config.input_size
+        )
     )
-    features = aspect_features(samples, intrinsics, profile=aspect.config.profile)
-    page, _ = prepare_page(photo, result["boundary"], input_size=grid.config.input_size)
+    prepared = isolate_foreground(
+        photo, result["boundary"], input_size=query.config.input_size
+    )
+    rgb = image_tensor(prepared.rgb)
+    mask = torch.from_numpy(prepared.mask.copy())[None, None].float()
+    photo_queries = result["grid"]["image_query_xy"]
+    homogeneous = np.c_[photo_queries, np.ones(len(photo_queries))]
+    local = homogeneous @ np.linalg.inv(prepared.unit_to_photo).T
+    local = local[:, :2] / local[:, 2:]
+    image_xy = torch.from_numpy(np.clip(local, 0, 1).astype(np.float32))[None]
+    encoder = QueryEncoder(query).cpu().eval()
+    decoder = QueryDecoder(query).cpu().eval()
+
+    with torch.inference_mode():
+        condition, local_features = encoder(rgb, mask)
+
     return [
         StageInputs(
             "boundary", boundary, (image_tensor(small),), ("photo",), ("logits",)
@@ -53,58 +102,81 @@ def geometry_stages(scanner, photo, intrinsics, result):
         StageInputs(
             "aspect",
             aspect,
-            (torch.from_numpy(features)[None],),
-            ("features",),
+            aspect_inputs,
+            ("foreground_rgb", "foreground_mask", "boundary_features"),
             ("log_ratio",),
         ),
         StageInputs(
-            "grid",
-            grid,
-            (image_tensor(page),),
-            ("page_rgb_mask",),
-            ("xy", "relative_shape"),
+            "roi",
+            geometry.roi,
+            (rgb, mask),
+            ("foreground_rgb", "foreground_mask"),
+            ("heatmap",),
+        ),
+        StageInputs(
+            "query-encoder",
+            encoder,
+            (rgb, mask),
+            ("foreground_rgb", "foreground_mask"),
+            ("condition", "local_features"),
+        ),
+        StageInputs(
+            "query-decoder",
+            decoder,
+            (condition, local_features, image_xy),
+            ("condition", "local_features", "image_xy"),
+            ("paper_uv", "relative_shape"),
         ),
     ]
 
 
-def lighting_stages(scanner, result, output_hw):
-    """Resize the measured RGB scan for a workload, never to claim new quality."""
-    start = time.perf_counter()
+def raw_lighting_stage(scanner, photo):
+    return StageInputs(
+        "lighting-original-rgb",
+        scanner.lighting.sh,
+        (image_tensor(photo),),
+        ("original_photo",),
+        ("coefficients",),
+    )
+
+
+def correction_stage(scanner, result, coefficients, output_hw):
+    """Construct a workload bucket without treating resized scans as new evidence."""
+    started = time.perf_counter()
     source = result["restoration"].result
     image = cv2.resize(source.image, output_hw[::-1], interpolation=cv2.INTER_LINEAR)
     valid = cv2.resize(
         source.valid.astype(np.uint8), output_hw[::-1], interpolation=cv2.INTER_NEAREST
     ).astype(bool)
+    roi = cv2.resize(
+        result["rectified_roi"], output_hw[::-1], interpolation=cv2.INTER_LINEAR
+    )
+    roi = np.clip(roi, 0, 1) * valid
     geometry, _ = geometry_context(result["grid"], output_hw)
     tensor = image_tensor(image)
     context = image_tensor(geometry)
-    present = torch.from_numpy(valid)[None, None].float()
+    present = torch.from_numpy(valid)[None]
 
     with torch.inference_mode():
-        prior, support = shadow_prior(tensor, present[:, 0].bool())
-        sh = scanner.lighting.sh.cpu().eval()
-        coefficients = sh(tensor, context[:, :3], present)
+        prior, support = shadow_prior(tensor, present)
 
-    prepared_ms = 1000 * (time.perf_counter() - start)
-    suffix = f"{output_hw[0]}x{output_hw[1]}"
-    return [
-        StageInputs(
-            "lighting-" + suffix,
-            sh,
-            (tensor, context[:, :3], present),
-            ("scan_rgb", "normals", "valid"),
-            ("coefficients",),
+    stage = StageInputs(
+        f"correction-{output_hw[0]}x{output_hw[1]}",
+        scanner.lighting.correction,
+        (
+            tensor,
+            prior,
+            support,
+            context,
+            coefficients,
+            torch.from_numpy(roi.copy())[None, None],
         ),
-        StageInputs(
-            "correction-" + suffix,
-            scanner.lighting.correction,
-            (tensor, prior, support, context, coefficients),
-            ("scan_rgb", "prior", "support", "geometry", "coefficients"),
-            ("field",),
-        ),
-    ], {
-        "cpu_preparation_and_sh_ms": prepared_ms,
-        "scope": "resizing, geometry features, observed prior and SH; one un-warmed CPU call",
+        ("scan_rgb", "prior", "support", "geometry", "coefficients", "roi"),
+        ("field",),
+    )
+    return stage, {
+        "cpu_preparation_ms": 1000 * (time.perf_counter() - started),
+        "scope": "resizing, geometry context and observed paper prior",
         "quality_evaluation": False,
     }
 
@@ -125,16 +197,14 @@ def parse_bucket(value):
 
 def export_models(
     image,
-    intrinsics,
     output,
     *,
+    model_directory=None,
     device="cpu",
-    grid_checkpoint=None,
-    correction_checkpoint=None,
     buckets=((1200, 848), (848, 1200)),
     repetitions=5,
 ):
-    image, intrinsics, output = map(Path, (image, intrinsics, output))
+    image, output = map(Path, (image, output))
 
     if output.exists() or output.is_symlink():
         raise FileExistsError("Deployment reports require a fresh output directory")
@@ -145,25 +215,28 @@ def export_models(
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA profiling requested but unavailable")
 
+    assets = (
+        ScanModelAssets()
+        if model_directory is None
+        else ScanModelAssets.from_directory(model_directory)
+    )
     photo = read_rgb(image)
-    camera = np.asarray(json.loads(intrinsics.read_text()), dtype=float)
-    assets = ScanModelAssets()
+    scanner = PhotoScanner(assets, device=device, grid_backend="forward")
+    result = scanner.scan(photo)
+    stages = geometry_stages(scanner, photo, result)
+    lighting = raw_lighting_stage(scanner, photo)
+    lighting.model.cpu().eval()
 
-    if grid_checkpoint is not None:
-        assets = replace(assets, grid=Path(grid_checkpoint))
+    with torch.inference_mode():
+        coefficients = lighting.model(*lighting.inputs)
 
-    if correction_checkpoint is not None:
-        assets = replace(assets, correction=Path(correction_checkpoint))
-
-    scanner = PhotoScanner(assets, device=device)
-    result = scanner.scan(photo, camera)
-    stages = geometry_stages(scanner, photo, camera, result)
+    stages.append(lighting)
     output.mkdir(parents=True)
     report = {
-        "schema": "oneshotscan-five-stage-deployment-v1",
+        "schema": "oneshotscan-photo-only-deployment-v2",
         "scope": "trained float graph export and desktop workload measurements",
+        "capture_inputs": ["unmarked RGB photograph"],
         "input_image_sha256": sha256(image),
-        "intrinsics_sha256": sha256(intrinsics),
         "model_sha256": {**scanner.geometry.hashes, **scanner.lighting.hashes},
         "source_sha256": {
             str(path.relative_to(PROJECT)): sha256(path)
@@ -177,7 +250,8 @@ def export_models(
         "mobile_latency_measured": False,
         "phone_delegate_validated": False,
         "integer_quantization_validated": False,
-        "lighting_workload": "native field evaluation on a resized development scan, not a quality measurement",
+        "query_execution": "encode once, decode cached features in batches",
+        "lighting_workload": "field evaluation on resized development scans",
         "buckets": {},
         "stages": {},
     }
@@ -213,11 +287,9 @@ def export_models(
         measure(stage)
 
     for bucket in buckets:
-        prepared, receipt = lighting_stages(scanner, result, bucket)
+        prepared, receipt = correction_stage(scanner, result, coefficients, bucket)
         report["buckets"][f"{bucket[0]}x{bucket[1]}"] = receipt
-
-        for stage in prepared:
-            measure(stage)
+        measure(prepared)
 
     report["all_exports_float_parity"] = all(
         stage["export"]["parity"]["result"] == "pass"
@@ -225,7 +297,8 @@ def export_models(
     )
     report["deployment_limit"] = (
         "Phone GPU delegate support, quantization, thermal behavior and end-to-end "
-        "latency require hardware validation. MACs omit morphology and other listed operations."
+        "latency require hardware validation. MACs omit morphology and other listed "
+        "operations. Correction buckets share one model's parameters."
     )
     write_json(output / "report.json", report)
     return report
@@ -234,11 +307,9 @@ def export_models(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, type=Path)
-    parser.add_argument("--intrinsics", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--model-directory", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    parser.add_argument("--grid-checkpoint", type=Path)
-    parser.add_argument("--correction-checkpoint", type=Path)
     parser.add_argument("--bucket", action="append", type=parse_bucket)
     parser.add_argument("--repetitions", type=int, default=5)
     arguments = vars(parser.parse_args())

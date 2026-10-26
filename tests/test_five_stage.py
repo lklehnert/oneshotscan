@@ -130,28 +130,26 @@ def test_lighting_stages_apply_reproducible_gain_and_preserve_invalid_pixels():
     assert result.diagnostics["spherical_harmonic_basis"][0] == "Y00"
 
 
-def test_capture_api_has_only_photo_and_intrinsics_and_missing_models_fail(tmp_path):
+def test_capture_api_has_only_photo_and_missing_models_fail(tmp_path):
     assert list(inspect.signature(PhotoScanner.scan).parameters) == [
         "self",
         "photo",
-        "intrinsics",
     ]
 
     with pytest.raises(FileNotFoundError, match="Trained scanner assets are missing"):
         PhotoScanner(ScanModelAssets.from_directory(tmp_path))
 
 
-def test_selected_mobile_profile_is_an_installation_default_only():
+def test_photo_only_profile_is_installation_configuration():
     assets = ScanModelAssets()
 
-    assert assets.grid.parent.name == "oneshotscan-compact-grid-global-16000"
-    assert assets.aspect.parent.name == "oneshotscan-aspect-5000"
-    assert assets.correction.parent.name == "oneshotscan-mobile-correction-6000"
+    assert assets.grid.parent.name == "oneshotscan-forward-uniform-8000-v2"
+    assert assets.aspect.parent.name == "oneshotscan-image-aspect-6000-v2"
+    assert assets.correction.parent.name == "oneshotscan-raw-sh-roi-correction-8000"
     assert all(path.name == "best.pt" for path in vars(assets).values())
     assert list(inspect.signature(PhotoScanner.scan).parameters) == [
         "self",
         "photo",
-        "intrinsics",
     ]
 
 

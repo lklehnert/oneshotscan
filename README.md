@@ -1,10 +1,11 @@
 # oneshotscan
 
-oneshotscan takes an unmarked RGB photograph of a document and the camera
-intrinsic matrix for that photograph. It predicts the page boundary, aspect
-ratio and point grid, rectifies the original image pixels, then corrects
-illumination. The point grid shown in examples is a visualization of a model
-prediction added after inference.
+oneshotscan is a research pipeline for scanning a document from one unmarked
+RGB photograph. The photo-only pipeline predicts the page boundary, aspect
+ratio and image-to-paper coordinates, rectifies the original pixels, then
+corrects illumination. The point grid shown in examples is a visualization of a
+model prediction added after inference. Camera intrinsics are neither supplied
+nor predicted.
 
 The implementation is a Python research pipeline. Its deployment target is a
 few seconds on a mid-range phone using available CPU/GPU acceleration. Phone
@@ -21,8 +22,8 @@ The current development target uses the following sequence:
 3. Predict a smooth image-space region-of-interest (ROI) heatmap from the isolated
    foreground. Scores are zero outside the predicted boundary and positive
    everywhere inside it.
-4. Predict the aspect ratio independently from the heatmap, using the boundary
-   and camera intrinsics.
+4. Predict the aspect ratio independently from the heatmap, using the isolated
+   foreground and the boundary.
 5. Encode the boundary and masked RGB image with two separate, jointly trained
    encoders. The image representation is larger. Sample image coordinates with a
    mixture of uniform coverage and ROI weighting. Use positional encoding to
@@ -34,25 +35,30 @@ The current development target uses the following sequence:
 8. Predict a bounded illumination correction using the rectified RGB, predicted
    geometry, illumination coefficients and ROI heatmap.
 
-The ROI and image-to-paper components are being trained and evaluated. Their
-interfaces and tests do not establish scan quality. The existing five-stage
-scanner described below remains the measured baseline. Its continuous-query
-experiments map paper coordinates to image coordinates; the new model uses the
-opposite direction. The baseline lighting predictor also uses predicted normals
-and rectified RGB, so it does not yet implement the original-RGB-only illumination
-stage above.
+The ROI, image-to-paper and photo-only aspect models have completed initial
+training runs. The [photo-only development report](docs/photo-only-development.md)
+records the aspect results, rejected crops and failed stress cases. Raw-photo
+lighting and ROI-conditioned correction still require training, and complete
+pipeline validation is pending. The API and CLI accept only the photograph as
+capture input; model installation and the output location are separate
+configuration.
 
-## Measured five-stage baseline
+## Measured calibrated five-stage baseline
 
-The existing scanner predicts boundary, aspect ratio, a point grid with relative
-surface shape, spherical-harmonic illumination and an illumination field.
-Classical geometry constructs a boundary-constrained backward map from the grid.
-A paper-support-aware filter samples the original photograph, and the
-illumination stage applies a bounded gain field. The saved map and gain field
-allow replay. Missing model assets cause an error; the scanner does not
-substitute marker-assisted inference or random weights.
+The results below were produced by the earlier calibrated five-stage profile.
+That profile used capture intrinsics for aspect prediction and predicted
+normals with rectified RGB for illumination prediction. These measurements do
+not establish the accuracy of the photo-only pipeline. Its backward-query
+experiments also map paper coordinates to image coordinates, opposite to the
+new query model's direction.
 
-## Current RGB-only results
+The baseline predicts boundary, aspect ratio, a point grid with relative surface
+shape, spherical-harmonic illumination and an illumination field. Classical
+geometry constructs a boundary-constrained backward map from the grid. A
+paper-support-aware filter samples the original photograph, and the illumination
+stage applies a bounded gain field. The saved map and gain field allow replay.
+
+## Calibrated baseline results
 
 The selected profile was evaluated on 126 UVDoc development geometries, with
 geometry and texture families separated from training. Inputs were 320 × 320
@@ -121,36 +127,29 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[train,mat]'
 ```
 
-Install the five trained model assets once as `boundary.pt`, `aspect.pt`,
+Install six compatible checkpoints as `boundary.pt`, `aspect.pt`, `roi.pt`,
 `grid.pt`, `lighting.pt` and `correction.pt` in the directory named by
-`ONESHOTSCAN_MODELS`. Selected checkpoint paths and hashes are recorded in the
-[pipeline report](docs/rgb-pipeline.md#model-assets) and
-[selection record](docs/rgb-selection.json). Model installation is separate
-from the two capture inputs.
+`ONESHOTSCAN_MODELS`. The selected photo-only aspect checkpoint is
+`artifacts/oneshotscan-image-aspect-6000-v2/best.pt`. Compatible raw-photo lighting
+and ROI-conditioned correction checkpoints are still missing. Earlier calibrated
+aspect checkpoints are incompatible; incomplete installations fail with the
+missing asset paths. The
+[pipeline report](docs/rgb-pipeline.md#model-assets) records the older calibrated
+profile's checkpoints and hashes for comparison.
 
 ```bash
 ONESHOTSCAN_MODELS=models PYTHONPATH=src .venv/bin/python -m oneshotscan scan \
-    --image photo.jpg --intrinsics camera.json --output artifacts/my-scan
+    --image photo.jpg --output artifacts/my-scan
 ```
-
-`camera.json` contains a 3 × 3 pinhole matrix in the photograph's pixel frame:
-
-```json
-[[1399.8, 0.0, 525.4], [0.0, 1399.8, 950.4], [0.0, 0.0, 1.0]]
-```
-
-Those numbers are an example, not a calibration for another camera. Resizing,
-rotating or cropping a photograph requires the corresponding transformation of
-its intrinsic matrix. The current camera model assumes undistorted input.
 
 The scanner selects an output aspect ratio and resolution automatically. It
 accepts portrait and landscape image coordinates without a paper-format
-argument. A controlled 24-case format experiment exercised DIN-A, US Letter,
-Legal and Tabloid ratios in both orientations; all cases returned a scan.
+argument. The earlier calibrated profile was tested in a controlled 24-case
+format experiment covering DIN-A, US Letter, Legal and Tabloid ratios in both
+orientations; all cases returned a scan.
 Aspect-error p95 was 8.86% for portrait and 10.92% for landscape. This small
 rendered experiment does not establish broad real-photo accuracy. A photograph
-and intrinsics alone do not identify absolute physical size, such as A4 versus
-A3. Captured text orientation is preserved; automatic upright text rotation is
+alone does not identify absolute physical size, such as A4 versus A3. Captured text orientation is preserved; automatic upright text rotation is
 not implemented.
 
 The classical rectifier now evaluates the backward map and samples source
@@ -158,7 +157,7 @@ pixels in row strips, without a fixed 1200-pixel limit. A known-geometry fixture
 produced a fully covered 5846 × 4134 image, approximately A4's pixel dimensions at
 500 dpi. Geometry alone took 13.33 seconds and peaked at 1.66 GiB on the remote
 CPU. The retained dense diagnostic map and float32 output still require memory
-proportional to the output pixel count. The full five-model 500 dpi and
+proportional to the output pixel count. The full-pipeline 500 dpi and
 few-second phone targets remain unqualified; see the
 [source-native rectification measurements](docs/rgb-native-resampling.md).
 

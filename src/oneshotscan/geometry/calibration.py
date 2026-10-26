@@ -2,13 +2,27 @@
 
 import numpy as np
 
-from oneshotscan.aspect.model import validate_intrinsics
-
-
 UVDOC_CAPTURE_SOURCE = (
     "https://github.com/tanguymagne/UVDoc-Dataset/blob/main/"
     "capture/collection/realsense_capture.py"
 )
+
+
+def validate_intrinsics(intrinsics):
+    matrix = np.asarray(intrinsics, dtype=np.float64)
+
+    if (
+        matrix.shape != (3, 3)
+        or not np.isfinite(matrix).all()
+        or min(matrix[0, 0], matrix[1, 1]) <= 0
+        or not np.allclose(matrix[2], [0, 0, 1])
+        or abs(np.linalg.det(matrix)) < 1e-9
+    ):
+        raise ValueError(
+            "Intrinsics must be a finite pinhole 3x3 matrix in photo pixels"
+        )
+
+    return matrix
 
 
 def resize_intrinsics(intrinsics, source_hw, target_hw):

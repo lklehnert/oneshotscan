@@ -9,7 +9,6 @@ import torch
 
 from oneshotscan.geometry.cloud import regularize_cloud
 from oneshotscan.geometry.compact_grid import transform_points
-from oneshotscan.geometry.foreground import isolate_foreground
 from oneshotscan.geometry.forward_query import load_forward_checkpoint
 from oneshotscan.roi.model import load_roi_checkpoint
 from oneshotscan.roi.sampling import sample_image_queries
@@ -94,17 +93,20 @@ class ForwardQueryPredictor:
             "roi": hashlib.sha256(Path(roi_checkpoint).read_bytes()).hexdigest(),
         }
 
-    def predict(self, photo, boundary, *, seed=131):
-        prepared = isolate_foreground(
-            photo, boundary, input_size=self.model.config.input_size
-        )
+    def predict(self, photo, boundary, *, seed=131, roi_prediction=None):
+        if roi_prediction is None:
+            from oneshotscan.roi.model import predict_roi
+
+            roi_prediction = predict_roi(self.roi, photo, boundary)
+
+        prepared = roi_prediction["foreground"]
         rgb = torch.from_numpy(prepared.rgb.transpose(2, 0, 1).copy())[None].to(
             self.device
         )
         mask = torch.from_numpy(prepared.mask.copy())[None, None].to(self.device)
+        heatmap = torch.from_numpy(roi_prediction["foreground_heatmap"])
 
         with torch.inference_mode():
-            heatmap = self.roi(rgb, mask)[0, 0].cpu()
             samples = sample_image_queries(
                 heatmap,
                 prepared.mask,
@@ -126,11 +128,7 @@ class ForwardQueryPredictor:
             smoothing=self.smoothing,
         )
         grid_xy = transform_points(fitted["xy_unit"], prepared.unit_to_photo)
-        native_heatmap = prepared.heatmap_to_photo(
-            heatmap.numpy(),
-            boundary["mask"],
-            positive_floor=self.roi.config.positive_floor,
-        )
+        native_heatmap = roi_prediction["heatmap"]
         return {
             "xy": grid_xy,
             "shape_canonical": fitted["shape_canonical"],

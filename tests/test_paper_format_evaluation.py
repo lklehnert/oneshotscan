@@ -50,8 +50,8 @@ def install_fixture(monkeypatch, module):
             self.geometry = SimpleNamespace(hashes={}, aspect=Aspect())
             self.lighting = SimpleNamespace(hashes={})
 
-        def scan(self, photo, intrinsics):
-            received.append((photo.copy(), intrinsics.copy()))
+        def scan(self, photo):
+            received.append(photo.copy())
             return {
                 "aspect": {"width_over_height": 0.7},
                 "boundary": {"mask": np.ones(photo.shape[:2], dtype=bool)},
@@ -85,8 +85,7 @@ def test_evaluator_unpacks_meshes_and_saves_dictionary_results_in_fresh_child(
     summary = module.evaluate(manifest, output)
 
     assert len(received) == 2
-    assert all(photo.shape == (320, 320, 3) for photo, _ in received)
-    assert all(camera.shape == (3, 3) for _, camera in received)
+    assert all(photo.shape == (320, 320, 3) for photo in received)
     assert summary["portrait"]["accepted"] == 1
     assert summary["landscape"]["accepted"] == 1
     assert len(list((output / "examples").glob("*/scan"))) == 2
@@ -123,4 +122,4 @@ def test_candidate_grid_is_installation_configuration_only(tmp_path, monkeypatch
     assert pages.selected_assets.aspect == module.ScanModelAssets().aspect
     assert pages.selected_assets.correction.name == "best.pt"
     assert len(received) == 2
-    assert all(len(item) == 2 for item in received)
+    assert all(isinstance(item, np.ndarray) and item.ndim == 3 for item in received)

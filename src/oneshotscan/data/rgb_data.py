@@ -269,6 +269,7 @@ class RGBPages(Dataset):
         intrinsics=None,
         return_reference=False,
         return_geometry=False,
+        isotropic_augmentation=False,
     ):
         """Compose RGB and optionally transform a known source-pixel calibration.
 
@@ -366,6 +367,10 @@ class RGBPages(Dataset):
             height, width = width, height
 
         scale_x, scale_y = rng.uniform(0.65, 1.02, 2)
+
+        if isotropic_augmentation:
+            scale_x = scale_y = float(np.sqrt(scale_x * scale_y))
+
         transform = np.array(
             [
                 [scale_x, 0, (width - 1) * (1 - scale_x) / 2],

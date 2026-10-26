@@ -68,12 +68,11 @@ def test_truncated_or_inconsistent_boundary_fails_without_cropped_substitute():
             automatic_output_shape(ratio, grid)
 
 
-def test_public_capture_method_only_accepts_photo_and_intrinsics():
+def test_public_capture_method_only_accepts_photo():
     pytest.importorskip("torch")
     from oneshotscan.pipeline.scanner import GeometryScanner
 
     assert list(inspect.signature(GeometryScanner.scan).parameters) == [
         "self",
         "photo",
-        "intrinsics",
     ]

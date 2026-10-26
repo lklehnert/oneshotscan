@@ -20,6 +20,7 @@ from oneshotscan.aspect.model import (
     sample_side,
 )
 from oneshotscan.data.io import write_json
+from oneshotscan.aspect.shape import material_dimensions
 from oneshotscan.data.rgb_data import load_rgb_manifest, safe_path
 
 
@@ -51,12 +52,6 @@ def prepare_meshes(manifest, split):
         raise ValueError("Aspect development needs nonempty geometry splits")
 
     return meshes, entries
-
-
-def material_dimensions(xyz):
-    width = np.median(np.linalg.norm(np.diff(xyz, axis=1), axis=-1).sum(axis=1))
-    height = np.median(np.linalg.norm(np.diff(xyz, axis=0), axis=-1).sum(axis=0))
-    return width, height
 
 
 def augment_mesh(mesh, rng, *, profile="boundary"):
