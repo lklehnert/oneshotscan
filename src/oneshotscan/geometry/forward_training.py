@@ -16,7 +16,12 @@ from torch.utils.data import DataLoader
 
 from oneshotscan.data.foreground import ForegroundPages, collate_foregrounds
 from oneshotscan.data.io import write_json
-from oneshotscan.data.training_state import BatchOrder, restore_progress, save_progress
+from oneshotscan.data.training_state import (
+    BatchOrder,
+    next_accepted_batch,
+    restore_progress,
+    save_progress,
+)
 from oneshotscan.geometry.forward_query import (
     ForwardQueryConfig,
     ImageToPaperNet,
@@ -401,6 +406,7 @@ def train_forward(
         ),
         "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
         "training_boundary": training_boundary,
+        "maximum_rejected_batches_per_optimizer_step": 32,
         "boundary_checkpoint_sha256": hashlib.sha256(
             Path(boundary_checkpoint).read_bytes()
         ).hexdigest(),
@@ -466,14 +472,19 @@ def train_forward(
 
     with (output / "training.jsonl").open("a" if resume else "w") as log:
         for step in range(completed_steps + 1, steps + 1):
-            batch, rejected = collate_foregrounds(
-                [training[index] for index in order.next_indices()]
+
+            def record_rejection(item):
+                record = {"step": step, **item}
+                rejections.append(record)
+                log.write(json.dumps({"event": "capture_rejected", **record}) + "\n")
+                log.flush()
+
+            batch = next_accepted_batch(
+                training,
+                order,
+                collate_foregrounds,
+                record_rejection=record_rejection,
             )
-
-            rejections.extend({"step": step, **item} for item in rejected)
-
-            if batch is None:
-                raise RuntimeError("All captures rejected in a forward training batch")
 
             image_xy = training_queries(
                 batch, queries, roi_model=roi, generator=generator

@@ -30,13 +30,41 @@ class PageSide:
         )
 
 
-def _page_side(arc, predicted):
+def _segment_distances(arc, predicted, arc_distance):
+    segments = np.diff(arc, axis=0)
+    squared_length = np.square(segments).sum(axis=-1)
+    distance = np.empty(len(predicted))
+
+    # Bound the temporary point-by-segment arrays for high-resolution contours.
+    for start in range(0, len(predicted), 16):
+        points = predicted[start : start + 16]
+        offset = points[:, None, :] - arc[None, :-1, :]
+        fraction = np.clip(
+            (offset * segments[None]).sum(axis=-1) / np.maximum(squared_length, 1e-12),
+            0,
+            1,
+        )
+        projected = arc[None, :-1] + fraction[..., None] * segments[None]
+        squared_distance = np.square(projected - points[:, None]).sum(axis=-1)
+        nearest = squared_distance.argmin(axis=1)
+        distance[start : start + len(points)] = arc_distance[nearest] + fraction[
+            np.arange(len(points)), nearest
+        ] * np.sqrt(squared_length[nearest])
+
+    return distance
+
+
+def _page_side(arc, predicted, *, continuous=False):
     arc_distance = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(arc, axis=0), axis=-1))]
 
     if len(arc) < 2 or arc_distance[-1] < 2:
         raise ValueError("The predicted RGB page side is degenerate")
 
-    distance = arc_distance[cKDTree(arc).query(predicted)[1]]
+    distance = (
+        _segment_distances(arc, predicted, arc_distance)
+        if continuous
+        else arc_distance[cKDTree(arc).query(predicted)[1]]
+    )
     distance[0], distance[-1] = 0.0, arc_distance[-1]
     keep = [0]
 
@@ -59,7 +87,7 @@ def _page_side(arc, predicted):
     )
 
 
-def boundary_sides(mask, grid):
+def boundary_sides(mask, grid, *, continuous=False, simplification=0.0):
     """Associate a learned mask contour with the learned grid's four sides."""
     mask = np.asarray(mask)
     grid = np.asarray(grid, dtype=float)
@@ -104,13 +132,21 @@ def boundary_sides(mask, grid):
     contour = np.vstack((contour, contour[:1]))
     stops = [*ordered.tolist(), len(contour) - 1]
     arcs = [contour[first : last + 1] for first, last in zip(stops[:-1], stops[1:])]
-    sides = (
-        _page_side(arcs[0], grid[0]),
-        _page_side(arcs[1], grid[:, -1]),
-        _page_side(arcs[2][::-1], grid[-1]),
-        _page_side(arcs[3][::-1], grid[:, 0]),
+
+    if simplification:
+        arcs = [
+            cv2.approxPolyDP(arc.astype(np.float32), simplification, False)[
+                :, 0
+            ].astype(float)
+            for arc in arcs
+        ]
+
+    arcs = (arcs[0], arcs[1], arcs[2][::-1], arcs[3][::-1])
+    edges = (grid[0], grid[:, -1], grid[-1], grid[:, 0])
+    return tuple(
+        _page_side(arc, edge, continuous=continuous)
+        for arc, edge in zip(arcs, edges, strict=True)
     )
-    return sides
 
 
 def automatic_output_shape(aspect_ratio, grid, *, maximum_edge=None):
@@ -189,37 +225,46 @@ def _corrected_tile(interpolator, sides, v, u):
     return xy.astype(np.float32), valid
 
 
-def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
-    """Evaluate the complete material domain in strips with derivative halos."""
-    if (
-        len(output_hw) != 2
-        or any(
-            not isinstance(value, (int, np.integer))
-            or isinstance(value, (bool, np.bool_))
-            or value < 2
-            for value in output_hw
-        )
-        or not isinstance(tile_rows, int)
-        or isinstance(tile_rows, bool)
-        or tile_rows < 1
+def _boundary_is_valid(interpolator, sides, material_v, material_u):
+    """Check the perimeter using the same finite differences as rendered tiles."""
+    for rows, columns, edge in (
+        (material_v[:2], material_u, (0, slice(None))),
+        (material_v[-2:], material_u, (-1, slice(None))),
+        (material_v, material_u[:2], (slice(None), 0)),
+        (material_v, material_u[-2:], (slice(None), -1)),
     ):
-        raise ValueError("Output dimensions and tile rows must be positive integers")
+        v, u = np.broadcast_arrays(rows[:, None], columns[None, :])
+        _, valid = _corrected_tile(interpolator, sides, v, u)
 
-    grid = np.asarray(grid, dtype=float)
-    mask = np.asarray(boundary["mask"], dtype=bool)
-    sides = boundary_sides(mask, grid)
+        if not valid[edge].all():
+            return False
+
+    return True
+
+
+def _render_rgb_map(mask, grid, output_hw, tile_rows, *, continuous, simplification):
+    sides = boundary_sides(
+        mask, grid, continuous=continuous, simplification=simplification
+    )
     spec = GridSpec(*grid.shape[:2])
     interpolator = BilinearGridMap.prepare(spec, grid.reshape(-1, 2))
+    material_u = np.linspace(0, 1, output_hw[1])
+    material_v = np.linspace(0, 1, output_hw[0])
+
+    # Retry candidates must pass the exact perimeter check before allocating a map.
+    if continuous and not _boundary_is_valid(
+        interpolator, sides, material_v, material_u
+    ):
+        raise ValueError("The RGB point grid folds or overlaps at the page boundary")
+
     xy = np.empty((*output_hw, 2), dtype=np.float32)
     valid = np.empty(output_hw, dtype=bool)
-    material_u = np.linspace(0, 1, output_hw[1])[None, :]
-    material_v = np.linspace(0, 1, output_hw[0])
 
     for start in range(0, output_hw[0], tile_rows):
         stop = min(start + tile_rows, output_hw[0])
         first = max(0, start - 1)
         last = min(output_hw[0], stop + 1)
-        v, u = np.broadcast_arrays(material_v[first:last, None], material_u)
+        v, u = np.broadcast_arrays(material_v[first:last, None], material_u[None, :])
         tile_xy, tile_valid = _corrected_tile(interpolator, sides, v, u)
         core = slice(start - first, stop - first)
         xy[start:stop] = tile_xy[core]
@@ -241,7 +286,7 @@ def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
         )
 
     return BackwardMap(
-        xy.astype(np.float32),
+        xy,
         valid,
         valid.astype(np.float32),
         {
@@ -253,6 +298,10 @@ def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
             "maximum_map_tile_pixels": min(output_hw[0], tile_rows + 2) * output_hw[1],
             "dense_map_storage_bytes": int(xy.nbytes + valid.nbytes * 5),
             "boundary_source": "learned from the same ordinary RGB photo",
+            "boundary_curve_association": (
+                "continuous polyline" if continuous else "nearest contour vertex"
+            ),
+            "boundary_simplification_source_px": simplification,
             "grid_source": "learned material-coordinate grid from ordinary RGB",
             "predicted_mask_footprint_coverage": coverage,
             "independently_measured_geometry": False,
@@ -261,6 +310,51 @@ def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
         },
         mask,
     )
+
+
+def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
+    """Evaluate the complete material domain in strips with derivative halos."""
+    if (
+        len(output_hw) != 2
+        or any(
+            not isinstance(value, (int, np.integer))
+            or isinstance(value, (bool, np.bool_))
+            or value < 2
+            for value in output_hw
+        )
+        or not isinstance(tile_rows, int)
+        or isinstance(tile_rows, bool)
+        or tile_rows < 1
+    ):
+        raise ValueError("Output dimensions and tile rows must be positive integers")
+
+    grid = np.asarray(grid, dtype=float)
+    mask = np.asarray(boundary["mask"], dtype=bool)
+    failures = []
+
+    # Preserve accepted legacy maps. Retries address pixel-staircase aliasing and
+    # retain the topology and complete-page coverage checks for every candidate.
+    for continuous, simplification in ((False, 0.0), (True, 0.75), (True, 1.0)):
+        try:
+            backward = _render_rgb_map(
+                mask,
+                grid,
+                output_hw,
+                tile_rows,
+                continuous=continuous,
+                simplification=simplification,
+            )
+        except ValueError as error:
+            failures.append(error)
+            continue
+
+        backward.diagnostics["boundary_curve_attempts"] = len(failures) + 1
+        backward.diagnostics["boundary_curve_failed_attempts"] = [
+            str(error) for error in failures
+        ]
+        return backward
+
+    raise failures[0]
 
 
 def rectify_rgb(photo, boundary, grid_prediction, aspect_ratio):

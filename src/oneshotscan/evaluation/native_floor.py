@@ -284,6 +284,12 @@ def audit_native_floor(manifest, native_rgb_root, boundary, roi, output):
         "boundary_sha256": hashlib.sha256(Path(boundary).read_bytes()).hexdigest(),
         "roi_sha256": hashlib.sha256(Path(roi).read_bytes()).hexdigest(),
         "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "dependency_source_sha256": {
+            str(path.relative_to(Path(__file__).resolve().parents[1])): hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+            for path in sorted(Path(__file__).resolve().parents[1].rglob("*.py"))
+        },
         "methods": summarize_methods(records, pooled),
         "per_sample": records,
     }

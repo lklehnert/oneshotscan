@@ -64,6 +64,27 @@ class BatchOrder:
         self.generator.set_state(state["generator"])
 
 
+def next_accepted_batch(
+    dataset, order, collate_fn, *, record_rejection, max_batches=32
+):
+    """Advance replayable batches without spending optimizer steps on rejections."""
+    if type(max_batches) is not int or max_batches < 1:
+        raise ValueError("The rejected-batch limit must be a positive integer")
+
+    for attempt in range(1, max_batches + 1):
+        batch, rejected = collate_fn([dataset[index] for index in order.next_indices()])
+
+        for item in rejected:
+            record_rejection({**item, "batch_attempt": attempt})
+
+        if batch is not None:
+            return batch
+
+    raise RuntimeError(
+        f"No accepted captures in {max_batches} consecutive training batches"
+    )
+
+
 def experiment_identity(metadata):
     encoded = json.dumps(metadata, sort_keys=True, allow_nan=False).encode()
     return hashlib.sha256(encoded).hexdigest()
