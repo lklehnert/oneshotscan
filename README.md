@@ -37,6 +37,13 @@ size remains ambiguous from a single photo, so output proportions are learned
 and pixel dimensions follow observed source sampling. Portrait and landscape
 pages are supported; automatic text reading-orientation correction is absent.
 
+An experimental recurrent backend predicts a paper-to-photo map through shared
+refinement steps after one image encoding. It uses a regular paper lattice and
+does not draw ROI-sampled queries. The default pipeline above continues to use
+the image-to-paper query model. The
+[geometry experiment report](docs/fold-geometry-development.md#recurrent-backward-map-experiment)
+describes the alternative and its validation requirements.
+
 ## Run a scan
 
 Install the package and its PyTorch dependency:
@@ -95,7 +102,7 @@ link the query overlays to the saved prediction arrays.
 
 ## Measured quality and remaining limits
 
-The current native-resolution development run accepts 121 of 126 captures. Fixing
+The gallery's native-resolution development run accepts 121 of 126 captures. Fixing
 foreground padding so it matches the encoders' training frame improved acceptance
 from 110 to 121 without changing the weights or geometric safety checks. Five
 captures still fail the folded-boundary check. Accepted output long edges range
@@ -109,7 +116,26 @@ On supported pixels of accepted scans, illumination correction reduces pooled
 encoded-RGB MAE from 0.27854 to 0.03249. That lighting metric compares against the
 known composition texture at the predicted map and excludes geometry error.
 
-Warm per-photo end-to-end time is 1.07 seconds at the median and 1.44 seconds at
+A later geometry-only evaluation with improved boundary-curve handling accepts
+122 of 126 captures using the same selected checkpoints. Mapping error is
+7.09 source pixels at the median and 30.83 at p95; the separate 320-equivalent
+values are 1.571 and 6.515 pixels. Replacing only the boundary checkpoint with
+the broader-data model gives 7.14 and 31.49 source pixels and still rejects four
+captures. The selected checkpoints remain unchanged. The required median below
+1 and p95 below 2 source pixels remains unmet. The
+[follow-up receipt](docs/native-followup-results.json) retains both protocol
+summaries and their rejection records.
+
+A separate native-capture audit measures the newer 512-pixel fold detector's
+sampling effect. Across all 126 captures, actual sample density in fold regions
+has median enrichment of 2.174 times uniform foreground sampling; the expected
+value from the heatmaps is 2.169. The
+[fold report](docs/fold-geometry-development.md#fold-supervision-and-sampling)
+separates these sampling measurements from rectification accuracy. The gallery
+retains the earlier installed models.
+
+For the gallery run, warm per-photo end-to-end time is 1.07 seconds at the median
+and 1.44 seconds at
 the 95th percentile on the remote CPU with two threads. These measurements do
 not establish phone GPU latency. The six models contain 1,637,111 parameters;
 eight fixed-shape float ONNX graphs pass the recorded numerical comparisons.
@@ -124,16 +150,18 @@ backward-map, world-coordinate and UV samples. Import rejected 187 acquired
 samples with predominantly black backgrounds. All 126 validation captures retain
 their previous content hashes. The [fold and coordinate experiments](docs/fold-geometry-development.md)
 record the acquisition, supervision changes and failed trials; the selected
-scanner remains unchanged.
+checkpoints remain unchanged.
 
 The development split has been used repeatedly for model selection. The lighting
 references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The CPU/export runtime passes 469 regression tests and skips 17 CUDA-only cases.
-The focused GPU runtime passes 80 tests and skips four ONNX checks, which are
-covered by the CPU/export runtime. Dataset quality measurements,
+The CPU/export runtime passes 526 regression tests and skips 18 CUDA-only cases.
+The CUDA-required regression run passes all 23 selected cases, including the
+shared recurrent update's deterministic backward pass. The
+[follow-up receipt](docs/native-followup-results.json) links the logs and source
+hashes. Dataset quality measurements,
 failed scans, conditioning ablations and export measurements are reported
 separately:
 

@@ -84,6 +84,7 @@ class ForegroundPages(Dataset):
         seed=131,
         boundary_checkpoint=None,
         boundary_device="cpu",
+        isotropic_augmentation=False,
     ):
         if split not in {"train", "validation"}:
             raise ValueError(
@@ -98,7 +99,11 @@ class ForegroundPages(Dataset):
         if boundary_device not in {"cpu", "cuda"}:
             raise ValueError("Foreground boundary prediction needs CPU or CUDA")
 
+        if type(isotropic_augmentation) is not bool:
+            raise ValueError("Isotropic foreground augmentation must be a boolean")
+
         self.manifest = Path(manifest)
+        self.isotropic_augmentation = isotropic_augmentation
         self.pages = RGBPages(manifest, split, seed=seed)
         self.split = split
         self.input_size = input_size
@@ -117,7 +122,12 @@ class ForegroundPages(Dataset):
         return len(self.pages)
 
     def item(self, index):
-        rgb, mask, xy, geometry = self.pages.composition(index, return_geometry=True)
+        arguments = {"return_geometry": True}
+
+        if self.isotropic_augmentation:
+            arguments["isotropic_augmentation"] = True
+
+        rgb, mask, xy, geometry = self.pages.composition(index, **arguments)
         entry = self.pages.entries[index]
 
         try:

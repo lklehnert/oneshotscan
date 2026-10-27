@@ -80,6 +80,7 @@ def evaluate(
     limit=None,
     grid_checkpoint=None,
     grid_backend="forward",
+    boundary_checkpoint=None,
     aspect_checkpoint=None,
     roi_checkpoint=None,
     lighting_checkpoint=None,
@@ -116,6 +117,7 @@ def evaluate(
     )
     overrides = {
         "grid": grid_checkpoint,
+        "boundary": boundary_checkpoint,
         "aspect": aspect_checkpoint,
         "roi": roi_checkpoint,
         "lighting": lighting_checkpoint,
@@ -284,9 +286,10 @@ def main():
     parser.add_argument("--native-rgb-root", type=Path)
     parser.add_argument("--only-id", action="append", default=[], dest="only_ids")
     parser.add_argument("--grid-checkpoint", type=Path)
+    parser.add_argument("--boundary-checkpoint", type=Path)
     parser.add_argument(
         "--grid-backend",
-        choices=("forward", "compact", "query", "reference"),
+        choices=("forward", "compact", "query", "reference", "recurrent"),
         default="forward",
     )
     parser.add_argument("--roi-checkpoint", type=Path)

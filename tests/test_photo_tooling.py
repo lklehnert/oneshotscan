@@ -13,6 +13,7 @@ from oneshotscan.aspect.image import ImageAspectConfig, ImageAspectNet
 from oneshotscan.deployment.runtime import StageInputs, export_stage, model_resources
 from oneshotscan.geometry.foreground import isolate_foreground
 from oneshotscan.geometry.forward_query import ForwardQueryConfig, ImageToPaperNet
+from oneshotscan.geometry.recurrent import RecurrentBackwardNet, RecurrentMapConfig
 from oneshotscan.geometry.rgb_rectification import rectify_rgb
 from oneshotscan.lighting.raw_sh import RawRGBLightingNet, RawSHConfig
 from oneshotscan.roi.model import ForegroundROINet, ROIConfig
@@ -121,22 +122,31 @@ def test_cached_query_exports_partition_parameters_and_match_full_forward(
     assert sum(counts) == sum(parameter.numel() for parameter in model.parameters())
 
 
-def test_photo_only_export_prepares_current_geometry_and_raw_rgb_signatures():
+@pytest.mark.parametrize("backend", ["forward", "recurrent"])
+def test_photo_only_export_prepares_current_geometry_and_raw_rgb_signatures(backend):
     module = load_script("export_photo_models")
     photo = np.full((140, 100, 3), 0.8, dtype=np.float32)
     mask = np.zeros(photo.shape[:2], dtype=bool)
     mask[20:120, 15:85] = True
     boundary = boundary_from_mask(mask)
-    query = ImageToPaperNet(ForwardQueryConfig(input_size=128)).eval()
+    query = (
+        RecurrentBackwardNet(
+            RecurrentMapConfig(input_size=128, grid_rows=13, grid_cols=9, iterations=2)
+        )
+        if backend == "recurrent"
+        else ImageToPaperNet(ForwardQueryConfig(input_size=128))
+    ).eval()
+    roi_size = 256 if backend == "recurrent" else 128
     prepared = isolate_foreground(photo, boundary, input_size=128)
     local = np.array([[0.3, 0.4, 1], [0.6, 0.7, 1]], dtype=np.float32)
     projected = local @ prepared.unit_to_photo.T
     photo_queries = projected[:, :2] / projected[:, 2:]
     scanner = SimpleNamespace(
         geometry=SimpleNamespace(
+            grid_backend=backend,
             boundary=torch.nn.Conv2d(3, 1, 1),
             aspect=ImageAspectNet(ImageAspectConfig(input_size=128, width=8)),
-            roi=ForegroundROINet(ROIConfig(input_size=128, width=8)),
+            roi=ForegroundROINet(ROIConfig(input_size=roi_size, width=8)),
             grid=SimpleNamespace(model=query),
         ),
         lighting=SimpleNamespace(sh=RawRGBLightingNet(RawSHConfig(input_size=128))),
@@ -146,19 +156,35 @@ def test_photo_only_export_prepares_current_geometry_and_raw_rgb_signatures():
         photo,
         {"boundary": boundary, "grid": {"image_query_xy": photo_queries}},
     )
+    mapping_names = (
+        ["recurrent-mapping"]
+        if backend == "recurrent"
+        else ["query-encoder", "query-decoder"]
+    )
     assert [stage.name for stage in stages] == [
         "boundary",
         "aspect",
         "roi",
-        "query-encoder",
-        "query-decoder",
-    ]
+    ] + mapping_names
+    assert stages[2].inputs[0].shape[-2:] == (roi_size, roi_size)
     assert stages[1].input_names == (
         "foreground_rgb",
         "foreground_mask",
         "boundary_features",
     )
-    torch.testing.assert_close(stages[-1].inputs[-1][0], torch.from_numpy(local[:, :2]))
+    if backend == "recurrent":
+        assert stages[-1].input_names == ("foreground_rgb", "foreground_mask")
+        assert stages[-1].output_names == ("source_xy", "relative_shape")
+        assert stages[-1].inputs[0].shape[-2:] == (128, 128)
+        resources = model_resources(stages[-1])
+        assert resources["parameters"] == sum(p.numel() for p in query.parameters())
+        assert resources["conv_linear_macs"] > 0
+        assert resources["output_shapes"] == [[1, 2, 13, 9], [1, 3, 13, 9]]
+    else:
+        torch.testing.assert_close(
+            stages[-1].inputs[-1][0], torch.from_numpy(local[:, :2])
+        )
+
     raw = module.raw_lighting_stage(scanner, photo)
     assert raw.input_names == ("original_photo",)
     np.testing.assert_array_equal(raw.inputs[0][0].numpy().transpose(1, 2, 0), photo)
@@ -262,7 +288,8 @@ def test_geometry_evaluator_counts_boundary_failures_without_lighting(
             return photo, np.ones(photo.shape[:2]), annotation_xy
 
     class Scanner:
-        def __init__(self, assets, *, device):
+        def __init__(self, assets, *, device, grid_backend):
+            assert grid_backend == "forward"
             self.hashes = {"grid": "numerical rejection fixture"}
 
         def scan(self, image):

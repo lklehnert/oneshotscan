@@ -6,10 +6,12 @@ below 2 source-photo pixels, including rejected captures. Reports also retain
 320-equivalent errors as a separate diagnostic. The development split has been
 used repeatedly for selection, so it cannot measure unseen-data generalization.
 
-The selected scanner remains unchanged. Its baseline accepts 121 of 126 captures
-and has pooled mapping errors of 7.116 pixels at the median and 35.978 pixels at
-p95 in the native source-photo frame. The corresponding 320-equivalent errors
-are 1.576 and 7.552 pixels. The accuracy target remains unmet.
+The selected checkpoints remain unchanged. The original native baseline accepts
+121 of 126 captures and has pooled mapping errors of 7.116 pixels at the median
+and 35.978 pixels at p95 in the source-photo frame. Its separate 320-equivalent
+errors are 1.576 and 7.552 pixels. The boundary-curve recovery evaluation below
+uses the same checkpoints with updated classical geometry. The accuracy target
+remains unmet.
 
 ## Broader Doc3D training data
 
@@ -63,7 +65,32 @@ This detector comparison holds the coordinate checkpoint fixed. Its forward
 coordinate errors therefore remain 2.881 at the median and 8.887 at p95 in
 normalized paper coordinates multiplied by 320. Fold-only errors are 4.273 and
 12.780 in that frame. These values do not measure native source-photo mapping
-accuracy. A larger fold-detector run uses the broader mixed corpus.
+accuracy. Subsequent fold-detector runs use the broader mixed corpus.
+
+The 512-pixel fold detector was audited on all 126 native development captures
+with predicted boundaries and the corrected native-detail inputs. The audit
+compares the heatmap's sampling probabilities with 4,096 actual draws per
+capture, using the same 75% learned and 25% uniform mixture as query inference.
+Fold regions cover a median 1.94% of the predicted foreground. Their expected
+sampling enrichment is 2.169 times uniform sampling; the observed median is
+2.174. Boundary-band enrichment is 1.938 expected and 1.923 observed. All 126
+captures complete the audit. Every heatmap is positive throughout its predicted
+foreground and zero outside it; all sampled points remain inside the foreground.
+
+For `08_00018_1`, fold regions occupy 7.89% of the predicted foreground and receive
+844 of 4,096 samples. The heatmap predicts an expected count of 817.1, with a
+binomial standard deviation of 25.6. The observed enrichment is 2.610 times
+uniform sampling. For `08_00010_1`, fold regions occupy 1.93% of the foreground
+and receive 167 samples, compared with an expected 168.6; observed enrichment is
+2.110. The audit uses surface-normal annotations only after RGB inference to
+score the fold regions. Contour anchors are excluded from these counts.
+Rectification accuracy is evaluated separately below.
+
+The command `scripts/audit_native_fold_sampling.py` records expected and realized
+density, source hashes and per-capture scoring coverage. The
+[follow-up receipt](native-followup-results.json) retains the audit summary and
+the two difficult-capture records. The complete report is saved under
+`artifacts/oneshotscan-native-fold-sampling-v1/`.
 
 ## Coordinate-model changes
 
@@ -123,6 +150,31 @@ accepted scan.
 [Comparison receipt](fold-geometry-results.json) records the source reports,
 checkpoint hashes and rejection counts.
 
+## Boundary-curve recovery
+
+Re-evaluation with the continuous boundary-curve fallback accepts 122 of the 126
+native captures using the selected checkpoints. A controlled comparison changes
+only the boundary checkpoint to the broader-data model. Both runs retain all
+captures, the 177 × 121 scoring lattice and the original failure penalties.
+Mapping errors in the table are measured in pixels.
+
+| Boundary | Accepted / 126 | Native median | Native p95 | 320-eq median | 320-eq p95 |
+| --- | --- | --- | --- | --- | --- |
+| Selected | 122 | 7.088 | 30.826 | 1.571 | 6.515 |
+| Broader data | 122 | 7.145 | 31.487 | 1.579 | 6.716 |
+
+The broader-data boundary does not improve this end-to-end geometry comparison,
+so the selected checkpoints remain unchanged. The selected-boundary run has a
+fold-region median error of 10.651 source pixels; its fold p95 includes the
+2,202.907-pixel failure penalty. Horizontal and vertical line-curvature p95 values
+are 3.726 and 4.799 pixels at a 1000-pixel output long edge, conditional on the
+122 accepted scans. Source-pixel resampling replays exactly for every accepted
+scan. These geometry-only measurements leave the gallery's saved illumination
+and full-pipeline timing figures unchanged.
+
+The [follow-up receipt](native-followup-results.json) preserves both source
+reports, checkpoint and source hashes, rejection records and unit definitions.
+
 ## Native-detail inputs
 
 The corrected 640 × 640 training cache resizes each image directly from its
@@ -174,11 +226,62 @@ Unsupported oracle fitting queries are excluded and counted. Annotation data is
 confined to evaluation, and oracle results cannot establish RGB-only scanner
 accuracy.
 
+## Recurrent backward-map experiment
+
+The recurrent alternative caches an encoding of foreground RGB and its predicted
+mask, then refines paper-to-photo coordinates through shared update steps. A
+coarse 9 × 7 prediction initializes an 89 × 61 paper lattice. Each update samples
+cached image features at the current photo-coordinate estimates and predicts
+coordinate and relative-shape residuals. The relative shape supplies lighting
+conditioning; it does not identify calibrated physical depth. Output RGB still
+comes from classical source-pixel resampling.
+
+This backend uses a regular paper lattice and does not draw ROI-sampled queries.
+Its saved diagnostics identify that choice, and its examples do not fabricate a
+sampled point cloud. The default checkpoint set continues to use the
+image-to-paper query backend. Progressive recurrent backward-map prediction is
+also described in the [DocScanner paper](https://arxiv.org/abs/2110.14968).
+The implementation here uses the project's cached RGB encoder and deterministic
+feature sampler; no external model weights or implementation were imported.
+
+Training uses the corrected mixed Doc3D/UVDoc corpus, predicted boundaries and
+isotropic image augmentation. All intermediate refinement stages receive
+coordinate supervision. The objective weights fold regions and the highest-error
+5% of nodes and compares coordinate increments and relative shape. Every
+1,000 steps, checkpoint selection measures raw-grid source-pixel errors on all
+126 original native captures, with failures included. Qualification also requires
+the complete native rectification evaluation, including classical boundary
+handling and resampling.
+
+The four-update, 512-pixel architecture has 999,244 parameters and 3,996,976 bytes
+of float parameter storage. Its network profile counts 1.123 billion convolution
+and linear multiply-accumulate operations. With two updates the count is 1.040
+billion; with six it is 1.206 billion. The 256-pixel, four-update variant uses
+0.405 billion. These architecture profiles use initialized weights with nonzero
+prediction heads. They exclude interpolation, activations, preprocessing,
+classical geometry and the other pipeline stages. The 512-pixel, four-update
+network's two-thread desktop CPU median is 25.95 ms. These measurements provide
+no phone latency or trained-accuracy qualification.
+
+`scripts/export_photo_models.py` accepts `--grid-backend recurrent` and an
+explicit `--grid-checkpoint`. It retains separate ROI preprocessing at the ROI
+model's trained input size and exports the recurrent XY and relative-shape
+outputs. A nonzero-weight regression checks ONNX output parity. The
+[follow-up receipt](native-followup-results.json) records architecture resources
+and implementation validation separately from the native accuracy comparisons.
+
 ## Implementation validation
 
-The CPU/export suite passes 469 tests, with 17 CUDA-only cases skipped in that
-runtime. The focused GPU suite passes 80 tests; four ONNX cases are covered by the
-CPU/export runtime. Checks include deterministic coordinate gradients, frozen
-fold-detector state, native model-input pixels, source-unit scaling, and cached
-encoder/decoder export parity. The full-suite log and source hashes are recorded
-in `artifacts/oneshotscan-spatial-detail-validation-v3/`.
+The CPU/export suite passes 526 tests, with 18 CUDA-only cases skipped in that
+runtime. The CUDA-required regression run passes all 23 selected cases. Checks
+cover deterministic gradients through recurrent feature sampling, training and
+checkpoint recovery, fold-density measurements, native scoring coverage,
+source-unit scaling and encoder/decoder export parity. Invalid raster coordinates
+outside annotation support exposed one new audit-test failure; the fix preserves
+the support mask and sets only unsupported scoring coordinates to finite zeros.
+The full suite passes after that fix.
+
+Full-suite logs and source hashes are recorded in
+`artifacts/oneshotscan-recurrent-roi-validation-v3/` and
+`artifacts/oneshotscan-cuda-required-validation-v3/`. The
+[follow-up receipt](native-followup-results.json) links both records.

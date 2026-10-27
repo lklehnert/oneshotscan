@@ -22,7 +22,11 @@ from oneshotscan.evaluation.photo_geometry import (
     score_geometry,
     summarize_geometry,
 )
-from oneshotscan.evaluation.visuals import prediction_overlay
+from oneshotscan.evaluation.visuals import (
+    prediction_overlay,
+    roi_overlay,
+    save_query_visualizations,
+)
 from oneshotscan.evaluation.geometry_regions import (
     add_mapping_regions,
     summarize_mapping_regions,
@@ -63,23 +67,43 @@ def evaluation_image(pages, index, frame, native_rgb_root):
 
 
 def save_geometry_example(destination, image, result):
+    has_samples = "image_query_xy" in result["grid"]
+
+    if has_samples != ("predicted_paper_uv" in result["grid"]):
+        raise ValueError("Geometry examples require paired query and UV evidence")
+
     destination.mkdir(parents=True)
     write_rgb(destination / "input.png", image)
     save_restoration(destination / "scan", result["restoration"])
     prediction_overlay(
         image, result["boundary"]["contour_xy"], result["grid"]["xy"]
     ).save(destination / "predicted-grid.png")
-    np.savez_compressed(
-        destination / "predictions.npz",
-        grid_xy=result["grid"]["xy"],
-        boundary_xy=result["boundary"]["contour_xy"],
-        shape_canonical=result["grid"]["shape_canonical"],
-        roi_heatmap_photo=result["roi"]["heatmap"],
-        roi_heatmap_scan=result["rectified_roi"],
-        image_query_xy=result["grid"]["image_query_xy"],
-        predicted_paper_uv=result["grid"]["predicted_paper_uv"],
-    )
+    arrays = {
+        "grid_xy": result["grid"]["xy"],
+        "boundary_xy": result["boundary"]["contour_xy"],
+        "shape_canonical": result["grid"]["shape_canonical"],
+        "roi_heatmap_photo": result["roi"]["heatmap"],
+        "roi_heatmap_scan": result["rectified_roi"],
+    }
+
+    for name in (
+        "image_query_xy",
+        "predicted_paper_uv",
+        "source_xy_unit",
+        "paper_lattice_uv",
+    ):
+        if name in result["grid"]:
+            arrays[name] = result["grid"][name]
+
+    np.savez_compressed(destination / "predictions.npz", **arrays)
     write_json(destination / "diagnostics.json", result["diagnostics"])
+
+    if has_samples:
+        save_query_visualizations(destination, sampling=result["grid"]["diagnostics"])
+    else:
+        roi_overlay(image, result["roi"]["heatmap"]).save(
+            destination / "roi-heatmap.png"
+        )
 
 
 def evaluate(
@@ -90,6 +114,8 @@ def evaluate(
     native_rgb_root=None,
     model_directory=None,
     grid_checkpoint=None,
+    grid_backend="forward",
+    boundary_checkpoint=None,
     aspect_checkpoint=None,
     roi_checkpoint=None,
     device="cpu",
@@ -123,6 +149,7 @@ def evaluate(
     )
     overrides = {
         "grid": grid_checkpoint,
+        "boundary": boundary_checkpoint,
         "aspect": aspect_checkpoint,
         "roi": roi_checkpoint,
     }
@@ -130,13 +157,15 @@ def evaluate(
         assets,
         **{key: Path(path) for key, path in overrides.items() if path is not None},
     )
-    scanner = GeometryScanner(assets, device=device)
+    scanner = GeometryScanner(assets, device=device, grid_backend=grid_backend)
     protocol = {
         "schema": "oneshotscan-photo-query-geometry-development-v1",
         "role": "development validation used for model comparison",
         "manifest_sha256": sha256(manifest),
         "input_contract": ["unmarked RGB photograph"],
         "composition_frame": frame,
+        "grid_backend": grid_backend,
+        "installation_assets": {name: str(path) for name, path in vars(assets).items()},
         "metric_grid_hw": list(METRIC_HW),
         "source_metric_frame": "actual input-photo pixels",
         "normalized_metric_frame": "input x and y each scaled to a 320-pixel extent",
@@ -187,7 +216,10 @@ def evaluate(
                 result, image, mask, xy, pages.samples[index]["xyz"]
             )
             record.update(measured)
-            record["cloud"] = result["grid"]["diagnostics"]
+            diagnostics_name = (
+                "cloud" if grid_backend == "forward" else "coordinate_mapping"
+            )
+            record[diagnostics_name] = result["grid"].get("diagnostics", {})
 
             if entry["id"] in save_ids:
                 save_geometry_example(output / "examples" / entry["id"], image, result)
@@ -240,6 +272,12 @@ def main():
     parser.add_argument("--native-rgb-root", type=Path)
     parser.add_argument("--model-directory", type=Path)
     parser.add_argument("--grid-checkpoint", type=Path)
+    parser.add_argument(
+        "--grid-backend",
+        choices=("forward", "compact", "query", "reference", "recurrent"),
+        default="forward",
+    )
+    parser.add_argument("--boundary-checkpoint", type=Path)
     parser.add_argument("--aspect-checkpoint", type=Path)
     parser.add_argument("--roi-checkpoint", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")

@@ -70,9 +70,15 @@ class GeometryScanner:
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA scanning requested but unavailable")
 
-        if grid_backend not in {"forward", "reference", "compact", "query"}:
+        if grid_backend not in {
+            "forward",
+            "reference",
+            "compact",
+            "query",
+            "recurrent",
+        }:
             raise ValueError(
-                "Grid backend must be forward, reference, compact or query"
+                "Grid backend must be forward, reference, compact, query or recurrent"
             )
 
         require_assets(assets)
@@ -102,6 +108,12 @@ class GeometryScanner:
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
                 self.grid = QueryGridPredictor(assets.grid, device=device)
+            elif grid_backend == "recurrent":
+                from oneshotscan.geometry.recurrent_inference import (
+                    RecurrentGridPredictor,
+                )
+
+                self.grid = RecurrentGridPredictor(assets.grid, device=device)
             else:
                 from oneshotscan.geometry.rgb_grid import RGBGridPredictor
 
@@ -176,6 +188,8 @@ class GeometryScanner:
 
         if self.grid_backend == "forward":
             diagnostics["coordinate_queries"] = grid["diagnostics"]
+        elif self.grid_backend == "recurrent":
+            diagnostics["coordinate_mapping"] = grid["diagnostics"]
 
         return {
             "restoration": restored,
@@ -193,6 +207,7 @@ def grid_backend_name(backend):
         "forward": "joint image/boundary encoders: IMAGE xy to PAPER uv, learned ROI sampling",
         "compact": "compact ordinary-RGB grid comparison",
         "query": "backward-query comparison: PAPER uv to IMAGE xy",
+        "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 
@@ -275,7 +290,12 @@ def save_scan(directory, result):
         "diffuse_coefficients_rgb": result["lighting_coefficients_rgb"],
     }
 
-    for key in ("image_query_xy", "predicted_paper_uv"):
+    for key in (
+        "image_query_xy",
+        "predicted_paper_uv",
+        "source_xy_unit",
+        "paper_lattice_uv",
+    ):
         if key in result["grid"]:
             arrays[key] = result["grid"][key]
 

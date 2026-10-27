@@ -1,6 +1,7 @@
 """Export the photo-only models and measure bounded desktop workloads."""
 
 import argparse
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -94,6 +95,43 @@ def geometry_stages(scanner, photo, result):
     )
     rgb = image_tensor(prepared.rgb)
     mask = torch.from_numpy(prepared.mask.copy())[None, None].float()
+    roi_foreground = isolate_foreground(
+        photo, result["boundary"], input_size=geometry.roi.config.input_size
+    )
+    roi_rgb = image_tensor(roi_foreground.rgb)
+    roi_mask = torch.from_numpy(roi_foreground.mask.copy())[None, None].float()
+    stages = [
+        StageInputs(
+            "boundary", boundary, (image_tensor(small),), ("photo",), ("logits",)
+        ),
+        StageInputs(
+            "aspect",
+            aspect,
+            aspect_inputs,
+            ("foreground_rgb", "foreground_mask", "boundary_features"),
+            ("log_ratio",),
+        ),
+        StageInputs(
+            "roi",
+            geometry.roi,
+            (roi_rgb, roi_mask),
+            ("foreground_rgb", "foreground_mask"),
+            ("heatmap",),
+        ),
+    ]
+
+    if geometry.grid_backend == "recurrent":
+        stages.append(
+            StageInputs(
+                "recurrent-mapping",
+                query,
+                (rgb, mask),
+                ("foreground_rgb", "foreground_mask"),
+                ("source_xy", "relative_shape"),
+            )
+        )
+        return stages
+
     photo_queries = result["grid"]["image_query_xy"]
     homogeneous = np.c_[photo_queries, np.ones(len(photo_queries))]
     local = homogeneous @ np.linalg.inv(prepared.unit_to_photo).T
@@ -114,24 +152,7 @@ def geometry_stages(scanner, photo, result):
         decoder_inputs += (encoded[2],)
         decoder_names += ("coordinate_refinement",)
 
-    return [
-        StageInputs(
-            "boundary", boundary, (image_tensor(small),), ("photo",), ("logits",)
-        ),
-        StageInputs(
-            "aspect",
-            aspect,
-            aspect_inputs,
-            ("foreground_rgb", "foreground_mask", "boundary_features"),
-            ("log_ratio",),
-        ),
-        StageInputs(
-            "roi",
-            geometry.roi,
-            (rgb, mask),
-            ("foreground_rgb", "foreground_mask"),
-            ("heatmap",),
-        ),
+    return stages + [
         StageInputs(
             "query-encoder",
             encoder,
@@ -219,6 +240,10 @@ def export_models(
     output,
     *,
     model_directory=None,
+    grid_backend="forward",
+    grid_checkpoint=None,
+    boundary_checkpoint=None,
+    roi_checkpoint=None,
     device="cpu",
     buckets=((1200, 848), (848, 1200)),
     repetitions=5,
@@ -239,8 +264,17 @@ def export_models(
         if model_directory is None
         else ScanModelAssets.from_directory(model_directory)
     )
+    overrides = {
+        "grid": grid_checkpoint,
+        "boundary": boundary_checkpoint,
+        "roi": roi_checkpoint,
+    }
+    assets = replace(
+        assets,
+        **{name: Path(path) for name, path in overrides.items() if path is not None},
+    )
     photo = read_rgb(image)
-    scanner = PhotoScanner(assets, device=device, grid_backend="forward")
+    scanner = PhotoScanner(assets, device=device, grid_backend=grid_backend)
     result = scanner.scan(photo)
     stages = geometry_stages(scanner, photo, result)
     lighting = raw_lighting_stage(scanner, photo)
@@ -269,7 +303,12 @@ def export_models(
         "mobile_latency_measured": False,
         "phone_delegate_validated": False,
         "integer_quantization_validated": False,
-        "query_execution": "encode once, decode cached features in batches",
+        "grid_backend": grid_backend,
+        "query_execution": (
+            "encode once, refine a paper lattice with shared recurrent updates"
+            if grid_backend == "recurrent"
+            else "encode once, decode cached features in batches"
+        ),
         "lighting_workload": "field evaluation on resized development scans",
         "buckets": {},
         "stages": {},
@@ -328,6 +367,12 @@ def main():
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--model-directory", type=Path)
+    parser.add_argument(
+        "--grid-backend", choices=("forward", "recurrent"), default="forward"
+    )
+    parser.add_argument("--grid-checkpoint", type=Path)
+    parser.add_argument("--boundary-checkpoint", type=Path)
+    parser.add_argument("--roi-checkpoint", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--bucket", action="append", type=parse_bucket)
     parser.add_argument("--repetitions", type=int, default=5)
