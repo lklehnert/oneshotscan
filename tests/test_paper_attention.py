@@ -330,6 +330,9 @@ def test_paper_attention_cuda_gradients_are_finite_and_deterministic():
         ("paper-attention", "unet", False),
         ("unet", "paper-attention", False),
         ("unet-forward", "paper-attention", False),
+        ("fold-regions", "fold-regions", True),
+        ("fold-regions", "unet", False),
+        ("unet", "fold-regions", False),
     ],
 )
 def test_scanner_checks_checkpoint_architecture_before_running(

@@ -256,12 +256,14 @@ class DenseForwardUNet(DenseBackwardUNet):
 
 
 def save_dense_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.fold_regions import FoldRegionMap
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
     formats = {
         DenseBackwardUNet: "oneshotscan-dense-backward-unet-v1",
         DenseForwardUNet: "oneshotscan-dense-forward-unet-v1",
         PaperAttentionMap: "oneshotscan-paper-attention-map-v1",
+        FoldRegionMap: "oneshotscan-fold-region-map-v1",
     }
     checkpoint_format = formats.get(type(model))
 
@@ -280,6 +282,7 @@ def save_dense_checkpoint(path, model, metadata):
 
 
 def load_dense_checkpoint(path):
+    from oneshotscan.geometry.fold_regions import FoldRegionConfig, FoldRegionMap
     from oneshotscan.geometry.paper_attention import (
         PaperAttentionConfig,
         PaperAttentionMap,
@@ -290,6 +293,7 @@ def load_dense_checkpoint(path):
         "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
         "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),
         "oneshotscan-paper-attention-map-v1": (PaperAttentionMap, PaperAttentionConfig),
+        "oneshotscan-fold-region-map-v1": (FoldRegionMap, FoldRegionConfig),
     }
     constructors = formats.get(payload.get("format"))
 

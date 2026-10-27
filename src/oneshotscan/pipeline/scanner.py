@@ -79,6 +79,7 @@ class GeometryScanner:
             "unet",
             "unet-forward",
             "paper-attention",
+            "fold-regions",
         }:
             raise ValueError(
                 "Unknown grid backend; select a supported geometric predictor"
@@ -111,11 +112,17 @@ class GeometryScanner:
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
                 self.grid = QueryGridPredictor(assets.grid, device=device)
-            elif grid_backend in {"unet", "unet-forward", "paper-attention"}:
+            elif grid_backend in {
+                "unet",
+                "unet-forward",
+                "paper-attention",
+                "fold-regions",
+            }:
                 from oneshotscan.geometry.dense_map import (
                     DenseBackwardUNet,
                     DenseForwardUNet,
                 )
+                from oneshotscan.geometry.fold_regions import FoldRegionMap
                 from oneshotscan.geometry.map_inference import DenseGridPredictor
                 from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
@@ -124,6 +131,7 @@ class GeometryScanner:
                     "unet": DenseBackwardUNet,
                     "unet-forward": DenseForwardUNet,
                     "paper-attention": PaperAttentionMap,
+                    "fold-regions": FoldRegionMap,
                 }
 
                 if type(self.grid.model) is not model_types[grid_backend]:
@@ -234,6 +242,7 @@ def grid_backend_name(backend):
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
+        "fold-regions": "crease-defined continuous geometric regions",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

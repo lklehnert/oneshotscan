@@ -195,7 +195,8 @@ def test_native_grid_selection_refuses_a_smaller_capture_set():
 
 
 @pytest.mark.parametrize(
-    "architecture", ["recurrent", "unet", "unet-forward", "paper-attention"]
+    "architecture",
+    ["recurrent", "unet", "unet-forward", "paper-attention", "fold-regions"],
 )
 def test_short_training_uses_the_actual_checkpoint_and_resume_api(
     monkeypatch, tmp_path, architecture

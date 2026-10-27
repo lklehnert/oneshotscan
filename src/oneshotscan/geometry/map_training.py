@@ -245,7 +245,7 @@ def create_geometry_model(
             )
         )
 
-    if architecture not in {"unet", "unet-forward", "paper-attention"}:
+    if architecture not in {"unet", "unet-forward", "paper-attention", "fold-regions"}:
         raise ValueError("Unknown sampling-map architecture")
 
     if (
@@ -275,6 +275,12 @@ def create_geometry_model(
 
         model_types["paper-attention"] = PaperAttentionMap
         config_type = PaperAttentionConfig
+
+    if architecture == "fold-regions":
+        from oneshotscan.geometry.fold_regions import FoldRegionConfig, FoldRegionMap
+
+        model_types["fold-regions"] = FoldRegionMap
+        config_type = FoldRegionConfig
 
     return model_types[architecture](
         config_type(
@@ -465,6 +471,10 @@ def train_geometry(
         "validation_geometries": sorted(validation_groups),
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
     }
+    if architecture == "fold-regions":
+        metadata["fold_detection_loss_weight"] = 0.2
+        metadata["fold_label_scope"] = "training-only material normal changes"
+
     output.mkdir(parents=True, exist_ok=resume)
 
     if not resume:
@@ -520,7 +530,15 @@ def train_geometry(
                 for name, value in batch.items()
             }
             model.train()
-            stages = model.training_predictions(tensors["image"], tensors["mask"])
+            fold_probability = None
+
+            if architecture == "fold-regions":
+                stages, fold_probability = model.training_predictions_with_folds(
+                    tensors["image"], tensors["mask"]
+                )
+            else:
+                stages = model.training_predictions(tensors["image"], tensors["mask"])
+
             if architecture == "unet-forward":
                 from oneshotscan.geometry.forward_map_loss import forward_mapping_loss
 
@@ -531,6 +549,14 @@ def train_geometry(
                 loss, components = mapping_loss(
                     stages, tensors, topology_weight=topology_weight
                 )
+
+            if fold_probability is not None:
+                from oneshotscan.geometry.fold_regions import crease_supervision_loss
+
+                _, target_shape, _ = coordinate_targets(tensors, config.grid_hw)
+                fold_loss = crease_supervision_loss(fold_probability, target_shape)
+                loss = loss + metadata["fold_detection_loss_weight"] * fold_loss
+                components["fold_detection"] = fold_loss
 
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite geometry training objective")
@@ -647,7 +673,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--architecture",
-        choices=("recurrent", "unet", "unet-forward", "paper-attention"),
+        choices=(
+            "recurrent",
+            "unet",
+            "unet-forward",
+            "paper-attention",
+            "fold-regions",
+        ),
         default="recurrent",
     )
     parser.add_argument("--dense-channels", type=int, default=32)

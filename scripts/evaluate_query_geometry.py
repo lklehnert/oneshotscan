@@ -283,6 +283,7 @@ def main():
             "unet",
             "unet-forward",
             "paper-attention",
+            "fold-regions",
         ),
         default="forward",
     )

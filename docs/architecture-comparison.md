@@ -20,6 +20,7 @@ post-inference scores; the scanner cannot use them as capture inputs.
 | Recurrent map with spatial initialization and neighborhood features | 119 | 5.966 | 2202.907 |
 | Direct spatial paper-to-photo U-Net | 125 | 5.685 | 22.770 |
 | Image-aligned photo-to-paper U-Net with classical inversion | 104 | 7.417 | 2202.907 |
+| Global-context spatial U-Net | 125 | 5.290 | 21.495 |
 
 The recurrent context model has 1,057,065 parameters. It adds local neighborhood
 features around the current coordinate estimate and initializes the map from
@@ -49,11 +50,11 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-The five completed configurations were rerun with their recorded checkpoints
-and the same current evaluator for this gallery. The full-set results above
-retain their original implementation snapshots. This three-capture gallery does
-not qualify the accuracy target. Rows without images identify experiments whose
-native evaluations are still pending.
+The six completed configurations were rendered with their recorded checkpoints
+and the current evaluator. The full-set results above retain their original
+implementation snapshots. This three-capture gallery does not qualify the
+accuracy target. Three rows identify experiments whose training and full native
+evaluations are still pending.
 
 | Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
 | --- | --- | --- | --- |
@@ -63,8 +64,10 @@ native evaluations are still pending.
 | Recurrent map with spatial initialization and neighborhood features | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 10_00041_1 rectified scan"></a> |
 | Direct paper-to-photo U-Net | <a href="examples/architecture-comparison-v1/direct_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-08_00010_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-08_00018_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-10_00041_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 10_00041_1 rectified scan"></a> |
 | Image-aligned photo-to-paper U-Net with classical inversion | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-08_00010_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-08_00018_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-10_00041_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 10_00041_1 rectified scan"></a> |
-| Global-context spatial U-Net | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
+| Global-context spatial U-Net | <a href="examples/architecture-comparison-v1/global_context_unet-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/global_context_unet-08_00010_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/global_context_unet-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/global_context_unet-08_00018_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/global_context_unet-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/global_context_unet-10_00041_1-scan.png" width="240" alt="Global-context spatial U-Net: 10_00041_1 rectified scan"></a> |
 | Paper-space cross-attention with aligned refinement | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
+| Global-context U-Net without positional inputs | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
+| U-Net with crease-defined region slopes | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
 
 [Gallery provenance](examples/architecture-comparison-v1/gallery.json) records
 input pixel hashes, checkpoint hashes, report paths and output dimensions. The
@@ -77,7 +80,7 @@ directory:
 
 ```bash
 python scripts/export_architecture_gallery.py \
-  --specification artifacts/oneshotscan-architecture-gallery-v1/specification.json \
+  --specification artifacts/oneshotscan-architecture-gallery-v2/specification.json \
   --output /path/to/fresh-gallery
 ```
 
@@ -201,10 +204,22 @@ The [DocTr paper](https://arxiv.org/abs/2110.12942) and
 [official repository](https://github.com/fh2019ustc/DocTr) describe global
 attention for predicting geometric displacement fields. This supplies an
 architectural motivation for the experiment; our implementation and training
-remain separate. No external pretrained weights are used. A 25,000-step
-experiment now trains the 48-channel model with four attention blocks, learned
-XY position embeddings and image-coordinate channels on the broader corpus.
-Its supervised job includes complete native evaluation after training.
+remain separate. No external pretrained weights are used.
+
+The 48-channel model completed 25,000 training steps with four attention blocks,
+learned XY position embeddings and image-coordinate channels on the expanded
+Doc3D/UVDoc corpus. It has 21,543,605 parameters and selected step 21,000. Training
+saw 99,953 page compositions: 63,298 Doc3D and 36,655 UVDoc. All 2,111 training
+sample IDs appeared. Recorded training time across resumed invocations was
+14,357.7 seconds, with a peak allocated CUDA memory of 2,026,580,480 bytes.
+
+Full native evaluation accepted 125 of 126 captures. Mapping error, including
+the rejection penalty, is 5.290 source pixels at the median and 21.495 at p95.
+Accepted scans reproduce the recorded source-pixel resampling exactly. The
+model fails both accuracy thresholds, and the default scanner remains
+unchanged. Its larger network, longer training and broader corpus differ from
+the direct U-Net baseline, so this comparison cannot attribute the improvement
+to attention alone.
 
 
 ## Paper-space cross-attention and aligned refinement
@@ -231,12 +246,12 @@ It has 10,467,860 parameters. Its 512-pixel CUDA optimizer preflight, with batch
 size four, allocated a peak of 1,293,577,728 bytes and produced finite gradients
 for every parameter. These checks establish numerical behavior only.
 
-The 25,000-step run and subsequent full native evaluation are in progress.
-Both this run and the global-context experiment use the expanded corpus with
+The 25,000-step run is in progress; full native evaluation follows training.
+It uses the same expanded corpus as the completed global-context experiment:
 1,337 Doc3D and 774 UVDoc training samples. Their architecture, width, training
 budget and corpus differ from the completed 12,000-step baseline, so the results
-will compare complete configurations. They cannot isolate the effect of each
-change. The default scanner checkpoints remain unchanged.
+compare complete configurations. They cannot isolate the effect of each change.
+The default scanner checkpoints remain unchanged.
 
 The shared training entry point accepts the new architecture:
 
@@ -256,6 +271,44 @@ Full pipeline evaluation selects `--grid-backend paper-attention` with the
 trained checkpoint. Capture inputs remain ordinary RGB and its predicted
 boundary. Every scan pixel is supplied by the classical image resampler.
 
+## Position-free control
+
+A second global-context U-Net removes both learned XY position embeddings and
+image-coordinate input channels. It keeps the 48-channel backbone, four attention
+blocks, expanded corpus, seed, 512-pixel input and 25,000-step budget of the
+completed global-context experiment. This tests the two explicit positional
+inputs together; it cannot separate their individual effects. Training and full
+native evaluation are pending. The runs use different CIP GPU models, so their
+wall-clock durations are not a matched hardware comparison.
+
+## Crease-defined regions
+
+`FoldRegionMap` adds learned straight crease lines and piecewise-affine
+corrections to the global-context U-Net's smooth sampling field. Its crease head
+reads spatial features from the entire isolated foreground and predicts 12 line
+locations, their presence probabilities and five correction amplitudes per line.
+Those amplitudes adjust the two sampling coordinates and three relative surface
+coordinates. This configuration has 21,765,141 parameters.
+
+Each line contributes a ReLU hinge: its value is continuous on the crease, while
+its one-sided derivatives can differ. Twelve lines can divide the paper into at
+most 79 regions. The additive hinge coefficients couple those regions; this is
+an approximation to independently predicted regional grids. Curved folds and
+creased segments remain limitations of the straight-line representation.
+
+A separate Gaussian field around the predicted lines receives auxiliary
+supervision from changes in the training surface normals. Degenerate surface
+locations have no fold label. The auxiliary loss has weight 0.2. Fold annotations
+are excluded from inference inputs, and the Gaussian detection width does not
+soften the geometric hinge.
+
+The current rectifier receives a 177 × 121 lattice sampled from this continuous
+field. Interpolation across its cells can still blur a crease that falls between
+samples. The experiment therefore tests the learned crease representation with
+that remaining resampling limitation. Training uses the expanded corpus and a
+25,000-step budget. Full native evaluation and the three shared gallery cases
+are pending.
+
 ## Broader Doc3D training corpus
 
 An additional 1,280 matched Doc3D records were downloaded from the same pinned
@@ -273,7 +326,7 @@ backward U-Net used the earlier 1,231-sample training corpus.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 679 tests and skips 24 CUDA-only
+The current CPU/export regression suite passes 698 tests and skips 25 CUDA-only
 cases. Tests for the direct and cross-attention models exercise nonzero
 predictions, background masking, foreground sensitivity, encoder and decoder
 gradients, checkpoint loading, trainer recovery, native-coordinate restoration
@@ -290,3 +343,10 @@ and one UVDoc training sample at 512 pixels. Peak allocated CUDA memory was
 model. These preflights measure implementation behavior and resource use; they
 supply no held-out quality evidence. Logs, source hashes and the preflight paths
 are recorded in the comparison receipt.
+
+The crease-region tests check position continuity, different one-sided slopes,
+fold supervision, background masking, checkpoint round trips and trainer recovery.
+A separate deterministic CUDA test passes. A two-step synthetic optimizer check
+at 512 pixels with batch size four allocated a peak of 1,992,960,512 CUDA bytes.
+These checks establish implementation behavior and do not measure held-out
+rectification quality.
