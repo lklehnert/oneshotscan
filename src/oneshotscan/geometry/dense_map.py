@@ -17,6 +17,9 @@ class DenseMapConfig:
     grid_cols: int = 61
     base_channels: int = 32
     maximum_displacement: float = 0.5
+    attention_layers: int = 0
+    attention_position: str = "none"
+    coordinate_channels: bool = False
 
     def __post_init__(self):
         dimensions = (
@@ -36,6 +39,11 @@ class DenseMapConfig:
             or type(self.maximum_displacement) not in {float, int}
             or not math.isfinite(self.maximum_displacement)
             or not 0 < self.maximum_displacement <= 1
+            or type(self.attention_layers) is not int
+            or not 0 <= self.attention_layers <= 6
+            or self.attention_position not in {"none", "xy"}
+            or (self.attention_layers == 0 and self.attention_position != "none")
+            or type(self.coordinate_channels) is not bool
         ):
             raise ValueError("Invalid direct sampling-map configuration")
 
@@ -101,7 +109,18 @@ class DenseBackwardUNet(nn.Module):
         super().__init__()
         self.config = config
         channels = tuple(config.base_channels * factor for factor in (1, 2, 4, 6, 8))
-        self.stem = nn.Sequential(nn.PixelUnshuffle(2), MapBlock(16, channels[0]))
+        packed_channels = 24 if config.coordinate_channels else 16
+        self.stem = nn.Sequential(
+            nn.PixelUnshuffle(2), MapBlock(packed_channels, channels[0])
+        )
+        row, column = torch.meshgrid(
+            torch.linspace(-1, 1, config.input_size),
+            torch.linspace(-1, 1, config.input_size),
+            indexing="ij",
+        )
+        self.register_buffer(
+            "input_coordinates", torch.stack((column, row))[None], persistent=False
+        )
         self.downsample = nn.ModuleList(
             MapBlock(first, second, stride=2)
             for first, second in zip(channels[:-1], channels[1:])
@@ -110,6 +129,18 @@ class DenseBackwardUNet(nn.Module):
             MapBlock(channels[-1], channels[-1], dilation=2),
             MapBlock(channels[-1], channels[-1], dilation=4),
         )
+        self.global_context = nn.Identity()
+
+        if config.attention_layers:
+            from oneshotscan.geometry.spatial_attention import SpatialGlobalContext
+
+            self.global_context = SpatialGlobalContext(
+                channels[-1],
+                config.input_size // 32,
+                layers=config.attention_layers,
+                position=config.attention_position,
+            )
+
         self.decode = nn.ModuleList(
             MapDecoder(first, second)
             for first, second in zip(channels[:0:-1], channels[-2::-1])
@@ -130,7 +161,13 @@ class DenseBackwardUNet(nn.Module):
             "refinement_iterations": 0,
             "rgb_encoder_evaluations": 1,
             "coordinate_query_model_used": False,
-            "coordinate_positional_encoding_used": False,
+            "coordinate_positional_encoding_used": (
+                self.config.coordinate_channels
+                or self.config.attention_position != "none"
+            ),
+            "coordinate_channels": self.config.coordinate_channels,
+            "global_spatial_attention_layers": self.config.attention_layers,
+            "attention_position": self.config.attention_position,
             "global_image_vector_used": False,
             "spatial_skip_connections_used": True,
         }
@@ -145,14 +182,19 @@ class DenseBackwardUNet(nn.Module):
             raise ValueError("Direct sampling maps need configured RGB and B1HW mask")
 
         mask = (mask > 0.5).to(rgb.dtype)
-        features = self.stem(torch.cat((rgb * mask, mask), dim=1))
+        inputs = [rgb * mask, mask]
+
+        if self.config.coordinate_channels:
+            inputs.append(self.input_coordinates * mask)
+
+        features = self.stem(torch.cat(inputs, dim=1))
         skips = [features]
 
         for downsample in self.downsample:
             features = downsample(features)
             skips.append(features)
 
-        features = self.context(features)
+        features = self.global_context(self.context(features))
 
         for decode, skip in zip(self.decode, reversed(skips[:-1])):
             features = decode(features, skip)

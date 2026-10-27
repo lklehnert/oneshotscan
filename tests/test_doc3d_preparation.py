@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 from scipy.io import savemat
 
+import oneshotscan.data.doc3d_data as doc3d
 from oneshotscan.data.doc3d_data import (
     INDEX_SCHEMA,
     index_rgb_manifests,
@@ -258,3 +259,43 @@ def test_index_rejects_reference_outside_output_root_before_writing(tmp_path):
         index_rgb_manifests([first], output)
 
     assert not output.exists()
+
+
+@pytest.mark.parametrize("budget", [0, -1, True, 1.5])
+def test_doc3d_cache_budget_is_validated_before_io(tmp_path, budget):
+    with pytest.raises(ValueError, match="byte budget"):
+        doc3d.prepare_doc3d_subset(
+            tmp_path / "absent.json",
+            tmp_path / "cache",
+            max_cache_bytes=budget,
+        )
+
+    assert not (tmp_path / "cache").exists()
+
+
+def test_doc3d_budget_guard_writes_only_complete_samples(tmp_path):
+    arrays = {"rgb": np.arange(96, dtype=np.uint8).reshape(4, 8, 3)}
+    first = tmp_path / "first.npz"
+    encoded_bytes = doc3d._write_cache_sample(first, arrays, None)
+    assert encoded_bytes == first.stat().st_size
+    exact = tmp_path / "exact.npz"
+    assert doc3d._write_cache_sample(exact, arrays, encoded_bytes) == encoded_bytes
+    assert first.read_bytes() == exact.read_bytes()
+    refused = tmp_path / "refused.npz"
+
+    with pytest.raises(OSError, match="byte budget would be exceeded"):
+        doc3d._write_cache_sample(refused, arrays, encoded_bytes - 1)
+
+    assert not refused.exists()
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_doc3d_preparation_cannot_write_past_its_cache_budget(tmp_path, monkeypatch):
+    index, _, _ = native_index(tmp_path, monkeypatch)
+    output = tmp_path / "refused-cache"
+
+    with pytest.raises(OSError, match="byte budget would be exceeded"):
+        doc3d.prepare_doc3d_subset(index, output, input_size=640, max_cache_bytes=1)
+
+    assert not list(output.rglob("*.npz"))
+    assert not (output / "manifest.json").exists()

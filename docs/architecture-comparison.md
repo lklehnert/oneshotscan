@@ -18,6 +18,7 @@ post-inference scores; the scanner cannot use them as capture inputs.
 | Spatial image-to-paper query model, longer native-detail training | 124 | 6.369 | 22.372 |
 | Recurrent paper-to-photo map | 111 | 6.708 | 2202.907 |
 | Recurrent map with spatial initialization and neighborhood features | 119 | 5.966 | 2202.907 |
+| Direct spatial paper-to-photo U-Net | 125 | 5.685 | 22.770 |
 
 The recurrent context model has 1,057,065 parameters. It adds local neighborhood
 features around the current coordinate estimate and initializes the map from
@@ -54,11 +55,18 @@ substantially different representation from the query baseline. A fixed paper
 lattice samples the predicted field by interpolation. The model predicts
 coordinates and relative shape; the existing geometric resampler supplies RGB.
 
-The 512-pixel configuration has 6,357,285 parameters. A 12,000-step experiment
-trains from initialization on the verified mixed Doc3D/UVDoc corpus, with the
-same predicted-boundary preprocessing and source-native validation as the
-recurrent experiments. The run is in progress. No held-out accuracy result is
-available yet, and the selected checkpoints remain unchanged.
+The 512-pixel configuration has 6,357,285 parameters. Its 12,000-step run on the
+verified mixed Doc3D/UVDoc corpus selected step 12,000. It saw 47,962 page
+compositions: 30,161 UVDoc and 17,801 Doc3D. All 1,231 available training IDs
+appeared. Training took 6,208.3 seconds on the RTX 3070 and allocated a peak of
+1,229,294,592 CUDA bytes.
+
+Complete native evaluation accepted 125 of 126 captures, with a source-pixel
+median of 5.685 and p95 of 22.770, including the rejection penalty. This improves
+the query model's median, while its p95 is slightly higher. The model fails both
+accuracy thresholds. The selected scanner checkpoints remain unchanged.
+Evaluation examples for `08_00010_1` and `08_00018_1` are saved under
+`artifacts/oneshotscan-native-direct-unet512-eval-v1/examples`.
 
 The training entry point is shared:
 
@@ -108,16 +116,65 @@ Annotations are used only for supervision and scoring. Qualification still
 requires measuring the inverted map in native source pixels across all 126
 captures, including failures.
 
-The forward and backward U-Net experiments each train from initialization for
-12,000 steps with 512-pixel inputs, batch size four and the same verified
-Doc3D/UVDoc corpus. Both runs are in progress. The forward run uses
+The backward U-Net completed its 12,000-step training and full native evaluation.
+The forward U-Net trains from initialization with the same 512-pixel inputs,
+batch size four, training corpus and step count. It uses
 `--architecture unet-forward`; its complete pipeline evaluation uses
 `--grid-backend unet-forward`. Its numerical preflight and regression results do
 not establish held-out mapping accuracy. The selected scanner remains unchanged.
 
+## Training-fit diagnostic
+
+A separate audit evaluates a fixed, source-balanced subset of 128 training
+captures and all 126 validation captures in the prepared 640 × 640 image frame.
+It freezes augmentation per capture and retains the original training and
+validation texture families. Predicted RGB boundaries are the only boundary
+inputs. Annotations supply post-inference scores.
+
+For the 64 UVDoc training captures, raw-map median and p95 errors are 2.513 and
+8.064 cache pixels. Validation median and p95 errors are 2.568 and 9.301 cache
+pixels. None of these UVDoc maps is rejected. Twenty of the 64 sampled Doc3D
+training maps fold or overlap and receive full-image diagonal penalties. These
+measurements show substantial errors on training examples as well as validation
+examples. They motivate examining representation, optimization, supervision and
+generalization. Cached-frame diagnostic scores cannot qualify the native-photo
+accuracy target.
+
+## Global spatial context experiment
+
+The direct-map backbone now supports spatial self-attention, optional
+two-dimensional position embeddings and optional image-coordinate input
+channels. Attention retains an output token for every bottleneck location. It
+can connect distant page regions without pooling the image into one vector. At
+512-pixel input resolution, the attention stage operates on a 16 × 16 spatial
+field. The switches allow matched experiments with and without explicit
+positions and global context.
+
+The [DocTr paper](https://arxiv.org/abs/2110.12942) and
+[official repository](https://github.com/fh2019ustc/DocTr) describe global
+attention for predicting geometric displacement fields. This supplies an
+architectural motivation for the experiment; our implementation and training
+remain separate. No external pretrained weights are used. The contextual
+variants currently have implementation-test evidence only.
+
+## Broader Doc3D training corpus
+
+An additional 1,280 matched Doc3D records were downloaded from the same pinned
+release, with zero overlap with the first 640 downloaded records. Preparation
+accepted 880 and rejected 400. The resulting mixed manifest contains 1,337
+Doc3D and 774 UVDoc training samples. The 126 UVDoc validation captures, their
+IDs, geometry groups, content hashes and resolved cache files are unchanged.
+
+For every accepted new sample, cached RGB equals a direct 640-pixel resize of
+its verified native RGB file. The preparation retains the existing predominantly
+black-background filter and verifies UV, backward-map and world-coordinate
+conventions. The integrity receipt records acquisition hashes and preparation
+checks. This broader manifest is ready for subsequent training; the completed
+backward U-Net used the earlier 1,231-sample training corpus.
+
 ## Implementation validation
 
-The current CPU/export regression suite passes 614 tests and skips 21 CUDA-only
+The current CPU/export regression suite passes 642 tests and skips 23 CUDA-only
 cases. Tests for both direct formulations exercise nonzero predictions,
 background masking, foreground sensitivity, gradients through the spatial
 encoder and decoder, checkpoint loading, actual trainer recovery,

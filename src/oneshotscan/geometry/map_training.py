@@ -224,8 +224,14 @@ def create_geometry_model(
     feature_channels=24,
     image_latent=256,
     dense_channels=32,
+    attention_layers=0,
+    attention_position="none",
+    coordinate_channels=False,
 ):
     if architecture == "recurrent":
+        if attention_layers or attention_position != "none" or coordinate_channels:
+            raise ValueError("Spatial attention settings require a direct U-Net")
+
         return RecurrentBackwardNet(
             RecurrentMapConfig(
                 input_size=input_size,
@@ -260,7 +266,13 @@ def create_geometry_model(
 
     model_type = DenseBackwardUNet if architecture == "unet" else DenseForwardUNet
     return model_type(
-        DenseMapConfig(input_size=input_size, base_channels=dense_channels)
+        DenseMapConfig(
+            input_size=input_size,
+            base_channels=dense_channels,
+            attention_layers=attention_layers,
+            attention_position=attention_position,
+            coordinate_channels=coordinate_channels,
+        )
     )
 
 
@@ -316,6 +328,9 @@ def train_geometry(
     image_latent=256,
     architecture="recurrent",
     dense_channels=32,
+    attention_layers=0,
+    attention_position="none",
+    coordinate_channels=False,
 ):
     if not torch.cuda.is_available():
         raise RuntimeError("Geometry training requires the authorized remote GPU")
@@ -358,6 +373,9 @@ def train_geometry(
         feature_channels=feature_channels,
         image_latent=image_latent,
         dense_channels=dense_channels,
+        attention_layers=attention_layers,
+        attention_position=attention_position,
+        coordinate_channels=coordinate_channels,
     )
     config = model.config
     training = ForegroundPages(
@@ -621,6 +639,9 @@ def main():
         default="recurrent",
     )
     parser.add_argument("--dense-channels", type=int, default=32)
+    parser.add_argument("--attention-layers", type=int, default=0)
+    parser.add_argument("--attention-position", choices=("none", "xy"), default="none")
+    parser.add_argument("--coordinate-channels", action="store_true")
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--boundary", required=True)
     parser.add_argument("--native-rgb-root", required=True)

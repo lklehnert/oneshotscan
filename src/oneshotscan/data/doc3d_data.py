@@ -6,6 +6,7 @@ No download, login, or acceptance of dataset conditions is performed here.
 """
 
 import argparse
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -236,10 +237,35 @@ def native_uv_labels(path, backward, domain, image_hw):
     )
 
 
-def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
+def _write_cache_sample(destination, arrays, remaining_bytes):
+    """Serialize before writing so a requested cache budget is never exceeded."""
+    with BytesIO() as encoded:
+        np.savez_compressed(encoded, **arrays)
+        content = encoded.getvalue()
+
+    if remaining_bytes is not None and len(content) > remaining_bytes:
+        raise OSError("Doc3D cache byte budget would be exceeded")
+
+    destination = Path(destination)
+    destination.parent.mkdir(exist_ok=True)
+
+    with destination.open("xb") as stream:
+        stream.write(content)
+
+    return len(content)
+
+
+def prepare_doc3d_subset(
+    index, output, *, limit=1000, input_size=320, max_cache_bytes=None
+):
     """Import existing local files and skip scenes with nearly black backgrounds."""
     if type(input_size) is not int or not 128 <= input_size <= 1024 or input_size % 32:
         raise ValueError("Doc3D preparation needs a 128..1024 multiple-of-32 frame")
+
+    if max_cache_bytes is not None and (
+        type(max_cache_bytes) is not int or max_cache_bytes <= 0
+    ):
+        raise ValueError("Doc3D cache byte budget must be a positive integer")
 
     output_hw = (input_size, input_size)
     index, output = Path(index).resolve(), Path(output)
@@ -252,6 +278,7 @@ def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
         raise ValueError("Doc3D subset limit must be a positive integer")
 
     records, rejected = [], []
+    cache_bytes = 0
     output.mkdir(parents=True)
     offset = CONVENTIONS[payload["bm_convention"]]
     reference = np.asarray(payload["bm_reference_hw"], dtype=float)
@@ -365,7 +392,6 @@ def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
         )
         relative = f"samples/doc3d-{identifier}.npz"
         destination = output / relative
-        destination.parent.mkdir(exist_ok=True)
         fields = {}
 
         if dense_material is not None:
@@ -384,14 +410,15 @@ def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
                 np.float32
             )
 
-        np.savez_compressed(
-            destination,
-            rgb=np.rint(np.clip(rgb, 0, 1) * 255).astype(np.uint8),
-            visible=visible,
-            xy=xy.astype(np.float32),
-            xyz=xyz,
+        arrays = {
+            "rgb": np.rint(np.clip(rgb, 0, 1) * 255).astype(np.uint8),
+            "visible": visible,
+            "xy": xy.astype(np.float32),
+            "xyz": xyz,
             **fields,
-        )
+        }
+        remaining = None if max_cache_bytes is None else max_cache_bytes - cache_bytes
+        cache_bytes += _write_cache_sample(destination, arrays, remaining)
         records.append(
             {
                 "id": "doc3d-" + identifier,
@@ -419,6 +446,8 @@ def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
         "samples": records,
         "textures": [],
         "source_index_sha256": file_hash(index),
+        "cache_bytes": cache_bytes,
+        "max_cache_bytes": max_cache_bytes,
         "pixel_convention": payload["bm_convention"],
         "bm_reference_hw": payload["bm_reference_hw"],
         "bm_uv_domain": payload["bm_uv_domain"],
@@ -579,6 +608,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--input-size", type=int, default=320)
+    parser.add_argument("--max-cache-bytes", type=int)
     arguments = parser.parse_args()
     print(json.dumps(prepare_doc3d_subset(**vars(arguments)), indent=2))
 

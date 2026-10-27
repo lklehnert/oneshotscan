@@ -1156,10 +1156,395 @@
         "source_sha256": "956d41c4f4f23c9021ff8cc8a16fa053061c83199fc25419392a362b358f5d26"
       },
       "qualifies_native_accuracy_target": false
+    },
+    "direct_unet_native": {
+      "path": "artifacts/oneshotscan-native-direct-unet512-eval-v1/report.json",
+      "sha256": "f8528521f7a09b9d7d9b3959463cfb37af3e031d2d274606da29e8faa8ad3f08",
+      "summary": {
+        "captures": 126,
+        "accepted": 125,
+        "rejected": 1,
+        "map_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 5.685225025941965,
+          "p95": 22.769727249621294
+        },
+        "map_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 1.2757868513916182,
+          "p95": 4.86480729508049
+        },
+        "mapping_regions": {
+          "aggregation": "pooled material-lattice points, including rejection penalties",
+          "annotation_role": "post-inference region labels only",
+          "fold_threshold_normal_turn_degrees": 10.0,
+          "page_margin_fraction_per_edge": 0.05,
+          "regions": {
+            "fold_normal_turn_ge10deg": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.894747969312016,
+                "p95": 10.795747235869108
+              },
+              "captures_with_region": 126,
+              "points": 118391,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 8.072228736730667,
+                "p95": 55.969036215529
+              }
+            },
+            "interior": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.3933791291175632,
+                "p95": 4.980818186264582
+              },
+              "captures_with_region": 126,
+              "points": 2163672,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 6.227665299675709,
+                "p95": 23.45519870196314
+              }
+            },
+            "nonfold": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.2557907348760255,
+                "p95": 4.630405166144925
+              },
+              "captures_with_region": 126,
+              "points": 2580151,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 5.600948787349723,
+                "p95": 21.66392793433107
+              }
+            },
+            "page_margin_5percent": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 0.8857410675588507,
+                "p95": 4.157170222775901
+              },
+              "captures_with_region": 126,
+              "points": 534870,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 3.877918770155795,
+                "p95": 19.57383778426756
+              }
+            }
+          },
+          "scoring_grid_hw": [
+            177,
+            121
+          ]
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 125,
+          "horizontal": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.6177729203117692,
+            "curvature_rms_p95": 3.4961885446743315,
+            "mean_point_coverage": 1.0
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 1,
+          "vertical": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.593725280738659,
+            "curvature_rms_p95": 4.078965455975849,
+            "mean_point_coverage": 1.0
+          }
+        },
+        "geometry_total_ms_accepted": {
+          "maximum": 3265.090093947947,
+          "median": 1039.3817510921508,
+          "p95": 2061.5246918285256
+        },
+        "all_source_replay_exact": true
+      },
+      "protocol": {
+        "camera_intrinsics_used": false,
+        "complete_validation_split": true,
+        "composition_frame": "native-capture",
+        "device": "cpu",
+        "grid_backend": "unet",
+        "ground_truth_in_scanner_inputs": false,
+        "illumination_applied": false,
+        "input_contract": [
+          "unmarked RGB photograph"
+        ],
+        "installation_assets": {
+          "aspect": "artifacts/oneshotscan-image-aspect-6000-v2/best.pt",
+          "boundary": "artifacts/oneshotscan-boundary-mixed-6000-v1/best.pt",
+          "grid": "artifacts/oneshotscan-direct-unet512-12000-v1/best.pt",
+          "roi": "artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
+        },
+        "line_metric": "inverse annotated material lines; 1000-pixel output long edge",
+        "manifest_sha256": "110117f19cb0cfd870a0f30538b65f03868bd2be0cacc7f656380fd1a50b2c3e",
+        "metric_grid_hw": [
+          177,
+          121
+        ],
+        "model_sha256": {
+          "aspect": "c3e1493540305b42bd7bc70dee01b17c3bd4a706339da71a82c213e2920ea929",
+          "boundary": "bea5ace06b13e3b2d72f53d5ff1c5d9b73c545a8d3f89b363b67c23f4d19b03a",
+          "grid": "18ce81b34ed92ee5d4c76fb84f95916cdd8a986a8dbf82be9e18ee63ee364d7f",
+          "roi": "7eacc3ccd2fe0f7656a27dab2f583f9d381b787bd83642f7958aedd93a4b1b4f"
+        },
+        "normalized_metric_frame": "input x and y each scaled to a 320-pixel extent",
+        "official_uvdoc_line_metric": false,
+        "phone_latency_measured": false,
+        "pipeline_source_sha256": {
+          "src/oneshotscan/__init__.py": "cbf0aa2a33cc10de48c87e0688a0a025299a63a2e04e55f3b1536ebace9156f1",
+          "src/oneshotscan/__main__.py": "f75987079faf17d46b4520dba1ba8fdc60c0bca41b0d6fb49b1a6c69593f76a2",
+          "src/oneshotscan/_vendor/__init__.py": "f7241d722eb82f22ffc40cac34020dd580c32fdbf1685b8385fe5857603640c7",
+          "src/oneshotscan/_vendor/uvdoc.py": "ba7deaca18318bb8d7a7c13386973b6827a874b835f433089f47873753d506a3",
+          "src/oneshotscan/aspect/__init__.py": "450a3b1da7a061db099cd2238ca62f8159c16360a0eba4d36cb5f332109b985d",
+          "src/oneshotscan/aspect/data.py": "f2478b002ab51c4250313629e0f4ae30d27a063317249d8bcff75397cc5eeb1f",
+          "src/oneshotscan/aspect/image.py": "82863613315218e92e22d4e33f1e18cac4f600f493b768778e14ecd47aa5bf5b",
+          "src/oneshotscan/aspect/image_training.py": "009d7b321c7a73bcce205c705e6780fe1820b90a54b8d72ecbec601282a769c2",
+          "src/oneshotscan/aspect/model.py": "86fe675dca8c1346552133d5067ae5f9f794dec1e9b6f6a8b66231f599d6d431",
+          "src/oneshotscan/aspect/shape.py": "43a3986b79deb6866c3d8770606a29dce2a05edcab48b2034a8ac1a32b6aec18",
+          "src/oneshotscan/aspect/training.py": "4f58f7930440e005ac8b903bea759bd32a0c359af1530451a01bdeeb6471f992",
+          "src/oneshotscan/boundary/__init__.py": "df2a82d1e31fcde7591b71d07ccba6ac3055d2bde789fae4324cac9e9a6ad596",
+          "src/oneshotscan/boundary/model.py": "9bb53496d671d3c9f082f9d613ac5917c07a6d3b902fc46e548d69cec59022d0",
+          "src/oneshotscan/cli.py": "09e054892593556f604e3f5acf177e08c81d7f3df005acf0f7648431a761be1f",
+          "src/oneshotscan/data/__init__.py": "cf1fb9f407309812f0cbb19cb7b738af839be1807823c6604facc015f22852c8",
+          "src/oneshotscan/data/benchmark_assets.py": "ca5a2d53258268f2cf88ea8f78943733471523d292ae18343d3f2ce4a45daf9d",
+          "src/oneshotscan/data/capture_rgb.py": "e55a23d88c39194575677d2734cdb280fc602840366e47f4c6c08b678716b330",
+          "src/oneshotscan/data/detail_rgb.py": "1e5ab88698580ab9062173d545eded84466868d7444e70d5795bb6eee2054d55",
+          "src/oneshotscan/data/doc3d_data.py": "2db7ea40c171a0903db8aca8140b5c56962b25a30fb1278e27a4c353437707a7",
+          "src/oneshotscan/data/foreground.py": "9f4bde8388345f862d3c4bf2c26d13e223b2b24822dca866337600ff65ea53eb",
+          "src/oneshotscan/data/io.py": "1efcfd47e113a68523be3a1ae526e720e8d52466d88f41aa0e11d1f40438d8e9",
+          "src/oneshotscan/data/native_rgb_data.py": "f882b67970c46f49bb0617fd8a92a94cdb4c02d24555084e58e73b980bee882a",
+          "src/oneshotscan/data/remote_zip.py": "6e5eeba713096a5485012324722e3cd31f22ba009df9697d570f07a50d0cae01",
+          "src/oneshotscan/data/rgb_data.py": "1bc5052a9784b3280786aa6ba631e4fe7e5a235db7846e2ca7df595ef5604256",
+          "src/oneshotscan/data/training_state.py": "66e43ac51d86fcd823a3ff96fdd46201c395ac396c9a2a1b3a8f6c5fc33d711f",
+          "src/oneshotscan/data/uvdoc.py": "4a4598ee80966631f78a495d0795129a4a106614962a2f9721721b43c6d79747",
+          "src/oneshotscan/data/uvdoc_mask.py": "cf897dd02d33e04e17bb48b416818386d640f0123c23134d302f18b863767b15",
+          "src/oneshotscan/deployment/__init__.py": "69a53c11a87fa2b3397c13c2f6e964dc2b9e0e722f9558ea94adc3a701560e39",
+          "src/oneshotscan/deployment/runtime.py": "23603fba8b26c7277cbee7f24aa1a81bdf411ab680371ca252e4b64f26ed12d6",
+          "src/oneshotscan/evaluation/__init__.py": "7c561ae9eb7288f06585145650cc1d4e16fdab27cc7e6d574112d6314ee242b2",
+          "src/oneshotscan/evaluation/composition_photometry.py": "cb14f6f5b19bc9205e10949b342b030d24ff82d8735570293340eb5f7857e6c6",
+          "src/oneshotscan/evaluation/format_geometry.py": "605e3773d78adea25c80e4116e5c94fbd337be3bfa9144151fb1a68e822ed36d",
+          "src/oneshotscan/evaluation/gallery.py": "0ec55768237c6bd58fb470b70691418b5f74227869876ab735d061b6938b4897",
+          "src/oneshotscan/evaluation/geometry_regions.py": "d811df47b20659656d1c612d2e60dddd897a5ea9b95edac0e7927dae842eec7c",
+          "src/oneshotscan/evaluation/inverse_map.py": "1220f6a31b0256add14752922405033a5f71b479dbb99546ff83722fe5144147",
+          "src/oneshotscan/evaluation/metrics.py": "7a42f6b7f6ec03589c8ddabd62aa403181ce7362c134328b1d02c125e029f35c",
+          "src/oneshotscan/evaluation/native_floor.py": "bfee0752b8a93724caa37c8f81b0552e95807397d94ea563af38281a4aa2b156",
+          "src/oneshotscan/evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+          "src/oneshotscan/evaluation/photo_geometry_metrics.py": "8daf57ad40c27af6d25cc09427404e969dfb9b68a92496448b402742bd539a3a",
+          "src/oneshotscan/evaluation/photo_photometry.py": "6b65d0874e1fd04173692e703591966d65d218ad2eb68d2b71ea444bc4eb98a2",
+          "src/oneshotscan/evaluation/roi_sampling.py": "05e59aab943a25d68d422fb66d2e21cbc179dbdc34fa2fad773a60589d17fa80",
+          "src/oneshotscan/evaluation/text_evaluation.py": "911871ee825fbc6ca3a92a13dcd7d67191eac1c01e928f819b35efb442385107",
+          "src/oneshotscan/evaluation/visuals.py": "b5082a18e6be651b52c4eecc861ed4ec60bdeeb36c916ef2450a27fe8a431b9f",
+          "src/oneshotscan/geometry/__init__.py": "bda7e03b3f6c1c7a0fd1ee1b5b9fa5ff54abf1c7f9ab1d6757425ce58a46b057",
+          "src/oneshotscan/geometry/calibration.py": "b922c74fbf5cebfd0be987f2eae61c87bc83714305a72c3de5a247f353a82622",
+          "src/oneshotscan/geometry/camera.py": "ef77b55bb83c2143a831151d9f095d4744b9752bc8c4b072a9eb191923db104a",
+          "src/oneshotscan/geometry/cloud.py": "ea44fc3330b5c24ea8abc50260bd90baa449c66ef72df3b7a8bd521b42f2c1ac",
+          "src/oneshotscan/geometry/compact_grid.py": "90d85f530dca5645aef94d6a8c1e98f5c4dd68a3631ba1ab5f551224c9207c4f",
+          "src/oneshotscan/geometry/compact_grid_training.py": "6ad6bd60d864009951d9aaa2a4dadb785c23b64e40875c1f2910cc8bb10c39b1",
+          "src/oneshotscan/geometry/dense_map.py": "a71203866691c68b818d88607ae6ea14baf3782ffd4f78abd6d888c7fc5be77a",
+          "src/oneshotscan/geometry/foreground.py": "e1983188d634bf587ab07bf27992718e4a61eeb5febc967307b6218f0944c6f9",
+          "src/oneshotscan/geometry/forward_inference.py": "a1c2c165dfce7dc9b25d56751106a9fb498205c2e4e9722eed3c1d43e6ac1038",
+          "src/oneshotscan/geometry/forward_map_loss.py": "559deb5f55a3b78ea3f5f4e14097d43fc5140dd3732dffbba7a24b4aff907544",
+          "src/oneshotscan/geometry/forward_query.py": "c89cdedf8ffee1ac4bbd498f90e4f5f4bd507c73c061846cf5a967dbb67ab7fe",
+          "src/oneshotscan/geometry/forward_training.py": "d7c09ca6dea4f8c3fd1918cf0c5c784a39494248ddc5fb763addd02536a914cd",
+          "src/oneshotscan/geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+          "src/oneshotscan/geometry/grid_reprojection.py": "467c97c77e260249615f9c75db562248ff06e449aa1382c049bb7e70fc6c4bf8",
+          "src/oneshotscan/geometry/interpolation.py": "a1e2e92cd4e021ff11977c355a5fd739a0918547023290de1616dc97b62c6517",
+          "src/oneshotscan/geometry/latent_query.py": "b279b370089f7bb337dcdf64ecee76efddee58c20c13064abd890ff948b0cf31",
+          "src/oneshotscan/geometry/latent_query_training.py": "ddd8531625ce7f28b1e1562846bafd17adc680be7ff8bb35126e69c03c28e8e7",
+          "src/oneshotscan/geometry/map_inference.py": "16274077409b96da0ea1515b47a53689b834708f3df8ec4e00e8471b33be3f12",
+          "src/oneshotscan/geometry/map_training.py": "18f8134f86d51f5af7e485b90164588503f6949958714400f72f6ede59b0caff",
+          "src/oneshotscan/geometry/recurrent.py": "2f9ed0a6aa0e8cdcb18ecf69ed018ff5c80e6298964536cb566f8dd0586cccaa",
+          "src/oneshotscan/geometry/recurrent_inference.py": "d3cf3a63106834e295af72e5c8e106f857e7d7af62a3b2f4f51042a321ed4811",
+          "src/oneshotscan/geometry/render.py": "bc6d1da5770b41377f2b808a308df2eea8f616e652ed61282f463dcd3739b136",
+          "src/oneshotscan/geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+          "src/oneshotscan/geometry/rgb_grid.py": "3d482bf6ffed44d7ffdb2357763580a14320e2fa7cb1a9c52278d9f94a2bedfb",
+          "src/oneshotscan/geometry/rgb_rectification.py": "62561dbf05488c7488beceeb38575d798039af1b6c037163acb5ba0d05c553cd",
+          "src/oneshotscan/geometry/spatial_refinement.py": "2205bbbce958fe06b32c9c6971ba876287a8b858bc765d5e56ba81e6d1fbff83",
+          "src/oneshotscan/geometry/surface.py": "2ed8f1223ec2b4d44327ef2c1116f10cde7a3d64fb59966e7a3439565bcf520d",
+          "src/oneshotscan/geometry/tensor_sampling.py": "03bf2dd5a65f5554ebda384c591cdb0d11def5c6a4187b58e3f2de8f44efe7b7",
+          "src/oneshotscan/lighting/__init__.py": "8624525a528916e26317b1972a03b9ed53ee78d3ce83f9381a9d3b3822e33994",
+          "src/oneshotscan/lighting/conditioned_illumination.py": "ced53f9d72c3473a837195bab5dddde37f3812259b2914db83c1af82c157d436",
+          "src/oneshotscan/lighting/experiment.py": "6a06223fbf8697ad41eea1e5f7277d6deacfec526b7bd3182b7fb3caf6f07266",
+          "src/oneshotscan/lighting/illumination.py": "6ffd849913013451157d539d52da93559155279c34c22371aaa87307239965c3",
+          "src/oneshotscan/lighting/illumination_data_v2.py": "9cf8ad10075a1bfb023dabea511a75de6875b8525d90ca29aab2bb00b3b30a21",
+          "src/oneshotscan/lighting/illumination_inference.py": "61aad8e2d32a89484e8e37fb36b53a4754299d1072618cd87b7186356e7458fd",
+          "src/oneshotscan/lighting/illumination_model.py": "21c1d3f47a1426416db740cebcae0adb7501da8fd6333ad110c6aa2e4f399558",
+          "src/oneshotscan/lighting/illumination_native.py": "62293aff98871b7e8ac07ebcef15c640cf98d631c4dccb84f2efec39689be7dc",
+          "src/oneshotscan/lighting/illumination_paper.py": "0078976701b83cd736c2cb5bba8b7a0ec0fcd9c7e0e799acc18e1ebbfc44ace4",
+          "src/oneshotscan/lighting/illumination_shadow.py": "02b49c07027c6ca89124b8ce6fb2daf822c15f45742c490b8d8700d21b857392",
+          "src/oneshotscan/lighting/illumination_shadow_data.py": "2dc54307252d51d9bf8d488d18978c63b7a0767bd214c07a866337d24c1185b2",
+          "src/oneshotscan/lighting/illumination_shadow_inference.py": "c453f7057c0c281b295d8b290d63a2df33bd8d619bdf64512e255d5a9d156f96",
+          "src/oneshotscan/lighting/lighting_stages_training.py": "9e7d2df28fec8c114dbc0ee0698c15519b74853fa80b21c1f68764705cdf26e5",
+          "src/oneshotscan/lighting/mobile_correction.py": "1663bf59e69efca80130c8ea900ee6066b4c92f1ed9805031a6ab0367d4977ea",
+          "src/oneshotscan/lighting/mobile_correction_training.py": "71cfb04437fbd997889e72cf4a929b517885451330c2e5f70159edd159e8a518",
+          "src/oneshotscan/lighting/paired_data.py": "cb92360ffef4df32ec7af1d6f4748de35639a514d911ba631837227fcfce5967",
+          "src/oneshotscan/lighting/photo_training.py": "3e5171d8892c1aa51628fa343a4ca1a48c8a51e449f7b54e60ad952b9e2fdc7c",
+          "src/oneshotscan/lighting/prepare_pairs.py": "99cff9a9d57218b7ca32f4a6a627d777ac6dd7a5cb4ae26e95f8b326f3012640",
+          "src/oneshotscan/lighting/raw_sh.py": "936976cee9b1339c7e658a423947673bf0e18f9516de9d175834a7b11806e6e8",
+          "src/oneshotscan/lighting/roi_correction.py": "8ce45e94b2eda5293f619e8d466712a3aa2268e5ee7a850d5fc78b39bd9502a8",
+          "src/oneshotscan/lighting/spherical_lighting.py": "d56405229638ea703253c7b51b6994d6c32178de9fabc31f01614ac75b1ad0e6",
+          "src/oneshotscan/pipeline/__init__.py": "828a29979a9d42c84c5740b3a54041c02014bd8241ccc6c9f5ffb79749bae3f4",
+          "src/oneshotscan/pipeline/restoration.py": "13cc1d1116cdcf83273aa0461cd72287eeaf9367d5796a499a56035afc2d6baa",
+          "src/oneshotscan/pipeline/scanner.py": "45586ab81fb1538ec62da40617aff7b3be8e0844531b05c1730b7df4cce20e75",
+          "src/oneshotscan/roi/__init__.py": "f5c89acd90e475a7e6795f9b42e5ae28b782ef7918740b5a3f2adcfbee6479db",
+          "src/oneshotscan/roi/folds.py": "e55dc0ddd49ee2cc876be7849636bd7b60b592677f6c9911fe3b09b28844b95d",
+          "src/oneshotscan/roi/model.py": "1a3709ee0a814a8b8b85e69573d2f158bdbaeaf6a81f8bdcc9b5b66ee16bc127",
+          "src/oneshotscan/roi/sampling.py": "ff14e2ee9555e715002882ef83a691eeec90da750a97084cb5eb1f3707bd6140",
+          "src/oneshotscan/roi/supervision.py": "aa86af5bd018d5c02f19f3c5eba46fbbdfcbcc8766b435ce08588794b7b36fdc",
+          "src/oneshotscan/roi/training.py": "057b9f75d85564b0307ac123f7dc5d59d2a4aa6168e86805422b8277d228258f"
+        },
+        "role": "development validation used for model comparison",
+        "schema": "oneshotscan-photo-query-geometry-development-v1",
+        "selected_ids": [
+          "08_00000_1",
+          "08_00001_1",
+          "08_00002_1",
+          "08_00003_1",
+          "08_00004_1",
+          "08_00005_1",
+          "08_00006_1",
+          "08_00007_1",
+          "08_00008_1",
+          "08_00009_1",
+          "08_00010_1",
+          "08_00011_1",
+          "08_00012_1",
+          "08_00013_1",
+          "08_00014_1",
+          "08_00015_1",
+          "08_00016_1",
+          "08_00017_1",
+          "08_00018_1",
+          "08_00019_1",
+          "08_00020_1",
+          "08_00021_1",
+          "08_00023_1",
+          "08_00025_1",
+          "08_00026_1",
+          "08_00027_1",
+          "08_00029_1",
+          "08_00030_1",
+          "08_00031_1",
+          "08_00032_1",
+          "08_00036_1",
+          "08_00038_1",
+          "08_00039_1",
+          "08_00040_1",
+          "08_00042_1",
+          "08_00043_1",
+          "08_00044_1",
+          "08_00046_1",
+          "08_00047_1",
+          "08_00048_1",
+          "08_00049_1",
+          "08_00050_1",
+          "08_00052_1",
+          "08_00053_1",
+          "08_00054_1",
+          "08_00055_1",
+          "08_00056_1",
+          "08_00057_1",
+          "08_00058_1",
+          "08_00059_1",
+          "08_00060_1",
+          "08_00061_1",
+          "08_00063_1",
+          "08_00064_1",
+          "08_00067_1",
+          "08_00068_1",
+          "08_00069_1",
+          "08_00070_1",
+          "08_00071_1",
+          "08_00072_1",
+          "08_00073_1",
+          "08_00074_1",
+          "08_00075_1",
+          "08_00076_1",
+          "08_00077_1",
+          "08_00078_1",
+          "08_00079_1",
+          "08_00081_1",
+          "08_00082_1",
+          "10_00000_1",
+          "10_00001_1",
+          "10_00002_1",
+          "10_00003_1",
+          "10_00004_1",
+          "10_00005_1",
+          "10_00006_1",
+          "10_00007_1",
+          "10_00008_1",
+          "10_00009_1",
+          "10_00010_1",
+          "10_00011_1",
+          "10_00012_1",
+          "10_00013_1",
+          "10_00014_1",
+          "10_00015_1",
+          "10_00016_1",
+          "10_00017_1",
+          "10_00018_1",
+          "10_00019_1",
+          "10_00020_1",
+          "10_00021_1",
+          "10_00022_1",
+          "10_00023_1",
+          "10_00024_1",
+          "10_00025_1",
+          "10_00027_1",
+          "10_00028_1",
+          "10_00029_1",
+          "10_00030_1",
+          "10_00031_1",
+          "10_00032_1",
+          "10_00033_1",
+          "10_00034_1",
+          "10_00035_1",
+          "10_00036_1",
+          "10_00037_1",
+          "10_00038_1",
+          "10_00039_1",
+          "10_00040_1",
+          "10_00041_1",
+          "10_00042_1",
+          "10_00044_1",
+          "10_00045_1",
+          "10_00047_1",
+          "10_00048_1",
+          "10_00049_1",
+          "10_00050_1",
+          "10_00051_1",
+          "10_00052_1",
+          "10_00053_1",
+          "10_00054_1",
+          "10_00055_1",
+          "10_00056_1",
+          "10_00057_1",
+          "10_00058_1",
+          "10_00059_1"
+        ],
+        "source_metric_frame": "actual input-photo pixels",
+        "source_sha256": "ed9df7326819868c7d87b9988073cb48fa563711d4e46a938d6a2711f771bb42"
+      },
+      "qualifies_native_accuracy_target": false
     }
   },
   "direct_unet": {
-    "state": "training; no native accuracy result yet",
+    "state": "completed; fails native accuracy target",
     "training_artifact": "artifacts/oneshotscan-direct-unet512-12000-v1",
     "planned_full_native_evaluation": "artifacts/oneshotscan-native-direct-unet512-eval-v1/report.json",
     "training_steps": 12000,
@@ -1169,7 +1554,30 @@
       512
     ],
     "quality_claim_from_preflight": false,
-    "preflight": "artifacts/oneshotscan-direct-unet-preflight-v1/report.json"
+    "preflight": "artifacts/oneshotscan-direct-unet-preflight-v1/report.json",
+    "training_summary": {
+      "path": "artifacts/oneshotscan-direct-unet512-12000-v1/summary.json",
+      "sha256": "b3b4720eeae21a30a00cc8dda9afea9f535f881d440a13372dc9b1375ba620ac",
+      "summary": {
+        "architecture": "unet",
+        "best_raw_native_grid_median_source_px": 5.662155471623895,
+        "best_raw_native_grid_p95_source_px": 21.746213313143173,
+        "best_step": 12000,
+        "cuda_peak_allocated_bytes": 1229294592,
+        "duration_seconds": 6208.2506980890175,
+        "duration_seconds_this_invocation": 6208.250699231052,
+        "parameters": 6357285,
+        "qualifies_end_to_end_target": false,
+        "samples_seen": 47962,
+        "seen_sources": {
+          "doc3d": 17801,
+          "uvdoc-raw": 30161
+        },
+        "training_rejections": [],
+        "unique_training_ids_seen": 1231
+      }
+    },
+    "full_native_evaluation": "artifacts/oneshotscan-native-direct-unet512-eval-v1/report.json"
   },
   "implementation_validation": {
     "cpu_export": {
@@ -1213,6 +1621,20 @@
         "sha256": "ede6406d3238cee8afd3d31757a2bd92b43bfd35c52950a3da5fd6f03cfeb1f0"
       },
       "scope": "finite and deterministic parameter gradients for both direct formulations"
+    },
+    "context_map_cpu_export": {
+      "passed": 642,
+      "skipped_cuda_only": 23,
+      "warnings": 77,
+      "duration_seconds": 41.07,
+      "log": {
+        "path": "artifacts/oneshotscan-context-map-validation-v1/full-pytest.log",
+        "sha256": "06271aa74aef3282b6ecbebdb7ffc34f124c71294c07fb585928c62ad7974847"
+      },
+      "source_manifest": {
+        "path": "artifacts/oneshotscan-context-map-validation-v1/source-sha256.json",
+        "sha256": "e5035b833df66c75341a1327602c1ec004154b7cf1c349eec35694a9c69888b5"
+      }
     }
   },
   "selected_scanner_checkpoints_changed": false,
@@ -1323,5 +1745,162 @@
         ]
       }
     }
+  },
+  "direct_unet_fit_gap": {
+    "path": "artifacts/oneshotscan-direct-unet-fit-gap-v1/report.json",
+    "sha256": "414541fc2f4e675d5035c7334f5b386051854a0f41c49c6aa1f6403d61344069",
+    "protocol": {
+      "annotation_role": "post-inference coordinate scoring only",
+      "augmentation": "fixed per index, isotropic; original texture-family split",
+      "frame": "prepared RGB cache pixels; separate from native qualification",
+      "ground_truth_in_model_inputs": false,
+      "model_mapping": {
+        "architecture": "direct spatial U-Net sampling-map prediction",
+        "coordinate_positional_encoding_used": false,
+        "coordinate_query_model_used": false,
+        "global_image_vector_used": false,
+        "refinement_iterations": 0,
+        "rgb_encoder_evaluations": 1,
+        "spatial_skip_connections_used": true
+      },
+      "qualifies_end_to_end_target": false,
+      "sha256": {
+        "/home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/evaluation/fit_gap.py": "ec040ae0a1051de5166be58698b61808dd8e91dd6bc10b6a746f51c73903a48b",
+        "/proj/ciptmp/at69yvos/oneshotscan-training/rgb-detail-640-v3/manifest.json": "110117f19cb0cfd870a0f30538b65f03868bd2be0cacc7f656380fd1a50b2c3e",
+        "artifacts/oneshotscan-boundary-mixed-6000-v1/best.pt": "bea5ace06b13e3b2d72f53d5ff1c5d9b73c545a8d3f89b363b67c23f4d19b03a",
+        "artifacts/oneshotscan-direct-unet512-12000-v1/best.pt": "18ce81b34ed92ee5d4c76fb84f95916cdd8a986a8dbf82be9e18ee63ee364d7f"
+      },
+      "training_limit": 128,
+      "training_selection": "balanced by source, seed 743, independent of errors"
+    },
+    "splits": {
+      "train": {
+        "available": 1231,
+        "by_source": {
+          "doc3d": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 3.944542579830091,
+              "p95": 452.54833995939043
+            },
+            "captures": 64,
+            "rejected": 20,
+            "source_px": {
+              "maximum": 905.0966799187809,
+              "median": 7.889085159660182,
+              "p95": 905.0966799187809
+            }
+          },
+          "uvdoc-raw": {
+            "320eq_px": {
+              "maximum": 13.25737126233486,
+              "median": 1.2567266355329645,
+              "p95": 4.032173034718944
+            },
+            "captures": 64,
+            "rejected": 0,
+            "source_px": {
+              "maximum": 26.51474252466972,
+              "median": 2.513453271065929,
+              "p95": 8.064346069437889
+            }
+          }
+        },
+        "evaluated": 128,
+        "input_hw": [
+          640,
+          640
+        ]
+      },
+      "validation": {
+        "available": 126,
+        "by_source": {
+          "uvdoc-raw": {
+            "320eq_px": {
+              "maximum": 19.01489750779368,
+              "median": 1.284117245235576,
+              "p95": 4.6505625521185845
+            },
+            "captures": 126,
+            "rejected": 0,
+            "source_px": {
+              "maximum": 38.02979501558736,
+              "median": 2.568234490471152,
+              "p95": 9.301125104237169
+            }
+          }
+        },
+        "evaluated": 126,
+        "input_hw": [
+          640,
+          640
+        ]
+      }
+    }
+  },
+  "expanded_doc3d_corpus": {
+    "path": "artifacts/oneshotscan-doc3d-expanded640-integrity-v1/receipt.json",
+    "sha256": "3170568d457e5dc2b37e8cfd4fb0b35d34aac155ed1e2153cf9f64004d1b0b36",
+    "receipt": {
+      "all_added_doc3d_training_only": true,
+      "all_four_source_channels_sha256_verified": true,
+      "duration_seconds": 202.72430399991572,
+      "every_accepted_rgb_bitexact_direct_native_resize": true,
+      "every_accepted_sample_has_native_dense_uv": true,
+      "fixed_validation_count": 126,
+      "importer_sha256": "2db7ea40c171a0903db8aca8140b5c56962b25a30fb1278e27a4c353437707a7",
+      "new_cache_bytes": 1499831626,
+      "output_manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/manifest-expanded640-v4.json",
+      "output_manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+      "overlap_with_previous_subset": 0,
+      "parent_manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/rgb-detail-640-v3/manifest.json",
+      "parent_manifest_sha256": "110117f19cb0cfd870a0f30538b65f03868bd2be0cacc7f656380fd1a50b2c3e",
+      "preparation": {
+        "accepted": 880,
+        "manifest_sha256": "f537e8c03ddcfb4792cd7aad4daec287bb7b7f4cb6df6c94f1bc20fe5d6e7bf7",
+        "rejected": 400
+      },
+      "raw_records": 1280,
+      "schema": "oneshotscan-doc3d-native-expansion-integrity-v1",
+      "source_acquisition": {
+        "expected_uncompressed_bytes": 5901580280,
+        "repository": "StonyBrook-CVLab/doc3D-dataset",
+        "requested_samples": 1280,
+        "revision": "fd3d37e7c9125c45c587a2eb9a6973f9183436e9",
+        "seed": 827,
+        "selected_samples": 1280,
+        "source_sha256": "e936377e0b01b8d8d06d82988126f71d2c816e4a56c1e56022542551849aa6e8",
+        "start_index": 640,
+        "transport": "seekable native HF SDK reads; selected ZIP members only",
+        "uncompressed_byte_budget": 6500000000
+      },
+      "source_bytes": 5901580280,
+      "source_index": "/proj/ciptmp/at69yvos/oneshotscan-training/doc3d-hf-subset-v2/index.json",
+      "source_index_sha256": "2ca1a9f3d9b93b271eaffcc6cbcdf764bea7a88c6ce0c341f2cef7027488e629",
+      "split_source_counts": {
+        "doc3d:train": 1337,
+        "uvdoc-raw:train": 774,
+        "uvdoc-raw:validation": 126
+      },
+      "storage_policy": "references hash-verified existing cache files",
+      "validation_ids_geometry_splits_hashes_and_cache_files_unchanged": true
+    },
+    "used_for_completed_direct_unet_training": false
+  },
+  "global_context_experiment": {
+    "state": "implemented and CPU/export validated; training pending",
+    "attention_layers_switch": "--attention-layers",
+    "attention_position_switch": "--attention-position",
+    "image_coordinate_channels_switch": "--coordinate-channels",
+    "spatial_attention_hw_for_512_input": [
+      16,
+      16
+    ],
+    "global_image_vector_used": false,
+    "quality_claim_from_implementation_tests": false,
+    "architectural_sources": [
+      "https://arxiv.org/abs/2110.12942",
+      "https://github.com/fh2019ustc/DocTr"
+    ]
   }
 }
