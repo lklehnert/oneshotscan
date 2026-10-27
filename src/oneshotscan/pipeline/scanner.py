@@ -78,9 +78,10 @@ class GeometryScanner:
             "recurrent",
             "unet",
             "unet-forward",
+            "paper-attention",
         }:
             raise ValueError(
-                "Grid backend must be forward, reference, compact, query, recurrent, unet or unet-forward"
+                "Unknown grid backend; select a supported geometric predictor"
             )
 
         require_assets(assets)
@@ -110,16 +111,25 @@ class GeometryScanner:
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
                 self.grid = QueryGridPredictor(assets.grid, device=device)
-            elif grid_backend in {"unet", "unet-forward"}:
-                from oneshotscan.geometry.dense_map import DenseForwardUNet
+            elif grid_backend in {"unet", "unet-forward", "paper-attention"}:
+                from oneshotscan.geometry.dense_map import (
+                    DenseBackwardUNet,
+                    DenseForwardUNet,
+                )
                 from oneshotscan.geometry.map_inference import DenseGridPredictor
+                from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
-                is_forward = isinstance(self.grid.model, DenseForwardUNet)
+                model_types = {
+                    "unet": DenseBackwardUNet,
+                    "unet-forward": DenseForwardUNet,
+                    "paper-attention": PaperAttentionMap,
+                }
 
-                if is_forward != (grid_backend == "unet-forward"):
+                if type(self.grid.model) is not model_types[grid_backend]:
                     raise ValueError(
-                        "Dense mapping checkpoint direction differs from its backend"
+                        "Dense mapping checkpoint direction or architecture differs "
+                        "from its backend"
                     )
             elif grid_backend == "recurrent":
                 from oneshotscan.geometry.recurrent_inference import (
@@ -223,6 +233,7 @@ def grid_backend_name(backend):
         "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
+        "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

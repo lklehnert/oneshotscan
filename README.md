@@ -38,13 +38,15 @@ and pixel dimensions follow observed source sampling. Portrait and landscape
 pages are supported; automatic text reading-orientation correction is absent.
 
 The installed pipeline above is the current baseline. Architecture experiments
-compare it with recurrent refinement and two spatial U-Net formulations. One
-U-Net predicts the backward sampling map directly. The other predicts paper
-coordinates at image locations; a classical solver then inverts that field.
+compare it with recurrent refinement, spatial U-Nets and paper-space
+cross-attention. One U-Net predicts the backward sampling map directly. Another
+predicts paper coordinates at image locations; a classical solver inverts that
+field. The cross-attention model lets paper queries read spatial image features
+and refines its map using image features sampled at predicted source locations.
 These alternatives use RGB and the predicted page mask without ROI-sampled
 model queries. All scan pixels still come from classical resampling. The
-[architecture comparison](docs/architecture-comparison.md) describes both
-formulations, completed native-resolution results and ongoing training.
+[architecture comparison](docs/architecture-comparison.md) records the completed
+native-resolution results and the configurations currently in training.
 
 The immediate priority is mapping error below 1 source-photo pixel at the median
 and below 2 pixels at p95 across all 126 development captures, including failures.
@@ -164,10 +166,11 @@ references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The current CPU/export runtime passes 614 regression tests and skips 21
+The current CPU/export runtime passes 663 regression tests and skips 24
 CUDA-only cases. Separate CUDA tests pass finite, deterministic gradient checks
-for both direct U-Net formulations. Their tests also cover nonzero ONNX
-predictions, checkpoint recovery and scanner integration. The
+for both direct U-Net formulations and the paper-space cross-attention model.
+Their tests also cover nonzero ONNX predictions, checkpoint recovery and
+scanner integration. The
 [architecture receipt](docs/architecture-comparison-results.json) links the test
 log and source hashes. The earlier 23-case CUDA run is recorded in the
 [follow-up receipt](docs/native-followup-results.json). Dataset quality,

@@ -194,7 +194,9 @@ def test_native_grid_selection_refuses_a_smaller_capture_set():
         validate_native_grid(None, None, [], "unused")
 
 
-@pytest.mark.parametrize("architecture", ["recurrent", "unet", "unet-forward"])
+@pytest.mark.parametrize(
+    "architecture", ["recurrent", "unet", "unet-forward", "paper-attention"]
+)
 def test_short_training_uses_the_actual_checkpoint_and_resume_api(
     monkeypatch, tmp_path, architecture
 ):
@@ -292,6 +294,11 @@ def test_short_training_uses_the_actual_checkpoint_and_resume_api(
         "architecture": architecture,
         "dense_channels": 16,
     }
+
+    if architecture == "paper-attention":
+        settings.update(
+            attention_layers=1, attention_position="xy", coordinate_channels=True
+        )
 
     try:
         initial = training.train_geometry(

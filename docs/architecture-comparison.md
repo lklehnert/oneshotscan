@@ -19,6 +19,7 @@ post-inference scores; the scanner cannot use them as capture inputs.
 | Recurrent paper-to-photo map | 111 | 6.708 | 2202.907 |
 | Recurrent map with spatial initialization and neighborhood features | 119 | 5.966 | 2202.907 |
 | Direct spatial paper-to-photo U-Net | 125 | 5.685 | 22.770 |
+| Image-aligned photo-to-paper U-Net with classical inversion | 104 | 7.417 | 2202.907 |
 
 The recurrent context model has 1,057,065 parameters. It adds local neighborhood
 features around the current coordinate estimate and initializes the map from
@@ -116,12 +117,18 @@ Annotations are used only for supervision and scoring. Qualification still
 requires measuring the inverted map in native source pixels across all 126
 captures, including failures.
 
-The backward U-Net completed its 12,000-step training and full native evaluation.
-The forward U-Net trains from initialization with the same 512-pixel inputs,
-batch size four, training corpus and step count. It uses
-`--architecture unet-forward`; its complete pipeline evaluation uses
-`--grid-backend unet-forward`. Its numerical preflight and regression results do
-not establish held-out mapping accuracy. The selected scanner remains unchanged.
+The forward U-Net completed 12,000 steps from initialization with the same
+512-pixel inputs, batch size four and training corpus as the backward U-Net.
+Its selected checkpoint is step 11,000. Training saw 47,962 page compositions
+and took 6,378.2 seconds, with 1,298,940,416 peak allocated CUDA bytes.
+
+Complete native evaluation accepts 104 of 126 captures. Source-pixel mapping
+error is 7.417 at the median. The 22 rejection penalties determine the p95 of
+2202.907 source pixels. Accepted scans replay source-pixel resampling exactly.
+The image-aligned formulation performs worse than the backward U-Net in this
+experiment. Neither meets the accuracy target, and the selected scanner remains
+unchanged. The forward model uses `--architecture unet-forward`; full pipeline
+evaluation uses `--grid-backend unet-forward`.
 
 ## Training-fit diagnostic
 
@@ -154,8 +161,60 @@ The [DocTr paper](https://arxiv.org/abs/2110.12942) and
 [official repository](https://github.com/fh2019ustc/DocTr) describe global
 attention for predicting geometric displacement fields. This supplies an
 architectural motivation for the experiment; our implementation and training
-remain separate. No external pretrained weights are used. The contextual
-variants currently have implementation-test evidence only.
+remain separate. No external pretrained weights are used. A 25,000-step
+experiment now trains the 48-channel model with four attention blocks, learned
+XY position embeddings and image-coordinate channels on the broader corpus.
+Its supervised job includes complete native evaluation after training.
+
+
+## Paper-space cross-attention and aligned refinement
+
+`PaperAttentionMap` keeps a spatial image representation and predicts a
+paper-to-photo sampling map. At 512-pixel input resolution, 16 × 16 paper tokens
+read all 16 × 16 image tokens through four cross-attention layers. Each paper
+token also exchanges information with the other paper tokens. A learned MLP
+encodes normalized paper coordinates; this model uses no Fourier bands or
+ROI-sampled coordinate queries.
+
+The model first predicts a coarse source-coordinate map. Three refinement
+stages increase its resolution to 32 × 32, 64 × 64 and 128 × 128. At each stage,
+the decoder samples spatial image features at the currently predicted source
+locations. This aligns image detail with the estimated paper geometry before
+predicting the next correction. The training loss supervises all four stages.
+The final field is interpolated onto the 89 × 61 material lattice used by the
+geometric resampler. The predicted coordinates remain unclipped so training and
+inference guards can detect invalid geometry.
+
+This experiment tests whether explicit alignment between paper locations and
+image features helps beyond a U-Net whose skip features remain image-aligned.
+It has 10,467,860 parameters. Its 512-pixel CUDA optimizer preflight, with batch
+size four, allocated a peak of 1,293,577,728 bytes and produced finite gradients
+for every parameter. These checks establish numerical behavior only.
+
+The 25,000-step run and subsequent full native evaluation are in progress.
+Both this run and the global-context experiment use the expanded corpus with
+1,337 Doc3D and 774 UVDoc training samples. Their architecture, width, training
+budget and corpus differ from the completed 12,000-step baseline, so the results
+will compare complete configurations. They cannot isolate the effect of each
+change. The default scanner checkpoints remain unchanged.
+
+The shared training entry point accepts the new architecture:
+
+```bash
+python -m oneshotscan.geometry.map_training \
+  --architecture paper-attention --dense-channels 32 \
+  --attention-layers 4 --attention-position xy --coordinate-channels \
+  --manifest /path/to/expanded-native-detail/manifest.json \
+  --boundary /path/to/boundary.pt \
+  --native-rgb-root /path/to/uvdoc/rgb \
+  --output /path/to/new-experiment \
+  --input-size 512 --batch-size 4 --steps 25000 \
+  --learning-rate 0.0003 --topology-weight 0.5
+```
+
+Full pipeline evaluation selects `--grid-backend paper-attention` with the
+trained checkpoint. Capture inputs remain ordinary RGB and its predicted
+boundary. Every scan pixel is supplied by the classical image resampler.
 
 ## Broader Doc3D training corpus
 
@@ -174,13 +233,15 @@ backward U-Net used the earlier 1,231-sample training corpus.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 642 tests and skips 23 CUDA-only
-cases. Tests for both direct formulations exercise nonzero predictions,
-background masking, foreground sensitivity, gradients through the spatial
-encoder and decoder, checkpoint loading, actual trainer recovery,
-native-coordinate restoration and scanner integration. Nonzero ONNX outputs
-match PyTorch within the test's
-3e-6 absolute and relative tolerances.
+The current CPU/export regression suite passes 663 tests and skips 24 CUDA-only
+cases. Tests for the direct and cross-attention models exercise nonzero
+predictions, background masking, foreground sensitivity, encoder and decoder
+gradients, checkpoint loading, trainer recovery, native-coordinate restoration
+and scanner integration. Cross-attention tests also check that paper queries
+receive gradients from all spatial image tokens and that aligned feature lookup
+matches bilinear sampling. Nonzero ONNX outputs match PyTorch within the tests'
+3e-6 absolute and relative tolerances. A separate CUDA test verifies finite,
+deterministic backpropagation through the cross-attention model.
 
 Both direct formulations pass separate CUDA tests for finite, deterministic
 backpropagation. Each also completes a 25-step numerical preflight on one Doc3D

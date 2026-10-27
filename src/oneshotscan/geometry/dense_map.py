@@ -256,13 +256,21 @@ class DenseForwardUNet(DenseBackwardUNet):
 
 
 def save_dense_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.paper_attention import PaperAttentionMap
+
+    formats = {
+        DenseBackwardUNet: "oneshotscan-dense-backward-unet-v1",
+        DenseForwardUNet: "oneshotscan-dense-forward-unet-v1",
+        PaperAttentionMap: "oneshotscan-paper-attention-map-v1",
+    }
+    checkpoint_format = formats.get(type(model))
+
+    if checkpoint_format is None:
+        raise ValueError("Unsupported geometric sampling-map architecture")
+
     torch.save(
         {
-            "format": (
-                "oneshotscan-dense-forward-unet-v1"
-                if isinstance(model, DenseForwardUNet)
-                else "oneshotscan-dense-backward-unet-v1"
-            ),
+            "format": checkpoint_format,
             "config": asdict(model.config),
             "state_dict": model.state_dict(),
             "metadata": metadata,
@@ -272,18 +280,24 @@ def save_dense_checkpoint(path, model, metadata):
 
 
 def load_dense_checkpoint(path):
+    from oneshotscan.geometry.paper_attention import (
+        PaperAttentionConfig,
+        PaperAttentionMap,
+    )
+
     payload = torch.load(path, map_location="cpu", weights_only=False)
-
     formats = {
-        "oneshotscan-dense-backward-unet-v1": DenseBackwardUNet,
-        "oneshotscan-dense-forward-unet-v1": DenseForwardUNet,
+        "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
+        "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),
+        "oneshotscan-paper-attention-map-v1": (PaperAttentionMap, PaperAttentionConfig),
     }
-    model_type = formats.get(payload.get("format"))
+    constructors = formats.get(payload.get("format"))
 
-    if model_type is None:
-        raise ValueError("Unsupported direct U-Net sampling-map checkpoint")
+    if constructors is None:
+        raise ValueError("Unsupported geometric sampling-map checkpoint")
 
-    model = model_type(DenseMapConfig(**payload["config"]))
+    model_type, config_type = constructors
+    model = model_type(config_type(**payload["config"]))
     model.load_state_dict(payload["state_dict"], strict=True)
     model.eval()
     return model, payload.get("metadata", {})

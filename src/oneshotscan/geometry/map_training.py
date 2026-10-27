@@ -245,7 +245,7 @@ def create_geometry_model(
             )
         )
 
-    if architecture not in {"unet", "unet-forward"}:
+    if architecture not in {"unet", "unet-forward", "paper-attention"}:
         raise ValueError("Unknown sampling-map architecture")
 
     if (
@@ -264,9 +264,20 @@ def create_geometry_model(
         DenseMapConfig,
     )
 
-    model_type = DenseBackwardUNet if architecture == "unet" else DenseForwardUNet
-    return model_type(
-        DenseMapConfig(
+    model_types = {"unet": DenseBackwardUNet, "unet-forward": DenseForwardUNet}
+    config_type = DenseMapConfig
+
+    if architecture == "paper-attention":
+        from oneshotscan.geometry.paper_attention import (
+            PaperAttentionConfig,
+            PaperAttentionMap,
+        )
+
+        model_types["paper-attention"] = PaperAttentionMap
+        config_type = PaperAttentionConfig
+
+    return model_types[architecture](
+        config_type(
             input_size=input_size,
             base_channels=dense_channels,
             attention_layers=attention_layers,
@@ -282,8 +293,9 @@ def save_geometry_checkpoint(path, model, metadata):
         return
 
     from oneshotscan.geometry.dense_map import DenseBackwardUNet, save_dense_checkpoint
+    from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
-    if not isinstance(model, DenseBackwardUNet):
+    if not isinstance(model, (DenseBackwardUNet, PaperAttentionMap)):
         raise ValueError("Unsupported sampling-map architecture")
 
     save_dense_checkpoint(path, model, metadata)
@@ -635,7 +647,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--architecture",
-        choices=("recurrent", "unet", "unet-forward"),
+        choices=("recurrent", "unet", "unet-forward", "paper-attention"),
         default="recurrent",
     )
     parser.add_argument("--dense-channels", type=int, default=32)

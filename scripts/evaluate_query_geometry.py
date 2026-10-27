@@ -282,6 +282,7 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "paper-attention",
         ),
         default="forward",
     )
