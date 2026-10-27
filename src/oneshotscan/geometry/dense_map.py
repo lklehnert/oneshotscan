@@ -135,7 +135,7 @@ class DenseBackwardUNet(nn.Module):
             "spatial_skip_connections_used": True,
         }
 
-    def predict_field(self, rgb, mask):
+    def spatial_features(self, rgb, mask):
         if not torch.jit.is_tracing() and (
             rgb.ndim != 4
             or tuple(rgb.shape[1:])
@@ -157,6 +157,10 @@ class DenseBackwardUNet(nn.Module):
         for decode, skip in zip(self.decode, reversed(skips[:-1])):
             features = decode(features, skip)
 
+        return features
+
+    def predict_field(self, rgb, mask):
+        features = self.spatial_features(rgb, mask)
         locations = (
             self.material.flatten(2).transpose(1, 2).expand(rgb.shape[0], -1, -1)
         )
@@ -175,10 +179,48 @@ class DenseBackwardUNet(nn.Module):
         return field[:, :2], field[:, 2:]
 
 
+class DenseForwardUNet(DenseBackwardUNet):
+    """Predict material coordinates at their corresponding image locations."""
+
+    def __init__(self, config=DenseMapConfig()):
+        super().__init__(config)
+        self.field = nn.Sequential(
+            nn.Conv2d(config.base_channels, 20, 3, padding=1),
+            nn.PixelShuffle(2),
+        )
+        nn.init.zeros_(self.field[0].weight)
+        nn.init.zeros_(self.field[0].bias)
+        row, column = torch.meshgrid(
+            torch.linspace(0, 1, config.input_size),
+            torch.linspace(0, 1, config.input_size),
+            indexing="ij",
+        )
+        self.register_buffer("image_coordinates", torch.stack((column, row))[None])
+
+    def describe_mapping(self):
+        return {
+            **super().describe_mapping(),
+            "architecture": "image-aligned spatial U-Net material-coordinate prediction",
+            "classical_inversion_used": True,
+        }
+
+    def predict_field(self, rgb, mask):
+        logits = self.field(self.spatial_features(rgb, mask))
+        uv = self.image_coordinates + self.config.maximum_displacement * torch.tanh(
+            logits[:, :2]
+        )
+        relative_shape = torch.tanh(logits[:, 2:])
+        return torch.cat((uv, relative_shape), dim=1)
+
+
 def save_dense_checkpoint(path, model, metadata):
     torch.save(
         {
-            "format": "oneshotscan-dense-backward-unet-v1",
+            "format": (
+                "oneshotscan-dense-forward-unet-v1"
+                if isinstance(model, DenseForwardUNet)
+                else "oneshotscan-dense-backward-unet-v1"
+            ),
             "config": asdict(model.config),
             "state_dict": model.state_dict(),
             "metadata": metadata,
@@ -190,10 +232,16 @@ def save_dense_checkpoint(path, model, metadata):
 def load_dense_checkpoint(path):
     payload = torch.load(path, map_location="cpu", weights_only=False)
 
-    if payload.get("format") != "oneshotscan-dense-backward-unet-v1":
+    formats = {
+        "oneshotscan-dense-backward-unet-v1": DenseBackwardUNet,
+        "oneshotscan-dense-forward-unet-v1": DenseForwardUNet,
+    }
+    model_type = formats.get(payload.get("format"))
+
+    if model_type is None:
         raise ValueError("Unsupported direct U-Net sampling-map checkpoint")
 
-    model = DenseBackwardUNet(DenseMapConfig(**payload["config"]))
+    model = model_type(DenseMapConfig(**payload["config"]))
     model.load_state_dict(payload["state_dict"], strict=True)
     model.eval()
     return model, payload.get("metadata", {})

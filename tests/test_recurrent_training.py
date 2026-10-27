@@ -194,7 +194,7 @@ def test_native_grid_selection_refuses_a_smaller_capture_set():
         validate_native_grid(None, None, [], "unused")
 
 
-@pytest.mark.parametrize("architecture", ["recurrent", "unet"])
+@pytest.mark.parametrize("architecture", ["recurrent", "unet", "unet-forward"])
 def test_short_training_uses_the_actual_checkpoint_and_resume_api(
     monkeypatch, tmp_path, architecture
 ):
@@ -229,8 +229,13 @@ def test_short_training_uses_the_actual_checkpoint_and_resume_api(
         def __getitem__(self, index):
             values, _, _ = coordinate_batch()
             entry = self.pages.entries[index]
+            row, column = torch.meshgrid(
+                torch.linspace(0, 1, 128), torch.linspace(0, 1, 128), indexing="ij"
+            )
             return {
                 **{key: value[0] for key, value in values.items()},
+                "material_uv": torch.stack((column, row)),
+                "label_support": torch.ones(1, 128, 128, dtype=torch.bool),
                 "image": torch.full(
                     (3, 128, 128), 0.5 + self.pages.rng.uniform(0, 0.01)
                 ),

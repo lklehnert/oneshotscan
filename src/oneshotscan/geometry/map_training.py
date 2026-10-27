@@ -202,7 +202,7 @@ def validate_native_grid(model, boundary_model, pages, native_rgb_root):
         "rejected": sum(record["status"] != "ok" for record in records),
         "source_px_all_captures": distribution(pooled_source),
         "320eq_px_all_captures": distribution(pooled_normalized),
-        "metric_scope": "raw model lattice before classical boundary correction",
+        "metric_scope": "model sampling lattice before classical page-boundary correction",
         "qualifies_end_to_end_target": False,
         "per_sample": records,
     }
@@ -239,7 +239,7 @@ def create_geometry_model(
             )
         )
 
-    if architecture != "unet":
+    if architecture not in {"unet", "unet-forward"}:
         raise ValueError("Unknown sampling-map architecture")
 
     if (
@@ -252,9 +252,14 @@ def create_geometry_model(
     ):
         raise ValueError("Recurrent-only settings do not apply to the direct U-Net")
 
-    from oneshotscan.geometry.dense_map import DenseBackwardUNet, DenseMapConfig
+    from oneshotscan.geometry.dense_map import (
+        DenseBackwardUNet,
+        DenseForwardUNet,
+        DenseMapConfig,
+    )
 
-    return DenseBackwardUNet(
+    model_type = DenseBackwardUNet if architecture == "unet" else DenseForwardUNet
+    return model_type(
         DenseMapConfig(input_size=input_size, base_channels=dense_channels)
     )
 
@@ -281,8 +286,10 @@ def initialize_geometry(model, checkpoint):
 
     previous, _ = load_dense_checkpoint(checkpoint)
 
-    if previous.config != model.config:
-        raise ValueError("Direct U-Net initialization requires matching configuration")
+    if type(previous) is not type(model) or previous.config != model.config:
+        raise ValueError(
+            "Direct U-Net initialization requires matching configuration and direction"
+        )
 
     model.load_state_dict(previous.state_dict(), strict=True)
 
@@ -414,6 +421,11 @@ def train_geometry(
         "raw_grid_selection_guard": "strictly positive Jacobians at every cell corner",
         "seed": 743,
         "input_contract": "ordinary unmarked RGB and its RGB-predicted boundary",
+        "mapping_formulation": (
+            "image-aligned material UV followed by classical inversion"
+            if architecture == "unet-forward"
+            else "direct material-to-source sampling lattice"
+        ),
         "training_boundary": "predicted",
         "training_composition": "isotropic augmentation in the verified cached frame",
         "selection_frame": "all 126 original native captures; isotropic augmentation",
@@ -479,9 +491,16 @@ def train_geometry(
             }
             model.train()
             stages = model.training_predictions(tensors["image"], tensors["mask"])
-            loss, components = mapping_loss(
-                stages, tensors, topology_weight=topology_weight
-            )
+            if architecture == "unet-forward":
+                from oneshotscan.geometry.forward_map_loss import forward_mapping_loss
+
+                loss, components = forward_mapping_loss(
+                    stages, tensors, topology_weight=topology_weight
+                )
+            else:
+                loss, components = mapping_loss(
+                    stages, tensors, topology_weight=topology_weight
+                )
 
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite geometry training objective")
@@ -597,7 +616,9 @@ def train_geometry(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--architecture", choices=("recurrent", "unet"), default="recurrent"
+        "--architecture",
+        choices=("recurrent", "unet", "unet-forward"),
+        default="recurrent",
     )
     parser.add_argument("--dense-channels", type=int, default=32)
     parser.add_argument("--manifest", required=True)

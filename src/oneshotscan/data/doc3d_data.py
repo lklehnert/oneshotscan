@@ -236,8 +236,12 @@ def native_uv_labels(path, backward, domain, image_hw):
     )
 
 
-def prepare_doc3d_subset(index, output, *, limit=1000):
+def prepare_doc3d_subset(index, output, *, limit=1000, input_size=320):
     """Import existing local files and skip scenes with nearly black backgrounds."""
+    if type(input_size) is not int or not 128 <= input_size <= 1024 or input_size % 32:
+        raise ValueError("Doc3D preparation needs a 128..1024 multiple-of-32 frame")
+
+    output_hw = (input_size, input_size)
     index, output = Path(index).resolve(), Path(output)
     payload = read_index(index)
 
@@ -351,11 +355,11 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
         xy = xy.reshape(*GRID_HW, 2)
         xyz = xyz.astype(np.float32)
         image_hw = np.asarray(image.shape[1::-1], dtype=float)
-        xy = (xy + 0.5) * np.asarray(INPUT_HW[::-1]) / image_hw - 0.5
-        rgb = cv2.resize(image, INPUT_HW[::-1], interpolation=cv2.INTER_AREA)
+        xy = (xy + 0.5) * np.asarray(output_hw[::-1]) / image_hw - 0.5
+        rgb = cv2.resize(image, output_hw[::-1], interpolation=cv2.INTER_AREA)
         visible = (
             cv2.resize(
-                mask.astype(np.uint8), INPUT_HW[::-1], interpolation=cv2.INTER_NEAREST
+                mask.astype(np.uint8), output_hw[::-1], interpolation=cv2.INTER_NEAREST
             )
             > 0
         )
@@ -367,12 +371,12 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
         if dense_material is not None:
             resized_support = cv2.resize(
                 dense_support.astype(np.float32),
-                INPUT_HW[::-1],
+                output_hw[::-1],
                 interpolation=cv2.INTER_LINEAR,
             )
             material = cv2.resize(
                 dense_material * dense_support[..., None],
-                INPUT_HW[::-1],
+                output_hw[::-1],
                 interpolation=cv2.INTER_LINEAR,
             ) / np.maximum(resized_support[..., None], 1e-6)
             visible &= resized_support >= 1 - 1e-6
@@ -410,7 +414,7 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
 
     manifest = {
         "schema": SCHEMA,
-        "input_hw": list(INPUT_HW),
+        "input_hw": list(output_hw),
         "training_sources": ["doc3d"],
         "samples": records,
         "textures": [],
@@ -437,42 +441,40 @@ def prepare_doc3d_subset(index, output, *, limit=1000):
     }
 
 
-def merge_rgb_manifests(manifests, output):
-    """Copy mixed RGB samples and retain hash-pinned, authorized texture paths."""
-    import shutil
-
-    output = Path(output)
-
-    if output.exists() or output.is_symlink():
-        raise FileExistsError("Mixed RGB preparation requires a fresh directory")
-
+def _mixed_rgb_plan(manifests):
     payloads = [(Path(path).resolve(), load_rgb_manifest(path)) for path in manifests]
 
-    if not payloads or any(payload.get("schema") != SCHEMA for _, payload in payloads):
-        raise ValueError("All RGB corpora must declare the ordinary-photo schema")
+    if not payloads:
+        raise ValueError("Mixed RGB preparation needs at least one manifest")
+
+    frames = {tuple(payload.get("input_hw", INPUT_HW)) for _, payload in payloads}
+
+    if len(frames) != 1:
+        raise ValueError("Mixed RGB corpora need matching image frames")
+
+    input_hw = next(iter(frames))
+
+    if (
+        len(input_hw) != 2
+        or input_hw[0] != input_hw[1]
+        or any(type(value) is not int or not 32 <= value <= 1024 for value in input_hw)
+    ):
+        raise ValueError("Mixed RGB corpora need a valid square image frame")
 
     records, textures = [], []
-    identifiers, geometries = set(), {}
-    sources = set()
-    planned = []
+    identifiers, geometries, families = set(), {}, {}
+    texture_keys, sources = set(), set()
 
     for manifest, payload in payloads:
         for item in payload["samples"]:
-            source = item.get("source_dataset")
+            source = item["source_dataset"]
 
-            if (
-                source not in {"doc3d", "uvdoc", "uvdoc-raw"}
-                or item["id"] in identifiers
-            ):
-                raise ValueError(
-                    "Mixed RGB corpora need allowed sources and unique IDs"
-                )
+            if item["id"] in identifiers:
+                raise ValueError("Mixed RGB corpora need unique IDs")
 
             split, geometry = item["split"], item["geometry_id"]
 
-            if split not in {"train", "validation"} or (
-                geometry in geometries and geometries[geometry] != split
-            ):
+            if geometry in geometries and geometries[geometry] != split:
                 raise ValueError(
                     "Mixed RGB geometry must remain development-split disjoint"
                 )
@@ -482,15 +484,18 @@ def merge_rgb_manifests(manifests, output):
             if file_hash(source_path) != item["sha256"]:
                 raise ValueError("Prepared RGB sample has changed")
 
-            relative = f"samples/{item['id']}.npz"
-            planned.append((source_path, relative))
-            records.append({**item, "path": relative})
+            records.append({**item, "path": str(source_path)})
             identifiers.add(item["id"])
             geometries[geometry] = split
             sources.add(source)
 
-        # UVDoc RGB synthesis references the already authorized texture assets.
         for item in payload.get("textures", []):
+            family, split = item["family"], item["split"]
+
+            if family in families and families[family] != split:
+                raise ValueError("Mixed RGB texture families must stay split-disjoint")
+
+            families[family] = split
             source_path = Path(item["path"])
 
             if not source_path.is_absolute():
@@ -499,28 +504,73 @@ def merge_rgb_manifests(manifests, output):
             if file_hash(source_path) != item["sha256"]:
                 raise ValueError("Prepared RGB texture has changed")
 
-            textures.append({**item, "path": str(source_path.resolve())})
+            key = (item["sha256"], family, split)
 
+            if key not in texture_keys:
+                textures.append({**item, "path": str(source_path.resolve())})
+                texture_keys.add(key)
+
+    return {
+        "schema": SCHEMA,
+        "input_hw": list(input_hw),
+        "training_sources": sorted(sources),
+        "samples": records,
+        "textures": textures,
+        "parent_manifest_sha256": {str(path): file_hash(path) for path, _ in payloads},
+    }
+
+
+def merge_rgb_manifests(manifests, output):
+    """Copy mixed RGB samples and retain verified source and split declarations."""
+    import shutil
+
+    output = Path(output)
+
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Mixed RGB preparation requires a fresh directory")
+
+    payload = _mixed_rgb_plan(manifests)
     output.mkdir(parents=True)
     (output / "samples").mkdir()
 
-    for source_path, relative in planned:
-        shutil.copyfile(source_path, output / relative)
+    for record in payload["samples"]:
+        source_path = record["path"]
+        record["path"] = f"samples/{record['id']}.npz"
+        shutil.copyfile(source_path, output / record["path"])
 
-    write_json(
-        output / "manifest.json",
-        {
-            "schema": SCHEMA,
-            "input_hw": list(INPUT_HW),
-            "training_sources": sorted(sources),
-            "samples": records,
-            "textures": textures,
-            "parent_manifest_sha256": {
-                str(path): file_hash(path) for path, _ in payloads
-            },
-        },
-    )
-    return {"samples": len(records), "training_sources": sorted(sources)}
+    write_json(output / "manifest.json", payload)
+    return {
+        "samples": len(payload["samples"]),
+        "training_sources": payload["training_sources"],
+    }
+
+
+def index_rgb_manifests(manifests, output_manifest):
+    """Reference immutable caches below a common root without copying their bytes."""
+    output_manifest = Path(output_manifest)
+
+    if output_manifest.exists() or output_manifest.is_symlink():
+        raise FileExistsError("Mixed RGB indexing requires a fresh manifest")
+
+    root = output_manifest.parent.resolve()
+    payload = _mixed_rgb_plan(manifests)
+
+    for record in payload["samples"]:
+        source_path = Path(record["path"])
+
+        if not source_path.is_relative_to(root):
+            raise ValueError("Indexed RGB samples must remain inside the manifest root")
+
+        record["path"] = source_path.relative_to(root).as_posix()
+
+    payload["storage_policy"] = "references hash-verified existing cache files"
+    write_json(output_manifest, payload)
+    return {
+        "samples": len(payload["samples"]),
+        "input_hw": payload["input_hw"],
+        "training_sources": payload["training_sources"],
+        "manifest_sha256": file_hash(output_manifest),
+    }
 
 
 def main():
@@ -528,6 +578,7 @@ def main():
     parser.add_argument("--index", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--limit", type=int, default=1000)
+    parser.add_argument("--input-size", type=int, default=320)
     arguments = parser.parse_args()
     print(json.dumps(prepare_doc3d_subset(**vars(arguments)), indent=2))
 

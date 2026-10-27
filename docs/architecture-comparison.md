@@ -86,18 +86,49 @@ reversed corner. Native raw-grid selection uses the four-corner check as well.
 This training safeguard supplements the scanner's existing overlap, page
 coverage and source-mask checks.
 
+## Image-aligned paper-coordinate U-Net
+
+`DenseForwardUNet` predicts normalized paper coordinates and relative shape at
+each image location. Its spatial features stay aligned with the foreground
+through the encoder and decoder. A learned upsampling head returns the field at
+the 512 × 512 input resolution. This formulation has 6,361,620 parameters and
+shares the direct backward model's spatial backbone.
+
+A classical least-squares fit inverts the predicted image-to-paper observations
+into a paper-to-photo sampling map. It uses up to 8,192 deterministic foreground
+samples and up to 1,024 foreground-edge samples. Predictions outside the paper
+coordinate domain are excluded and counted in diagnostics. The fit retains the
+scanner's page-coverage, overlap and source-mask checks. Saved examples include
+the actual image locations and their predicted paper coordinates.
+
+Training combines dense image-aligned UV labels with supervision at known
+material locations. The local Jacobian of the reference map converts UV
+residuals into approximate source displacements for the training loss.
+Annotations are used only for supervision and scoring. Qualification still
+requires measuring the inverted map in native source pixels across all 126
+captures, including failures.
+
+The forward and backward U-Net experiments each train from initialization for
+12,000 steps with 512-pixel inputs, batch size four and the same verified
+Doc3D/UVDoc corpus. Both runs are in progress. The forward run uses
+`--architecture unet-forward`; its complete pipeline evaluation uses
+`--grid-backend unet-forward`. Its numerical preflight and regression results do
+not establish held-out mapping accuracy. The selected scanner remains unchanged.
+
 ## Implementation validation
 
-The current CPU/export regression suite passes 580 tests and skips 20 CUDA-only
-cases. Direct-model tests exercise nonzero predictions, background masking,
-foreground sensitivity, gradients through the spatial encoder and decoder,
-checkpoint loading, actual trainer recovery, native-coordinate restoration and
-scanner integration. Nonzero ONNX outputs match PyTorch within the test's
+The current CPU/export regression suite passes 614 tests and skips 21 CUDA-only
+cases. Tests for both direct formulations exercise nonzero predictions,
+background masking, foreground sensitivity, gradients through the spatial
+encoder and decoder, checkpoint loading, actual trainer recovery,
+native-coordinate restoration and scanner integration. Nonzero ONNX outputs
+match PyTorch within the test's
 3e-6 absolute and relative tolerances.
 
-The separate direct-model CUDA regression passes finite, deterministic
-backpropagation. A 25-step preflight on one Doc3D and one UVDoc training sample
-also verifies finite gradients at 512 pixels. Its peak allocated CUDA memory was
-686,062,592 bytes. That preflight measures implementation behavior and resource
-use; it supplies no held-out quality evidence. Logs, source hashes and the
-preflight path are recorded in the comparison receipt.
+Both direct formulations pass separate CUDA tests for finite, deterministic
+backpropagation. Each also completes a 25-step numerical preflight on one Doc3D
+and one UVDoc training sample at 512 pixels. Peak allocated CUDA memory was
+686,062,592 bytes for the backward model and 736,001,024 bytes for the forward
+model. These preflights measure implementation behavior and resource use; they
+supply no held-out quality evidence. Logs, source hashes and the preflight paths
+are recorded in the comparison receipt.

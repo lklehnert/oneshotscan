@@ -22,7 +22,7 @@ def load_script(name):
     return module
 
 
-@pytest.fixture(params=["recurrent", "unet"])
+@pytest.fixture(params=["recurrent", "unet", "unet-forward"])
 def recurrent_scan(monkeypatch, tmp_path, request):
     import oneshotscan.pipeline.scanner as scanner
 
@@ -41,6 +41,7 @@ def recurrent_scan(monkeypatch, tmp_path, request):
     else:
         from oneshotscan.geometry.dense_map import (
             DenseBackwardUNet,
+            DenseForwardUNet,
             DenseMapConfig,
             save_dense_checkpoint,
         )
@@ -48,7 +49,10 @@ def recurrent_scan(monkeypatch, tmp_path, request):
         config = DenseMapConfig(
             input_size=128, grid_rows=7, grid_cols=5, base_channels=16
         )
-        save_dense_checkpoint(assets.grid, DenseBackwardUNet(config), metadata)
+        model_type = (
+            DenseForwardUNet if request.param == "unet-forward" else DenseBackwardUNet
+        )
+        save_dense_checkpoint(assets.grid, model_type(config), metadata)
 
     def load_fixture(path):
         return torch.nn.Identity(), metadata
@@ -97,7 +101,7 @@ def test_recurrent_backend_retains_photo_only_contract_and_truthful_diagnostics(
     photo, pipeline, result = recurrent_scan
     diagnostics = result["diagnostics"]
     mapping = diagnostics["coordinate_mapping"]
-    assert pipeline.grid_backend in {"recurrent", "unet"}
+    assert pipeline.grid_backend in {"recurrent", "unet", "unet-forward"}
     assert diagnostics["capture_inputs"] == ["ordinary unmarked RGB photo"]
     assert not diagnostics["ground_truth_used"]
     assert not diagnostics["camera_intrinsics_used"]
@@ -108,8 +112,9 @@ def test_recurrent_backend_retains_photo_only_contract_and_truthful_diagnostics(
     )
     assert mapping["rgb_encoder_evaluations"] == 1
     assert "coordinate_queries" not in diagnostics
-    assert "image_query_xy" not in result["grid"]
-    assert "predicted_paper_uv" not in result["grid"]
+    has_image_samples = pipeline.grid_backend == "unet-forward"
+    assert ("image_query_xy" in result["grid"]) is has_image_samples
+    assert ("predicted_paper_uv" in result["grid"]) is has_image_samples
     assert result["grid"]["xy"].shape == (7, 5, 2)
     assert result["rectified_roi"].shape == photo.shape[:2]
     assert np.all(result["rectified_roi"][result["boundary"]["mask"]] == 0.5)
@@ -127,6 +132,9 @@ def test_geometry_examples_preserve_actual_coordinate_evidence(
     if has_samples:
         result["grid"]["image_query_xy"] = np.array([[20.5, 40.1], [55.3, 90.2]])
         result["grid"]["predicted_paper_uv"] = np.array([[0.1, 0.2], [0.6, 0.8]])
+    else:
+        result["grid"].pop("image_query_xy", None)
+        result["grid"].pop("predicted_paper_uv", None)
 
     output = tmp_path / "example"
     module.save_geometry_example(output, photo, result)
@@ -152,7 +160,7 @@ def test_geometry_examples_preserve_actual_coordinate_evidence(
 @pytest.mark.parametrize(
     "script", ["evaluate_query_geometry", "evaluate_photo_scanner"]
 )
-@pytest.mark.parametrize("backend", ["recurrent", "unet"])
+@pytest.mark.parametrize("backend", ["recurrent", "unet", "unet-forward"])
 def test_evaluators_forward_recurrent_and_boundary_installation_overrides(
     script, tmp_path, monkeypatch, backend
 ):

@@ -1181,7 +1181,147 @@
     "direct_unet_cuda_regression": {
       "passed": 1,
       "scope": "finite deterministic backward pass; no dataset accuracy claim"
+    },
+    "dense_forward_cpu_export": {
+      "passed": 614,
+      "skipped_cuda_only": 21,
+      "warnings": 76,
+      "duration_seconds": 44.65,
+      "log": {
+        "path": "artifacts/oneshotscan-forward-map-validation-v1/pytest.log",
+        "sha256": "782c3812ab305167d52370bd0bf4c67155867e4be2d386925a958e070df07165"
+      },
+      "source_manifest": {
+        "path": "artifacts/oneshotscan-forward-map-validation-v1/source-sha256.json",
+        "sha256": "a3640b16cfd01a8d3b4de0f84a54dab9dd193dac531933611095184365b1b63d"
+      },
+      "final_source_manifest": {
+        "path": "artifacts/oneshotscan-forward-map-validation-v1/final-source-sha256.json",
+        "sha256": "41c10862e255382bab00572ff33ea69694327d8be5d570182a41310f4a378434"
+      },
+      "post_review_changes": "Import grouping only; focused scanner/inversion/Doc3D tests rerun on final source",
+      "final_focused_log": {
+        "path": "artifacts/oneshotscan-forward-map-validation-v1/final-focused.log",
+        "sha256": "1ca3707121986dfb9d439f74edfec06a2b38195d69e267a6553ec27cf24347ec"
+      }
+    },
+    "both_dense_cuda_gradients": {
+      "passed": 2,
+      "duration_seconds": 1.34,
+      "log": {
+        "path": "artifacts/oneshotscan-forward-map-validation-v1/cuda-gradients.log",
+        "sha256": "ede6406d3238cee8afd3d31757a2bd92b43bfd35c52950a3da5fd6f03cfeb1f0"
+      },
+      "scope": "finite and deterministic parameter gradients for both direct formulations"
     }
   },
-  "selected_scanner_checkpoints_changed": false
+  "selected_scanner_checkpoints_changed": false,
+  "direct_forward_unet": {
+    "state": "training and full native evaluation in progress",
+    "training_artifact": "artifacts/oneshotscan-forward-unet512-12000-v1",
+    "planned_full_native_evaluation": "artifacts/oneshotscan-native-forward-unet512-eval-v1/report.json",
+    "training_steps": 12000,
+    "parameters": 6361620,
+    "input_hw": [
+      512,
+      512
+    ],
+    "mapping_formulation": "image-aligned material UV followed by classical inversion",
+    "coordinate_query_model_used": false,
+    "coordinate_positional_encoding_used": false,
+    "global_image_vector_used": false,
+    "quality_claim_from_preflight": false,
+    "preflight": {
+      "path": "artifacts/oneshotscan-forward-unet-preflight-v1/report.json",
+      "sha256": "68a088e76af804849408513b580d7e81615dba0dcc327be39512fb98a52e576d",
+      "report": {
+        "all_gradients_finite": true,
+        "architecture": {
+          "architecture": "image-aligned spatial U-Net material-coordinate prediction",
+          "classical_inversion_used": true,
+          "coordinate_positional_encoding_used": false,
+          "coordinate_query_model_used": false,
+          "global_image_vector_used": false,
+          "refinement_iterations": 0,
+          "rgb_encoder_evaluations": 1,
+          "spatial_skip_connections_used": true
+        },
+        "batch_size": 2,
+        "cuda_peak_allocated_bytes": 736001024,
+        "duration_seconds": 1.6648523709736764,
+        "held_out_quality_measured": false,
+        "input_hw": [
+          512,
+          512
+        ],
+        "losses": [
+          {
+            "increments_320eq": 0.3490481972694397,
+            "loss": 12.2283935546875,
+            "orientation_violation": 0.0,
+            "position_320eq": 7.65629768371582,
+            "relative_shape": 0.1335822492837906,
+            "step": 1,
+            "tail_320eq": 16.521629333496094
+          },
+          {
+            "increments_320eq": 0.9029968976974487,
+            "loss": 8.60488510131836,
+            "orientation_violation": 0.01086457073688507,
+            "position_320eq": 5.306846618652344,
+            "relative_shape": 0.12552759051322937,
+            "step": 5,
+            "tail_320eq": 10.360212326049805
+          },
+          {
+            "increments_320eq": 0.7828654050827026,
+            "loss": 7.23973274230957,
+            "orientation_violation": 0.003185548819601536,
+            "position_320eq": 4.319225311279297,
+            "relative_shape": 0.11309356242418289,
+            "step": 10,
+            "tail_320eq": 9.205179214477539
+          },
+          {
+            "increments_320eq": 0.6125501394271851,
+            "loss": 6.2704057693481445,
+            "orientation_violation": 0.0011575014796108007,
+            "position_320eq": 3.600504159927368,
+            "relative_shape": 0.10280092805624008,
+            "step": 15,
+            "tail_320eq": 8.62978458404541
+          },
+          {
+            "increments_320eq": 0.658745527267456,
+            "loss": 5.943962574005127,
+            "orientation_violation": 0.004803781397640705,
+            "position_320eq": 3.4623193740844727,
+            "relative_shape": 0.09975957870483398,
+            "step": 20,
+            "tail_320eq": 7.801397323608398
+          },
+          {
+            "increments_320eq": 0.6339467763900757,
+            "loss": 5.458676338195801,
+            "orientation_violation": 0.0056824698112905025,
+            "position_320eq": 3.167428970336914,
+            "relative_shape": 0.08621656149625778,
+            "step": 25,
+            "tail_320eq": 7.196000099182129
+          }
+        ],
+        "parameters": 6361620,
+        "qualifies_end_to_end_target": false,
+        "steps": 25,
+        "training_capture_ids": [
+          "doc3d-996_5-vc_Page_001-tMJ0001",
+          "00_00000_1"
+        ],
+        "training_sources": [
+          "doc3d",
+          "uvdoc-raw"
+        ]
+      }
+    }
+  }
 }

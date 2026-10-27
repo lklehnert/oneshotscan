@@ -77,9 +77,10 @@ class GeometryScanner:
             "query",
             "recurrent",
             "unet",
+            "unet-forward",
         }:
             raise ValueError(
-                "Grid backend must be forward, reference, compact, query, recurrent or unet"
+                "Grid backend must be forward, reference, compact, query, recurrent, unet or unet-forward"
             )
 
         require_assets(assets)
@@ -109,10 +110,17 @@ class GeometryScanner:
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
                 self.grid = QueryGridPredictor(assets.grid, device=device)
-            elif grid_backend == "unet":
+            elif grid_backend in {"unet", "unet-forward"}:
+                from oneshotscan.geometry.dense_map import DenseForwardUNet
                 from oneshotscan.geometry.map_inference import DenseGridPredictor
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
+                is_forward = isinstance(self.grid.model, DenseForwardUNet)
+
+                if is_forward != (grid_backend == "unet-forward"):
+                    raise ValueError(
+                        "Dense mapping checkpoint direction differs from its backend"
+                    )
             elif grid_backend == "recurrent":
                 from oneshotscan.geometry.recurrent_inference import (
                     RecurrentGridPredictor,
@@ -193,7 +201,7 @@ class GeometryScanner:
 
         if self.grid_backend == "forward":
             diagnostics["coordinate_queries"] = grid["diagnostics"]
-        elif self.grid_backend in {"recurrent", "unet"}:
+        elif self.grid_backend in {"recurrent", "unet", "unet-forward"}:
             diagnostics["coordinate_mapping"] = grid["diagnostics"]
 
         return {
@@ -214,6 +222,7 @@ def grid_backend_name(backend):
         "query": "backward-query comparison: PAPER uv to IMAGE xy",
         "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
+        "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

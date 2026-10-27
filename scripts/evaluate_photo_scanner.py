@@ -289,7 +289,15 @@ def main():
     parser.add_argument("--boundary-checkpoint", type=Path)
     parser.add_argument(
         "--grid-backend",
-        choices=("forward", "compact", "query", "reference", "recurrent", "unet"),
+        choices=(
+            "forward",
+            "compact",
+            "query",
+            "reference",
+            "recurrent",
+            "unet",
+            "unet-forward",
+        ),
         default="forward",
     )
     parser.add_argument("--roi-checkpoint", type=Path)

@@ -38,12 +38,13 @@ and pixel dimensions follow observed source sampling. Portrait and landscape
 pages are supported; automatic text reading-orientation correction is absent.
 
 The installed pipeline above is the current baseline. Architecture experiments
-compare it with recurrent refinement and a direct spatial U-Net that predicts
-sampling coordinates from RGB and the predicted page mask. The alternatives use
-a regular paper lattice and do not draw ROI-sampled queries. All image pixels
-still come from classical resampling. The
-[architecture comparison](docs/architecture-comparison.md) describes the tested
-representations, full native-resolution results and active training run.
+compare it with recurrent refinement and two spatial U-Net formulations. One
+U-Net predicts the backward sampling map directly. The other predicts paper
+coordinates at image locations; a classical solver then inverts that field.
+These alternatives use RGB and the predicted page mask without ROI-sampled
+model queries. All scan pixels still come from classical resampling. The
+[architecture comparison](docs/architecture-comparison.md) describes both
+formulations, completed native-resolution results and ongoing training.
 
 The immediate priority is mapping error below 1 source-photo pixel at the median
 and below 2 pixels at p95 across all 126 development captures, including failures.
@@ -163,10 +164,10 @@ references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The current CPU/export runtime passes 580 regression tests and skips 20
-CUDA-only cases. The direct U-Net's separate CUDA regression passes its finite,
-deterministic backward check. Its tests also cover nonzero ONNX predictions,
-checkpoint recovery and full scanner integration. The
+The current CPU/export runtime passes 614 regression tests and skips 21
+CUDA-only cases. Separate CUDA tests pass finite, deterministic gradient checks
+for both direct U-Net formulations. Their tests also cover nonzero ONNX
+predictions, checkpoint recovery and scanner integration. The
 [architecture receipt](docs/architecture-comparison-results.json) links the test
 log and source hashes. The earlier 23-case CUDA run is recorded in the
 [follow-up receipt](docs/native-followup-results.json). Dataset quality,
