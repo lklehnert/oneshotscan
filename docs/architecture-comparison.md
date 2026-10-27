@@ -205,6 +205,27 @@ regions, indicates that reaching the target also requires better nonrigid
 correction. The numerical summary, input hashes and complete-report checksum are
 recorded in [the diagnostic receipt](architecture-error-modes.json).
 
+## Fixed-input optimization control
+
+The global-context U-Net was optimized for 500 steps on two fixed training
+compositions: one Doc3D page and one UVDoc page. Each used its predicted RGB
+boundary and a prepared 640 × 640 photograph. No validation sample was used in
+this control, and its weights were not selected for the scanner.
+
+Both objectives started from the same checkpoint, with a pooled mapping median
+of 2.577 pixels and p95 of 11.584 pixels. Their final errors were:
+
+| Training objective | Median, prepared-photo pixels | p95, prepared-photo pixels |
+| --- | ---: | ---: |
+| Existing mapping objective | 0.118 | 0.259 |
+| Point-coordinate mean squared error | 0.112 | 0.280 |
+
+All predicted grid cells retained positive orientation. These measurements show
+that both objectives can fit these two training maps. They do not measure
+performance on unseen pages or qualify the native-photo target. The
+[control receipt](geometry-training-fit.json) records the case IDs, input hashes,
+per-case errors and complete-report checksum.
+
 ## Global spatial context experiment
 
 The direct-map backbone now supports spatial self-attention, optional

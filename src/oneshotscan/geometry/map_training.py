@@ -396,7 +396,22 @@ def train_geometry(
     attention_position="none",
     coordinate_channels=False,
     coarse_checkpoint=None,
+    content_weight=0.0,
+    content_size=256,
 ):
+    if (
+        type(content_weight) not in (int, float)
+        or not np.isfinite(content_weight)
+        or not 0 <= content_weight <= 100
+        or type(content_size) is not int
+        or not 16 <= content_size <= 512
+        or content_size % 4
+    ):
+        raise ValueError("Content supervision needs a valid weight and sampling size")
+
+    if content_weight and architecture == "unet-forward":
+        raise ValueError("Content supervision currently requires a backward map")
+
     if not torch.cuda.is_available():
         raise RuntimeError("Geometry training requires the authorized remote GPU")
 
@@ -529,6 +544,14 @@ def train_geometry(
             if parameter.requires_grad
         )
 
+    if content_weight:
+        metadata["content_weight"] = content_weight
+        metadata["content_size"] = content_size
+        metadata["content_supervision"] = (
+            "training-only paired warps of detached source RGB; "
+            "multiscale intensity and gradients; reference-only support"
+        )
+
     if architecture == "fold-regions":
         metadata["fold_detection_loss_weight"] = 0.2
         metadata["fold_label_scope"] = "training-only material normal changes"
@@ -607,6 +630,20 @@ def train_geometry(
                 loss, components = mapping_loss(
                     stages, tensors, topology_weight=topology_weight
                 )
+
+            if content_weight:
+                from oneshotscan.geometry.content_loss import content_alignment_loss
+
+                target_xy, _, _ = coordinate_targets(tensors, stages[-1].shape[-2:])
+                content, content_components = content_alignment_loss(
+                    tensors["image"],
+                    stages[-1][:, :2],
+                    target_xy,
+                    tensors["label_support"],
+                    output_size=content_size,
+                )
+                loss = loss + content_weight * content
+                components.update(content_components)
 
             if fold_probability is not None:
                 from oneshotscan.geometry.fold_regions import crease_supervision_loss
@@ -760,6 +797,8 @@ def main():
     parser.add_argument("--neighborhood-radius", type=int, default=0)
     parser.add_argument("--spatial-initialization", action="store_true")
     parser.add_argument("--topology-weight", type=float, default=0.0)
+    parser.add_argument("--content-weight", type=float, default=0.0)
+    parser.add_argument("--content-size", type=int, default=256)
     parser.add_argument("--encoder-width", type=int, default=1)
     parser.add_argument("--hidden-channels", type=int, default=32)
     parser.add_argument("--feature-channels", type=int, default=24)
