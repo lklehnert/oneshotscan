@@ -178,6 +178,33 @@ examples. They motivate examining representation, optimization, supervision and
 generalization. Cached-frame diagnostic scores cannot qualify the native-photo
 accuracy target.
 
+## Global and local mapping errors
+
+An annotation-assisted audit of the global-context U-Net measures how much error
+remains after correcting global position and perspective. It fits a translation,
+an affine transform or a homography to reference correspondences on a 13 × 9
+lattice, then scores each aligned prediction on a 177 × 121 lattice. Results pool
+all scoring points across the 126 native captures and use original source-photo
+pixels.
+
+| Diagnostic alignment | Median | p95 | Fold-region p95 |
+|---|---:|---:|---:|
+| None: raw predicted coordinates | 5.287 px | 20.297 px | 33.834 px |
+| Annotation-fitted translation | 4.078 px | 14.546 px | 24.151 px |
+| Annotation-fitted affine transform | 3.236 px | 11.511 px | 20.492 px |
+| Annotation-fitted homography | 2.892 px | 10.331 px | 17.722 px |
+
+The scanner has no access to the reference correspondences used for these fits.
+Aligned scores are diagnostic and cannot qualify the scanner for the native-photo
+accuracy target. The audit scores raw grid predictions before the scanner's
+boundary recovery and resampling; all 126 raw grids pass the local orientation
+check.
+
+The residual 10.331 px p95 after homography alignment, including 17.722 px in fold
+regions, indicates that reaching the target also requires better nonrigid
+correction. The numerical summary, input hashes and complete-report checksum are
+recorded in [the diagnostic receipt](architecture-error-modes.json).
+
 ## Global spatial context experiment
 
 The direct-map backbone now supports spatial self-attention, optional
@@ -320,7 +347,7 @@ backward U-Net used the earlier 1,231-sample training corpus.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 715 tests and skips 25 CUDA-only
+The current CPU/export regression suite passes 736 tests and skips 25 CUDA-only
 cases. Tests for the direct and cross-attention models exercise nonzero
 predictions, background masking, foreground sensitivity, encoder and decoder
 gradients, checkpoint loading, trainer recovery, native-coordinate restoration
