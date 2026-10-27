@@ -274,7 +274,7 @@ def main():
     parser.add_argument("--grid-checkpoint", type=Path)
     parser.add_argument(
         "--grid-backend",
-        choices=("forward", "compact", "query", "reference", "recurrent"),
+        choices=("forward", "compact", "query", "reference", "recurrent", "unet"),
         default="forward",
     )
     parser.add_argument("--boundary-checkpoint", type=Path)

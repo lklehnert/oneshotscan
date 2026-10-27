@@ -130,3 +130,108 @@ def test_boundary_precheck_matches_full_derivative_field():
         rectification._boundary_is_valid(interpolator, sides, material_v, material_u)
         == expected
     )
+
+
+def test_template_speed_resolves_ambiguous_nearest_point_order():
+    arc = np.array([[0, 0], [10, 0]], dtype=float)
+    predicted = np.array([[0, 0], [8, 0.1], [6, 0.2], [4, 0.3], [2, 0.4], [10, 0]])
+
+    with pytest.raises(ValueError, match="monotone correspondence"):
+        rectification._page_side(arc, predicted, continuous=True)
+
+    side = rectification._page_side(
+        arc, predicted, continuous=True, correspondence="template_speed"
+    )
+    lengths = np.r_[0, np.linalg.norm(np.diff(predicted, axis=0), axis=-1).cumsum()]
+    np.testing.assert_allclose(side.distance, lengths / lengths[-1] * 10)
+    np.testing.assert_array_equal(side.parameter, np.linspace(0, 1, len(predicted)))
+    np.testing.assert_array_equal(side.sample(0), arc[0])
+    np.testing.assert_array_equal(side.sample(1), arc[-1])
+    assert (np.diff(side.distance) > 0).all()
+
+
+def test_template_speed_keeps_dense_subpixel_side_samples():
+    arc = np.array([[0, 0], [3, 0]], dtype=float)
+    predicted = np.stack((np.linspace(0, 3, 257), np.zeros(257)), axis=-1)
+    side = rectification._page_side(
+        arc, predicted, continuous=True, correspondence="template_speed"
+    )
+    assert len(side.distance) == 257
+    np.testing.assert_allclose(side.sample(side.parameter), predicted)
+
+
+@pytest.mark.parametrize("tile_rows", [1, 7, 128, 400])
+def test_monotone_retry_keeps_topology_and_full_boundary(monkeypatch, tile_rows):
+    boundary, grid = curved_page()
+    original_side = rectification._page_side
+
+    def ambiguous_projection(arc, predicted, **settings):
+        if settings.get("correspondence") == "projected":
+            raise ValueError("Simulated ambiguous nearest-point association")
+
+        return original_side(arc, predicted, **settings)
+
+    monkeypatch.setattr(rectification, "_page_side", ambiguous_projection)
+    backward = rectification.rgb_backward_map(
+        boundary, grid, (321, 221), tile_rows=tile_rows
+    )
+    assert backward.diagnostics["boundary_curve_attempts"] == 4
+    assert backward.diagnostics["boundary_curve_correspondence"] == "template_speed"
+    assert backward.diagnostics["boundary_corner_perimeter_fraction"] == 0
+    assert backward.diagnostics["predicted_mask_footprint_coverage"] >= 0.995
+    assert backward.valid.mean() >= 0.98
+    assert np.r_[
+        backward.valid[0],
+        backward.valid[-1],
+        backward.valid[:, 0],
+        backward.valid[:, -1],
+    ].all()
+    assert backward.source_mask is boundary["mask"]
+
+    expected = rectification._render_rgb_map(
+        boundary["mask"],
+        grid,
+        (321, 221),
+        128,
+        continuous=True,
+        simplification=0.75,
+        correspondence="template_speed",
+    )
+    np.testing.assert_array_equal(backward.xy, expected.xy)
+    np.testing.assert_array_equal(backward.valid, expected.valid)
+
+
+def test_monotone_retry_does_not_accept_collapsed_or_folded_grid():
+    boundary, grid = curved_page()
+    grid[20:70] = grid[69:19:-1].copy()
+
+    with pytest.raises(ValueError):
+        rectification.rgb_backward_map(boundary, grid, (321, 221))
+
+    with pytest.raises(ValueError, match="strictly positive progress"):
+        rectification._page_side(
+            np.array([[0, 0], [10, 0]], dtype=float),
+            np.array([[0, 0], [0, 0], [10, 0]], dtype=float),
+            continuous=True,
+            correspondence="template_speed",
+        )
+
+
+def test_boundary_retry_budget_and_corner_search_are_bounded(monkeypatch):
+    boundary, grid = curved_page()
+    attempts = []
+
+    def reject_candidate(*args, **settings):
+        attempts.append(settings)
+        raise ValueError("Original failure" if len(attempts) == 1 else "Retry failure")
+
+    monkeypatch.setattr(rectification, "_render_rgb_map", reject_candidate)
+
+    with pytest.raises(ValueError, match="Original failure"):
+        rectification.rgb_backward_map(boundary, grid, (321, 221))
+
+    assert len(attempts) == 7
+    assert [item["correspondence"] for item in attempts] == (
+        ["projected"] * 3 + ["template_speed"] * 4
+    )
+    assert [item["corner_fraction"] for item in attempts] == [0] * 5 + [0.0025] * 2

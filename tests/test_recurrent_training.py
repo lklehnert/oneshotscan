@@ -4,7 +4,7 @@ import torch
 
 from oneshotscan.data.foreground import ForegroundPages
 from oneshotscan.geometry.recurrent import RecurrentMapConfig
-from oneshotscan.geometry.recurrent_training import (
+from oneshotscan.geometry.map_training import (
     coordinate_targets,
     fold_weights,
     mapping_loss,
@@ -129,7 +129,7 @@ def test_foreground_proportion_flag_rejects_nonboolean_before_io():
 
 
 def test_native_grid_selection_scores_all_126_and_penalizes_failures(monkeypatch):
-    import oneshotscan.geometry.recurrent_training as training
+    import oneshotscan.geometry.map_training as training
 
     row, column = np.meshgrid(
         np.linspace(5, 26, 3), np.linspace(6, 41, 3), indexing="ij"
@@ -174,7 +174,7 @@ def test_native_grid_selection_scores_all_126_and_penalizes_failures(monkeypatch
 
     monkeypatch.setattr(training, "native_validation_composition", compose)
     monkeypatch.setattr(training, "predict_boundary", boundary)
-    monkeypatch.setattr(training, "predict_recurrent_map", predict)
+    monkeypatch.setattr(training, "predict_backward_map", predict)
     report = validate_native_grid(Model(), object(), Pages(), "unused")
     assert len(boundary_calls) == 126
     assert report["captures"] == 126
@@ -194,12 +194,13 @@ def test_native_grid_selection_refuses_a_smaller_capture_set():
         validate_native_grid(None, None, [], "unused")
 
 
+@pytest.mark.parametrize("architecture", ["recurrent", "unet"])
 def test_short_training_uses_the_actual_checkpoint_and_resume_api(
-    monkeypatch, tmp_path
+    monkeypatch, tmp_path, architecture
 ):
     from types import SimpleNamespace
 
-    import oneshotscan.geometry.recurrent_training as training
+    import oneshotscan.geometry.map_training as training
 
     previous_deterministic = torch.are_deterministic_algorithms_enabled()
     checked_native_indices = []
@@ -283,10 +284,12 @@ def test_short_training_uses_the_actual_checkpoint_and_resume_api(
         "batch_size": 2,
         "input_size": 128,
         "iterations": 1,
+        "architecture": architecture,
+        "dense_channels": 16,
     }
 
     try:
-        initial = training.train_recurrent(
+        initial = training.train_geometry(
             manifest, boundary, tmp_path, output, **settings
         )
         checkpoint = torch.load(output / "latest.pt", weights_only=True)
@@ -299,7 +302,7 @@ def test_short_training_uses_the_actual_checkpoint_and_resume_api(
         assert checkpoint["query_rng"] is None
         metadata_before = (output / "metadata.json").read_bytes()
         latest_before = (output / "latest.pt").read_bytes()
-        recovered = training.train_recurrent(
+        recovered = training.train_geometry(
             manifest, boundary, tmp_path, output, resume=True, **settings
         )
     finally:

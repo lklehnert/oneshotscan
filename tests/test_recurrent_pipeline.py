@@ -22,8 +22,8 @@ def load_script(name):
     return module
 
 
-@pytest.fixture
-def recurrent_scan(monkeypatch, tmp_path):
+@pytest.fixture(params=["recurrent", "unet"])
+def recurrent_scan(monkeypatch, tmp_path, request):
     import oneshotscan.pipeline.scanner as scanner
 
     assets = ModelAssets.from_directory(tmp_path / "models")
@@ -33,8 +33,22 @@ def recurrent_scan(monkeypatch, tmp_path):
         getattr(assets, name).write_bytes(b"unit-test installation fixture")
 
     metadata = {"training_sources": ["doc3d", "uvdoc-raw"]}
-    config = RecurrentMapConfig(input_size=128, grid_rows=7, grid_cols=5, iterations=2)
-    save_recurrent_checkpoint(assets.grid, RecurrentBackwardNet(config), metadata)
+    if request.param == "recurrent":
+        config = RecurrentMapConfig(
+            input_size=128, grid_rows=7, grid_cols=5, iterations=2
+        )
+        save_recurrent_checkpoint(assets.grid, RecurrentBackwardNet(config), metadata)
+    else:
+        from oneshotscan.geometry.dense_map import (
+            DenseBackwardUNet,
+            DenseMapConfig,
+            save_dense_checkpoint,
+        )
+
+        config = DenseMapConfig(
+            input_size=128, grid_rows=7, grid_cols=5, base_channels=16
+        )
+        save_dense_checkpoint(assets.grid, DenseBackwardUNet(config), metadata)
 
     def load_fixture(path):
         return torch.nn.Identity(), metadata
@@ -73,7 +87,7 @@ def recurrent_scan(monkeypatch, tmp_path):
         backward=SimpleNamespace(xy=np.stack((column, row), axis=-1)),
     )
     monkeypatch.setattr(scanner, "rectify_rgb", lambda *arguments: restoration)
-    pipeline = GeometryScanner(assets, grid_backend="recurrent")
+    pipeline = GeometryScanner(assets, grid_backend=request.param)
     return photo, pipeline, pipeline.scan(photo)
 
 
@@ -83,13 +97,15 @@ def test_recurrent_backend_retains_photo_only_contract_and_truthful_diagnostics(
     photo, pipeline, result = recurrent_scan
     diagnostics = result["diagnostics"]
     mapping = diagnostics["coordinate_mapping"]
-    assert pipeline.grid_backend == "recurrent"
+    assert pipeline.grid_backend in {"recurrent", "unet"}
     assert diagnostics["capture_inputs"] == ["ordinary unmarked RGB photo"]
     assert not diagnostics["ground_truth_used"]
     assert not diagnostics["camera_intrinsics_used"]
     assert not mapping["learned_roi_sampling_used"]
     assert not mapping["learned_rgb_output"]
-    assert mapping["refinement_iterations"] == 2
+    assert mapping["refinement_iterations"] == (
+        2 if pipeline.grid_backend == "recurrent" else 0
+    )
     assert mapping["rgb_encoder_evaluations"] == 1
     assert "coordinate_queries" not in diagnostics
     assert "image_query_xy" not in result["grid"]
@@ -136,8 +152,9 @@ def test_geometry_examples_preserve_actual_coordinate_evidence(
 @pytest.mark.parametrize(
     "script", ["evaluate_query_geometry", "evaluate_photo_scanner"]
 )
+@pytest.mark.parametrize("backend", ["recurrent", "unet"])
 def test_evaluators_forward_recurrent_and_boundary_installation_overrides(
-    script, tmp_path, monkeypatch
+    script, tmp_path, monkeypatch, backend
 ):
     module = load_script(script)
     photo = np.full((32, 48, 3), 0.7, dtype=np.float32)
@@ -188,12 +205,12 @@ def test_evaluators_forward_recurrent_and_boundary_installation_overrides(
         **settings,
         boundary_checkpoint=boundary,
         grid_checkpoint=grid,
-        grid_backend="recurrent",
+        grid_backend=backend,
     )
-    assert calls == [(boundary, grid, "cpu", "recurrent")]
+    assert calls == [(boundary, grid, "cpu", backend)]
     assert report["captures"] == report["rejected"] == 1
     assert report["accepted"] == 0
-    assert report["protocol"]["grid_backend"] == "recurrent"
+    assert report["protocol"]["grid_backend"] == backend
     assert report["protocol"]["camera_intrinsics_used"] is False
     assert report["all_capture_map_recall_3_source_px"] == 0
     assert report["map_error_source_px_all_captures"]["p95"] == pytest.approx(

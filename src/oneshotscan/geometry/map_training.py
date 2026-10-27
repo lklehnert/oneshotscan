@@ -1,4 +1,4 @@
-"""Train recurrent source-coordinate refinement on predicted RGB foregrounds."""
+"""Compare learned sampling maps using the same data, loss and native validation."""
 
 import argparse
 from collections import Counter
@@ -35,9 +35,10 @@ from oneshotscan.evaluation.photo_geometry import (
 from oneshotscan.geometry.recurrent import (
     RecurrentBackwardNet,
     RecurrentMapConfig,
+    initialize_recurrent,
     save_recurrent_checkpoint,
 )
-from oneshotscan.geometry.recurrent_inference import predict_recurrent_map
+from oneshotscan.geometry.map_inference import predict_backward_map
 
 
 def fold_weights(shape):
@@ -69,7 +70,37 @@ def coordinate_targets(batch, grid_hw):
     return unit, shape, source_scale
 
 
-def mapping_loss(stages, batch):
+def cell_jacobians(grid):
+    """Return the bilinear map's determinant at all four corners of every cell."""
+    top = grid[..., :-1, 1:] - grid[..., :-1, :-1]
+    bottom = grid[..., 1:, 1:] - grid[..., 1:, :-1]
+    left = grid[..., 1:, :-1] - grid[..., :-1, :-1]
+    right = grid[..., 1:, 1:] - grid[..., :-1, 1:]
+    pairs = ((top, left), (top, right), (bottom, left), (bottom, right))
+    return torch.stack(
+        [
+            horizontal[:, 0] * vertical[:, 1] - horizontal[:, 1] * vertical[:, 0]
+            for horizontal, vertical in pairs
+        ],
+        dim=1,
+    )
+
+
+def orientation_loss(prediction, target):
+    """Penalize local reversals while retaining resolved geometric creases.
+
+    A bilinear cell's determinant is affine in its two material coordinates.
+    Checking all corners bounds its sign throughout the cell. Two diagonal
+    triangle areas alone can miss a concave cell.
+    """
+    normalization = (prediction.shape[-2] - 1) * (prediction.shape[-1] - 1)
+    expected = cell_jacobians(target).detach().clamp_min(0)
+    actual = cell_jacobians(prediction)
+    violation = F.relu((0.1 * expected - actual) * normalization)
+    return F.smooth_l1_loss(violation, torch.zeros_like(violation), beta=0.1)
+
+
+def mapping_loss(stages, batch, *, topology_weight=0.0):
     target_xy, target_shape, source_scale = coordinate_targets(
         batch, stages[-1].shape[-2:]
     )
@@ -102,12 +133,19 @@ def mapping_loss(stages, batch):
     )
     shape = F.smooth_l1_loss(stages[-1][:, 2:], target_shape, beta=0.02)
     loss = position + 0.25 * tail + 0.5 * increments + 2 * shape
-    return loss, {
+    components = {
         "position_320eq": position,
         "tail_320eq": tail,
         "increments_320eq": increments,
         "relative_shape": shape,
     }
+
+    if topology_weight:
+        topology = orientation_loss(stages[-1][:, :2], target_xy)
+        loss = loss + topology_weight * topology
+        components["orientation_violation"] = topology
+
+    return loss, components
 
 
 @torch.no_grad()
@@ -130,13 +168,13 @@ def validate_native_grid(model, boundary_model, pages, native_rgb_root):
 
         try:
             boundary = predict_boundary(boundary_model, image)
-            grid = predict_recurrent_map(model, image, boundary)["xy"]
-            right = grid[:-1, 1:] - grid[:-1, :-1]
-            down = grid[1:, :-1] - grid[:-1, :-1]
-            area = right[..., 0] * down[..., 1] - right[..., 1] * down[..., 0]
+            grid = predict_backward_map(model, image, boundary)["xy"]
+            corners = cell_jacobians(
+                torch.from_numpy(grid.transpose(2, 0, 1).copy())[None]
+            )
 
-            if not (area > 0).all():
-                raise ValueError("Raw recurrent coordinate grid folds or overlaps")
+            if not (corners > 0).all():
+                raise ValueError("Raw learned coordinate grid folds or overlaps")
 
             corners = reference_xy[[0, 0, -1, -1], [0, -1, -1, 0]]
             origin = int(np.argmin(corners.sum(axis=-1)))
@@ -174,7 +212,82 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def train_recurrent(
+def create_geometry_model(
+    architecture,
+    *,
+    input_size=512,
+    iterations=4,
+    neighborhood_radius=0,
+    spatial_initialization=False,
+    encoder_width=1,
+    hidden_channels=32,
+    feature_channels=24,
+    image_latent=256,
+    dense_channels=32,
+):
+    if architecture == "recurrent":
+        return RecurrentBackwardNet(
+            RecurrentMapConfig(
+                input_size=input_size,
+                iterations=iterations,
+                neighborhood_radius=neighborhood_radius,
+                spatial_initialization=spatial_initialization,
+                encoder_width=encoder_width,
+                hidden_channels=hidden_channels,
+                feature_channels=feature_channels,
+                image_latent=image_latent,
+            )
+        )
+
+    if architecture != "unet":
+        raise ValueError("Unknown sampling-map architecture")
+
+    if (
+        neighborhood_radius != 0
+        or spatial_initialization
+        or encoder_width != 1
+        or hidden_channels != 32
+        or feature_channels != 24
+        or image_latent != 256
+    ):
+        raise ValueError("Recurrent-only settings do not apply to the direct U-Net")
+
+    from oneshotscan.geometry.dense_map import DenseBackwardUNet, DenseMapConfig
+
+    return DenseBackwardUNet(
+        DenseMapConfig(input_size=input_size, base_channels=dense_channels)
+    )
+
+
+def save_geometry_checkpoint(path, model, metadata):
+    if isinstance(model, RecurrentBackwardNet):
+        save_recurrent_checkpoint(path, model, metadata)
+        return
+
+    from oneshotscan.geometry.dense_map import DenseBackwardUNet, save_dense_checkpoint
+
+    if not isinstance(model, DenseBackwardUNet):
+        raise ValueError("Unsupported sampling-map architecture")
+
+    save_dense_checkpoint(path, model, metadata)
+
+
+def initialize_geometry(model, checkpoint):
+    if isinstance(model, RecurrentBackwardNet):
+        initialize_recurrent(model, checkpoint)
+        return
+
+    from oneshotscan.geometry.dense_map import load_dense_checkpoint
+
+    previous, _ = load_dense_checkpoint(checkpoint)
+
+    if previous.config != model.config:
+        raise ValueError("Direct U-Net initialization requires matching configuration")
+
+    model.load_state_dict(previous.state_dict(), strict=True)
+
+
+def train_geometry(
     manifest,
     boundary,
     native_rgb_root,
@@ -186,9 +299,19 @@ def train_recurrent(
     iterations=4,
     learning_rate=0.001,
     resume=False,
+    initial_checkpoint=None,
+    neighborhood_radius=0,
+    spatial_initialization=False,
+    topology_weight=0.0,
+    encoder_width=1,
+    hidden_channels=32,
+    feature_channels=24,
+    image_latent=256,
+    architecture="recurrent",
+    dense_channels=32,
 ):
     if not torch.cuda.is_available():
-        raise RuntimeError("Recurrent training requires the authorized remote GPU")
+        raise RuntimeError("Geometry training requires the authorized remote GPU")
 
     if (
         type(steps) is not int
@@ -197,16 +320,18 @@ def train_recurrent(
         or not 1 <= batch_size <= 16
         or not np.isfinite(learning_rate)
         or not 0 < learning_rate <= 0.01
+        or not np.isfinite(topology_weight)
+        or not 0 <= topology_weight <= 10
     ):
-        raise ValueError("Invalid recurrent training budget or learning rate")
+        raise ValueError("Invalid geometry training budget or learning rate")
 
     output = Path(output)
 
     if not resume and output.exists():
-        raise FileExistsError("Recurrent training requires a fresh output directory")
+        raise FileExistsError("Geometry training requires a fresh output directory")
 
     if resume and not (output / "latest.pt").exists():
-        raise FileNotFoundError("Recurrent recovery checkpoint is missing")
+        raise FileNotFoundError("Geometry recovery checkpoint is missing")
 
     torch.manual_seed(743)
     np.random.seed(743)
@@ -215,7 +340,19 @@ def train_recurrent(
     torch.cuda.set_per_process_memory_fraction(0.45)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    config = RecurrentMapConfig(input_size=input_size, iterations=iterations)
+    model = create_geometry_model(
+        architecture,
+        input_size=input_size,
+        iterations=iterations,
+        neighborhood_radius=neighborhood_radius,
+        spatial_initialization=spatial_initialization,
+        encoder_width=encoder_width,
+        hidden_channels=hidden_channels,
+        feature_channels=feature_channels,
+        image_latent=image_latent,
+        dense_channels=dense_channels,
+    )
+    config = model.config
     training = ForegroundPages(
         manifest,
         "train",
@@ -229,7 +366,7 @@ def train_recurrent(
     sources = sorted({entry["source_dataset"] for entry in training.pages.entries})
 
     if set(sources) != {"doc3d", "uvdoc-raw"}:
-        raise ValueError("Recurrent experiments require mixed Doc3D and UVDoc training")
+        raise ValueError("Geometry experiments require mixed Doc3D and UVDoc training")
 
     train_groups = {entry["geometry_id"] for entry in training.pages.entries}
     validation_groups = {entry["geometry_id"] for entry in validation.entries}
@@ -244,7 +381,10 @@ def train_recurrent(
     for index in range(len(validation)):
         native_rgb_path(validation, index, native_rgb_root)
 
-    model = RecurrentBackwardNet(config).cuda().train()
+    if initial_checkpoint is not None:
+        initialize_geometry(model, initial_checkpoint)
+
+    model.cuda().train()
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=learning_rate, weight_decay=1e-4
     )
@@ -254,6 +394,7 @@ def train_recurrent(
     order = BatchOrder(len(training), batch_size, 743)
     source_root = Path(__file__).resolve().parents[1]
     metadata = {
+        "architecture": architecture,
         "training_sources": sources,
         "manifest_sha256": sha256(manifest),
         "boundary_sha256": sha256(boundary),
@@ -265,6 +406,12 @@ def train_recurrent(
         "steps": steps,
         "batch_size": batch_size,
         "learning_rate": learning_rate,
+        "initial_checkpoint_sha256": (
+            None if initial_checkpoint is None else sha256(initial_checkpoint)
+        ),
+        "topology_weight": topology_weight,
+        "topology_supervision": "all four bilinear-cell corner Jacobians",
+        "raw_grid_selection_guard": "strictly positive Jacobians at every cell corner",
         "seed": 743,
         "input_contract": "ordinary unmarked RGB and its RGB-predicted boundary",
         "training_boundary": "predicted",
@@ -331,11 +478,13 @@ def train_recurrent(
                 for name, value in batch.items()
             }
             model.train()
-            stages = model.refine(model.encode(tensors["image"], tensors["mask"]))
-            loss, components = mapping_loss(stages, tensors)
+            stages = model.training_predictions(tensors["image"], tensors["mask"])
+            loss, components = mapping_loss(
+                stages, tensors, topology_weight=topology_weight
+            )
 
             if not torch.isfinite(loss):
-                raise RuntimeError("Nonfinite recurrent training objective")
+                raise RuntimeError("Nonfinite geometry training objective")
 
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -389,7 +538,7 @@ def train_recurrent(
 
                 if score < best_score:
                     best_score, best_step = score, step
-                    save_recurrent_checkpoint(
+                    save_geometry_checkpoint(
                         output / "best.pt",
                         model,
                         {
@@ -427,6 +576,7 @@ def train_recurrent(
                 )
 
     summary = {
+        "architecture": architecture,
         "best_step": best_step,
         "best_raw_native_grid_p95_source_px": best_score[0],
         "best_raw_native_grid_median_source_px": best_score[1],
@@ -446,6 +596,10 @@ def train_recurrent(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--architecture", choices=("recurrent", "unet"), default="recurrent"
+    )
+    parser.add_argument("--dense-channels", type=int, default=32)
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--boundary", required=True)
     parser.add_argument("--native-rgb-root", required=True)
@@ -456,8 +610,16 @@ def main():
     parser.add_argument("--iterations", type=int, default=4)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--initial-checkpoint", type=Path)
+    parser.add_argument("--neighborhood-radius", type=int, default=0)
+    parser.add_argument("--spatial-initialization", action="store_true")
+    parser.add_argument("--topology-weight", type=float, default=0.0)
+    parser.add_argument("--encoder-width", type=int, default=1)
+    parser.add_argument("--hidden-channels", type=int, default=32)
+    parser.add_argument("--feature-channels", type=int, default=24)
+    parser.add_argument("--image-latent", type=int, default=256)
     arguments = parser.parse_args()
-    result = train_recurrent(**vars(arguments))
+    result = train_geometry(**vars(arguments))
     print(json.dumps(result, indent=2))
 
 

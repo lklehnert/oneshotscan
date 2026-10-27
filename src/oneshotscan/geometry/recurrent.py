@@ -23,6 +23,9 @@ class RecurrentMapConfig:
     feature_channels: int = 24
     image_latent: int = 256
     maximum_update: float = 0.05
+    neighborhood_radius: int = 0
+    spatial_initialization: bool = False
+    encoder_width: int = 1
 
     def __post_init__(self):
         dimensions = (self.grid_rows, self.grid_cols)
@@ -44,6 +47,11 @@ class RecurrentMapConfig:
             or not isinstance(self.maximum_update, (int, float))
             or isinstance(self.maximum_update, bool)
             or not 0 < self.maximum_update <= 0.2
+            or type(self.neighborhood_radius) is not int
+            or not 0 <= self.neighborhood_radius <= 4
+            or type(self.spatial_initialization) is not bool
+            or type(self.encoder_width) is not int
+            or not 1 <= self.encoder_width <= 3
         ):
             raise ValueError("Invalid recurrent backward-map configuration")
 
@@ -58,6 +66,74 @@ def spatial_projection(source, destination):
         nn.ReLU6(),
         nn.Conv2d(source, destination, 1),
     )
+
+
+class SpatialInitializer(nn.Module):
+    """Retain image-aligned detail beside the global coarse-map proposal."""
+
+    def __init__(self, feature_channels, *, context_channels=96, fine_channels=24):
+        super().__init__()
+        self.context = nn.Sequential(
+            *[
+                nn.Sequential(
+                    nn.Conv2d(
+                        context_channels,
+                        context_channels,
+                        3,
+                        padding=d,
+                        dilation=d,
+                        groups=context_channels,
+                    ),
+                    nn.ReLU6(),
+                    nn.Conv2d(context_channels, context_channels, 1),
+                    nn.ReLU6(),
+                )
+                for d in (2, 4, 8)
+            ]
+        )
+        self.context_projection = nn.Conv2d(context_channels, feature_channels, 1)
+        self.fine_projection = nn.Conv2d(fine_channels, feature_channels, 1)
+        self.fusion = nn.Sequential(
+            spatial_projection(feature_channels, feature_channels),
+            nn.ReLU6(),
+            spatial_projection(feature_channels, feature_channels),
+            nn.ReLU6(),
+            nn.Conv2d(feature_channels, 5, 1),
+        )
+        nn.init.zeros_(self.fusion[-1].weight)
+        nn.init.zeros_(self.fusion[-1].bias)
+
+    def forward(self, context, fine, grid_hw):
+        context = context + self.context(context)
+        detail = self.fine_projection(fine)
+        detail = detail + F.interpolate(
+            self.context_projection(context),
+            size=detail.shape[-2:],
+            mode="bilinear",
+            align_corners=True,
+        )
+        detail = F.interpolate(
+            detail, size=grid_hw, mode="bilinear", align_corners=True
+        )
+        return self.fusion(detail)
+
+
+def sample_neighborhood(field, queries, radius):
+    """Gather center-first local features without rerunning the RGB encoder."""
+    if radius == 0:
+        return sample_latent_field(field, queries)
+
+    offsets = queries.new_tensor(
+        [(0, 0), (-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)]
+    )
+    offsets = (
+        offsets
+        * radius
+        / queries.new_tensor([field.shape[-1] - 1, field.shape[-2] - 1])
+    )
+    locations = (queries[:, :, None] + offsets).clamp(0, 1)
+    samples = sample_latent_field(field, locations.flatten(1, 2))
+    return samples.reshape(queries.shape[0], queries.shape[1], -1)
 
 
 class MappingUpdate(nn.Module):
@@ -94,19 +170,31 @@ class RecurrentBackwardNet(nn.Module):
     def __init__(self, config=RecurrentMapConfig()):
         super().__init__()
         self.config = config
+        widths = tuple(width * config.encoder_width for width in (16, 24, 48, 96))
         self.encoder = PageEncoder(
             4,
-            (16, 24, 48, 96),
+            widths,
             config.image_latent,
             config.input_size,
             residual=True,
         )
-        self.fine_projection = nn.Conv2d(24, config.feature_channels, 1)
-        self.context_projection = nn.Conv2d(96, config.feature_channels, 1)
+        self.fine_projection = nn.Conv2d(widths[1], config.feature_channels, 1)
+        self.context_projection = nn.Conv2d(widths[-1], config.feature_channels, 1)
         self.coarse = nn.Linear(config.image_latent, 5 * 9 * 7)
         self.initial_hidden = nn.Linear(config.image_latent, config.hidden_channels)
+        self.spatial_initializer = (
+            SpatialInitializer(
+                config.feature_channels,
+                context_channels=widths[-1],
+                fine_channels=widths[1],
+            )
+            if config.spatial_initialization
+            else None
+        )
+        neighborhood_size = 9 if config.neighborhood_radius else 1
         self.update = MappingUpdate(
-            config.feature_channels + 5 + 2, config.hidden_channels
+            neighborhood_size * config.feature_channels + 5 + 2,
+            config.hidden_channels,
         )
         row, column = torch.meshgrid(
             torch.linspace(0, 1, config.grid_rows),
@@ -118,6 +206,16 @@ class RecurrentBackwardNet(nn.Module):
         )
         nn.init.zeros_(self.coarse.weight)
         nn.init.zeros_(self.coarse.bias)
+
+    def describe_mapping(self):
+        return {
+            "architecture": "cached foreground encoder with shared recurrent backward-map updates",
+            "refinement_iterations": self.config.iterations,
+            "rgb_encoder_evaluations": 1,
+            "coordinate_positional_encoding_used": False,
+            "global_image_vector_used": True,
+            "iterative_image_feature_sampling_used": True,
+        }
 
     def encode(self, rgb, mask):
         if not torch.jit.is_tracing() and (
@@ -149,6 +247,12 @@ class RecurrentBackwardNet(nn.Module):
         coarse = F.interpolate(
             coarse, size=self.config.grid_hw, mode="bilinear", align_corners=True
         )
+
+        if self.spatial_initializer is not None:
+            coarse = coarse + self.spatial_initializer(
+                context, skips[1], self.config.grid_hw
+            )
+
         prediction = torch.cat(
             (self.material + 0.5 * torch.tanh(coarse[:, :2]), coarse[:, 2:]), dim=1
         )
@@ -163,9 +267,11 @@ class RecurrentBackwardNet(nn.Module):
 
         for _ in range(self.config.iterations):
             queries = prediction[:, :2].flatten(2).transpose(1, 2).clamp(0, 1)
-            observed = sample_latent_field(local, queries)
+            observed = sample_neighborhood(
+                local, queries, self.config.neighborhood_radius
+            )
             observed = observed.transpose(1, 2).reshape(
-                prediction.shape[0], self.config.feature_channels, *self.config.grid_hw
+                prediction.shape[0], -1, *self.config.grid_hw
             )
             inputs = torch.cat((observed, prediction, material), dim=1)
             hidden, delta = self.update(hidden, inputs)
@@ -176,9 +282,81 @@ class RecurrentBackwardNet(nn.Module):
 
         return stages
 
+    def training_predictions(self, rgb, mask):
+        return self.refine(self.encode(rgb, mask))
+
     def forward(self, rgb, mask):
-        final = self.refine(self.encode(rgb, mask))[-1]
+        final = self.training_predictions(rgb, mask)[-1]
         return final[:, :2], final[:, 2:]
+
+
+def initialize_recurrent(model, checkpoint):
+    """Transfer a compatible model while zero-gating newly added observations."""
+    source, metadata = load_recurrent_checkpoint(checkpoint)
+    shared_settings = (
+        "input_size",
+        "grid_rows",
+        "grid_cols",
+        "iterations",
+        "hidden_channels",
+        "feature_channels",
+        "image_latent",
+        "maximum_update",
+        "encoder_width",
+    )
+
+    if any(
+        getattr(source.config, key) != getattr(model.config, key)
+        for key in shared_settings
+    ):
+        raise ValueError("Recurrent initialization requires matching base dimensions")
+
+    if source.config.neighborhood_radius and (
+        source.config.neighborhood_radius != model.config.neighborhood_radius
+    ):
+        raise ValueError("Cannot remove or change a trained neighborhood")
+
+    if source.config.spatial_initialization and not model.config.spatial_initialization:
+        raise ValueError("Cannot remove a trained spatial initializer")
+
+    destination = model.state_dict()
+    transferred = []
+
+    for name, value in source.state_dict().items():
+        if name not in destination:
+            raise ValueError(f"Initialization would discard trained tensor {name}")
+
+        if value.shape == destination[name].shape:
+            destination[name].copy_(value)
+            transferred.append(name)
+            continue
+
+        if not name.startswith(("update.gates.", "update.candidate.")):
+            raise ValueError(f"Incompatible recurrent initialization tensor {name}")
+
+        # Recurrent inputs are hidden, center features, extra neighbors, XY/XYZ/UV.
+        prefix = source.config.hidden_channels + source.config.feature_channels
+        previous_channels = prefix + 7
+        expanded_channels = prefix + 8 * source.config.feature_channels + 7
+        columns = torch.cat(
+            (
+                torch.arange(prefix),
+                torch.arange(expanded_channels - 7, expanded_channels),
+            )
+        )
+
+        if value.shape[0] == previous_channels:
+            destination[name][columns] = value
+        elif value.ndim == 4 and value.shape[1] == previous_channels:
+            destination[name].zero_()
+            destination[name][:, columns] = value
+        else:
+            raise ValueError(f"Unexpected recurrent update tensor {name}")
+
+        transferred.append(name)
+
+    model.load_state_dict(destination, strict=True)
+    return {"source_metadata": metadata, "transferred_tensors": transferred}
 
 
 def save_recurrent_checkpoint(path, model, metadata):

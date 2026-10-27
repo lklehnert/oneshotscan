@@ -76,9 +76,10 @@ class GeometryScanner:
             "compact",
             "query",
             "recurrent",
+            "unet",
         }:
             raise ValueError(
-                "Grid backend must be forward, reference, compact, query or recurrent"
+                "Grid backend must be forward, reference, compact, query, recurrent or unet"
             )
 
         require_assets(assets)
@@ -108,6 +109,10 @@ class GeometryScanner:
                 from oneshotscan.geometry.latent_query import QueryGridPredictor
 
                 self.grid = QueryGridPredictor(assets.grid, device=device)
+            elif grid_backend == "unet":
+                from oneshotscan.geometry.map_inference import DenseGridPredictor
+
+                self.grid = DenseGridPredictor(assets.grid, device=device)
             elif grid_backend == "recurrent":
                 from oneshotscan.geometry.recurrent_inference import (
                     RecurrentGridPredictor,
@@ -188,7 +193,7 @@ class GeometryScanner:
 
         if self.grid_backend == "forward":
             diagnostics["coordinate_queries"] = grid["diagnostics"]
-        elif self.grid_backend == "recurrent":
+        elif self.grid_backend in {"recurrent", "unet"}:
             diagnostics["coordinate_mapping"] = grid["diagnostics"]
 
         return {
@@ -208,6 +213,7 @@ def grid_backend_name(backend):
         "compact": "compact ordinary-RGB grid comparison",
         "query": "backward-query comparison: PAPER uv to IMAGE xy",
         "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
+        "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

@@ -37,12 +37,18 @@ size remains ambiguous from a single photo, so output proportions are learned
 and pixel dimensions follow observed source sampling. Portrait and landscape
 pages are supported; automatic text reading-orientation correction is absent.
 
-An experimental recurrent backend predicts a paper-to-photo map through shared
-refinement steps after one image encoding. It uses a regular paper lattice and
-does not draw ROI-sampled queries. The default pipeline above continues to use
-the image-to-paper query model. The
-[geometry experiment report](docs/fold-geometry-development.md#recurrent-backward-map-experiment)
-describes the alternative and its validation requirements.
+The installed pipeline above is the current baseline. Architecture experiments
+compare it with recurrent refinement and a direct spatial U-Net that predicts
+sampling coordinates from RGB and the predicted page mask. The alternatives use
+a regular paper lattice and do not draw ROI-sampled queries. All image pixels
+still come from classical resampling. The
+[architecture comparison](docs/architecture-comparison.md) describes the tested
+representations, full native-resolution results and active training run.
+
+The immediate priority is mapping error below 1 source-photo pixel at the median
+and below 2 pixels at p95 across all 126 development captures, including failures.
+Mobile optimization follows demonstration of that accuracy. The current models
+have not met it.
 
 ## Run a scan
 
@@ -157,11 +163,13 @@ references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The CPU/export runtime passes 526 regression tests and skips 18 CUDA-only cases.
-The CUDA-required regression run passes all 23 selected cases, including the
-shared recurrent update's deterministic backward pass. The
-[follow-up receipt](docs/native-followup-results.json) links the logs and source
-hashes. Dataset quality measurements,
+The current CPU/export runtime passes 580 regression tests and skips 20
+CUDA-only cases. The direct U-Net's separate CUDA regression passes its finite,
+deterministic backward check. Its tests also cover nonzero ONNX predictions,
+checkpoint recovery and full scanner integration. The
+[architecture receipt](docs/architecture-comparison-results.json) links the test
+log and source hashes. The earlier 23-case CUDA run is recorded in the
+[follow-up receipt](docs/native-followup-results.json). Dataset quality,
 failed scans, conditioning ablations and export measurements are reported
 separately:
 

@@ -1,0 +1,199 @@
+"""Direct image-to-sampling-map U-Net with spatial skip connections."""
+
+from dataclasses import asdict, dataclass
+import math
+from pathlib import Path
+
+import torch
+from torch import nn
+
+from oneshotscan.geometry.latent_query import sample_latent_field
+
+
+@dataclass(frozen=True)
+class DenseMapConfig:
+    input_size: int = 512
+    grid_rows: int = 89
+    grid_cols: int = 61
+    base_channels: int = 32
+    maximum_displacement: float = 0.5
+
+    def __post_init__(self):
+        dimensions = (
+            self.input_size,
+            self.grid_rows,
+            self.grid_cols,
+            self.base_channels,
+        )
+
+        if (
+            any(type(value) is not int for value in dimensions)
+            or self.input_size % 32
+            or not 128 <= self.input_size <= 1024
+            or not 3 <= self.grid_rows <= 257
+            or not 3 <= self.grid_cols <= 257
+            or self.base_channels not in {16, 24, 32, 48, 64}
+            or type(self.maximum_displacement) not in {float, int}
+            or not math.isfinite(self.maximum_displacement)
+            or not 0 < self.maximum_displacement <= 1
+        ):
+            raise ValueError("Invalid direct sampling-map configuration")
+
+    @property
+    def grid_hw(self):
+        return self.grid_rows, self.grid_cols
+
+
+class MapBlock(nn.Module):
+    def __init__(self, input_channels, output_channels, *, stride=1, dilation=1):
+        super().__init__()
+        self.path = nn.Sequential(
+            nn.Conv2d(
+                input_channels,
+                output_channels,
+                3,
+                stride=stride,
+                padding=dilation,
+                dilation=dilation,
+                bias=False,
+            ),
+            nn.GroupNorm(8, output_channels),
+            nn.SiLU(),
+            nn.Conv2d(output_channels, output_channels, 3, padding=1, bias=False),
+            nn.GroupNorm(8, output_channels),
+        )
+        self.skip = (
+            nn.Identity()
+            if input_channels == output_channels and stride == 1
+            else nn.Conv2d(
+                input_channels, output_channels, 1, stride=stride, bias=False
+            )
+        )
+        self.activation = nn.SiLU()
+
+    def forward(self, features):
+        return self.activation(self.path(features) + self.skip(features))
+
+
+class MapDecoder(nn.Module):
+    def __init__(self, input_channels, output_channels):
+        super().__init__()
+        self.upsample = nn.Sequential(
+            nn.Conv2d(input_channels, 4 * output_channels, 1),
+            nn.PixelShuffle(2),
+        )
+        self.fuse = MapBlock(2 * output_channels, output_channels)
+
+    def forward(self, features, skip):
+        return self.fuse(torch.cat((self.upsample(features), skip), dim=1))
+
+
+class DenseBackwardUNet(nn.Module):
+    """Predict a source-coordinate field using a spatial encoder and decoder.
+
+    Pixel unshuffle retains all input samples at the first resolution change.
+    Learned upsampling avoids bilinear-resize CUDA gradients. The final field
+    interpolation evaluates the predicted map on a fixed material mesh; the
+    network itself receives only masked RGB and the predicted foreground mask.
+    """
+
+    def __init__(self, config=DenseMapConfig()):
+        super().__init__()
+        self.config = config
+        channels = tuple(config.base_channels * factor for factor in (1, 2, 4, 6, 8))
+        self.stem = nn.Sequential(nn.PixelUnshuffle(2), MapBlock(16, channels[0]))
+        self.downsample = nn.ModuleList(
+            MapBlock(first, second, stride=2)
+            for first, second in zip(channels[:-1], channels[1:])
+        )
+        self.context = nn.Sequential(
+            MapBlock(channels[-1], channels[-1], dilation=2),
+            MapBlock(channels[-1], channels[-1], dilation=4),
+        )
+        self.decode = nn.ModuleList(
+            MapDecoder(first, second)
+            for first, second in zip(channels[:0:-1], channels[-2::-1])
+        )
+        self.field = nn.Conv2d(channels[0], 5, 3, padding=1)
+        nn.init.zeros_(self.field.weight)
+        nn.init.zeros_(self.field.bias)
+        row, column = torch.meshgrid(
+            torch.linspace(0, 1, config.grid_rows),
+            torch.linspace(0, 1, config.grid_cols),
+            indexing="ij",
+        )
+        self.register_buffer("material", torch.stack((column, row))[None])
+
+    def describe_mapping(self):
+        return {
+            "architecture": "direct spatial U-Net sampling-map prediction",
+            "refinement_iterations": 0,
+            "rgb_encoder_evaluations": 1,
+            "coordinate_query_model_used": False,
+            "coordinate_positional_encoding_used": False,
+            "global_image_vector_used": False,
+            "spatial_skip_connections_used": True,
+        }
+
+    def predict_field(self, rgb, mask):
+        if not torch.jit.is_tracing() and (
+            rgb.ndim != 4
+            or tuple(rgb.shape[1:])
+            != (3, self.config.input_size, self.config.input_size)
+            or mask.shape != (rgb.shape[0], 1, *rgb.shape[-2:])
+        ):
+            raise ValueError("Direct sampling maps need configured RGB and B1HW mask")
+
+        mask = (mask > 0.5).to(rgb.dtype)
+        features = self.stem(torch.cat((rgb * mask, mask), dim=1))
+        skips = [features]
+
+        for downsample in self.downsample:
+            features = downsample(features)
+            skips.append(features)
+
+        features = self.context(features)
+
+        for decode, skip in zip(self.decode, reversed(skips[:-1])):
+            features = decode(features, skip)
+
+        locations = (
+            self.material.flatten(2).transpose(1, 2).expand(rgb.shape[0], -1, -1)
+        )
+        field = sample_latent_field(self.field(features), locations)
+        field = field.transpose(1, 2).reshape(rgb.shape[0], 5, *self.config.grid_hw)
+        xy = self.material + self.config.maximum_displacement * torch.tanh(field[:, :2])
+        shape = torch.tanh(field[:, 2:])
+
+        return torch.cat((xy, shape), dim=1)
+
+    def training_predictions(self, rgb, mask):
+        return [self.predict_field(rgb, mask)]
+
+    def forward(self, rgb, mask):
+        field = self.predict_field(rgb, mask)
+        return field[:, :2], field[:, 2:]
+
+
+def save_dense_checkpoint(path, model, metadata):
+    torch.save(
+        {
+            "format": "oneshotscan-dense-backward-unet-v1",
+            "config": asdict(model.config),
+            "state_dict": model.state_dict(),
+            "metadata": metadata,
+        },
+        Path(path),
+    )
+
+
+def load_dense_checkpoint(path):
+    payload = torch.load(path, map_location="cpu", weights_only=False)
+
+    if payload.get("format") != "oneshotscan-dense-backward-unet-v1":
+        raise ValueError("Unsupported direct U-Net sampling-map checkpoint")
+
+    model = DenseBackwardUNet(DenseMapConfig(**payload["config"]))
+    model.load_state_dict(payload["state_dict"], strict=True)
+    model.eval()
+    return model, payload.get("metadata", {})

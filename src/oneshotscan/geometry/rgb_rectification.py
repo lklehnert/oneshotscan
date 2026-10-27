@@ -54,17 +54,31 @@ def _segment_distances(arc, predicted, arc_distance):
     return distance
 
 
-def _page_side(arc, predicted, *, continuous=False):
+def _page_side(arc, predicted, *, continuous=False, correspondence="projected"):
     arc_distance = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(arc, axis=0), axis=-1))]
 
     if len(arc) < 2 or arc_distance[-1] < 2:
         raise ValueError("The predicted RGB page side is degenerate")
 
-    distance = (
-        _segment_distances(arc, predicted, arc_distance)
-        if continuous
-        else arc_distance[cKDTree(arc).query(predicted)[1]]
-    )
+    if correspondence == "template_speed":
+        progress = np.r_[
+            0.0, np.cumsum(np.linalg.norm(np.diff(predicted, axis=0), axis=-1))
+        ]
+
+        if not np.isfinite(progress).all() or not (np.diff(progress) > 0).all():
+            raise ValueError("The learned page side needs strictly positive progress")
+
+        distance = progress / progress[-1] * arc_distance[-1]
+        return PageSide(np.linspace(0, 1, len(predicted)), distance, arc_distance, arc)
+    elif correspondence == "projected":
+        distance = (
+            _segment_distances(arc, predicted, arc_distance)
+            if continuous
+            else arc_distance[cKDTree(arc).query(predicted)[1]]
+        )
+    else:
+        raise ValueError("Unknown boundary correspondence")
+
     distance[0], distance[-1] = 0.0, arc_distance[-1]
     keep = [0]
 
@@ -87,7 +101,15 @@ def _page_side(arc, predicted, *, continuous=False):
     )
 
 
-def boundary_sides(mask, grid, *, continuous=False, simplification=0.0):
+def boundary_sides(
+    mask,
+    grid,
+    *,
+    continuous=False,
+    simplification=0.0,
+    correspondence="projected",
+    corner_fraction=0.0,
+):
     """Associate a learned mask contour with the learned grid's four sides."""
     mask = np.asarray(mask)
     grid = np.asarray(grid, dtype=float)
@@ -110,7 +132,10 @@ def boundary_sides(mask, grid, *, continuous=False, simplification=0.0):
     guarded = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8))
     contours, _ = cv2.findContours(guarded, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     contour = max(contours, key=cv2.contourArea)[:, 0].astype(float)
-    vertices = cv2.approxPolyDP(contour.astype(np.float32), 1.5, True)[:, 0]
+    corner_epsilon = max(
+        1.5, corner_fraction * cv2.arcLength(contour.astype(np.float32), True)
+    )
+    vertices = cv2.approxPolyDP(contour.astype(np.float32), corner_epsilon, True)[:, 0]
     predicted = grid[[0, 0, -1, -1], [0, -1, -1, 0]]
     corners = vertices[cKDTree(vertices).query(predicted)[1]]
     indices = cKDTree(contour).query(corners)[1]
@@ -144,7 +169,7 @@ def boundary_sides(mask, grid, *, continuous=False, simplification=0.0):
     arcs = (arcs[0], arcs[1], arcs[2][::-1], arcs[3][::-1])
     edges = (grid[0], grid[:, -1], grid[-1], grid[:, 0])
     return tuple(
-        _page_side(arc, edge, continuous=continuous)
+        _page_side(arc, edge, continuous=continuous, correspondence=correspondence)
         for arc, edge in zip(arcs, edges, strict=True)
     )
 
@@ -242,9 +267,24 @@ def _boundary_is_valid(interpolator, sides, material_v, material_u):
     return True
 
 
-def _render_rgb_map(mask, grid, output_hw, tile_rows, *, continuous, simplification):
+def _render_rgb_map(
+    mask,
+    grid,
+    output_hw,
+    tile_rows,
+    *,
+    continuous,
+    simplification,
+    correspondence="projected",
+    corner_fraction=0.0,
+):
     sides = boundary_sides(
-        mask, grid, continuous=continuous, simplification=simplification
+        mask,
+        grid,
+        continuous=continuous,
+        simplification=simplification,
+        correspondence=correspondence,
+        corner_fraction=corner_fraction,
     )
     spec = GridSpec(*grid.shape[:2])
     interpolator = BilinearGridMap.prepare(spec, grid.reshape(-1, 2))
@@ -302,6 +342,8 @@ def _render_rgb_map(mask, grid, output_hw, tile_rows, *, continuous, simplificat
                 "continuous polyline" if continuous else "nearest contour vertex"
             ),
             "boundary_simplification_source_px": simplification,
+            "boundary_curve_correspondence": correspondence,
+            "boundary_corner_perimeter_fraction": corner_fraction,
             "grid_source": "learned material-coordinate grid from ordinary RGB",
             "predicted_mask_footprint_coverage": coverage,
             "independently_measured_geometry": False,
@@ -332,9 +374,20 @@ def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
     mask = np.asarray(boundary["mask"], dtype=bool)
     failures = []
 
-    # Preserve accepted legacy maps. Retries address pixel-staircase aliasing and
-    # retain the topology and complete-page coverage checks for every candidate.
-    for continuous, simplification in ((False, 0.0), (True, 0.75), (True, 1.0)):
+    # Preserve accepted legacy maps. Use monotone learned-edge progress only
+    # when nearest-point association fails on a stair-stepped boundary curve.
+    # Every candidate retains the topology and complete-page coverage checks.
+    candidates = (
+        (False, 0.0, "projected", 0.0),
+        (True, 0.75, "projected", 0.0),
+        (True, 1.0, "projected", 0.0),
+        (True, 0.75, "template_speed", 0.0),
+        (True, 1.0, "template_speed", 0.0),
+        (True, 0.75, "template_speed", 0.0025),
+        (True, 1.0, "template_speed", 0.0025),
+    )
+
+    for continuous, simplification, correspondence, corner_fraction in candidates:
         try:
             backward = _render_rgb_map(
                 mask,
@@ -343,6 +396,8 @@ def rgb_backward_map(boundary, grid, output_hw, *, tile_rows=128):
                 tile_rows,
                 continuous=continuous,
                 simplification=simplification,
+                correspondence=correspondence,
+                corner_fraction=corner_fraction,
             )
         except ValueError as error:
             failures.append(error)

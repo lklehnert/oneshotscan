@@ -41,14 +41,26 @@ def index_members(archive, kind):
     return members
 
 
-def plan_members(indexes, count, seed, max_bytes):
+def plan_members(indexes, count, seed, max_bytes, *, start_index=0):
+    if (
+        type(count) is not int
+        or count < 1
+        or type(start_index) is not int
+        or start_index < 0
+    ):
+        raise ValueError("Subset count and offset must be nonnegative integers")
+
     common = set.intersection(*(set(index) for index in indexes.values()))
     identifiers = sorted(common)
     random.Random(seed).shuffle(identifiers)
+
+    if start_index + count > len(identifiers):
+        raise ValueError("Insufficient matched members for the requested subset")
+
     selected = []
     total = 0
 
-    for identifier in identifiers[:count]:
+    for identifier in identifiers[start_index : start_index + count]:
         size = sum(index[identifier].file_size for index in indexes.values())
 
         if total + size > max_bytes:
@@ -63,7 +75,15 @@ def plan_members(indexes, count, seed, max_bytes):
     return selected, total
 
 
-def fetch_subset(output, *, count=640, seed=827, max_bytes=3_500_000_000):
+def fetch_subset(
+    output,
+    *,
+    count=640,
+    seed=827,
+    max_bytes=3_500_000_000,
+    start_index=0,
+    revision=None,
+):
     from huggingface_hub import HfApi, HfFileSystem
 
     output = Path(output)
@@ -74,7 +94,7 @@ def fetch_subset(output, *, count=640, seed=827, max_bytes=3_500_000_000):
     if type(count) is not int or not 1 <= count <= 2000 or max_bytes < 1:
         raise ValueError("Invalid bounded Doc3D subset request")
 
-    revision = HfApi().dataset_info(REPOSITORY).sha
+    revision = HfApi().dataset_info(REPOSITORY, revision=revision).sha
     filesystem = HfFileSystem()
 
     with ExitStack() as stack:
@@ -89,13 +109,16 @@ def fetch_subset(output, *, count=640, seed=827, max_bytes=3_500_000_000):
             archives[kind] = stack.enter_context(zipfile.ZipFile(stream))
             indexes[kind] = index_members(archives[kind], kind)
 
-        selected, expected_bytes = plan_members(indexes, count, seed, max_bytes)
+        selected, expected_bytes = plan_members(
+            indexes, count, seed, max_bytes, start_index=start_index
+        )
         output.mkdir(parents=True)
         samples = []
         receipt = {
             "repository": REPOSITORY,
             "revision": revision,
             "seed": seed,
+            "start_index": start_index,
             "requested_samples": count,
             "selected_samples": len(selected),
             "uncompressed_byte_budget": max_bytes,
@@ -160,6 +183,8 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--count", type=int, default=640)
     parser.add_argument("--seed", type=int, default=827)
+    parser.add_argument("--start-index", type=int, default=0)
+    parser.add_argument("--revision")
     parser.add_argument("--max-bytes", type=int, default=3_500_000_000)
     arguments = parser.parse_args()
     print(json.dumps(fetch_subset(**vars(arguments)), indent=2))
