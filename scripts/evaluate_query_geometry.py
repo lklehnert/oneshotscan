@@ -284,6 +284,7 @@ def main():
             "unet-forward",
             "paper-attention",
             "fold-regions",
+            "rectified-residual",
         ),
         default="forward",
     )

@@ -289,6 +289,14 @@ def load_dense_checkpoint(path):
     )
 
     payload = torch.load(path, map_location="cpu", weights_only=False)
+
+    if payload.get("format") == "oneshotscan-rectified-rgb-residual-v1":
+        from oneshotscan.geometry.rectified_residual import (
+            load_rectified_residual_payload,
+        )
+
+        return load_rectified_residual_payload(payload)
+
     formats = {
         "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
         "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),

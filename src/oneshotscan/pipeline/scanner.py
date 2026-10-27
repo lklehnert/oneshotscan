@@ -80,6 +80,7 @@ class GeometryScanner:
             "unet-forward",
             "paper-attention",
             "fold-regions",
+            "rectified-residual",
         }:
             raise ValueError(
                 "Unknown grid backend; select a supported geometric predictor"
@@ -117,6 +118,7 @@ class GeometryScanner:
                 "unet-forward",
                 "paper-attention",
                 "fold-regions",
+                "rectified-residual",
             }:
                 from oneshotscan.geometry.dense_map import (
                     DenseBackwardUNet,
@@ -125,6 +127,7 @@ class GeometryScanner:
                 from oneshotscan.geometry.fold_regions import FoldRegionMap
                 from oneshotscan.geometry.map_inference import DenseGridPredictor
                 from oneshotscan.geometry.paper_attention import PaperAttentionMap
+                from oneshotscan.geometry.rectified_residual import RectifiedResidualMap
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
                 model_types = {
@@ -132,6 +135,7 @@ class GeometryScanner:
                     "unet-forward": DenseForwardUNet,
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
+                    "rectified-residual": RectifiedResidualMap,
                 }
 
                 if type(self.grid.model) is not model_types[grid_backend]:
@@ -243,6 +247,7 @@ def grid_backend_name(backend):
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "fold-regions": "crease-defined continuous geometric regions",
+        "rectified-residual": "source-coordinate residuals from coarsely rectified RGB",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

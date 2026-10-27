@@ -227,7 +227,44 @@ def create_geometry_model(
     attention_layers=0,
     attention_position="none",
     coordinate_channels=False,
+    coarse_checkpoint=None,
 ):
+    if architecture == "rectified-residual":
+        if (
+            coarse_checkpoint is None
+            or attention_layers
+            or attention_position != "none"
+            or coordinate_channels
+            or neighborhood_radius
+            or spatial_initialization
+            or encoder_width != 1
+            or hidden_channels != 32
+            or feature_channels != 24
+            or image_latent != 256
+        ):
+            raise ValueError(
+                "Residual mapping requires a coarse checkpoint and its own settings"
+            )
+
+        from oneshotscan.geometry.dense_map import load_dense_checkpoint
+        from oneshotscan.geometry.rectified_residual import (
+            RectifiedResidualConfig,
+            RectifiedResidualMap,
+        )
+
+        coarse, _ = load_dense_checkpoint(coarse_checkpoint)
+        return RectifiedResidualMap(
+            coarse,
+            RectifiedResidualConfig(
+                input_size=input_size, base_channels=dense_channels
+            ),
+        )
+
+    if coarse_checkpoint is not None:
+        raise ValueError(
+            "A coarse checkpoint applies only to rectified-residual mapping"
+        )
+
     if architecture == "recurrent":
         if attention_layers or attention_position != "none" or coordinate_channels:
             raise ValueError("Spatial attention settings require a direct U-Net")
@@ -294,6 +331,15 @@ def create_geometry_model(
 
 
 def save_geometry_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.rectified_residual import (
+        RectifiedResidualMap,
+        save_rectified_residual_checkpoint,
+    )
+
+    if isinstance(model, RectifiedResidualMap):
+        save_rectified_residual_checkpoint(path, model, metadata)
+        return
+
     if isinstance(model, RecurrentBackwardNet):
         save_recurrent_checkpoint(path, model, metadata)
         return
@@ -349,6 +395,7 @@ def train_geometry(
     attention_layers=0,
     attention_position="none",
     coordinate_channels=False,
+    coarse_checkpoint=None,
 ):
     if not torch.cuda.is_available():
         raise RuntimeError("Geometry training requires the authorized remote GPU")
@@ -394,6 +441,7 @@ def train_geometry(
         attention_layers=attention_layers,
         attention_position=attention_position,
         coordinate_channels=coordinate_channels,
+        coarse_checkpoint=coarse_checkpoint,
     )
     config = model.config
     training = ForegroundPages(
@@ -471,6 +519,16 @@ def train_geometry(
         "validation_geometries": sorted(validation_groups),
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
     }
+    if coarse_checkpoint is not None:
+        metadata["coarse_checkpoint_sha256"] = sha256(coarse_checkpoint)
+        metadata["coarse_config"] = asdict(model.coarse.config)
+        metadata["mapping_formulation"] = model.describe_mapping()
+        metadata["trainable_parameters"] = sum(
+            parameter.numel()
+            for parameter in model.parameters()
+            if parameter.requires_grad
+        )
+
     if architecture == "fold-regions":
         metadata["fold_detection_loss_weight"] = 0.2
         metadata["fold_label_scope"] = "training-only material normal changes"
@@ -679,6 +737,7 @@ def main():
             "unet-forward",
             "paper-attention",
             "fold-regions",
+            "rectified-residual",
         ),
         default="recurrent",
     )
@@ -697,6 +756,7 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--initial-checkpoint", type=Path)
+    parser.add_argument("--coarse-checkpoint", type=Path)
     parser.add_argument("--neighborhood-radius", type=int, default=0)
     parser.add_argument("--spatial-initialization", action="store_true")
     parser.add_argument("--topology-weight", type=float, default=0.0)
