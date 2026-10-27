@@ -46,7 +46,9 @@ and refines its map using image features sampled at predicted source locations.
 These alternatives use RGB and the predicted page mask without ROI-sampled
 model queries. All scan pixels still come from classical resampling. The
 [architecture comparison](docs/architecture-comparison.md) records the completed
-native-resolution results and the configurations currently in training.
+native-resolution results and the configurations currently in training. Its
+[visual comparison](docs/architecture-comparison.md#visual-comparison-on-the-same-three-captures)
+shows the same three raw inputs and each architecture's rectified outputs.
 
 The immediate priority is mapping error below 1 source-photo pixel at the median
 and below 2 pixels at p95 across all 126 development captures, including failures.
@@ -166,7 +168,7 @@ references describe encoded-RGB compositions and do not establish recovery of
 physical albedo. Occluded, saturated or unresolved source content cannot be
 faithfully recovered by this pipeline.
 
-The current CPU/export runtime passes 663 regression tests and skips 24
+The current CPU/export runtime passes 679 regression tests and skips 24
 CUDA-only cases. Separate CUDA tests pass finite, deterministic gradient checks
 for both direct U-Net formulations and the paper-space cross-attention model.
 Their tests also cover nonzero ONNX predictions, checkpoint recovery and

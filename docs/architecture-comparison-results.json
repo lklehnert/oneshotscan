@@ -2042,6 +2042,21 @@
       "deselected": 14,
       "duration_seconds": 1.19,
       "scope": "finite deterministic gradients; numerical correctness only"
+    },
+    "architecture_gallery_cpu_export": {
+      "passed": 679,
+      "skipped_cuda_only": 24,
+      "warnings": 79,
+      "duration_seconds": 48.38,
+      "focused_gallery_tests_passed": 16,
+      "log": {
+        "path": "artifacts/oneshotscan-architecture-gallery-validation-v1/full-pytest.log",
+        "sha256": "fb458d02a4f1f36f4a639330bdbc3ec7f0e5aa1036ccd37db7dc7365a918a419"
+      },
+      "source_manifest": {
+        "path": "artifacts/oneshotscan-architecture-gallery-validation-v1/source-receipt.json",
+        "sha256": "189a5698619dba832301e0a46bd83d8703a13cb869aae25efbf35fdb309ba79d"
+      }
     }
   },
   "selected_scanner_checkpoints_changed": false,
@@ -2416,5 +2431,28 @@
         "mobile_latency_measured": false
       }
     }
+  },
+  "visual_comparison": {
+    "gallery": {
+      "path": "docs/examples/architecture-comparison-v1/gallery.json",
+      "sha256": "36794e9291278298d29de24ef961985b8304d3c524f5121bbf44e5012ad01834"
+    },
+    "specification": {
+      "path": "artifacts/oneshotscan-architecture-gallery-v1/specification.json",
+      "sha256": "3109a8229babf151553d4cedfaeb9649e65733b837c124cb61e5121538802f37"
+    },
+    "selection": "fixed curled-portrait, deep-fold and landscape development captures",
+    "capture_ids": [
+      "08_00010_1",
+      "08_00018_1",
+      "10_00041_1"
+    ],
+    "completed_architectures": 5,
+    "pending_architectures": 2,
+    "image_resizing_applied": false,
+    "illumination_applied": false,
+    "all_displayed_source_replays_exact": true,
+    "qualifies_native_accuracy_target": false,
+    "comparison_pipeline": "same current evaluator; recorded checkpoints; full-set historical results retained separately"
   }
 }

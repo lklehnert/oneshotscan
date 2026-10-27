@@ -1,7 +1,7 @@
 # Geometry architecture comparison
 
 The accuracy target is a median mapping error below 1 pixel and p95 below 2
-pixels in the original source photograph. Every comparison uses all 126 fixed
+pixels in the original source photograph. Numerical comparisons use all 126 fixed
 native-resolution development captures, including failures and unsupported
 points. The development split has been used repeatedly for model selection;
 these measurements cannot establish unseen-data generalization.
@@ -40,6 +40,46 @@ values, source report hashes, protocols and rejection counts. Each report
 identifies its implementation snapshot. The recurrent context run used the
 then-current boundary handling and two-triangle orientation loss. Later code
 changes do not alter that completed experiment's results.
+
+## Visual comparison on the same three captures
+
+The columns show a curled portrait page, a deep fold and a landscape page.
+Every architecture receives identical raw input pixels. The model rows show
+geometry-only scans, with illumination correction disabled. Select an image to
+open its native-resolution PNG; only its browser display is scaled to fit the
+table.
+
+The five completed configurations were rerun with their recorded checkpoints
+and the same current evaluator for this gallery. The full-set results above
+retain their original implementation snapshots. This three-capture gallery does
+not qualify the accuracy target. Rows without images identify experiments whose
+native evaluations are still pending.
+
+| Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
+| --- | --- | --- | --- |
+| Raw input | <a href="examples/architecture-comparison-v1/08_00010_1-input.png"><img src="examples/architecture-comparison-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/architecture-comparison-v1/08_00018_1-input.png"><img src="examples/architecture-comparison-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/architecture-comparison-v1/10_00041_1-input.png"><img src="examples/architecture-comparison-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| Spatial image-to-paper query model | <a href="examples/architecture-comparison-v1/spatial_query_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_query_native-08_00010_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_query_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_query_native-08_00018_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_query_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_query_native-10_00041_1-scan.png" width="240" alt="Spatial image-to-paper query model: 10_00041_1 rectified scan"></a> |
+| Recurrent paper-to-photo map | <a href="examples/architecture-comparison-v1/recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 10_00041_1 rectified scan"></a> |
+| Recurrent map with spatial initialization and neighborhood features | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/spatial_neighborhood_recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 10_00041_1 rectified scan"></a> |
+| Direct paper-to-photo U-Net | <a href="examples/architecture-comparison-v1/direct_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-08_00010_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-08_00018_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/direct_unet_native-10_00041_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 10_00041_1 rectified scan"></a> |
+| Image-aligned photo-to-paper U-Net with classical inversion | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-08_00010_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-08_00018_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v1/direct_forward_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v1/direct_forward_unet_native-10_00041_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 10_00041_1 rectified scan"></a> |
+| Global-context spatial U-Net | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
+| Paper-space cross-attention with aligned refinement | Training and native evaluation in progress | Training and native evaluation in progress | Training and native evaluation in progress |
+
+[Gallery provenance](examples/architecture-comparison-v1/gallery.json) records
+input pixel hashes, checkpoint hashes, report paths and output dimensions. The
+exporter checks input equality across architectures and copies the native PNGs
+without resizing, cropping or illumination processing. Its reports verify exact
+source-pixel resampling for every displayed scan.
+
+The gallery can be exported again from its saved specification into a fresh
+directory:
+
+```bash
+python scripts/export_architecture_gallery.py \
+  --specification artifacts/oneshotscan-architecture-gallery-v1/specification.json \
+  --output /path/to/fresh-gallery
+```
 
 ## Direct spatial U-Net experiment
 
@@ -233,7 +273,7 @@ backward U-Net used the earlier 1,231-sample training corpus.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 663 tests and skips 24 CUDA-only
+The current CPU/export regression suite passes 679 tests and skips 24 CUDA-only
 cases. Tests for the direct and cross-attention models exercise nonzero
 predictions, background masking, foreground sensitivity, encoder and decoder
 gradients, checkpoint loading, trainer recovery, native-coordinate restoration

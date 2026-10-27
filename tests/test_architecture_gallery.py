@@ -1,0 +1,229 @@
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+from PIL import Image
+import pytest
+
+from oneshotscan.evaluation.architecture_gallery import (
+    comparison_table,
+    export_architecture_gallery,
+)
+
+
+@pytest.fixture
+def specification(tmp_path):
+    cases = [
+        {"id": "portrait", "description": "Curled portrait page"},
+        {"id": "fold", "description": "Deep fold"},
+        {"id": "landscape", "description": "Landscape page"},
+    ]
+    architectures = []
+
+    for architecture in ("query", "spatial"):
+        root = tmp_path / architecture
+        records = []
+
+        for index, case in enumerate(cases):
+            identifier = case["id"]
+            height, width = (8, 12) if identifier == "landscape" else (12, 8)
+            record = {
+                "id": identifier,
+                "status": "ok",
+                "source_pixel_replay_exact": True,
+                "input_hw": [height, width],
+                "output_hw": [height, width],
+            }
+
+            if architecture == "query" and identifier == "fold":
+                record.update(status="rejected", reason="Folded <boundary> | overlap")
+            else:
+                directory = root / "examples" / identifier
+                (directory / "scan").mkdir(parents=True)
+                Image.new("RGB", (width, height), (40 * index, 80, 120)).save(
+                    directory / "input.png"
+                )
+                Image.new("RGB", (width, height), (60, 50 * index, 180)).save(
+                    directory / "scan/restored.png"
+                )
+
+            records.append(record)
+
+        root.mkdir(exist_ok=True)
+        report = root / "report.json"
+        report.write_text(
+            json.dumps(
+                {
+                    "protocol": {
+                        "composition_frame": "native-capture",
+                        "ground_truth_in_scanner_inputs": False,
+                        "camera_intrinsics_used": False,
+                        "illumination_applied": False,
+                        "model_sha256": {"grid": architecture},
+                    },
+                    "per_sample": records,
+                }
+            )
+        )
+        architectures.append(
+            {"key": architecture, "label": architecture.title(), "report": str(report)}
+        )
+
+    architectures.append(
+        {"key": "attention", "label": "Cross-attention", "state": "in-progress"}
+    )
+    return {"cases": cases, "architectures": architectures}
+
+
+def change_report(specification, architecture, transform):
+    path = Path(specification["architectures"][architecture]["report"])
+    report = json.loads(path.read_text())
+    transform(report)
+    path.write_text(json.dumps(report))
+
+
+def test_native_gallery_transposes_examples_and_models_without_resizing(
+    specification, tmp_path
+):
+    output = tmp_path / "gallery"
+    receipt = export_architecture_gallery(specification, output)
+    table = comparison_table(receipt, prefix="examples/architecture")
+    lines = table.splitlines()
+    assert len(lines) == 6
+    assert lines[0].startswith("| Architecture | portrait")
+    assert lines[2].startswith("| Raw input |")
+    assert lines[3].startswith("| Query |")
+    assert lines[4].startswith("| Spatial |")
+    assert lines[5].count("Training and native evaluation in progress") == 3
+    assert "Rejected: Folded &lt;boundary&gt; &#124; overlap" in lines[3]
+    assert "query-fold-scan.png" not in table
+    assert 'href="examples/architecture/landscape-input.png"' in lines[2]
+    assert not receipt["image_resizing_applied"]
+    assert not receipt["illumination_applied"]
+    assert receipt["inputs"]["landscape"]["hw"] == [8, 12]
+    assert len(list(output.glob("*.png"))) == 8
+
+    for details in receipt["inputs"].values():
+        assert (output / details["filename"]).read_bytes() == Path(
+            details["source"]
+        ).read_bytes()
+
+    for row in receipt["architectures"]:
+        for case in row["cases"].values():
+            if case["status"] == "ok":
+                details = case["files"]["scan"]
+                copied = output / details["filename"]
+                assert copied.read_bytes() == Path(details["source"]).read_bytes()
+                assert (
+                    hashlib.sha256(copied.read_bytes()).hexdigest() == details["sha256"]
+                )
+
+    assert json.loads((output / "gallery.json").read_text()) == receipt
+    assert (output / "gallery.md").read_text() == comparison_table(receipt)
+
+
+def test_gallery_rejects_different_input_pixels_before_creating_output(
+    specification, tmp_path
+):
+    root = Path(specification["architectures"][1]["report"]).parent
+    Image.new("RGB", (8, 12), "white").save(root / "examples/portrait/input.png")
+    output = tmp_path / "gallery"
+
+    with pytest.raises(ValueError, match="identical input pixels"):
+        export_architecture_gallery(specification, output)
+
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("source_pixel_replay_exact", False),
+        ("input_hw", [1, 1]),
+        ("output_hw", [1, 1]),
+        ("status", "unavailable"),
+    ],
+)
+def test_gallery_rejects_unverified_or_inconsistent_scan_records(
+    specification, tmp_path, field, value
+):
+    change_report(
+        specification,
+        1,
+        lambda report: report["per_sample"][0].update({field: value}),
+    )
+
+    with pytest.raises(ValueError):
+        export_architecture_gallery(specification, tmp_path / "gallery")
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("composition_frame", "square-stress"),
+        ("ground_truth_in_scanner_inputs", True),
+        ("camera_intrinsics_used", True),
+        ("illumination_applied", True),
+    ],
+)
+def test_gallery_requires_the_native_photo_only_geometry_protocol(
+    specification, tmp_path, field, value
+):
+    change_report(
+        specification,
+        0,
+        lambda report: report["protocol"].update({field: value}),
+    )
+
+    with pytest.raises(ValueError, match="native photo-only geometry reports"):
+        export_architecture_gallery(specification, tmp_path / "gallery")
+
+
+def test_gallery_refuses_missing_or_duplicate_capture_records(specification, tmp_path):
+    change_report(specification, 0, lambda report: report["per_sample"].pop())
+
+    with pytest.raises(ValueError, match="every comparison capture"):
+        export_architecture_gallery(specification, tmp_path / "missing")
+
+    change_report(
+        specification,
+        1,
+        lambda report: report["per_sample"].append(report["per_sample"][0]),
+    )
+    specification["architectures"].pop(0)
+
+    with pytest.raises(ValueError, match="unique capture IDs"):
+        export_architecture_gallery(specification, tmp_path / "duplicate")
+
+
+def test_gallery_does_not_overwrite_existing_outputs_or_exceed_storage_cap(
+    specification, tmp_path
+):
+    output = tmp_path / "existing"
+    output.mkdir()
+
+    with pytest.raises(FileExistsError, match="fresh output directory"):
+        export_architecture_gallery(specification, output)
+
+    with pytest.raises(ValueError, match="storage limit"):
+        export_architecture_gallery(specification, tmp_path / "limited", max_bytes=1)
+
+    assert not (tmp_path / "limited").exists()
+
+
+@pytest.mark.parametrize("change", ["capture-count", "unsafe-id", "row-key", "state"])
+def test_gallery_validates_selection_and_pending_state(specification, tmp_path, change):
+    changed = copy.deepcopy(specification)
+
+    if change == "capture-count":
+        changed["cases"].pop()
+    elif change == "unsafe-id":
+        changed["cases"][0]["id"] = "../escape"
+    elif change == "row-key":
+        changed["architectures"][1]["key"] = changed["architectures"][0]["key"]
+    else:
+        changed["architectures"][-1]["state"] = "completed"
+
+    with pytest.raises(ValueError):
+        export_architecture_gallery(changed, tmp_path / "gallery")
