@@ -47,7 +47,9 @@ def fold_weights(shape):
     vertical = shape[..., 2:, :] - shape[..., :-2, :]
     horizontal = F.pad(horizontal, (1, 1, 0, 0), mode="replicate")
     vertical = F.pad(vertical, (0, 0, 1, 1), mode="replicate")
-    normal = F.normalize(torch.cross(horizontal, vertical, dim=1), dim=1, eps=1e-6)
+    normal = F.normalize(
+        torch.cross(horizontal, vertical, dim=1), dim=1, eps=1e-6
+    )
     change_x = (normal[..., 1:] - normal[..., :-1]).square().sum(1).sqrt()
     change_y = (normal[..., 1:, :] - normal[..., :-1, :]).square().sum(1).sqrt()
     change = F.pad(change_x, (0, 1, 0, 0)) + F.pad(change_y, (0, 0, 0, 1))
@@ -58,11 +60,17 @@ def fold_weights(shape):
 def coordinate_targets(batch, grid_hw):
     source = batch["canonical_xy"].permute(0, 3, 1, 2)
     shape = batch["canonical_xyz"].permute(0, 3, 1, 2)
-    source = F.interpolate(source, size=grid_hw, mode="bilinear", align_corners=True)
-    shape = F.interpolate(shape, size=grid_hw, mode="bilinear", align_corners=True)
+    source = F.interpolate(
+        source, size=grid_hw, mode="bilinear", align_corners=True
+    )
+    shape = F.interpolate(
+        shape, size=grid_hw, mode="bilinear", align_corners=True
+    )
     transform = batch["unit_to_photo"]
     source_xy = source.flatten(2)
-    homogeneous = torch.cat((source_xy, torch.ones_like(source_xy[:, :1])), dim=1)
+    homogeneous = torch.cat(
+        (source_xy, torch.ones_like(source_xy[:, :1])), dim=1
+    )
     unit = torch.linalg.solve(transform, homogeneous)
     unit = (unit[:, :2] / unit[:, 2:3]).reshape_as(source)
     photo_wh = batch["photo_hw"][:, [1, 0]].to(source.dtype)
@@ -79,7 +87,8 @@ def cell_jacobians(grid):
     pairs = ((top, left), (top, right), (bottom, left), (bottom, right))
     return torch.stack(
         [
-            horizontal[:, 0] * vertical[:, 1] - horizontal[:, 1] * vertical[:, 0]
+            horizontal[:, 0] * vertical[:, 1]
+            - horizontal[:, 1] * vertical[:, 0]
             for horizontal, vertical in pairs
         ],
         dim=1,
@@ -117,7 +126,9 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
         distance = (delta.square().sum(1) + 1e-4).sqrt()
         position_losses.append((distance * weights).sum() / weights.sum())
         tail_count = max(1, int(distance.shape[-2] * distance.shape[-1] * 0.05))
-        tail_losses.append(distance.flatten(1).topk(tail_count, dim=1).values.mean())
+        tail_losses.append(
+            distance.flatten(1).topk(tail_count, dim=1).values.mean()
+        )
         horizontal = delta[..., 1:] - delta[..., :-1]
         vertical = delta[..., 1:, :] - delta[..., :-1, :]
         increment_losses.append(horizontal.abs().mean() + vertical.abs().mean())
@@ -125,11 +136,16 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
 
     normalizer = sum(stage_weights)
     position = (
-        sum(w * loss for w, loss in zip(stage_weights, position_losses)) / normalizer
+        sum(w * loss for w, loss in zip(stage_weights, position_losses))
+        / normalizer
     )
-    tail = sum(w * loss for w, loss in zip(stage_weights, tail_losses)) / normalizer
+    tail = (
+        sum(w * loss for w, loss in zip(stage_weights, tail_losses))
+        / normalizer
+    )
     increments = (
-        sum(w * loss for w, loss in zip(stage_weights, increment_losses)) / normalizer
+        sum(w * loss for w, loss in zip(stage_weights, increment_losses))
+        / normalizer
     )
     shape = F.smooth_l1_loss(stages[-1][:, 2:], target_shape, beta=0.02)
     loss = position + 0.25 * tail + 0.5 * increments + 2 * shape
@@ -152,7 +168,9 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
 def validate_native_grid(model, boundary_model, pages, native_rgb_root):
     """Score the raw learned lattice; full rectification is evaluated separately."""
     if len(pages) != 126:
-        raise ValueError("Native development selection requires all 126 captures")
+        raise ValueError(
+            "Native development selection requires all 126 captures"
+        )
 
     model.eval()
     material = unit_lattice(model.config.grid_hw).reshape(-1, 2)
@@ -174,7 +192,9 @@ def validate_native_grid(model, boundary_model, pages, native_rgb_root):
             )
 
             if not (corners > 0).all():
-                raise ValueError("Raw learned coordinate grid folds or overlaps")
+                raise ValueError(
+                    "Raw learned coordinate grid folds or overlaps"
+                )
 
             corners = reference_xy[[0, 0, -1, -1], [0, -1, -1, 0]]
             origin = int(np.argmin(corners.sum(axis=-1)))
@@ -229,7 +249,14 @@ def create_geometry_model(
     coordinate_channels=False,
     coarse_checkpoint=None,
 ):
-    if architecture == "rectified-residual":
+    if architecture in {
+        "rectified-residual",
+        "local-correspondence",
+        "line-field",
+        "straight-field",
+        "line-followup",
+        "straight-followup",
+    }:
         if (
             coarse_checkpoint is None
             or attention_layers
@@ -243,7 +270,7 @@ def create_geometry_model(
             or image_latent != 256
         ):
             raise ValueError(
-                "Residual mapping requires a coarse checkpoint and its own settings"
+                "Coarse-conditioned refinement requires a coarse checkpoint and its own settings"
             )
 
         from oneshotscan.geometry.dense_map import load_dense_checkpoint
@@ -252,7 +279,73 @@ def create_geometry_model(
             RectifiedResidualMap,
         )
 
+        if architecture in {"line-followup", "straight-followup"}:
+            from oneshotscan.geometry.line_conditioned import (
+                LineConditionedResidualMap,
+            )
+            from oneshotscan.geometry.line_field import LineFieldMap
+            from oneshotscan.geometry.straight_field import StraightFieldMap
+
+            detector, _ = load_dense_checkpoint(coarse_checkpoint)
+            detector_types = {
+                "line-followup": LineFieldMap,
+                "straight-followup": StraightFieldMap,
+            }
+            detector_name = architecture.replace("-followup", "-field")
+
+            if type(detector) is not detector_types[architecture]:
+                raise ValueError(
+                    f"Follow-up requires a {detector_name} checkpoint"
+                )
+
+            return LineConditionedResidualMap(
+                detector,
+                RectifiedResidualConfig(
+                    input_size=input_size, base_channels=dense_channels
+                ),
+            )
+
         coarse, _ = load_dense_checkpoint(coarse_checkpoint)
+
+        if architecture == "straight-field":
+            from oneshotscan.geometry.straight_field import (
+                StraightFieldConfig,
+                StraightFieldMap,
+            )
+
+            return StraightFieldMap(
+                coarse,
+                StraightFieldConfig(
+                    input_size=input_size, base_channels=dense_channels
+                ),
+            )
+
+        if architecture == "line-field":
+            from oneshotscan.geometry.line_field import (
+                LineFieldConfig,
+                LineFieldMap,
+            )
+
+            return LineFieldMap(
+                coarse,
+                LineFieldConfig(
+                    input_size=input_size, base_channels=dense_channels
+                ),
+            )
+
+        if architecture == "local-correspondence":
+            from oneshotscan.geometry.local_correspondence import (
+                LocalCorrespondenceConfig,
+                LocalCorrespondenceMap,
+            )
+
+            return LocalCorrespondenceMap(
+                coarse,
+                LocalCorrespondenceConfig(
+                    input_size=input_size, base_channels=dense_channels
+                ),
+            )
+
         return RectifiedResidualMap(
             coarse,
             RectifiedResidualConfig(
@@ -262,12 +355,18 @@ def create_geometry_model(
 
     if coarse_checkpoint is not None:
         raise ValueError(
-            "A coarse checkpoint applies only to rectified-residual mapping"
+            "A coarse checkpoint applies only to coarse-conditioned refinement architectures"
         )
 
     if architecture == "recurrent":
-        if attention_layers or attention_position != "none" or coordinate_channels:
-            raise ValueError("Spatial attention settings require a direct U-Net")
+        if (
+            attention_layers
+            or attention_position != "none"
+            or coordinate_channels
+        ):
+            raise ValueError(
+                "Spatial attention settings require a direct U-Net"
+            )
 
         return RecurrentBackwardNet(
             RecurrentMapConfig(
@@ -299,7 +398,9 @@ def create_geometry_model(
         or feature_channels != 24
         or image_latent != 256
     ):
-        raise ValueError("Recurrent-only settings do not apply to the direct U-Net")
+        raise ValueError(
+            "Recurrent-only settings do not apply to the direct U-Net"
+        )
 
     from oneshotscan.geometry.dense_map import (
         DenseBackwardUNet,
@@ -320,7 +421,10 @@ def create_geometry_model(
         config_type = PaperAttentionConfig
 
     if architecture == "fold-regions":
-        from oneshotscan.geometry.fold_regions import FoldRegionConfig, FoldRegionMap
+        from oneshotscan.geometry.fold_regions import (
+            FoldRegionConfig,
+            FoldRegionMap,
+        )
 
         model_types["fold-regions"] = FoldRegionMap
         config_type = FoldRegionConfig
@@ -346,10 +450,46 @@ def create_geometry_model(
 
 
 def save_geometry_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.straight_field import (
+        StraightFieldMap,
+        save_straight_field_checkpoint,
+    )
+
+    if isinstance(model, StraightFieldMap):
+        save_straight_field_checkpoint(path, model, metadata)
+        return
+
+    from oneshotscan.geometry.line_conditioned import (
+        LineConditionedResidualMap,
+        save_line_conditioned_checkpoint,
+    )
+
+    if isinstance(model, LineConditionedResidualMap):
+        save_line_conditioned_checkpoint(path, model, metadata)
+        return
+
     from oneshotscan.geometry.rectified_residual import (
         RectifiedResidualMap,
         save_rectified_residual_checkpoint,
     )
+
+    from oneshotscan.geometry.local_correspondence import (
+        LocalCorrespondenceMap,
+        save_local_correspondence_checkpoint,
+    )
+
+    from oneshotscan.geometry.line_field import (
+        LineFieldMap,
+        save_line_field_checkpoint,
+    )
+
+    if isinstance(model, LocalCorrespondenceMap):
+        save_local_correspondence_checkpoint(path, model, metadata)
+        return
+
+    if isinstance(model, LineFieldMap):
+        save_line_field_checkpoint(path, model, metadata)
+        return
 
     if isinstance(model, RectifiedResidualMap):
         save_rectified_residual_checkpoint(path, model, metadata)
@@ -359,7 +499,10 @@ def save_geometry_checkpoint(path, model, metadata):
         save_recurrent_checkpoint(path, model, metadata)
         return
 
-    from oneshotscan.geometry.dense_map import DenseBackwardUNet, save_dense_checkpoint
+    from oneshotscan.geometry.dense_map import (
+        DenseBackwardUNet,
+        save_dense_checkpoint,
+    )
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
     if not isinstance(model, (DenseBackwardUNet, PaperAttentionMap)):
@@ -430,13 +573,19 @@ def train_geometry(
         or not 16 <= content_size <= 512
         or content_size % 4
     ):
-        raise ValueError("Content supervision needs a valid weight and sampling size")
+        raise ValueError(
+            "Content supervision needs a valid weight and sampling size"
+        )
 
     if content_weight and architecture == "unet-forward":
-        raise ValueError("Content supervision currently requires a backward map")
+        raise ValueError(
+            "Content supervision currently requires a backward map"
+        )
 
     if not torch.cuda.is_available():
-        raise RuntimeError("Geometry training requires the authorized remote GPU")
+        raise RuntimeError(
+            "Geometry training requires the authorized remote GPU"
+        )
 
     if (
         type(steps) is not int
@@ -453,7 +602,9 @@ def train_geometry(
     output = Path(output)
 
     if not resume and output.exists():
-        raise FileExistsError("Geometry training requires a fresh output directory")
+        raise FileExistsError(
+            "Geometry training requires a fresh output directory"
+        )
 
     if resume and not (output / "latest.pt").exists():
         raise FileNotFoundError("Geometry recovery checkpoint is missing")
@@ -492,10 +643,14 @@ def train_geometry(
         isotropic_augmentation=True,
     )
     validation = RGBPages(manifest, "validation", seed=743)
-    sources = sorted({entry["source_dataset"] for entry in training.pages.entries})
+    sources = sorted(
+        {entry["source_dataset"] for entry in training.pages.entries}
+    )
 
     if set(sources) != {"doc3d", "uvdoc-raw"}:
-        raise ValueError("Geometry experiments require mixed Doc3D and UVDoc training")
+        raise ValueError(
+            "Geometry experiments require mixed Doc3D and UVDoc training"
+        )
 
     train_groups = {entry["geometry_id"] for entry in training.pages.entries}
     validation_groups = {entry["geometry_id"] for entry in validation.entries}
@@ -555,7 +710,9 @@ def train_geometry(
         "end_to_end_qualification": "requires the unchanged complete native rectification evaluator",
         "train_geometries": sorted(train_groups),
         "validation_geometries": sorted(validation_groups),
-        "parameters": sum(parameter.numel() for parameter in model.parameters()),
+        "parameters": sum(
+            parameter.numel() for parameter in model.parameters()
+        ),
     }
     if coarse_checkpoint is not None:
         metadata["coarse_checkpoint_sha256"] = sha256(coarse_checkpoint)
@@ -565,6 +722,13 @@ def train_geometry(
             parameter.numel()
             for parameter in model.parameters()
             if parameter.requires_grad
+        )
+
+    if architecture == "local-correspondence":
+        metadata["correspondence_cross_entropy_weight"] = 1.0
+        metadata["correspondence_targets"] = (
+            "all training queries; Gaussian labels over local source candidates; "
+            "out-of-window targets retained"
         )
 
     if content_weight:
@@ -626,11 +790,16 @@ def train_geometry(
             def record_rejection(item):
                 record = {"step": step, **item}
                 rejections.append(record)
-                log.write(json.dumps({"event": "capture_rejected", **record}) + "\n")
+                log.write(
+                    json.dumps({"event": "capture_rejected", **record}) + "\n"
+                )
                 log.flush()
 
             batch = next_accepted_batch(
-                training, order, collate_foregrounds, record_rejection=record_rejection
+                training,
+                order,
+                collate_foregrounds,
+                record_rejection=record_rejection,
             )
             samples_seen += len(batch["image"])
             seen_sources.update(batch["source_dataset"])
@@ -642,10 +811,23 @@ def train_geometry(
             model.train()
             fold_probability = None
             derivative_fields = None
+            correspondence_distributions = None
 
             if architecture == "fold-regions":
-                stages, fold_probability = model.training_predictions_with_folds(
+                stages, fold_probability = (
+                    model.training_predictions_with_folds(
+                        tensors["image"], tensors["mask"]
+                    )
+                )
+            elif architecture in {"line-field", "straight-field"}:
+                stages, line_fields = model.training_predictions_with_lines(
                     tensors["image"], tensors["mask"]
+                )
+            elif architecture == "local-correspondence":
+                stages, correspondence_distributions = (
+                    model.training_predictions_with_distributions(
+                        tensors["image"], tensors["mask"]
+                    )
                 )
             elif architecture == "differential":
                 field, horizontal, vertical = model.fields_with_derivatives(
@@ -654,10 +836,14 @@ def train_geometry(
                 derivative_fields = (horizontal, vertical)
                 stages = [field]
             else:
-                stages = model.training_predictions(tensors["image"], tensors["mask"])
+                stages = model.training_predictions(
+                    tensors["image"], tensors["mask"]
+                )
 
             if architecture == "unet-forward":
-                from oneshotscan.geometry.forward_map_loss import forward_mapping_loss
+                from oneshotscan.geometry.forward_map_loss import (
+                    forward_mapping_loss,
+                )
 
                 loss, components = forward_mapping_loss(
                     stages, tensors, topology_weight=topology_weight
@@ -667,10 +853,35 @@ def train_geometry(
                     stages, tensors, topology_weight=topology_weight
                 )
 
-            if content_weight:
-                from oneshotscan.geometry.content_loss import content_alignment_loss
+            if architecture in {"line-field", "straight-field"}:
+                line_loss, line_components = model.line_loss(
+                    tensors, line_fields
+                )
+                loss = loss + line_loss
+                components.update(line_components)
 
-                target_xy, _, _ = coordinate_targets(tensors, stages[-1].shape[-2:])
+            if correspondence_distributions is not None:
+                from oneshotscan.geometry.local_correspondence import (
+                    correspondence_supervision,
+                )
+
+                target_xy, _, _ = coordinate_targets(
+                    tensors, stages[-1].shape[-2:]
+                )
+                likelihood, likelihood_components = correspondence_supervision(
+                    correspondence_distributions, target_xy, model.config
+                )
+                loss = loss + likelihood
+                components.update(likelihood_components)
+
+            if content_weight:
+                from oneshotscan.geometry.content_loss import (
+                    content_alignment_loss,
+                )
+
+                target_xy, _, _ = coordinate_targets(
+                    tensors, stages[-1].shape[-2:]
+                )
                 content, content_components = content_alignment_loss(
                     tensors["image"],
                     stages[-1][:, :2],
@@ -687,17 +898,25 @@ def train_geometry(
                 )
 
                 target_xy, _, _ = coordinate_targets(tensors, config.grid_hw)
-                derivative_loss = derivative_supervision(*derivative_fields, target_xy)
+                derivative_loss = derivative_supervision(
+                    *derivative_fields, target_xy
+                )
                 loss = (
-                    loss + metadata["derivative_supervision_weight"] * derivative_loss
+                    loss
+                    + metadata["derivative_supervision_weight"]
+                    * derivative_loss
                 )
                 components["derivatives"] = derivative_loss
 
             if fold_probability is not None:
-                from oneshotscan.geometry.fold_regions import crease_supervision_loss
+                from oneshotscan.geometry.fold_regions import (
+                    crease_supervision_loss,
+                )
 
                 _, target_shape, _ = coordinate_targets(tensors, config.grid_hw)
-                fold_loss = crease_supervision_loss(fold_probability, target_shape)
+                fold_loss = crease_supervision_loss(
+                    fold_probability, target_shape
+                )
                 loss = loss + metadata["fold_detection_loss_weight"] * fold_loss
                 components["fold_detection"] = fold_loss
 
@@ -823,13 +1042,20 @@ def main():
             "paper-attention",
             "fold-regions",
             "rectified-residual",
+            "local-correspondence",
+            "line-field",
+            "straight-field",
+            "line-followup",
+            "straight-followup",
             "differential",
         ),
         default="recurrent",
     )
     parser.add_argument("--dense-channels", type=int, default=32)
     parser.add_argument("--attention-layers", type=int, default=0)
-    parser.add_argument("--attention-position", choices=("none", "xy"), default="none")
+    parser.add_argument(
+        "--attention-position", choices=("none", "xy"), default="none"
+    )
     parser.add_argument("--coordinate-channels", action="store_true")
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--boundary", required=True)

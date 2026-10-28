@@ -3942,6 +3942,142 @@
         "source_sha256": "e86e6886a499cd054bda4265ba43da6366489ec2871ab8a1baa1a3b683aa1a02"
       },
       "qualifies_native_accuracy_target": false
+    },
+    "differential": {
+      "qualifies_end_to_end_target": false,
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-differential512-eval-v2/report.json",
+        "sha256": "67be78424a3f44cfbff5162cc2f637ac8c5024745246066e38c260be396829af"
+      },
+      "summary": {
+        "accepted": 49,
+        "all_capture_map_recall_3_320eq_px": 0.30424947990433354,
+        "all_capture_map_recall_3_source_px": 0.05487074131141928,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "geometry_total_ms_accepted": {
+          "maximum": 46015.720430994406,
+          "median": 26384.034813847393,
+          "p95": 39688.87441037223
+        },
+        "grid_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 452.54833995939043,
+          "p95": 452.54833995939043
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 2202.9071700822983,
+          "p95": 2202.9071700822983
+        },
+        "map_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 452.54833995939043,
+          "p95": 452.54833995939043
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 2202.9071700822983,
+          "p95": 2202.9071700822983
+        },
+        "mapping_regions": {
+          "aggregation": "pooled material-lattice points, including rejection penalties",
+          "annotation_role": "post-inference region labels only",
+          "fold_threshold_normal_turn_degrees": 10.0,
+          "page_margin_fraction_per_edge": 0.05,
+          "regions": {
+            "fold_normal_turn_ge10deg": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 118391,
+              "rejected_captures_with_region": 77,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "interior": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2163672,
+              "rejected_captures_with_region": 77,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "nonfold": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2580151,
+              "rejected_captures_with_region": 77,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "page_margin_5percent": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 534870,
+              "rejected_captures_with_region": 77,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            }
+          },
+          "scoring_grid_hw": [
+            177,
+            121
+          ]
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 49,
+          "horizontal": {
+            "captures_with_usable_lines": 49,
+            "curvature_rms_median": 1.49698695046375,
+            "curvature_rms_p95": 2.9011393916981523,
+            "mean_point_coverage": 1.0
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 77,
+          "vertical": {
+            "captures_with_usable_lines": 49,
+            "curvature_rms_median": 2.402796292330362,
+            "curvature_rms_p95": 4.787296643292248,
+            "mean_point_coverage": 1.0
+          }
+        },
+        "rejected": 77,
+        "relative_aspect_error_all_captures": {
+          "maximum": 24.0,
+          "median": 24.0,
+          "p95": 24.0
+        }
+      }
     }
   },
   "direct_unet": {
@@ -4099,6 +4235,24 @@
       "receipt": "artifacts/oneshotscan-residual-integration-validation-v1/receipt.json",
       "sha256": "e77d24d7593457520dc127deffe9ff8b2440574e6f9bad070032f7354514e6b3",
       "log": "artifacts/oneshotscan-residual-integration-validation-v1/pytest.log"
+    },
+    "straight_content_cpu_export": {
+      "implementation_unchanged_during_validation": true,
+      "log": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-straight-content-validation-v2/pytest.log",
+        "sha256": "5042f8fc171bba8ac3dd77884c0ea1afcb66dcb94ef151504b0fb2423acaa2f7"
+      },
+      "passed": 865,
+      "receipt": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-straight-content-validation-v2/receipt.json",
+        "sha256": "686fa8c0afaffd9abf3a8c22f17c5b83dabe56969360914e302431a6e9bfcc10"
+      },
+      "skipped_cuda_only": 30,
+      "source_manifest": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-straight-content-validation-v2/source-sha256.json",
+        "sha256": "650381f1d6b4c90f18f0863574498d4123c02174eedf0cf9426064943af3f791"
+      },
+      "warnings": 79
     }
   },
   "selected_scanner_checkpoints_changed": false,
@@ -4531,12 +4685,12 @@
   },
   "visual_comparison": {
     "gallery": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v3/gallery.json",
-      "sha256": "5ea1c565b98bd17694f564271819bf08df3e1c20173f1d5ef80401d6c211930d"
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v4/gallery.json",
+      "sha256": "d86caa4bd97d972f8bedd151f715c5f08ad2518b42bd4287f96c8b0f719492ff"
     },
     "specification": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-architecture-gallery-v4/specification.json",
-      "sha256": "cb2fbfa882020ca382b6f24dccb91d8185ea3a13fb0816cc1e5cb3a640296823"
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-architecture-gallery-v5-specification.json",
+      "sha256": "6bc914435a43b477b403315df8a8fc7596616412ba60bf471de4422f75926b3d"
     },
     "selection": "fixed curled-portrait, deep-fold and landscape development captures",
     "capture_ids": [
@@ -4544,14 +4698,22 @@
       "08_00018_1",
       "10_00041_1"
     ],
-    "completed_architectures": 10,
-    "pending_architectures": 3,
+    "completed_architectures": 11,
+    "pending_architectures": 7,
     "image_resizing_applied": false,
     "illumination_applied": false,
     "all_displayed_source_replays_exact": true,
     "qualifies_native_accuracy_target": false,
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "pending_scope": "position-free, residual and derivative-map native results unavailable"
+    "pending_scope": [
+      "context_without_position",
+      "rectified_residual",
+      "local_correspondence",
+      "line_field",
+      "line_followup",
+      "straight_field",
+      "straight_followup"
+    ]
   },
   "position_free_experiment": {
     "state": "supervised training in progress; native evaluation pending",
@@ -4778,13 +4940,55 @@
     "selection_scope": "one matched development-set trial; no generalization claim"
   },
   "differential_experiment": {
-    "state": "supervised experiment launched; complete native result pending",
+    "state": "completed-native-failed",
     "representation": "screened integration of learned map derivatives and coordinate anchors",
     "prediction_grid_hw": [
       177,
       121
     ],
     "training_artifact": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-differential512-12000-v2",
-    "native_accuracy_qualified": false
+    "native_accuracy_qualified": false,
+    "accepted": 49,
+    "native_evaluation": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-differential512-eval-v2/report.json",
+      "sha256": "67be78424a3f44cfbff5162cc2f637ac8c5024745246066e38c260be396829af"
+    },
+    "rejected": 77
+  },
+  "local_correspondence_experiment": {
+    "backend": "local-correspondence",
+    "candidates_per_location": 49,
+    "qualifies_native_accuracy_target": false,
+    "search_steps_input_px": [
+      8,
+      4,
+      2
+    ],
+    "state": "native-comparison-pending"
+  },
+  "straight_content_experiments": {
+    "geometry_output": "source sampling coordinates; no generated RGB",
+    "horizontal_geometric": {
+      "backend": "line-field",
+      "state": "native-comparison-pending"
+    },
+    "horizontal_learned": {
+      "backend": "line-followup",
+      "state": "implemented-untrained"
+    },
+    "input_contract": "ordinary RGB photograph only; predicted foreground boundary",
+    "qualifies_native_accuracy_target": false,
+    "training_sources": [
+      "Doc3D",
+      "UVDoc"
+    ],
+    "unoriented_geometric": {
+      "backend": "straight-field",
+      "state": "implemented-untrained"
+    },
+    "unoriented_learned": {
+      "backend": "straight-followup",
+      "state": "implemented-untrained"
+    }
   }
 }

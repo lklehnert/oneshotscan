@@ -8,8 +8,14 @@ import time
 import numpy as np
 import torch
 
-from oneshotscan.aspect.image import load_image_aspect_checkpoint, predict_image_aspect
-from oneshotscan.boundary.model import load_boundary_checkpoint, predict_boundary
+from oneshotscan.aspect.image import (
+    load_image_aspect_checkpoint,
+    predict_image_aspect,
+)
+from oneshotscan.boundary.model import (
+    load_boundary_checkpoint,
+    predict_boundary,
+)
 from oneshotscan.geometry.resample import as_float_image, bilinear_samples
 from oneshotscan.geometry.rgb_rectification import rectify_rgb
 from oneshotscan.roi.model import load_roi_checkpoint, predict_roi
@@ -24,14 +30,20 @@ class ModelAssets:
     """Four geometry-stage assets configured independently of each photograph."""
 
     boundary: Path = PROJECT / "artifacts/oneshotscan-rgb-boundary-3000/best.pt"
-    aspect: Path = PROJECT / "artifacts/oneshotscan-image-aspect-6000-v2/best.pt"
-    grid: Path = PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
+    aspect: Path = (
+        PROJECT / "artifacts/oneshotscan-image-aspect-6000-v2/best.pt"
+    )
+    grid: Path = (
+        PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
+    )
     roi: Path = PROJECT / "artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
 
     @classmethod
     def from_directory(cls, directory):
         root = Path(directory)
-        return cls(**{field.name: root / (field.name + ".pt") for field in fields(cls)})
+        return cls(
+            **{field.name: root / (field.name + ".pt") for field in fields(cls)}
+        )
 
 
 @dataclass(frozen=True)
@@ -45,7 +57,9 @@ class ScanModelAssets(ModelAssets):
 
 
 def require_assets(assets):
-    missing = [str(path) for path in vars(assets).values() if not Path(path).is_file()]
+    missing = [
+        str(path) for path in vars(assets).values() if not Path(path).is_file()
+    ]
 
     if missing:
         raise FileNotFoundError(
@@ -63,7 +77,9 @@ def require_provenance(metadata, stage):
 class GeometryScanner:
     """Boundary, isolated foreground/ROI, independent aspect, queries and warp."""
 
-    def __init__(self, assets=ModelAssets(), *, device="cpu", grid_backend="forward"):
+    def __init__(
+        self, assets=ModelAssets(), *, device="cpu", grid_backend="forward"
+    ):
         if device not in {"cpu", "cuda"}:
             raise ValueError("Execution device must be cpu or cuda")
 
@@ -81,6 +97,11 @@ class GeometryScanner:
             "paper-attention",
             "fold-regions",
             "rectified-residual",
+            "local-correspondence",
+            "line-field",
+            "straight-field",
+            "line-followup",
+            "straight-followup",
             "differential",
         }:
             raise ValueError(
@@ -92,14 +113,20 @@ class GeometryScanner:
         self.boundary, self.boundary_metadata = load_boundary_checkpoint(
             assets.boundary
         )
-        self.aspect, self.aspect_metadata = load_image_aspect_checkpoint(assets.aspect)
+        self.aspect, self.aspect_metadata = load_image_aspect_checkpoint(
+            assets.aspect
+        )
         self.boundary.to(device).eval()
         self.aspect.to(device).eval()
 
         if grid_backend == "forward":
-            from oneshotscan.geometry.forward_inference import ForwardQueryPredictor
+            from oneshotscan.geometry.forward_inference import (
+                ForwardQueryPredictor,
+            )
 
-            self.grid = ForwardQueryPredictor(assets.grid, assets.roi, device=device)
+            self.grid = ForwardQueryPredictor(
+                assets.grid, assets.roi, device=device
+            )
             self.roi = self.grid.roi
             self.roi_metadata = self.grid.roi_metadata
         else:
@@ -107,7 +134,9 @@ class GeometryScanner:
             self.roi.to(device).eval()
 
             if grid_backend == "compact":
-                from oneshotscan.geometry.compact_grid import CompactGridPredictor
+                from oneshotscan.geometry.compact_grid import (
+                    CompactGridPredictor,
+                )
 
                 self.grid = CompactGridPredictor(assets.grid, device=device)
             elif grid_backend == "query":
@@ -120,6 +149,11 @@ class GeometryScanner:
                 "paper-attention",
                 "fold-regions",
                 "rectified-residual",
+                "local-correspondence",
+                "line-field",
+                "straight-field",
+                "line-followup",
+                "straight-followup",
                 "differential",
             }:
                 from oneshotscan.geometry.dense_map import (
@@ -130,9 +164,23 @@ class GeometryScanner:
                     DifferentialBackwardMap,
                 )
                 from oneshotscan.geometry.fold_regions import FoldRegionMap
-                from oneshotscan.geometry.map_inference import DenseGridPredictor
-                from oneshotscan.geometry.paper_attention import PaperAttentionMap
-                from oneshotscan.geometry.rectified_residual import RectifiedResidualMap
+                from oneshotscan.geometry.line_conditioned import (
+                    LineConditionedResidualMap,
+                )
+                from oneshotscan.geometry.line_field import LineFieldMap
+                from oneshotscan.geometry.straight_field import StraightFieldMap
+                from oneshotscan.geometry.local_correspondence import (
+                    LocalCorrespondenceMap,
+                )
+                from oneshotscan.geometry.map_inference import (
+                    DenseGridPredictor,
+                )
+                from oneshotscan.geometry.paper_attention import (
+                    PaperAttentionMap,
+                )
+                from oneshotscan.geometry.rectified_residual import (
+                    RectifiedResidualMap,
+                )
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
                 model_types = {
@@ -141,6 +189,11 @@ class GeometryScanner:
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
                     "rectified-residual": RectifiedResidualMap,
+                    "local-correspondence": LocalCorrespondenceMap,
+                    "line-field": LineFieldMap,
+                    "straight-field": StraightFieldMap,
+                    "line-followup": LineConditionedResidualMap,
+                    "straight-followup": LineConditionedResidualMap,
                     "differential": DifferentialBackwardMap,
                 }
 
@@ -149,6 +202,18 @@ class GeometryScanner:
                         "Dense mapping checkpoint direction or architecture differs "
                         "from its backend"
                     )
+
+                if grid_backend in {"line-followup", "straight-followup"}:
+                    expected_kind = (
+                        "horizontal"
+                        if grid_backend == "line-followup"
+                        else "unoriented"
+                    )
+
+                    if self.grid.model.detector_kind != expected_kind:
+                        raise ValueError(
+                            "Straight-content checkpoint detector differs from its backend"
+                        )
             elif grid_backend == "recurrent":
                 from oneshotscan.geometry.recurrent_inference import (
                     RecurrentGridPredictor,
@@ -189,10 +254,14 @@ class GeometryScanner:
         if self.grid_backend == "forward":
             grid = self.grid.predict(photo, boundary, roi_prediction=roi)
         else:
-            grid = self.grid.predict(photo, boundary, aspect["width_over_height"])
+            grid = self.grid.predict(
+                photo, boundary, aspect["width_over_height"]
+            )
 
         grid_at = time.perf_counter()
-        restored = rectify_rgb(photo, boundary, grid, aspect["width_over_height"])
+        restored = rectify_rgb(
+            photo, boundary, grid, aspect["width_over_height"]
+        )
         valid = restored.result.valid
         coordinates = restored.backward.xy.copy()
         coordinates[~valid] = 0
@@ -254,6 +323,11 @@ def grid_backend_name(backend):
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "fold-regions": "crease-defined continuous geometric regions",
         "rectified-residual": "source-coordinate residuals from coarsely rectified RGB",
+        "local-correspondence": "local source-location heatmaps around coarse geometry",
+        "line-field": "horizontal-structure directions with classical integration",
+        "straight-field": "arbitrary-direction straight-content traces with classical fitting",
+        "line-followup": "source-coordinate refinement conditioned on predicted text lines",
+        "straight-followup": "source-coordinate refinement conditioned on unoriented straight content",
         "differential": "map derivatives with classical screened Poisson integration",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
@@ -273,7 +347,9 @@ class PhotoScanner:
 
         require_assets(assets)
         self.geometry = GeometryScanner(
-            ModelAssets(assets.boundary, assets.aspect, assets.grid, assets.roi),
+            ModelAssets(
+                assets.boundary, assets.aspect, assets.grid, assets.roi
+            ),
             device=device,
             grid_backend=grid_backend,
         )
@@ -323,7 +399,9 @@ def save_scan(directory, result):
     shape = result["grid"].get("shape_canonical")
 
     if shape is None:
-        raise ValueError("The complete pipeline needs predicted relative geometry")
+        raise ValueError(
+            "The complete pipeline needs predicted relative geometry"
+        )
 
     save_restoration(directory, result["restoration"])
     save_shadow_correction(directory / "photometric", result["illumination"])
@@ -355,7 +433,9 @@ def save_scan(directory, result):
     write_json(
         directory / "lighting.json",
         {
-            "diffuse_coefficients_rgb": result["lighting_coefficients_rgb"].tolist(),
+            "diffuse_coefficients_rgb": result[
+                "lighting_coefficients_rgb"
+            ].tolist(),
             "scope": "relative predicted material frame; diffuse degree-two SH",
             "prediction_input": "original unmarked RGB photo only",
         },

@@ -296,6 +296,30 @@ def load_dense_checkpoint(path):
 
     payload = torch.load(path, map_location="cpu", weights_only=False)
 
+    if payload.get("format") == "oneshotscan-line-conditioned-map-v1":
+        from oneshotscan.geometry.line_conditioned import (
+            load_line_conditioned_payload,
+        )
+
+        return load_line_conditioned_payload(payload)
+
+    if payload.get("format") == "oneshotscan-straight-field-map-v1":
+        from oneshotscan.geometry.straight_field import load_straight_field_payload
+
+        return load_straight_field_payload(payload)
+
+    if payload.get("format") == "oneshotscan-line-field-map-v1":
+        from oneshotscan.geometry.line_field import load_line_field_payload
+
+        return load_line_field_payload(payload)
+
+    if payload.get("format") == "oneshotscan-local-correspondence-v1":
+        from oneshotscan.geometry.local_correspondence import (
+            load_local_correspondence_payload,
+        )
+
+        return load_local_correspondence_payload(payload)
+
     if payload.get("format") == "oneshotscan-rectified-rgb-residual-v1":
         from oneshotscan.geometry.rectified_residual import (
             load_rectified_residual_payload,
