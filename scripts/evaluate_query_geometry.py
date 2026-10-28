@@ -31,6 +31,10 @@ from oneshotscan.evaluation.geometry_regions import (
     add_mapping_regions,
     summarize_mapping_regions,
 )
+from oneshotscan.evaluation.geometry_recovery import (
+    GeometryEvaluationJournal,
+    capture_identity,
+)
 from oneshotscan.pipeline.restoration import save_restoration
 from oneshotscan.pipeline.scanner import GeometryScanner, ModelAssets
 
@@ -66,13 +70,13 @@ def evaluation_image(pages, index, frame, native_rgb_root):
     return image, mask, xy, {"frame": frame}
 
 
-def save_geometry_example(destination, image, result):
+def save_geometry_example(destination, image, result, *, overwrite=False):
     has_samples = "image_query_xy" in result["grid"]
 
     if has_samples != ("predicted_paper_uv" in result["grid"]):
         raise ValueError("Geometry examples require paired query and UV evidence")
 
-    destination.mkdir(parents=True)
+    destination.mkdir(parents=True, exist_ok=overwrite)
     write_rgb(destination / "input.png", image)
     save_restoration(destination / "scan", result["restoration"])
     prediction_overlay(
@@ -121,10 +125,11 @@ def evaluate(
     device="cpu",
     only_ids=(),
     save_ids=(),
+    resume=False,
 ):
     manifest, output = map(Path, (manifest, output))
 
-    if output.exists() or output.is_symlink():
+    if not resume and (output.exists() or output.is_symlink()):
         raise FileExistsError("Geometry evaluation requires a fresh output directory")
 
     pages = validation_pages(manifest, frame, native_rgb_root)
@@ -184,14 +189,15 @@ def evaluate(
         "illumination_applied": False,
         "phone_latency_measured": False,
         "device": device,
+        "saved_example_ids": sorted(set(save_ids)),
+        "exact_capture_recovery": True,
     }
-    output.mkdir(parents=True)
-    write_json(output / "protocol.json", protocol)
+    journal = GeometryEvaluationJournal(output, protocol, resume=resume)
     pooled = {key: [] for key in rejected_errors(np.zeros((32, 32, 3)))}
     pooled_regions = {}
     records = []
 
-    for index in indices:
+    for position, index in enumerate(indices):
         entry = pages.entries[index]
         image, mask, xy, receipt = evaluation_image(
             pages, index, frame, native_rgb_root
@@ -202,31 +208,53 @@ def evaluate(
             "composition": receipt,
         }
 
-        try:
-            result = scanner.scan(image)
-        except ValueError as error:
-            record.update(
-                status="rejected",
-                reason=str(error),
-                relative_aspect_error=ASPECT_REJECTION_ERROR,
-            )
-            errors = rejected_errors(image)
-        else:
-            measured, errors = score_geometry(
-                result, image, mask, xy, pages.samples[index]["xyz"]
-            )
-            record.update(measured)
-            diagnostics_name = (
-                "cloud" if grid_backend == "forward" else "coordinate_mapping"
-            )
-            record[diagnostics_name] = result["grid"].get("diagnostics", {})
+        identity = capture_identity(
+            entry["id"], image, xy, pages.samples[index]["xyz"], receipt
+        )
+        recovered = journal.load(position, identity)
 
-            if entry["id"] in save_ids:
-                save_geometry_example(output / "examples" / entry["id"], image, result)
+        if recovered is None:
+            try:
+                result = scanner.scan(image)
+            except ValueError as error:
+                record.update(
+                    status="rejected",
+                    reason=str(error),
+                    relative_aspect_error=ASPECT_REJECTION_ERROR,
+                )
+                errors = rejected_errors(image)
+            else:
+                measured, errors = score_geometry(
+                    result, image, mask, xy, pages.samples[index]["xyz"]
+                )
+                record.update(measured)
+                diagnostics_name = (
+                    "cloud" if grid_backend == "forward" else "coordinate_mapping"
+                )
+                record[diagnostics_name] = result["grid"].get("diagnostics", {})
+
+                if entry["id"] in save_ids:
+                    save_geometry_example(
+                        output / "examples" / entry["id"],
+                        image,
+                        result,
+                        overwrite=resume,
+                    )
+        else:
+            record, errors = recovered
+
+            if record["status"] == "ok" and entry["id"] in save_ids:
+                example = output / "examples" / entry["id"]
+
+                if not (example / "diagnostics.json").is_file():
+                    raise ValueError("A committed example is missing; use fresh output")
 
         add_mapping_regions(
             record, pooled_regions, xy, pages.samples[index]["xyz"], errors
         )
+
+        if recovered is None:
+            journal.save(position, identity, record, errors)
 
         for key, values in errors.items():
             pooled[key].extend(values.tolist())
@@ -285,6 +313,7 @@ def main():
             "paper-attention",
             "fold-regions",
             "rectified-residual",
+            "differential",
         ),
         default="forward",
     )
@@ -292,6 +321,7 @@ def main():
     parser.add_argument("--aspect-checkpoint", type=Path)
     parser.add_argument("--roi-checkpoint", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--only-id", action="append", default=[], dest="only_ids")
     parser.add_argument("--save-id", action="append", default=[], dest="save_ids")
     arguments = parser.parse_args()

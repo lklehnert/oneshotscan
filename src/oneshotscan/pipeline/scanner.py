@@ -81,6 +81,7 @@ class GeometryScanner:
             "paper-attention",
             "fold-regions",
             "rectified-residual",
+            "differential",
         }:
             raise ValueError(
                 "Unknown grid backend; select a supported geometric predictor"
@@ -119,10 +120,14 @@ class GeometryScanner:
                 "paper-attention",
                 "fold-regions",
                 "rectified-residual",
+                "differential",
             }:
                 from oneshotscan.geometry.dense_map import (
                     DenseBackwardUNet,
                     DenseForwardUNet,
+                )
+                from oneshotscan.geometry.differential_map import (
+                    DifferentialBackwardMap,
                 )
                 from oneshotscan.geometry.fold_regions import FoldRegionMap
                 from oneshotscan.geometry.map_inference import DenseGridPredictor
@@ -136,6 +141,7 @@ class GeometryScanner:
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
                     "rectified-residual": RectifiedResidualMap,
+                    "differential": DifferentialBackwardMap,
                 }
 
                 if type(self.grid.model) is not model_types[grid_backend]:
@@ -248,6 +254,7 @@ def grid_backend_name(backend):
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "fold-regions": "crease-defined continuous geometric regions",
         "rectified-residual": "source-coordinate residuals from coarsely rectified RGB",
+        "differential": "map derivatives with classical screened Poisson integration",
         "reference": "published UVDoc RGB reference comparison",
     }[backend]
 

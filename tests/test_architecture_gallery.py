@@ -95,7 +95,7 @@ def test_native_gallery_transposes_examples_and_models_without_resizing(
     assert lines[2].startswith("| Raw input |")
     assert lines[3].startswith("| Query |")
     assert lines[4].startswith("| Spatial |")
-    assert lines[5].count("Training and native evaluation in progress") == 3
+    assert lines[5].count("Native evaluation pending") == 3
     assert "Rejected: Folded &lt;boundary&gt; &#124; overlap" in lines[3]
     assert "query-fold-scan.png" not in table
     assert 'href="examples/architecture/landscape-input.png"' in lines[2]

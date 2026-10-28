@@ -141,7 +141,7 @@ def comparison_table(receipt, *, prefix=""):
 
         for identifier in identifiers:
             if row["state"] == "in-progress":
-                cells.append("Training and native evaluation in progress")
+                cells.append("Native evaluation pending")
                 continue
 
             case = row["cases"][identifier]

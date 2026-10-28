@@ -282,7 +282,13 @@ def create_geometry_model(
             )
         )
 
-    if architecture not in {"unet", "unet-forward", "paper-attention", "fold-regions"}:
+    if architecture not in {
+        "unet",
+        "unet-forward",
+        "paper-attention",
+        "fold-regions",
+        "differential",
+    }:
         raise ValueError("Unknown sampling-map architecture")
 
     if (
@@ -318,6 +324,15 @@ def create_geometry_model(
 
         model_types["fold-regions"] = FoldRegionMap
         config_type = FoldRegionConfig
+
+    if architecture == "differential":
+        from oneshotscan.geometry.differential_map import (
+            DifferentialBackwardMap,
+            DifferentialMapConfig,
+        )
+
+        model_types["differential"] = DifferentialBackwardMap
+        config_type = DifferentialMapConfig
 
     return model_types[architecture](
         config_type(
@@ -361,6 +376,14 @@ def initialize_geometry(model, checkpoint):
     from oneshotscan.geometry.dense_map import load_dense_checkpoint
 
     previous, _ = load_dense_checkpoint(checkpoint)
+    from oneshotscan.geometry.differential_map import (
+        DifferentialBackwardMap,
+        initialize_from_coordinate_model,
+    )
+
+    if isinstance(model, DifferentialBackwardMap):
+        initialize_from_coordinate_model(model, previous)
+        return
 
     if type(previous) is not type(model) or previous.config != model.config:
         raise ValueError(
@@ -556,6 +579,12 @@ def train_geometry(
         metadata["fold_detection_loss_weight"] = 0.2
         metadata["fold_label_scope"] = "training-only material normal changes"
 
+    if architecture == "differential":
+        metadata["derivative_supervision_weight"] = 0.5
+        metadata["derivative_label_scope"] = (
+            "training-only finite differences of material-to-photo coordinates"
+        )
+
     output.mkdir(parents=True, exist_ok=resume)
 
     if not resume:
@@ -612,11 +641,18 @@ def train_geometry(
             }
             model.train()
             fold_probability = None
+            derivative_fields = None
 
             if architecture == "fold-regions":
                 stages, fold_probability = model.training_predictions_with_folds(
                     tensors["image"], tensors["mask"]
                 )
+            elif architecture == "differential":
+                field, horizontal, vertical = model.fields_with_derivatives(
+                    tensors["image"], tensors["mask"]
+                )
+                derivative_fields = (horizontal, vertical)
+                stages = [field]
             else:
                 stages = model.training_predictions(tensors["image"], tensors["mask"])
 
@@ -644,6 +680,18 @@ def train_geometry(
                 )
                 loss = loss + content_weight * content
                 components.update(content_components)
+
+            if derivative_fields is not None:
+                from oneshotscan.geometry.differential_map import (
+                    derivative_supervision,
+                )
+
+                target_xy, _, _ = coordinate_targets(tensors, config.grid_hw)
+                derivative_loss = derivative_supervision(*derivative_fields, target_xy)
+                loss = (
+                    loss + metadata["derivative_supervision_weight"] * derivative_loss
+                )
+                components["derivatives"] = derivative_loss
 
             if fold_probability is not None:
                 from oneshotscan.geometry.fold_regions import crease_supervision_loss
@@ -775,6 +823,7 @@ def main():
             "paper-attention",
             "fold-regions",
             "rectified-residual",
+            "differential",
         ),
         default="recurrent",
     )
