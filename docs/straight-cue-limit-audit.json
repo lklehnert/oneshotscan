@@ -1,0 +1,48 @@
+{
+  "schema": "oneshotscan-straight-cue-limit-audit-v1",
+  "scope": "annotation-assisted diagnosis after ordinary RGB coarse prediction",
+  "qualifies_end_to_end_target": false,
+  "annotation_role": "ideal directions, confidence, support and diagnostic scores",
+  "rejected_capture_scoring": "retained with source-diagonal penalties",
+  "unsupported_cue_regions": "retain the raw coarse mapping",
+  "mapping_qualification": "raw-grid diagnosis; no boundary or topology qualification",
+  "scoring_grid_hw": [
+    177,
+    121
+  ],
+  "metric_frame": "original native source-photo pixels",
+  "boundary_fit": "raw mapping before the scanner's full-page boundary fitting",
+  "captures": 126,
+  "methods": {
+    "learned_coarse": {
+      "rejected": 0,
+      "native_source_px": {
+        "median": 5.284871339797974,
+        "p95": 20.292546176910385,
+        "maximum": 98.54717254638672
+      }
+    },
+    "ideal_horizontal_cues": {
+      "rejected": 0,
+      "native_source_px": {
+        "median": 5.166309118270874,
+        "p95": 20.130325031280496,
+        "maximum": 86.83853149414062
+      }
+    },
+    "ideal_unoriented_cues": {
+      "rejected": 0,
+      "native_source_px": {
+        "median": 5.400474786758423,
+        "p95": 20.452443027496333,
+        "maximum": 98.54717254638672
+      }
+    }
+  },
+  "manifest_sha256": "5fa47856aa54056ec25cf94867d1d3d6d6aeb4431851b0a435cfd3284bc19069",
+  "coarse_sha256": "61e35a861a2a1622a67698415914e38b59ccad7961d841151f4e0e996ab29a69",
+  "boundary_sha256": "bea5ace06b13e3b2d72f53d5ff1c5d9b73c545a8d3f89b363b67c23f4d19b03a",
+  "duration_seconds": 581.8493925470393,
+  "report_path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-straight-cue-limit-audit-v1/report.json",
+  "report_sha256": "bac5702e33f2063a01344a8cd96fffcb15717ffdd6bae505d294c0a360c04445"
+}

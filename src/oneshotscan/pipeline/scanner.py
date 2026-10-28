@@ -30,20 +30,14 @@ class ModelAssets:
     """Four geometry-stage assets configured independently of each photograph."""
 
     boundary: Path = PROJECT / "artifacts/oneshotscan-rgb-boundary-3000/best.pt"
-    aspect: Path = (
-        PROJECT / "artifacts/oneshotscan-image-aspect-6000-v2/best.pt"
-    )
-    grid: Path = (
-        PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
-    )
+    aspect: Path = PROJECT / "artifacts/oneshotscan-image-aspect-6000-v2/best.pt"
+    grid: Path = PROJECT / "artifacts/oneshotscan-forward-uniform-8000-v2/best.pt"
     roi: Path = PROJECT / "artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
 
     @classmethod
     def from_directory(cls, directory):
         root = Path(directory)
-        return cls(
-            **{field.name: root / (field.name + ".pt") for field in fields(cls)}
-        )
+        return cls(**{field.name: root / (field.name + ".pt") for field in fields(cls)})
 
 
 @dataclass(frozen=True)
@@ -57,9 +51,7 @@ class ScanModelAssets(ModelAssets):
 
 
 def require_assets(assets):
-    missing = [
-        str(path) for path in vars(assets).values() if not Path(path).is_file()
-    ]
+    missing = [str(path) for path in vars(assets).values() if not Path(path).is_file()]
 
     if missing:
         raise FileNotFoundError(
@@ -77,9 +69,7 @@ def require_provenance(metadata, stage):
 class GeometryScanner:
     """Boundary, isolated foreground/ROI, independent aspect, queries and warp."""
 
-    def __init__(
-        self, assets=ModelAssets(), *, device="cpu", grid_backend="forward"
-    ):
+    def __init__(self, assets=ModelAssets(), *, device="cpu", grid_backend="forward"):
         if device not in {"cpu", "cuda"}:
             raise ValueError("Execution device must be cpu or cuda")
 
@@ -94,6 +84,7 @@ class GeometryScanner:
             "recurrent",
             "unet",
             "unet-forward",
+            "dilated-surface",
             "paper-attention",
             "fold-regions",
             "rectified-residual",
@@ -113,9 +104,7 @@ class GeometryScanner:
         self.boundary, self.boundary_metadata = load_boundary_checkpoint(
             assets.boundary
         )
-        self.aspect, self.aspect_metadata = load_image_aspect_checkpoint(
-            assets.aspect
-        )
+        self.aspect, self.aspect_metadata = load_image_aspect_checkpoint(assets.aspect)
         self.boundary.to(device).eval()
         self.aspect.to(device).eval()
 
@@ -124,9 +113,7 @@ class GeometryScanner:
                 ForwardQueryPredictor,
             )
 
-            self.grid = ForwardQueryPredictor(
-                assets.grid, assets.roi, device=device
-            )
+            self.grid = ForwardQueryPredictor(assets.grid, assets.roi, device=device)
             self.roi = self.grid.roi
             self.roi_metadata = self.grid.roi_metadata
         else:
@@ -146,6 +133,7 @@ class GeometryScanner:
             elif grid_backend in {
                 "unet",
                 "unet-forward",
+                "dilated-surface",
                 "paper-attention",
                 "fold-regions",
                 "rectified-residual",
@@ -163,6 +151,7 @@ class GeometryScanner:
                 from oneshotscan.geometry.differential_map import (
                     DifferentialBackwardMap,
                 )
+                from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
                 from oneshotscan.geometry.fold_regions import FoldRegionMap
                 from oneshotscan.geometry.line_conditioned import (
                     LineConditionedResidualMap,
@@ -184,6 +173,7 @@ class GeometryScanner:
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
                 model_types = {
+                    "dilated-surface": DilatedSurfaceMap,
                     "unet": DenseBackwardUNet,
                     "unet-forward": DenseForwardUNet,
                     "paper-attention": PaperAttentionMap,
@@ -254,14 +244,10 @@ class GeometryScanner:
         if self.grid_backend == "forward":
             grid = self.grid.predict(photo, boundary, roi_prediction=roi)
         else:
-            grid = self.grid.predict(
-                photo, boundary, aspect["width_over_height"]
-            )
+            grid = self.grid.predict(photo, boundary, aspect["width_over_height"])
 
         grid_at = time.perf_counter()
-        restored = rectify_rgb(
-            photo, boundary, grid, aspect["width_over_height"]
-        )
+        restored = rectify_rgb(photo, boundary, grid, aspect["width_over_height"])
         valid = restored.result.valid
         coordinates = restored.backward.xy.copy()
         coordinates[~valid] = 0
@@ -320,6 +306,7 @@ def grid_backend_name(backend):
         "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
+        "dilated-surface": "dilated spatial features with separate mapping and surface heads",
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "fold-regions": "crease-defined continuous geometric regions",
         "rectified-residual": "source-coordinate residuals from coarsely rectified RGB",
@@ -347,9 +334,7 @@ class PhotoScanner:
 
         require_assets(assets)
         self.geometry = GeometryScanner(
-            ModelAssets(
-                assets.boundary, assets.aspect, assets.grid, assets.roi
-            ),
+            ModelAssets(assets.boundary, assets.aspect, assets.grid, assets.roi),
             device=device,
             grid_backend=grid_backend,
         )
@@ -399,9 +384,7 @@ def save_scan(directory, result):
     shape = result["grid"].get("shape_canonical")
 
     if shape is None:
-        raise ValueError(
-            "The complete pipeline needs predicted relative geometry"
-        )
+        raise ValueError("The complete pipeline needs predicted relative geometry")
 
     save_restoration(directory, result["restoration"])
     save_shadow_correction(directory / "photometric", result["illumination"])
@@ -433,9 +416,7 @@ def save_scan(directory, result):
     write_json(
         directory / "lighting.json",
         {
-            "diffuse_coefficients_rgb": result[
-                "lighting_coefficients_rgb"
-            ].tolist(),
+            "diffuse_coefficients_rgb": result["lighting_coefficients_rgb"].tolist(),
             "scope": "relative predicted material frame; diffuse degree-two SH",
             "prediction_input": "original unmarked RGB photo only",
         },

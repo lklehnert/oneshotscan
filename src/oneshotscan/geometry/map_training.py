@@ -47,9 +47,7 @@ def fold_weights(shape):
     vertical = shape[..., 2:, :] - shape[..., :-2, :]
     horizontal = F.pad(horizontal, (1, 1, 0, 0), mode="replicate")
     vertical = F.pad(vertical, (0, 0, 1, 1), mode="replicate")
-    normal = F.normalize(
-        torch.cross(horizontal, vertical, dim=1), dim=1, eps=1e-6
-    )
+    normal = F.normalize(torch.cross(horizontal, vertical, dim=1), dim=1, eps=1e-6)
     change_x = (normal[..., 1:] - normal[..., :-1]).square().sum(1).sqrt()
     change_y = (normal[..., 1:, :] - normal[..., :-1, :]).square().sum(1).sqrt()
     change = F.pad(change_x, (0, 1, 0, 0)) + F.pad(change_y, (0, 0, 0, 1))
@@ -60,17 +58,11 @@ def fold_weights(shape):
 def coordinate_targets(batch, grid_hw):
     source = batch["canonical_xy"].permute(0, 3, 1, 2)
     shape = batch["canonical_xyz"].permute(0, 3, 1, 2)
-    source = F.interpolate(
-        source, size=grid_hw, mode="bilinear", align_corners=True
-    )
-    shape = F.interpolate(
-        shape, size=grid_hw, mode="bilinear", align_corners=True
-    )
+    source = F.interpolate(source, size=grid_hw, mode="bilinear", align_corners=True)
+    shape = F.interpolate(shape, size=grid_hw, mode="bilinear", align_corners=True)
     transform = batch["unit_to_photo"]
     source_xy = source.flatten(2)
-    homogeneous = torch.cat(
-        (source_xy, torch.ones_like(source_xy[:, :1])), dim=1
-    )
+    homogeneous = torch.cat((source_xy, torch.ones_like(source_xy[:, :1])), dim=1)
     unit = torch.linalg.solve(transform, homogeneous)
     unit = (unit[:, :2] / unit[:, 2:3]).reshape_as(source)
     photo_wh = batch["photo_hw"][:, [1, 0]].to(source.dtype)
@@ -87,8 +79,7 @@ def cell_jacobians(grid):
     pairs = ((top, left), (top, right), (bottom, left), (bottom, right))
     return torch.stack(
         [
-            horizontal[:, 0] * vertical[:, 1]
-            - horizontal[:, 1] * vertical[:, 0]
+            horizontal[:, 0] * vertical[:, 1] - horizontal[:, 1] * vertical[:, 0]
             for horizontal, vertical in pairs
         ],
         dim=1,
@@ -109,7 +100,38 @@ def orientation_loss(prediction, target):
     return F.smooth_l1_loss(violation, torch.zeros_like(violation), beta=0.1)
 
 
-def mapping_loss(stages, batch, *, topology_weight=0.0):
+def surface_normal_loss(prediction, target):
+    """Match local directions where annotation surface tangents are valid."""
+
+    def normals(surface):
+        horizontal = surface[..., :-1, 1:] - surface[..., :-1, :-1]
+        vertical = surface[..., 1:, :-1] - surface[..., :-1, :-1]
+        cross = torch.cross(horizontal, vertical, dim=1)
+        magnitude = torch.linalg.vector_norm(cross, dim=1)
+        return F.normalize(cross, dim=1, eps=1e-8), magnitude
+
+    expected, magnitude = normals(target)
+    actual, _ = normals(prediction)
+    valid = magnitude > 1e-8
+    distance = (1 - (actual * expected).sum(1)).clamp(0, 2)
+    return (distance * valid).sum() / valid.sum().clamp_min(1)
+
+
+def validate_surface_weights(shape_weight, normal_weight):
+    if any(
+        type(value) not in (int, float)
+        or not np.isfinite(value)
+        or not 0 <= value <= 1000
+        for value in (shape_weight, normal_weight)
+    ):
+        raise ValueError("Surface loss weights must be finite and nonnegative")
+
+
+def mapping_loss(
+    stages, batch, *, topology_weight=0.0, shape_weight=2.0, normal_weight=0.0
+):
+    validate_surface_weights(shape_weight, normal_weight)
+
     target_xy, target_shape, source_scale = coordinate_targets(
         batch, stages[-1].shape[-2:]
     )
@@ -126,9 +148,7 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
         distance = (delta.square().sum(1) + 1e-4).sqrt()
         position_losses.append((distance * weights).sum() / weights.sum())
         tail_count = max(1, int(distance.shape[-2] * distance.shape[-1] * 0.05))
-        tail_losses.append(
-            distance.flatten(1).topk(tail_count, dim=1).values.mean()
-        )
+        tail_losses.append(distance.flatten(1).topk(tail_count, dim=1).values.mean())
         horizontal = delta[..., 1:] - delta[..., :-1]
         vertical = delta[..., 1:, :] - delta[..., :-1, :]
         increment_losses.append(horizontal.abs().mean() + vertical.abs().mean())
@@ -136,25 +156,25 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
 
     normalizer = sum(stage_weights)
     position = (
-        sum(w * loss for w, loss in zip(stage_weights, position_losses))
-        / normalizer
+        sum(w * loss for w, loss in zip(stage_weights, position_losses)) / normalizer
     )
-    tail = (
-        sum(w * loss for w, loss in zip(stage_weights, tail_losses))
-        / normalizer
-    )
+    tail = sum(w * loss for w, loss in zip(stage_weights, tail_losses)) / normalizer
     increments = (
-        sum(w * loss for w, loss in zip(stage_weights, increment_losses))
-        / normalizer
+        sum(w * loss for w, loss in zip(stage_weights, increment_losses)) / normalizer
     )
     shape = F.smooth_l1_loss(stages[-1][:, 2:], target_shape, beta=0.02)
-    loss = position + 0.25 * tail + 0.5 * increments + 2 * shape
+    loss = position + 0.25 * tail + 0.5 * increments + shape_weight * shape
     components = {
         "position_320eq": position,
         "tail_320eq": tail,
         "increments_320eq": increments,
         "relative_shape": shape,
     }
+
+    if normal_weight:
+        normal = surface_normal_loss(stages[-1][:, 2:], target_shape)
+        loss = loss + normal_weight * normal
+        components["surface_normal"] = normal
 
     if topology_weight:
         topology = orientation_loss(stages[-1][:, :2], target_xy)
@@ -168,9 +188,7 @@ def mapping_loss(stages, batch, *, topology_weight=0.0):
 def validate_native_grid(model, boundary_model, pages, native_rgb_root):
     """Score the raw learned lattice; full rectification is evaluated separately."""
     if len(pages) != 126:
-        raise ValueError(
-            "Native development selection requires all 126 captures"
-        )
+        raise ValueError("Native development selection requires all 126 captures")
 
     model.eval()
     material = unit_lattice(model.config.grid_hw).reshape(-1, 2)
@@ -192,9 +210,7 @@ def validate_native_grid(model, boundary_model, pages, native_rgb_root):
             )
 
             if not (corners > 0).all():
-                raise ValueError(
-                    "Raw learned coordinate grid folds or overlaps"
-                )
+                raise ValueError("Raw learned coordinate grid folds or overlaps")
 
             corners = reference_xy[[0, 0, -1, -1], [0, -1, -1, 0]]
             origin = int(np.argmin(corners.sum(axis=-1)))
@@ -294,9 +310,7 @@ def create_geometry_model(
             detector_name = architecture.replace("-followup", "-field")
 
             if type(detector) is not detector_types[architecture]:
-                raise ValueError(
-                    f"Follow-up requires a {detector_name} checkpoint"
-                )
+                raise ValueError(f"Follow-up requires a {detector_name} checkpoint")
 
             return LineConditionedResidualMap(
                 detector,
@@ -328,9 +342,7 @@ def create_geometry_model(
 
             return LineFieldMap(
                 coarse,
-                LineFieldConfig(
-                    input_size=input_size, base_channels=dense_channels
-                ),
+                LineFieldConfig(input_size=input_size, base_channels=dense_channels),
             )
 
         if architecture == "local-correspondence":
@@ -359,14 +371,8 @@ def create_geometry_model(
         )
 
     if architecture == "recurrent":
-        if (
-            attention_layers
-            or attention_position != "none"
-            or coordinate_channels
-        ):
-            raise ValueError(
-                "Spatial attention settings require a direct U-Net"
-            )
+        if attention_layers or attention_position != "none" or coordinate_channels:
+            raise ValueError("Spatial attention settings require a direct U-Net")
 
         return RecurrentBackwardNet(
             RecurrentMapConfig(
@@ -384,6 +390,7 @@ def create_geometry_model(
     if architecture not in {
         "unet",
         "unet-forward",
+        "dilated-surface",
         "paper-attention",
         "fold-regions",
         "differential",
@@ -398,9 +405,7 @@ def create_geometry_model(
         or feature_channels != 24
         or image_latent != 256
     ):
-        raise ValueError(
-            "Recurrent-only settings do not apply to the direct U-Net"
-        )
+        raise ValueError("Recurrent-only settings do not apply to the direct U-Net")
 
     from oneshotscan.geometry.dense_map import (
         DenseBackwardUNet,
@@ -410,6 +415,11 @@ def create_geometry_model(
 
     model_types = {"unet": DenseBackwardUNet, "unet-forward": DenseForwardUNet}
     config_type = DenseMapConfig
+
+    if architecture == "dilated-surface":
+        from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
+
+        model_types["dilated-surface"] = DilatedSurfaceMap
 
     if architecture == "paper-attention":
         from oneshotscan.geometry.paper_attention import (
@@ -503,9 +513,10 @@ def save_geometry_checkpoint(path, model, metadata):
         DenseBackwardUNet,
         save_dense_checkpoint,
     )
+    from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
 
-    if not isinstance(model, (DenseBackwardUNet, PaperAttentionMap)):
+    if not isinstance(model, (DenseBackwardUNet, DilatedSurfaceMap, PaperAttentionMap)):
         raise ValueError("Unsupported sampling-map architecture")
 
     save_dense_checkpoint(path, model, metadata)
@@ -564,6 +575,8 @@ def train_geometry(
     coarse_checkpoint=None,
     content_weight=0.0,
     content_size=256,
+    shape_weight=2.0,
+    normal_weight=0.0,
 ):
     if (
         type(content_weight) not in (int, float)
@@ -573,19 +586,18 @@ def train_geometry(
         or not 16 <= content_size <= 512
         or content_size % 4
     ):
-        raise ValueError(
-            "Content supervision needs a valid weight and sampling size"
-        )
+        raise ValueError("Content supervision needs a valid weight and sampling size")
+
+    validate_surface_weights(shape_weight, normal_weight)
+
+    if architecture == "unet-forward" and (shape_weight != 2 or normal_weight):
+        raise ValueError("Custom surface weights require a backward-map model")
 
     if content_weight and architecture == "unet-forward":
-        raise ValueError(
-            "Content supervision currently requires a backward map"
-        )
+        raise ValueError("Content supervision currently requires a backward map")
 
     if not torch.cuda.is_available():
-        raise RuntimeError(
-            "Geometry training requires the authorized remote GPU"
-        )
+        raise RuntimeError("Geometry training requires the authorized remote GPU")
 
     if (
         type(steps) is not int
@@ -602,9 +614,7 @@ def train_geometry(
     output = Path(output)
 
     if not resume and output.exists():
-        raise FileExistsError(
-            "Geometry training requires a fresh output directory"
-        )
+        raise FileExistsError("Geometry training requires a fresh output directory")
 
     if resume and not (output / "latest.pt").exists():
         raise FileNotFoundError("Geometry recovery checkpoint is missing")
@@ -643,14 +653,10 @@ def train_geometry(
         isotropic_augmentation=True,
     )
     validation = RGBPages(manifest, "validation", seed=743)
-    sources = sorted(
-        {entry["source_dataset"] for entry in training.pages.entries}
-    )
+    sources = sorted({entry["source_dataset"] for entry in training.pages.entries})
 
     if set(sources) != {"doc3d", "uvdoc-raw"}:
-        raise ValueError(
-            "Geometry experiments require mixed Doc3D and UVDoc training"
-        )
+        raise ValueError("Geometry experiments require mixed Doc3D and UVDoc training")
 
     train_groups = {entry["geometry_id"] for entry in training.pages.entries}
     validation_groups = {entry["geometry_id"] for entry in validation.entries}
@@ -710,10 +716,15 @@ def train_geometry(
         "end_to_end_qualification": "requires the unchanged complete native rectification evaluator",
         "train_geometries": sorted(train_groups),
         "validation_geometries": sorted(validation_groups),
-        "parameters": sum(
-            parameter.numel() for parameter in model.parameters()
-        ),
+        "parameters": sum(parameter.numel() for parameter in model.parameters()),
     }
+    if shape_weight != 2 or normal_weight:
+        metadata["relative_shape_weight"] = shape_weight
+        metadata["surface_normal_weight"] = normal_weight
+        metadata["surface_weight_units"] = (
+            "relative shape against position loss in 320-equivalent pixels"
+        )
+
     if coarse_checkpoint is not None:
         metadata["coarse_checkpoint_sha256"] = sha256(coarse_checkpoint)
         metadata["coarse_config"] = asdict(model.coarse.config)
@@ -790,9 +801,7 @@ def train_geometry(
             def record_rejection(item):
                 record = {"step": step, **item}
                 rejections.append(record)
-                log.write(
-                    json.dumps({"event": "capture_rejected", **record}) + "\n"
-                )
+                log.write(json.dumps({"event": "capture_rejected", **record}) + "\n")
                 log.flush()
 
             batch = next_accepted_batch(
@@ -814,10 +823,8 @@ def train_geometry(
             correspondence_distributions = None
 
             if architecture == "fold-regions":
-                stages, fold_probability = (
-                    model.training_predictions_with_folds(
-                        tensors["image"], tensors["mask"]
-                    )
+                stages, fold_probability = model.training_predictions_with_folds(
+                    tensors["image"], tensors["mask"]
                 )
             elif architecture in {"line-field", "straight-field"}:
                 stages, line_fields = model.training_predictions_with_lines(
@@ -836,9 +843,7 @@ def train_geometry(
                 derivative_fields = (horizontal, vertical)
                 stages = [field]
             else:
-                stages = model.training_predictions(
-                    tensors["image"], tensors["mask"]
-                )
+                stages = model.training_predictions(tensors["image"], tensors["mask"])
 
             if architecture == "unet-forward":
                 from oneshotscan.geometry.forward_map_loss import (
@@ -850,13 +855,15 @@ def train_geometry(
                 )
             else:
                 loss, components = mapping_loss(
-                    stages, tensors, topology_weight=topology_weight
+                    stages,
+                    tensors,
+                    topology_weight=topology_weight,
+                    shape_weight=shape_weight,
+                    normal_weight=normal_weight,
                 )
 
             if architecture in {"line-field", "straight-field"}:
-                line_loss, line_components = model.line_loss(
-                    tensors, line_fields
-                )
+                line_loss, line_components = model.line_loss(tensors, line_fields)
                 loss = loss + line_loss
                 components.update(line_components)
 
@@ -865,9 +872,7 @@ def train_geometry(
                     correspondence_supervision,
                 )
 
-                target_xy, _, _ = coordinate_targets(
-                    tensors, stages[-1].shape[-2:]
-                )
+                target_xy, _, _ = coordinate_targets(tensors, stages[-1].shape[-2:])
                 likelihood, likelihood_components = correspondence_supervision(
                     correspondence_distributions, target_xy, model.config
                 )
@@ -879,9 +884,7 @@ def train_geometry(
                     content_alignment_loss,
                 )
 
-                target_xy, _, _ = coordinate_targets(
-                    tensors, stages[-1].shape[-2:]
-                )
+                target_xy, _, _ = coordinate_targets(tensors, stages[-1].shape[-2:])
                 content, content_components = content_alignment_loss(
                     tensors["image"],
                     stages[-1][:, :2],
@@ -898,13 +901,9 @@ def train_geometry(
                 )
 
                 target_xy, _, _ = coordinate_targets(tensors, config.grid_hw)
-                derivative_loss = derivative_supervision(
-                    *derivative_fields, target_xy
-                )
+                derivative_loss = derivative_supervision(*derivative_fields, target_xy)
                 loss = (
-                    loss
-                    + metadata["derivative_supervision_weight"]
-                    * derivative_loss
+                    loss + metadata["derivative_supervision_weight"] * derivative_loss
                 )
                 components["derivatives"] = derivative_loss
 
@@ -914,9 +913,7 @@ def train_geometry(
                 )
 
                 _, target_shape, _ = coordinate_targets(tensors, config.grid_hw)
-                fold_loss = crease_supervision_loss(
-                    fold_probability, target_shape
-                )
+                fold_loss = crease_supervision_loss(fold_probability, target_shape)
                 loss = loss + metadata["fold_detection_loss_weight"] * fold_loss
                 components["fold_detection"] = fold_loss
 
@@ -1039,6 +1036,7 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "dilated-surface",
             "paper-attention",
             "fold-regions",
             "rectified-residual",
@@ -1053,9 +1051,7 @@ def main():
     )
     parser.add_argument("--dense-channels", type=int, default=32)
     parser.add_argument("--attention-layers", type=int, default=0)
-    parser.add_argument(
-        "--attention-position", choices=("none", "xy"), default="none"
-    )
+    parser.add_argument("--attention-position", choices=("none", "xy"), default="none")
     parser.add_argument("--coordinate-channels", action="store_true")
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--boundary", required=True)
@@ -1074,6 +1070,8 @@ def main():
     parser.add_argument("--topology-weight", type=float, default=0.0)
     parser.add_argument("--content-weight", type=float, default=0.0)
     parser.add_argument("--content-size", type=int, default=256)
+    parser.add_argument("--shape-weight", type=float, default=2.0)
+    parser.add_argument("--normal-weight", type=float, default=0.0)
     parser.add_argument("--encoder-width", type=int, default=1)
     parser.add_argument("--hidden-channels", type=int, default=32)
     parser.add_argument("--feature-channels", type=int, default=24)

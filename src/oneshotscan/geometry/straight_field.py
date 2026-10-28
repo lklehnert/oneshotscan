@@ -233,7 +233,9 @@ class StraightFieldMap(RectifiedResidualMap):
         weight = valid * target_confidence
         direction_loss = (angular_error * weight).sum() / weight.sum().clamp_min(1)
         evidence_loss = F.binary_cross_entropy(
-            confidence.clamp(1e-6, 1 - 1e-6), target_confidence, reduction="none"
+            confidence.clamp(1e-6, 1 - 1e-6),
+            target_confidence,
+            reduction="none",
         )
         evidence_weight = valid * (1 + 4 * target_confidence)
         evidence_loss = (
@@ -249,6 +251,12 @@ class StraightFieldMap(RectifiedResidualMap):
     @torch.no_grad()
     def forward(self, rgb, mask):
         direction, confidence, condition, base_field = self.predict_structure(rgb, mask)
+        field = self.field_from_structure(direction, confidence, condition, base_field)
+        return field[:, :2], field[:, 2:]
+
+    @torch.no_grad()
+    def field_from_structure(self, direction, confidence, condition, base_field):
+        """Fit and compose a warp from supplied straight-content evidence."""
         size = self.config.trace_size
         # Convert pixel-frame tangents to the square tracing raster before
         # interpolating their double-angle representation.
@@ -258,7 +266,10 @@ class StraightFieldMap(RectifiedResidualMap):
         angle = torch.atan2(tangent_y, tangent_x)
         square_direction = torch.cat(((2 * angle).cos(), (2 * angle).sin()), dim=1)
         square_direction = F.interpolate(
-            square_direction, size=(size, size), mode="bilinear", align_corners=True
+            square_direction,
+            size=(size, size),
+            mode="bilinear",
+            align_corners=True,
         )
         square_confidence = F.interpolate(
             confidence, size=(size, size), mode="bilinear", align_corners=True
@@ -266,7 +277,7 @@ class StraightFieldMap(RectifiedResidualMap):
         support = F.interpolate(condition[:, 3:4], size=(size, size), mode="nearest")
         warps = []
 
-        for index in range(rgb.shape[0]):
+        for index in range(base_field.shape[0]):
             traces = trace_tangent_field(
                 square_direction[index].cpu().numpy(),
                 square_confidence[index, 0].cpu().numpy(),
@@ -293,8 +304,9 @@ class StraightFieldMap(RectifiedResidualMap):
         locations = torch.from_numpy(np.stack(warps)).to(base_field)
         locations = locations.flatten(1, 2)
         field = sample_latent_field(base_field, locations)
-        field = field.transpose(1, 2).reshape(rgb.shape[0], 5, *self.config.grid_hw)
-        return field[:, :2], field[:, 2:]
+        return field.transpose(1, 2).reshape(
+            base_field.shape[0], 5, *self.config.grid_hw
+        )
 
     def describe_mapping(self):
         return {

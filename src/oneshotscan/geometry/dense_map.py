@@ -259,8 +259,10 @@ def save_dense_checkpoint(path, model, metadata):
     from oneshotscan.geometry.differential_map import DifferentialBackwardMap
     from oneshotscan.geometry.fold_regions import FoldRegionMap
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
+    from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
 
     formats = {
+        DilatedSurfaceMap: "oneshotscan-dilated-surface-map-v1",
         DenseBackwardUNet: "oneshotscan-dense-backward-unet-v1",
         DenseForwardUNet: "oneshotscan-dense-forward-unet-v1",
         PaperAttentionMap: "oneshotscan-paper-attention-map-v1",
@@ -327,7 +329,10 @@ def load_dense_checkpoint(path):
 
         return load_rectified_residual_payload(payload)
 
+    from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
+
     formats = {
+        "oneshotscan-dilated-surface-map-v1": (DilatedSurfaceMap, DenseMapConfig),
         "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
         "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),
         "oneshotscan-paper-attention-map-v1": (PaperAttentionMap, PaperAttentionConfig),

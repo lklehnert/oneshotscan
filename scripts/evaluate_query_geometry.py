@@ -52,9 +52,7 @@ def validation_pages(manifest, frame, native_rgb_root):
         raise ValueError("Unknown geometry validation frame")
 
     if frame != "square-stress" and native_rgb_root is None:
-        raise ValueError(
-            "Capture-frame evaluation requires the original RGB root"
-        )
+        raise ValueError("Capture-frame evaluation requires the original RGB root")
 
     if frame == "capture-letterbox":
         return CaptureRGBPages(manifest, "validation", native_rgb_root)
@@ -76,9 +74,7 @@ def save_geometry_example(destination, image, result, *, overwrite=False):
     has_samples = "image_query_xy" in result["grid"]
 
     if has_samples != ("predicted_paper_uv" in result["grid"]):
-        raise ValueError(
-            "Geometry examples require paired query and UV evidence"
-        )
+        raise ValueError("Geometry examples require paired query and UV evidence")
 
     destination.mkdir(parents=True, exist_ok=overwrite)
     write_rgb(destination / "input.png", image)
@@ -107,9 +103,7 @@ def save_geometry_example(destination, image, result, *, overwrite=False):
     write_json(destination / "diagnostics.json", result["diagnostics"])
 
     if has_samples:
-        save_query_visualizations(
-            destination, sampling=result["grid"]["diagnostics"]
-        )
+        save_query_visualizations(destination, sampling=result["grid"]["diagnostics"])
     else:
         roi_overlay(image, result["roi"]["heatmap"]).save(
             destination / "roi-heatmap.png"
@@ -136,17 +130,13 @@ def evaluate(
     manifest, output = map(Path, (manifest, output))
 
     if not resume and (output.exists() or output.is_symlink()):
-        raise FileExistsError(
-            "Geometry evaluation requires a fresh output directory"
-        )
+        raise FileExistsError("Geometry evaluation requires a fresh output directory")
 
     pages = validation_pages(manifest, frame, native_rgb_root)
     available_ids = {entry["id"] for entry in pages.entries}
 
     if (set(only_ids) | set(save_ids)) - available_ids:
-        raise ValueError(
-            "Selected examples must belong to the validation split"
-        )
+        raise ValueError("Selected examples must belong to the validation split")
 
     indices = [
         index
@@ -170,11 +160,7 @@ def evaluate(
     }
     assets = replace(
         assets,
-        **{
-            key: Path(path)
-            for key, path in overrides.items()
-            if path is not None
-        },
+        **{key: Path(path) for key, path in overrides.items() if path is not None},
     )
     scanner = GeometryScanner(assets, device=device, grid_backend=grid_backend)
     protocol = {
@@ -184,9 +170,7 @@ def evaluate(
         "input_contract": ["unmarked RGB photograph"],
         "composition_frame": frame,
         "grid_backend": grid_backend,
-        "installation_assets": {
-            name: str(path) for name, path in vars(assets).items()
-        },
+        "installation_assets": {name: str(path) for name, path in vars(assets).items()},
         "metric_grid_hw": list(METRIC_HW),
         "source_metric_frame": "actual input-photo pixels",
         "normalized_metric_frame": "input x and y each scaled to a 320-pixel extent",
@@ -245,9 +229,7 @@ def evaluate(
                 )
                 record.update(measured)
                 diagnostics_name = (
-                    "cloud"
-                    if grid_backend == "forward"
-                    else "coordinate_mapping"
+                    "cloud" if grid_backend == "forward" else "coordinate_mapping"
                 )
                 record[diagnostics_name] = result["grid"].get("diagnostics", {})
 
@@ -265,9 +247,7 @@ def evaluate(
                 example = output / "examples" / entry["id"]
 
                 if not (example / "diagnostics.json").is_file():
-                    raise ValueError(
-                        "A committed example is missing; use fresh output"
-                    )
+                    raise ValueError("A committed example is missing; use fresh output")
 
         add_mapping_regions(
             record, pooled_regions, xy, pages.samples[index]["xyz"], errors
@@ -330,6 +310,7 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "dilated-surface",
             "paper-attention",
             "fold-regions",
             "rectified-residual",
@@ -347,12 +328,8 @@ def main():
     parser.add_argument("--roi-checkpoint", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument(
-        "--only-id", action="append", default=[], dest="only_ids"
-    )
-    parser.add_argument(
-        "--save-id", action="append", default=[], dest="save_ids"
-    )
+    parser.add_argument("--only-id", action="append", default=[], dest="only_ids")
+    parser.add_argument("--save-id", action="append", default=[], dest="save_ids")
     arguments = parser.parse_args()
     torch.set_num_threads(2)
     cv2.setNumThreads(2)

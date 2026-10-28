@@ -211,15 +211,21 @@ class LineFieldMap(RectifiedResidualMap):
         return slope, confidence, condition, base_field
 
     def training_predictions_with_lines(self, rgb, mask):
+        slope, confidence, condition, base_field = self.predict_line_fields(rgb, mask)
+        field = self.field_from_lines(slope, confidence, base_field)
+        return [field], (slope, confidence, condition)
+
+    def field_from_lines(self, slope, confidence, base_field):
+        """Apply the same geometric integration to supplied direction evidence."""
         from oneshotscan.geometry.latent_query import sample_latent_field
 
-        slope, confidence, condition, base_field = self.predict_line_fields(rgb, mask)
         displacement = self.integrator(slope, confidence)
         warp = monotone_vertical_warp(displacement, self.config.maximum_displacement)
         locations = warp.flatten(2).transpose(1, 2)
         field = sample_latent_field(base_field, locations)
-        field = field.transpose(1, 2).reshape(rgb.shape[0], 5, *self.config.grid_hw)
-        return [field], (slope, confidence, condition)
+        return field.transpose(1, 2).reshape(
+            base_field.shape[0], 5, *self.config.grid_hw
+        )
 
     def training_predictions(self, rgb, mask):
         return self.training_predictions_with_lines(rgb, mask)[0]

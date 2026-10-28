@@ -26,6 +26,10 @@ post-inference scores; the scanner cannot use them as capture inputs.
 | Global-context U-Net, paired continuation control | 125 | 5.363 | 21.387 |
 | Global-context U-Net with paired RGB-content supervision | 125 | 5.414 | 21.681 |
 | Integrated derivative-map U-Net | 49 | 2202.907 | 2202.907 |
+| Local source-correspondence heatmaps | 125 | 5.265 | 21.519 |
+| Horizontal-content detector with geometric integration | 125 | 5.254 | 21.493 |
+| Learned refinement conditioned on horizontal content | 125 | 5.234 | 21.426 |
+| Unoriented straight-content detector with geometric fitting | 125 | 5.460 | 21.677 |
 
 The recurrent context model has 1,057,065 parameters. It adds local neighborhood
 features around the current coordinate estimate and initializes the map from
@@ -55,7 +59,7 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-Eleven completed configurations are compared on the same three captures. Saved
+Fifteen completed configurations are compared on the same three captures. Saved
 raw inputs have identical pixel hashes. Rejected captures show their failure
 reason in place of a scan; the derivative-map model rejects all three cases.
 Each result retains its report's implementation snapshot. The early five rows
@@ -65,25 +69,27 @@ rows have no completed native comparison and provide no quality evidence.
 
 | Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
 | --- | --- | --- | --- |
-| Raw input | <a href="examples/architecture-comparison-v4/08_00010_1-input.png"><img src="examples/architecture-comparison-v4/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/architecture-comparison-v4/08_00018_1-input.png"><img src="examples/architecture-comparison-v4/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/architecture-comparison-v4/10_00041_1-input.png"><img src="examples/architecture-comparison-v4/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
-| Spatial image-to-paper query model | <a href="examples/architecture-comparison-v4/spatial_query_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_query_native-08_00010_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/spatial_query_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_query_native-08_00018_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/spatial_query_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_query_native-10_00041_1-scan.png" width="240" alt="Spatial image-to-paper query model: 10_00041_1 rectified scan"></a> |
-| Recurrent paper-to-photo map | <a href="examples/architecture-comparison-v4/recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 10_00041_1 rectified scan"></a> |
-| Recurrent map with spatial initialization and neighborhood features | <a href="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/spatial_neighborhood_recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 10_00041_1 rectified scan"></a> |
-| Direct paper-to-photo U-Net | <a href="examples/architecture-comparison-v4/direct_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/direct_unet_native-08_00010_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/direct_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/direct_unet_native-08_00018_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/direct_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/direct_unet_native-10_00041_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 10_00041_1 rectified scan"></a> |
-| Image-aligned photo-to-paper U-Net with classical inversion | <a href="examples/architecture-comparison-v4/direct_forward_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/direct_forward_unet_native-08_00010_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/direct_forward_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/direct_forward_unet_native-08_00018_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/direct_forward_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/direct_forward_unet_native-10_00041_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 10_00041_1 rectified scan"></a> |
-| Global-context spatial U-Net | <a href="examples/architecture-comparison-v4/global_context_unet-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/global_context_unet-08_00010_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/global_context_unet-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/global_context_unet-08_00018_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/global_context_unet-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/global_context_unet-10_00041_1-scan.png" width="240" alt="Global-context spatial U-Net: 10_00041_1 rectified scan"></a> |
-| Paper-space cross-attention with aligned refinement | <a href="examples/architecture-comparison-v4/paper_attention-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/paper_attention-08_00010_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/paper_attention-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/paper_attention-08_00018_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/paper_attention-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/paper_attention-10_00041_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 10_00041_1 rectified scan"></a> |
+| Raw input | <a href="examples/architecture-comparison-v7/08_00010_1-input.png"><img src="examples/architecture-comparison-v7/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/architecture-comparison-v7/08_00018_1-input.png"><img src="examples/architecture-comparison-v7/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/architecture-comparison-v7/10_00041_1-input.png"><img src="examples/architecture-comparison-v7/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| Spatial image-to-paper query model | <a href="examples/architecture-comparison-v7/spatial_query_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_query_native-08_00010_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/spatial_query_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_query_native-08_00018_1-scan.png" width="240" alt="Spatial image-to-paper query model: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/spatial_query_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_query_native-10_00041_1-scan.png" width="240" alt="Spatial image-to-paper query model: 10_00041_1 rectified scan"></a> |
+| Recurrent paper-to-photo map | <a href="examples/architecture-comparison-v7/recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent paper-to-photo map: 10_00041_1 rectified scan"></a> |
+| Recurrent map with spatial initialization and neighborhood features | <a href="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-08_00010_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-08_00018_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/spatial_neighborhood_recurrent_native-10_00041_1-scan.png" width="240" alt="Recurrent map with spatial initialization and neighborhood features: 10_00041_1 rectified scan"></a> |
+| Direct paper-to-photo U-Net | <a href="examples/architecture-comparison-v7/direct_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/direct_unet_native-08_00010_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/direct_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/direct_unet_native-08_00018_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/direct_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/direct_unet_native-10_00041_1-scan.png" width="240" alt="Direct paper-to-photo U-Net: 10_00041_1 rectified scan"></a> |
+| Image-aligned photo-to-paper U-Net with classical inversion | <a href="examples/architecture-comparison-v7/direct_forward_unet_native-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/direct_forward_unet_native-08_00010_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/direct_forward_unet_native-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/direct_forward_unet_native-08_00018_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/direct_forward_unet_native-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/direct_forward_unet_native-10_00041_1-scan.png" width="240" alt="Image-aligned photo-to-paper U-Net with classical inversion: 10_00041_1 rectified scan"></a> |
+| Global-context spatial U-Net | <a href="examples/architecture-comparison-v7/global_context_unet-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/global_context_unet-08_00010_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/global_context_unet-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/global_context_unet-08_00018_1-scan.png" width="240" alt="Global-context spatial U-Net: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/global_context_unet-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/global_context_unet-10_00041_1-scan.png" width="240" alt="Global-context spatial U-Net: 10_00041_1 rectified scan"></a> |
+| Paper-space cross-attention with aligned refinement | <a href="examples/architecture-comparison-v7/paper_attention-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/paper_attention-08_00010_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/paper_attention-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/paper_attention-08_00018_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/paper_attention-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/paper_attention-10_00041_1-scan.png" width="240" alt="Paper-space cross-attention with aligned refinement: 10_00041_1 rectified scan"></a> |
 | Global-context U-Net without positional inputs | Native evaluation pending | Native evaluation pending | Native evaluation pending |
-| U-Net with crease-defined region slopes | <a href="examples/architecture-comparison-v4/fold_regions-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/fold_regions-08_00010_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/fold_regions-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/fold_regions-08_00018_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/fold_regions-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/fold_regions-10_00041_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 10_00041_1 rectified scan"></a> |
-| Global-context U-Net, paired continuation control | <a href="examples/architecture-comparison-v4/content_control-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/content_control-08_00010_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/content_control-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/content_control-08_00018_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/content_control-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/content_control-10_00041_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 10_00041_1 rectified scan"></a> |
-| Global-context U-Net with paired RGB-content supervision | <a href="examples/architecture-comparison-v4/content_supervised-08_00010_1-scan.png"><img src="examples/architecture-comparison-v4/content_supervised-08_00010_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/content_supervised-08_00018_1-scan.png"><img src="examples/architecture-comparison-v4/content_supervised-08_00018_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v4/content_supervised-10_00041_1-scan.png"><img src="examples/architecture-comparison-v4/content_supervised-10_00041_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 10_00041_1 rectified scan"></a> |
+| U-Net with crease-defined region slopes | <a href="examples/architecture-comparison-v7/fold_regions-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/fold_regions-08_00010_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/fold_regions-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/fold_regions-08_00018_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/fold_regions-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/fold_regions-10_00041_1-scan.png" width="240" alt="U-Net with crease-defined region slopes: 10_00041_1 rectified scan"></a> |
+| Global-context U-Net, paired continuation control | <a href="examples/architecture-comparison-v7/content_control-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/content_control-08_00010_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/content_control-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/content_control-08_00018_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/content_control-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/content_control-10_00041_1-scan.png" width="240" alt="Global-context U-Net, paired continuation control: 10_00041_1 rectified scan"></a> |
+| Global-context U-Net with paired RGB-content supervision | <a href="examples/architecture-comparison-v7/content_supervised-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/content_supervised-08_00010_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/content_supervised-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/content_supervised-08_00018_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/content_supervised-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/content_supervised-10_00041_1-scan.png" width="240" alt="Global-context U-Net with paired RGB-content supervision: 10_00041_1 rectified scan"></a> |
 | Rectified-RGB residual U-Net | Native evaluation pending | Native evaluation pending | Native evaluation pending |
 | Integrated derivative-map U-Net | Rejected: The RGB point grid folds or overlaps at the page boundary | Rejected: The RGB point grid folds or overlaps at the page boundary | Rejected: The RGB point grid folds or overlaps at the page boundary |
-| Local correspondence heatmaps around a coarse map | Native evaluation pending | Native evaluation pending | Native evaluation pending |
-| Horizontal-content detector with geometric integration | Native evaluation pending | Native evaluation pending | Native evaluation pending |
-| Learned refinement conditioned on horizontal content | Native evaluation pending | Native evaluation pending | Native evaluation pending |
-| Unoriented straight-content detector with geometric fitting | Native evaluation pending | Native evaluation pending | Native evaluation pending |
+| Local correspondence heatmaps around a coarse map | <a href="examples/architecture-comparison-v7/local_correspondence-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/local_correspondence-08_00010_1-scan.png" width="240" alt="Local correspondence heatmaps around a coarse map: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/local_correspondence-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/local_correspondence-08_00018_1-scan.png" width="240" alt="Local correspondence heatmaps around a coarse map: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/local_correspondence-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/local_correspondence-10_00041_1-scan.png" width="240" alt="Local correspondence heatmaps around a coarse map: 10_00041_1 rectified scan"></a> |
+| Horizontal-content detector with geometric integration | <a href="examples/architecture-comparison-v7/line_field-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/line_field-08_00010_1-scan.png" width="240" alt="Horizontal-content detector with geometric integration: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/line_field-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/line_field-08_00018_1-scan.png" width="240" alt="Horizontal-content detector with geometric integration: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/line_field-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/line_field-10_00041_1-scan.png" width="240" alt="Horizontal-content detector with geometric integration: 10_00041_1 rectified scan"></a> |
+| Learned refinement conditioned on horizontal content | <a href="examples/architecture-comparison-v7/line_followup-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/line_followup-08_00010_1-scan.png" width="240" alt="Learned refinement conditioned on horizontal content: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/line_followup-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/line_followup-08_00018_1-scan.png" width="240" alt="Learned refinement conditioned on horizontal content: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/line_followup-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/line_followup-10_00041_1-scan.png" width="240" alt="Learned refinement conditioned on horizontal content: 10_00041_1 rectified scan"></a> |
+| Unoriented straight-content detector with geometric fitting | <a href="examples/architecture-comparison-v7/straight_field-08_00010_1-scan.png"><img src="examples/architecture-comparison-v7/straight_field-08_00010_1-scan.png" width="240" alt="Unoriented straight-content detector with geometric fitting: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/straight_field-08_00018_1-scan.png"><img src="examples/architecture-comparison-v7/straight_field-08_00018_1-scan.png" width="240" alt="Unoriented straight-content detector with geometric fitting: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v7/straight_field-10_00041_1-scan.png"><img src="examples/architecture-comparison-v7/straight_field-10_00041_1-scan.png" width="240" alt="Unoriented straight-content detector with geometric fitting: 10_00041_1 rectified scan"></a> |
 | Learned refinement conditioned on unoriented straight content | Native evaluation pending | Native evaluation pending | Native evaluation pending |
+| Dilated spatial U-Net with three-dimensional surface supervision | Native evaluation pending | Native evaluation pending | Native evaluation pending |
+
 
 ## Direct spatial U-Net experiment
 
@@ -424,10 +430,14 @@ including those whose reference correspondence falls outside the search window.
 The frozen global-context model supplies the coarse map. The final coordinates
 feed the same source-pixel resampler and geometric validity checks.
 
-A two-step CUDA optimizer check uses one UVDoc and one Doc3D training sample.
-It verifies finite updates and unchanged coarse-model weights. The training
-trial and complete native evaluation are pending; this numerical check supplies
-no held-out quality evidence.
+The 8,000-step training trial used all 2,111 mixed Doc3D and UVDoc training
+sample IDs. The complete native evaluation accepted 125 of 126 captures.
+With the rejected capture retained in the scores, source-pixel mapping error
+was 5.265 pixels at the median and 21.519 pixels at p95. Within the annotated
+fold regions, the corresponding errors were 8.236 and 56.097 pixels. The
+global-context coarse model scored 5.290 pixels at the median and 21.495 pixels
+at p95. The three shared examples above show the remaining distortion. The
+selected scanner checkpoints remain unchanged.
 
 ## Horizontal text flow and rules
 
@@ -442,6 +452,18 @@ coordinate correction. It preserves the top and bottom endpoints and enforces
 monotonicity. Horizontal coordinates remain those of the coarse model. A single
 family of horizontal constraints leaves horizontal distortion and spacing
 ambiguous, so this route depends on the coarse geometry for those quantities.
+
+The horizontal detector's 8,000-step run selected step 1,000. It saw 15,993
+training compositions: 10,134 Doc3D and 5,859 UVDoc. All 2,111 training IDs
+appeared. The full native evaluation accepted 125 of 126 captures. Including the
+rejected capture, the source-pixel median was 5.254 and p95 was 21.493. Fold-region
+errors were 8.263 and 55.573 pixels. The coarse model alone scored 5.290 and
+21.495 pixels, so this experiment leaves most geometric error unresolved.
+The learned horizontal-content refinement accepted 125 of 126 captures. Its
+source-pixel median was 5.234 and p95 was 21.426, including the rejected capture.
+Fold-region median and p95 errors were 8.330 and 56.515 pixels. The 8,000-step
+run selected step 5,000 and saw all 2,111 training IDs across 15,993 Doc3D/UVDoc
+compositions. These results leave most of the coarse model's error unresolved.
 
 The learned route, `--architecture line-followup`, gives the predicted directions
 and confidence to a coordinate-residual U-Net alongside the coarse RGB and
@@ -477,8 +499,40 @@ backend. Both variants predict sampling coordinates and have no RGB output head.
 Tests cover direction reversal, rotated straight content, curved traces in two
 directions, fixed page boundaries, inverse-map round trips and missing cues.
 Learned-route tests verify cue channels, encoder gradients, frozen detector
-weights and strict checkpoint loading. Native comparisons for these variants
-remain pending.
+weights and strict checkpoint loading.
+
+The arbitrary-direction detector and geometric fitter accepted 125 of 126
+captures, with a source-pixel median of 5.460 and p95 of 21.677. Fold-region
+errors were 8.329 and 55.871 pixels. Its 8,000-step run saw the same training
+composition counts and selected step 8,000. This configuration did not improve
+the coarse model's aggregate mapping accuracy. The learned arbitrary-direction
+follow-up is still being trained and evaluated.
+
+## Ideal straight-cue diagnostic
+
+An annotation-assisted audit supplies the horizontal and unoriented geometric
+fitters with direction, confidence and support derived from reference geometry
+and flat-texture proxies. The coarse mapping and foreground boundary are still
+predicted from ordinary RGB. Reference cues are used only in this diagnostic.
+
+The audit scores a 177 × 121 material lattice across all 126 native captures.
+Unsupported cue regions retain the coarse mapping, and failed captures receive
+source-image diagonal penalties. All three methods produce raw maps for all
+126 captures in this audit.
+
+| Raw-map diagnostic | Median, native source pixels | p95, native source pixels |
+| --- | ---: | ---: |
+| Learned coarse mapping | 5.285 | 20.293 |
+| Annotation-derived horizontal cues with geometric fitting | 5.166 | 20.130 |
+| Annotation-derived unoriented cues with geometric fitting | 5.400 | 20.452 |
+
+These scores precede full-page boundary fitting and topology qualification.
+They cannot qualify the ordinary-photo scanner. The small changes with
+annotation-derived cues show a limitation of these particular geometric
+fitters; they leave most of the coarse mapping error unresolved. Learned
+follow-up networks and different fitting formulations need separate evaluation.
+The [diagnostic receipt](straight-cue-limit-audit.json) records the exact
+measurements, input hashes and full-report checksum.
 
 ## Broader Doc3D training corpus
 
@@ -497,9 +551,14 @@ backward U-Net used the earlier 1,231-sample training corpus.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 865 tests and skips 30 CUDA-only
-cases. Tests for the direct and cross-attention models exercise nonzero
-predictions, background masking, foreground sensitivity, encoder and decoder
+The current CPU/export regression suite passes 888 tests and skips 30 CUDA-only
+cases. The validation receipt records the tested source hashes. Four files were
+subsequently formatted; a separate receipt verifies that their Python syntax
+trees are unchanged. The suite also covers the dilated surface model's shared
+checkpoint-save dispatch and strict round-trip loading. These tests validate the
+implementation separately from measured scanner accuracy. Tests for the direct
+and cross-attention models exercise nonzero predictions, background masking,
+foreground sensitivity, encoder and decoder
 gradients, checkpoint loading, trainer recovery, native-coordinate restoration
 and scanner integration. Cross-attention tests also check that paper queries
 receive gradients from all spatial image tokens and that aligned feature lookup
