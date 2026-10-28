@@ -370,6 +370,34 @@ def create_geometry_model(
             "A coarse checkpoint applies only to coarse-conditioned refinement architectures"
         )
 
+    if architecture == "spatial-correspondence":
+        if (
+            attention_layers
+            or attention_position != "none"
+            or coordinate_channels
+            or neighborhood_radius
+            or spatial_initialization
+            or encoder_width != 1
+            or hidden_channels != 32
+            or feature_channels != 24
+            or image_latent != 256
+        ):
+            raise ValueError("Source correspondence requires its own encoder settings")
+
+        from oneshotscan.geometry.spatial_correspondence import (
+            SpatialCorrespondenceConfig,
+            SpatialCorrespondenceMap,
+        )
+
+        return SpatialCorrespondenceMap(
+            SpatialCorrespondenceConfig(
+                input_size=input_size,
+                grid_rows=177,
+                grid_cols=121,
+                base_channels=dense_channels,
+            )
+        )
+
     if architecture == "recurrent":
         if attention_layers or attention_position != "none" or coordinate_channels:
             raise ValueError("Spatial attention settings require a direct U-Net")
@@ -390,6 +418,7 @@ def create_geometry_model(
     if architecture not in {
         "unet",
         "unet-forward",
+        "projective-unet",
         "joint-inverse",
         "dilated-surface",
         "paper-attention",
@@ -416,6 +445,15 @@ def create_geometry_model(
 
     model_types = {"unet": DenseBackwardUNet, "unet-forward": DenseForwardUNet}
     config_type = DenseMapConfig
+
+    if architecture == "projective-unet":
+        from oneshotscan.geometry.projective_map import (
+            ProjectiveBackwardMap,
+            ProjectiveMapConfig,
+        )
+
+        model_types["projective-unet"] = ProjectiveBackwardMap
+        config_type = ProjectiveMapConfig
 
     if architecture == "joint-inverse":
         from oneshotscan.geometry.joint_inverse import JointInverseMap
@@ -476,6 +514,15 @@ def create_geometry_model(
 
 
 def save_geometry_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.projective_map import (
+        ProjectiveBackwardMap,
+        save_projective_checkpoint,
+    )
+
+    if isinstance(model, ProjectiveBackwardMap):
+        save_projective_checkpoint(path, model, metadata)
+        return
+
     from oneshotscan.geometry.straight_field import (
         StraightFieldMap,
         save_straight_field_checkpoint,
@@ -531,8 +578,17 @@ def save_geometry_checkpoint(path, model, metadata):
     )
     from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
+    from oneshotscan.geometry.spatial_correspondence import SpatialCorrespondenceMap
 
-    if not isinstance(model, (DenseBackwardUNet, DilatedSurfaceMap, PaperAttentionMap)):
+    if not isinstance(
+        model,
+        (
+            DenseBackwardUNet,
+            DilatedSurfaceMap,
+            PaperAttentionMap,
+            SpatialCorrespondenceMap,
+        ),
+    ):
         raise ValueError("Unsupported sampling-map architecture")
 
     save_dense_checkpoint(path, model, metadata)
@@ -758,6 +814,16 @@ def train_geometry(
             "out-of-window targets retained"
         )
 
+    if architecture == "spatial-correspondence":
+        metadata["correspondence_cross_entropy_weight"] = model.config.likelihood_weight
+        metadata["correspondence_targets"] = (
+            "all paper queries; bilinear source-cell labels; continuous coordinates "
+            "remain unclipped in the geometry objective and evaluation"
+        )
+        metadata["mapping_formulation"] = (
+            "global source-location distributions and spatially conditioned refinement"
+        )
+
     if content_weight:
         metadata["content_weight"] = content_weight
         metadata["content_size"] = content_size
@@ -846,7 +912,7 @@ def train_geometry(
                 stages, line_fields = model.training_predictions_with_lines(
                     tensors["image"], tensors["mask"]
                 )
-            elif architecture == "local-correspondence":
+            elif architecture in {"local-correspondence", "spatial-correspondence"}:
                 stages, correspondence_distributions = (
                     model.training_predictions_with_distributions(
                         tensors["image"], tensors["mask"]
@@ -897,9 +963,14 @@ def train_geometry(
                 components.update(line_components)
 
             if correspondence_distributions is not None:
-                from oneshotscan.geometry.local_correspondence import (
-                    correspondence_supervision,
-                )
+                if architecture == "spatial-correspondence":
+                    from oneshotscan.geometry.spatial_correspondence import (
+                        correspondence_supervision,
+                    )
+                else:
+                    from oneshotscan.geometry.local_correspondence import (
+                        correspondence_supervision,
+                    )
 
                 target_xy, _, _ = coordinate_targets(tensors, stages[-1].shape[-2:])
                 likelihood, likelihood_components = correspondence_supervision(
@@ -1065,12 +1136,14 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "projective-unet",
             "joint-inverse",
             "dilated-surface",
             "paper-attention",
             "fold-regions",
             "rectified-residual",
             "local-correspondence",
+            "spatial-correspondence",
             "line-field",
             "straight-field",
             "line-followup",

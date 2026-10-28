@@ -261,8 +261,10 @@ def save_dense_checkpoint(path, model, metadata):
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
     from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
     from oneshotscan.geometry.joint_inverse import JointInverseMap
+    from oneshotscan.geometry.spatial_correspondence import SpatialCorrespondenceMap
 
     formats = {
+        SpatialCorrespondenceMap: "oneshotscan-spatial-correspondence-v1",
         DilatedSurfaceMap: "oneshotscan-dilated-surface-map-v1",
         DenseBackwardUNet: "oneshotscan-dense-backward-unet-v1",
         DenseForwardUNet: "oneshotscan-dense-forward-unet-v1",
@@ -298,7 +300,12 @@ def load_dense_checkpoint(path):
         PaperAttentionMap,
     )
 
-    payload = torch.load(path, map_location="cpu", weights_only=False)
+    payload = torch.load(path, map_location="cpu", weights_only=True)
+
+    if payload.get("format") == "oneshotscan-projective-map-v1":
+        from oneshotscan.geometry.projective_map import load_projective_payload
+
+        return load_projective_payload(payload)
 
     if payload.get("format") == "oneshotscan-line-conditioned-map-v1":
         from oneshotscan.geometry.line_conditioned import (
@@ -333,8 +340,16 @@ def load_dense_checkpoint(path):
 
     from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
     from oneshotscan.geometry.joint_inverse import JointInverseMap
+    from oneshotscan.geometry.spatial_correspondence import (
+        SpatialCorrespondenceConfig,
+        SpatialCorrespondenceMap,
+    )
 
     formats = {
+        "oneshotscan-spatial-correspondence-v1": (
+            SpatialCorrespondenceMap,
+            SpatialCorrespondenceConfig,
+        ),
         "oneshotscan-dilated-surface-map-v1": (DilatedSurfaceMap, DenseMapConfig),
         "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
         "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),

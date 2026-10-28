@@ -90,6 +90,7 @@ class GeometryScanner:
             "fold-regions",
             "rectified-residual",
             "local-correspondence",
+            "spatial-correspondence",
             "line-field",
             "straight-field",
             "line-followup",
@@ -134,12 +135,14 @@ class GeometryScanner:
             elif grid_backend in {
                 "unet",
                 "unet-forward",
+                "projective-unet",
                 "joint-inverse",
                 "dilated-surface",
                 "paper-attention",
                 "fold-regions",
                 "rectified-residual",
                 "local-correspondence",
+                "spatial-correspondence",
                 "line-field",
                 "straight-field",
                 "line-followup",
@@ -164,6 +167,9 @@ class GeometryScanner:
                 from oneshotscan.geometry.local_correspondence import (
                     LocalCorrespondenceMap,
                 )
+                from oneshotscan.geometry.spatial_correspondence import (
+                    SpatialCorrespondenceMap,
+                )
                 from oneshotscan.geometry.map_inference import (
                     DenseGridPredictor,
                 )
@@ -174,16 +180,20 @@ class GeometryScanner:
                     RectifiedResidualMap,
                 )
 
+                from oneshotscan.geometry.projective_map import ProjectiveBackwardMap
+
                 self.grid = DenseGridPredictor(assets.grid, device=device)
                 model_types = {
                     "dilated-surface": DilatedSurfaceMap,
                     "unet": DenseBackwardUNet,
                     "unet-forward": DenseForwardUNet,
+                    "projective-unet": ProjectiveBackwardMap,
                     "joint-inverse": JointInverseMap,
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
                     "rectified-residual": RectifiedResidualMap,
                     "local-correspondence": LocalCorrespondenceMap,
+                    "spatial-correspondence": SpatialCorrespondenceMap,
                     "line-field": LineFieldMap,
                     "straight-field": StraightFieldMap,
                     "line-followup": LineConditionedResidualMap,
@@ -316,6 +326,7 @@ def grid_backend_name(backend):
         "fold-regions": "crease-defined continuous geometric regions",
         "rectified-residual": "source-coordinate residuals from coarsely rectified RGB",
         "local-correspondence": "local source-location heatmaps around coarse geometry",
+        "spatial-correspondence": "global source-location distributions with spatial refinement",
         "line-field": "horizontal-structure directions with classical integration",
         "straight-field": "arbitrary-direction straight-content traces with classical fitting",
         "line-followup": "source-coordinate refinement conditioned on predicted text lines",
