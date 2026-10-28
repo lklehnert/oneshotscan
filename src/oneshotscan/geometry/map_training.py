@@ -390,6 +390,7 @@ def create_geometry_model(
     if architecture not in {
         "unet",
         "unet-forward",
+        "joint-inverse",
         "dilated-surface",
         "paper-attention",
         "fold-regions",
@@ -415,6 +416,21 @@ def create_geometry_model(
 
     model_types = {"unet": DenseBackwardUNet, "unet-forward": DenseForwardUNet}
     config_type = DenseMapConfig
+
+    if architecture == "joint-inverse":
+        from oneshotscan.geometry.joint_inverse import JointInverseMap
+
+        return JointInverseMap(
+            DenseMapConfig(
+                input_size=input_size,
+                grid_rows=177,
+                grid_cols=121,
+                base_channels=dense_channels,
+                attention_layers=attention_layers,
+                attention_position=attention_position,
+                coordinate_channels=coordinate_channels,
+            )
+        )
 
     if architecture == "dilated-surface":
         from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
@@ -842,6 +858,10 @@ def train_geometry(
                 )
                 derivative_fields = (horizontal, vertical)
                 stages = [field]
+            elif architecture == "joint-inverse":
+                stages, joint_forward = model.joint_predictions(
+                    tensors["image"], tensors["mask"]
+                )
             else:
                 stages = model.training_predictions(tensors["image"], tensors["mask"])
 
@@ -861,6 +881,15 @@ def train_geometry(
                     shape_weight=shape_weight,
                     normal_weight=normal_weight,
                 )
+
+            if architecture == "joint-inverse":
+                from oneshotscan.geometry.joint_inverse import joint_forward_loss
+
+                forward_loss, forward_components = joint_forward_loss(
+                    joint_forward, stages, tensors
+                )
+                loss = loss + forward_loss
+                components.update(forward_components)
 
             if architecture in {"line-field", "straight-field"}:
                 line_loss, line_components = model.line_loss(tensors, line_fields)
@@ -1036,6 +1065,7 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "joint-inverse",
             "dilated-surface",
             "paper-attention",
             "fold-regions",

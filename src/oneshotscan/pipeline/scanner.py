@@ -84,6 +84,7 @@ class GeometryScanner:
             "recurrent",
             "unet",
             "unet-forward",
+            "joint-inverse",
             "dilated-surface",
             "paper-attention",
             "fold-regions",
@@ -133,6 +134,7 @@ class GeometryScanner:
             elif grid_backend in {
                 "unet",
                 "unet-forward",
+                "joint-inverse",
                 "dilated-surface",
                 "paper-attention",
                 "fold-regions",
@@ -152,6 +154,7 @@ class GeometryScanner:
                     DifferentialBackwardMap,
                 )
                 from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
+                from oneshotscan.geometry.joint_inverse import JointInverseMap
                 from oneshotscan.geometry.fold_regions import FoldRegionMap
                 from oneshotscan.geometry.line_conditioned import (
                     LineConditionedResidualMap,
@@ -176,6 +179,7 @@ class GeometryScanner:
                     "dilated-surface": DilatedSurfaceMap,
                     "unet": DenseBackwardUNet,
                     "unet-forward": DenseForwardUNet,
+                    "joint-inverse": JointInverseMap,
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
                     "rectified-residual": RectifiedResidualMap,
@@ -306,6 +310,7 @@ def grid_backend_name(backend):
         "recurrent": "cached RGB features with recurrent PAPER uv to IMAGE xy refinement",
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
+        "joint-inverse": "joint forward/backward coordinate fields with safeguarded inversion",
         "dilated-surface": "dilated spatial features with separate mapping and surface heads",
         "paper-attention": "paper-query cross-attention with source-aligned refinement",
         "fold-regions": "crease-defined continuous geometric regions",

@@ -140,8 +140,7 @@ class ResnetStraight(nn.Module):
                 BatchNorm(out_channels),
             )
 
-        layers = []
-        layers.append(
+        layers = [
             block(
                 self.in_channels,
                 out_channels,
@@ -151,8 +150,10 @@ class ResnetStraight(nn.Module):
                 downsample,
                 is_top=True,
             )
-        )
+        ]
+
         self.in_channels = out_channels
+
         for i in range(1, block_nums):
             layers.append(
                 block(

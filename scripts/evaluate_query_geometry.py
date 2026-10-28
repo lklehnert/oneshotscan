@@ -310,6 +310,7 @@ def main():
             "recurrent",
             "unet",
             "unet-forward",
+            "joint-inverse",
             "dilated-surface",
             "paper-attention",
             "fold-regions",

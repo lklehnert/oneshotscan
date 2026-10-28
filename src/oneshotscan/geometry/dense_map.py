@@ -260,11 +260,13 @@ def save_dense_checkpoint(path, model, metadata):
     from oneshotscan.geometry.fold_regions import FoldRegionMap
     from oneshotscan.geometry.paper_attention import PaperAttentionMap
     from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
+    from oneshotscan.geometry.joint_inverse import JointInverseMap
 
     formats = {
         DilatedSurfaceMap: "oneshotscan-dilated-surface-map-v1",
         DenseBackwardUNet: "oneshotscan-dense-backward-unet-v1",
         DenseForwardUNet: "oneshotscan-dense-forward-unet-v1",
+        JointInverseMap: "oneshotscan-joint-inverse-map-v1",
         PaperAttentionMap: "oneshotscan-paper-attention-map-v1",
         FoldRegionMap: "oneshotscan-fold-region-map-v1",
         DifferentialBackwardMap: "oneshotscan-differential-map-v1",
@@ -330,11 +332,13 @@ def load_dense_checkpoint(path):
         return load_rectified_residual_payload(payload)
 
     from oneshotscan.geometry.dilated_surface import DilatedSurfaceMap
+    from oneshotscan.geometry.joint_inverse import JointInverseMap
 
     formats = {
         "oneshotscan-dilated-surface-map-v1": (DilatedSurfaceMap, DenseMapConfig),
         "oneshotscan-dense-backward-unet-v1": (DenseBackwardUNet, DenseMapConfig),
         "oneshotscan-dense-forward-unet-v1": (DenseForwardUNet, DenseMapConfig),
+        "oneshotscan-joint-inverse-map-v1": (JointInverseMap, DenseMapConfig),
         "oneshotscan-paper-attention-map-v1": (PaperAttentionMap, PaperAttentionConfig),
         "oneshotscan-fold-region-map-v1": (FoldRegionMap, FoldRegionConfig),
         "oneshotscan-differential-map-v1": (
