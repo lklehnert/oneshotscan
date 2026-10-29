@@ -197,6 +197,85 @@ def test_gallery_refuses_missing_or_duplicate_capture_records(specification, tmp
         export_architecture_gallery(specification, tmp_path / "duplicate")
 
 
+def convert_fresh_report(specification, schema):
+    path = Path(specification["architectures"][0]["report"])
+    report = json.loads(path.read_text())
+    report["protocol"] = {
+        "schema": schema,
+        "composition_frame": "native-capture",
+        "ground_truth_in_scanner_inputs": False,
+        "camera_intrinsics_supplied": False,
+        "illumination_applied_before_geometry_scoring": False,
+        "uses_learned_weights": False,
+    }
+
+    for index, record in enumerate(report["per_sample"]):
+        directory = path.parent / "examples" / record["id"]
+        directory.mkdir(parents=True, exist_ok=True)
+
+        if record["status"] == "rejected":
+            height, width = record["input_hw"]
+            Image.new("RGB", (width, height), (40 * index, 80, 120)).save(
+                directory / "input.png"
+            )
+        else:
+            (directory / "scan.png").write_bytes(
+                (directory / "scan/restored.png").read_bytes()
+            )
+
+    path.write_text(json.dumps(report))
+    return path
+
+
+@pytest.mark.parametrize(
+    "schema",
+    [
+        "oneshotscan-heuristic-ribbon-native-v1",
+        "oneshotscan-fresh-method-native-evaluation-v1",
+    ],
+)
+def test_gallery_supports_fresh_reports_and_verifies_rejected_inputs(
+    specification, tmp_path, schema
+):
+    convert_fresh_report(specification, schema)
+    receipt = export_architecture_gallery(specification, tmp_path / "fresh")
+    row = receipt["architectures"][0]
+    assert row["cases"]["fold"]["status"] == "rejected"
+    assert "input" in row["cases"]["fold"]["files"]
+    assert row["cases"]["portrait"]["files"]["scan"]["source"].endswith("scan.png")
+    assert comparison_table(receipt).splitlines()[2].startswith("| Raw input |")
+
+    root = Path(specification["architectures"][0]["report"]).parent
+    Image.new("RGB", (8, 12), "white").save(root / "examples/fold/input.png")
+
+    with pytest.raises(ValueError, match="identical input pixels"):
+        export_architecture_gallery(specification, tmp_path / "different")
+
+    assert not (tmp_path / "different").exists()
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "ground_truth_in_scanner_inputs",
+        "camera_intrinsics_supplied",
+        "illumination_applied_before_geometry_scoring",
+    ],
+)
+def test_gallery_keeps_strict_photo_only_checks_for_fresh_schemas(
+    specification, tmp_path, field
+):
+    convert_fresh_report(specification, "oneshotscan-heuristic-ribbon-native-v1")
+    change_report(
+        specification,
+        0,
+        lambda report: report["protocol"].update({field: True}),
+    )
+
+    with pytest.raises(ValueError, match="native photo-only geometry reports"):
+        export_architecture_gallery(specification, tmp_path / "invalid")
+
+
 def test_gallery_does_not_overwrite_existing_outputs_or_exceed_storage_cap(
     specification, tmp_path
 ):

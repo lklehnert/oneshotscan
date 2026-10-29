@@ -48,12 +48,24 @@ def read_architecture(row, identifiers):
     path = Path(row["report"])
     report = json.loads(path.read_text())
     protocol = report["protocol"]
+    fresh_format = protocol.get("schema") in {
+        "oneshotscan-heuristic-ribbon-native-v1",
+        "oneshotscan-fresh-method-native-evaluation-v1",
+    }
+    camera_field = (
+        "camera_intrinsics_supplied" if fresh_format else "camera_intrinsics_used"
+    )
+    illumination_field = (
+        "illumination_applied_before_geometry_scoring"
+        if fresh_format
+        else "illumination_applied"
+    )
 
     if (
         protocol.get("composition_frame") != "native-capture"
         or protocol.get("ground_truth_in_scanner_inputs") is not False
-        or protocol.get("camera_intrinsics_used") is not False
-        or protocol.get("illumination_applied") is not False
+        or protocol.get(camera_field) is not False
+        or protocol.get(illumination_field) is not False
     ):
         raise ValueError("Comparison requires native photo-only geometry reports")
 
@@ -77,10 +89,10 @@ def read_architecture(row, identifiers):
         status = record["status"]
         case = {"status": status, "reason": record.get("reason"), "files": {}}
 
-        if status == "ok":
-            if record.get("source_pixel_replay_exact") is not True:
-                raise ValueError("Comparison outputs require exact source-pixel replay")
+        if status not in {"ok", "rejected"}:
+            raise ValueError("Unknown architecture comparison capture status")
 
+        if status == "ok" or fresh_format:
             root = path.parent.resolve()
             directory = (root / "examples" / identifier).resolve()
 
@@ -94,13 +106,17 @@ def read_architecture(row, identifiers):
                 identifier + "-input.png",
                 record["input_hw"],
             )
+
+        if status == "ok":
+            if record.get("source_pixel_replay_exact") is not True:
+                raise ValueError("Comparison outputs require exact source-pixel replay")
+
+            scan_path = "scan.png" if fresh_format else "scan/restored.png"
             case["files"]["scan"] = image_details(
-                safe_path(directory, "scan/restored.png"),
+                safe_path(directory, scan_path),
                 key + "-" + identifier + "-scan.png",
                 record["output_hw"],
             )
-        elif status != "rejected":
-            raise ValueError("Unknown architecture comparison capture status")
 
         prepared["cases"][identifier] = case
 
@@ -189,20 +205,22 @@ def export_architecture_gallery(specification, output, *, max_bytes=128 * 1024**
 
     for row in rows:
         for identifier, case in row["cases"].items():
-            if case["status"] != "ok":
-                continue
-
-            candidate = case["files"]["input"]
+            candidate = case["files"].get("input")
             existing = inputs.get(identifier)
 
-            if existing is not None and (
-                candidate["rgb_pixel_sha256"] != existing["rgb_pixel_sha256"]
-                or candidate["hw"] != existing["hw"]
-            ):
-                raise ValueError("Architectures must receive identical input pixels")
+            if candidate is not None:
+                if existing is not None and (
+                    candidate["rgb_pixel_sha256"] != existing["rgb_pixel_sha256"]
+                    or candidate["hw"] != existing["hw"]
+                ):
+                    raise ValueError(
+                        "Architectures must receive identical input pixels"
+                    )
 
-            inputs.setdefault(identifier, candidate)
-            files.append(case["files"]["scan"])
+                inputs.setdefault(identifier, candidate)
+
+            if case["status"] == "ok":
+                files.append(case["files"]["scan"])
 
     if set(inputs) != set(identifiers):
         raise ValueError("Each comparison capture needs a verified raw input image")

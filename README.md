@@ -1,10 +1,52 @@
 # oneshotscan
 
-oneshotscan turns an ordinary document photograph into a rectified scan using
-learned geometry and classical resampling. A second learned stage estimates an
-illumination field and applies bounded gains to the rectified original pixels.
-The capture input is one unmarked RGB photo. Camera intrinsics, page dimensions,
-markers and annotation files are unnecessary at inference.
+oneshotscan studies full-page rectification and illumination correction from
+one ordinary unmarked RGB document photograph. Geometry determines where to
+sample the original pixels; illumination correction applies multiplicative gains.
+Camera intrinsics, page dimensions, markers and annotation files are unnecessary
+at inference.
+
+## Current experiments
+
+Work has moved to a fully heuristic scanner and two newly initialized learned
+methods: conditional flow matching over geometry and candidate-distortion
+scoring. The heuristic trial accepted 116 of the fixed 126 native captures,
+with 7.920 pixels median mapping error and 2,202.907 pixels p95 including failure
+penalties. The candidate-distortion model changed the median to 7.916 pixels and
+retained the same ten rejections. The conditional-flow model returned maps for all
+126 captures, but unsupported points put both error quantiles at 2,202.907 pixels.
+All three fail the target of less than 1 pixel median and 2 pixels p95 in original
+source-photo coordinates. The
+[fresh-method report](docs/fresh-geometry-approaches.md) explains these failures
+and a separate three-case probe of a non-ML triangulated-sheet solver.
+
+The [architecture comparison](docs/architecture-comparison.md) shows the same
+three native-resolution photographs across completed approaches. The installed
+baseline below remains unchanged while these experiments are evaluated.
+
+### Heuristic evidence and outputs
+
+These native-resolution development compositions show the curled page
+`08_00010_1`, the deep fold `08_00018_1`, and the landscape page `10_00041_1`.
+The deep fold is rejected. The other two scans retain visible geometric errors
+and background slivers. Trace scores are heuristic component rankings; this
+scanner uses no learned heatmap. Select an image to open the stored PNG.
+
+| Stage | Curled page | Deep fold | Landscape page |
+| --- | --- | --- | --- |
+| Input | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-input.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-input.png" width="220" alt="08_00010_1: heuristic input"></a> | <a href="docs/examples/heuristic-ribbon-v1/08_00018_1-input.png"><img src="docs/examples/heuristic-ribbon-v1/08_00018_1-input.png" width="220" alt="08_00018_1: heuristic input"></a> | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-input.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-input.png" width="220" alt="10_00041_1: heuristic input"></a> |
+| Detected contour and trace samples | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-sampled-points.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-sampled-points.png" width="220" alt="08_00010_1: heuristic detected contour and trace samples"></a> | Rejected: projected foldover or degenerate cells | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-sampled-points.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-sampled-points.png" width="220" alt="10_00041_1: heuristic detected contour and trace samples"></a> |
+| Trace scores | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-trace-scores.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-trace-scores.png" width="220" alt="08_00010_1: heuristic trace scores"></a> | Rejected: projected foldover or degenerate cells | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-trace-scores.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-trace-scores.png" width="220" alt="10_00041_1: heuristic trace scores"></a> |
+| Rectification | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-scan.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-scan.png" width="220" alt="08_00010_1: heuristic rectification"></a> | Rejected: projected foldover or degenerate cells | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-scan.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-scan.png" width="220" alt="10_00041_1: heuristic rectification"></a> |
+| Illumination display | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-illumination.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-illumination.png" width="220" alt="08_00010_1: heuristic illumination display"></a> | Rejected: projected foldover or degenerate cells | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-illumination.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-illumination.png" width="220" alt="10_00041_1: heuristic illumination display"></a> |
+| Corrected scan | <a href="docs/examples/heuristic-ribbon-v1/08_00010_1-corrected.png"><img src="docs/examples/heuristic-ribbon-v1/08_00010_1-corrected.png" width="220" alt="08_00010_1: heuristic corrected scan"></a> | Rejected: projected foldover or degenerate cells | <a href="docs/examples/heuristic-ribbon-v1/10_00041_1-corrected.png"><img src="docs/examples/heuristic-ribbon-v1/10_00041_1-corrected.png" width="220" alt="10_00041_1: heuristic corrected scan"></a> |
+
+The illumination PNGs are display-clipped. Unmodified fields and geometric
+parameters are available in the raw arrays for the
+[curled page](docs/examples/heuristic-ribbon-v1/08_00010_1-geometry.npz) and
+[landscape page](docs/examples/heuristic-ribbon-v1/10_00041_1-geometry.npz).
+The encoded-RGB field estimates a bright-pixel envelope; it does not identify
+physical albedo or environmental lighting.
 
 ## Pipeline
 

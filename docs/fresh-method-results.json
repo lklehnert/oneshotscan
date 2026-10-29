@@ -1,0 +1,929 @@
+{
+  "distortion_energy": {
+    "checkpoint_sha256": "2d407fbf0ca27051f6d110f95e207bfd4bcc03b279d72a1ffd9ca318f8c3a2d9",
+    "compositions_seen": 99953,
+    "identity": "480bc26aff7e26c1883e55f6fe202b3f4de89241fce34bd709143b07bf81b860",
+    "inference_geometry_initialization": "fresh heuristic ribbon",
+    "inference_steps": 80,
+    "initialization": "from scratch; no pretrained or retired coarse weights",
+    "native_evaluation": {
+      "complete_validation_split": true,
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-distortion-energy640-eval-v1/report.json",
+      "scope": "complete fixed native development split, including failures and unsupported points",
+      "sha256": "c4c6a93e9ab6faab0e285bb7064d89264dd530a6b38980985b4e09d09152935a",
+      "summary": {
+        "accepted": 116,
+        "all_capture_map_recall_3_320eq_px": 0.679295338001039,
+        "all_capture_map_recall_3_source_px": 0.15104712100089604,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "cuda_peak_allocated_bytes": 217003520,
+        "geometry_total_ms_accepted": {
+          "maximum": 60036.09114000574,
+          "median": 15878.788074012846,
+          "p95": 38222.59097074857
+        },
+        "grid_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 1.7984074646673234,
+          "p95": 452.54833995939043
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 7.815870891017618,
+          "p95": 2202.9071700822983
+        },
+        "map_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 1.8268046940242006,
+          "p95": 452.54833995939043
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 7.916148863110415,
+          "p95": 2202.9071700822983
+        },
+        "mapping_regions": {
+          "aggregation": "pooled material-lattice points, including rejection penalties",
+          "annotation_role": "post-inference region labels only",
+          "fold_threshold_normal_turn_degrees": 10.0,
+          "page_margin_fraction_per_edge": 0.05,
+          "regions": {
+            "fold_normal_turn_ge10deg": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 3.188133129670723,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 118391,
+              "rejected_captures_with_region": 10,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 13.954429414196193,
+                "p95": 2202.9071700822983
+              }
+            },
+            "interior": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.9211542269937691,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2163672,
+              "rejected_captures_with_region": 10,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 8.289909196044299,
+                "p95": 2202.9071700822983
+              }
+            },
+            "nonfold": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.7854828185658105,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2580151,
+              "rejected_captures_with_region": 10,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 7.743822636867431,
+                "p95": 2202.9071700822983
+              }
+            },
+            "page_margin_5percent": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.4571906399645984,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 534870,
+              "rejected_captures_with_region": 10,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 6.436248117001091,
+                "p95": 2202.9071700822983
+              }
+            }
+          },
+          "scoring_grid_hw": [
+            177,
+            121
+          ]
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 116,
+          "horizontal": {
+            "captures_with_usable_lines": 116,
+            "curvature_rms_median": 1.4638799162018645,
+            "curvature_rms_p95": 4.436163733812188,
+            "mean_point_coverage": 0.9973474801061009
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 10,
+          "vertical": {
+            "captures_with_usable_lines": 116,
+            "curvature_rms_median": 1.7978036710021417,
+            "curvature_rms_p95": 5.774140487622028,
+            "mean_point_coverage": 0.9966990863542587
+          }
+        },
+        "process_peak_rss_bytes": 4617285632,
+        "rejected": 10,
+        "relative_aspect_error_all_captures": {
+          "maximum": 24.0,
+          "median": 0.031570605139478014,
+          "p95": 24.0
+        },
+        "resource_scope": "current evaluator process; resumed earlier workers excluded",
+        "target": {
+          "achieved": false,
+          "frame": "native source-photo pixels, including failures and unsupported points",
+          "median_below_px": 1.0,
+          "p95_below_px": 2.0
+        }
+      }
+    },
+    "state": "native-evaluation-completed-target-failed",
+    "training_captures": 2111,
+    "training_resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 347335680,
+      "peak_process_ram_bytes": 17013592064,
+      "training_wall_seconds": 2026.539452434983
+    },
+    "training_steps": 25000,
+    "training_summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-distortion-energy640-25000-v1/summary.json",
+      "sha256": "8b0eae793750a9bb2eb57f2380e3548933c60987e6d9363400e077a34a569ee9"
+    }
+  },
+  "examples": {
+    "completed_architectures": 23,
+    "gallery": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v15/gallery.json",
+    "gallery_sha256": "ad3ae183b95f2371d7ceec150fa1faf7dce103aabb97683981e69b44ea0681d1",
+    "same_input_pixels_as_v14": true,
+    "verified_displayed_scans": 62
+  },
+  "geometry_flow": {
+    "checkpoint_sha256": "4c86ea448061db332bf4ec249d8e7cef96ca47d068d36e52e2450938408859b3",
+    "compositions_seen": 99953,
+    "identity": "e93983cccf810044b403a0516738b39e92cdfcf7912774fa9b67f06ff181d694",
+    "inference_seed": 1741,
+    "inference_steps": 64,
+    "initialization": "from scratch; no pretrained or retired coarse weights",
+    "median_valid_output_fraction": 0.0018049899034095766,
+    "native_evaluation": {
+      "complete_validation_split": true,
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-flowmatching640-eval-v1/report.json",
+      "scope": "complete fixed native development split, including failures and unsupported points",
+      "sha256": "1e09f0fb0d6d652f9674d8b1f302a03e9451e26edcff0c26c0629cc16ddfae80",
+      "summary": {
+        "accepted": 126,
+        "all_capture_map_recall_3_320eq_px": 3.7057047842872186e-07,
+        "all_capture_map_recall_3_source_px": 0.0,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "cuda_peak_allocated_bytes": 91482624,
+        "geometry_total_ms_accepted": {
+          "maximum": 31422.414144006325,
+          "median": 18955.950766998285,
+          "p95": 27976.69080374908
+        },
+        "grid_error_320eq_px_all_captures": {
+          "maximum": 112.54009751688542,
+          "median": 6.868754711818466,
+          "p95": 16.394953632754174
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 381.7413277840549,
+          "median": 30.277508437305563,
+          "p95": 71.00312357871069
+        },
+        "map_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 452.54833995939043,
+          "p95": 452.54833995939043
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 2202.9071700822983,
+          "p95": 2202.9071700822983
+        },
+        "mapping_regions": {
+          "aggregation": "pooled material-lattice points, including rejection penalties",
+          "annotation_role": "post-inference region labels only",
+          "fold_threshold_normal_turn_degrees": 10.0,
+          "page_margin_fraction_per_edge": 0.05,
+          "regions": {
+            "fold_normal_turn_ge10deg": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 118391,
+              "rejected_captures_with_region": 0,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "interior": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2163672,
+              "rejected_captures_with_region": 0,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "nonfold": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 2580151,
+              "rejected_captures_with_region": 0,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            },
+            "page_margin_5percent": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 452.54833995939043,
+                "p95": 452.54833995939043
+              },
+              "captures_with_region": 126,
+              "points": 534870,
+              "rejected_captures_with_region": 0,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 2202.9071700822983,
+                "p95": 2202.9071700822983
+              }
+            }
+          },
+          "scoring_grid_hw": [
+            177,
+            121
+          ]
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 126,
+          "horizontal": {
+            "captures_with_usable_lines": 0,
+            "curvature_rms_median": null,
+            "curvature_rms_p95": null,
+            "mean_point_coverage": 0.0005698005698005699
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 0,
+          "vertical": {
+            "captures_with_usable_lines": 0,
+            "curvature_rms_median": null,
+            "curvature_rms_p95": null,
+            "mean_point_coverage": 0.0003391670058336725
+          }
+        },
+        "process_peak_rss_bytes": 6244245504,
+        "rejected": 0,
+        "relative_aspect_error_all_captures": {
+          "maximum": 0.12737266359120236,
+          "median": 0.060504441764737904,
+          "p95": 0.08723772232963367
+        },
+        "resource_scope": "current evaluator process; resumed earlier workers excluded",
+        "target": {
+          "achieved": false,
+          "frame": "native source-photo pixels, including failures and unsupported points",
+          "median_below_px": 1.0,
+          "p95_below_px": 2.0
+        }
+      }
+    },
+    "returned_maps_do_not_imply_usable_geometry": true,
+    "state": "native-evaluation-completed-target-failed",
+    "training_captures": 2111,
+    "training_resources": {
+      "device": "NVIDIA GeForce RTX 2080",
+      "peak_cuda_allocated_bytes": 1385097728,
+      "peak_process_ram_bytes": 16849481728,
+      "training_wall_seconds": 4274.392654345007
+    },
+    "training_steps": 25000,
+    "training_summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flowmatching640-25000-v1/summary.json",
+      "sha256": "c77e71f99b417329461e7f7b9a57c2dc42e3f6ef577e3f49ded358f9e438a835"
+    }
+  },
+  "heuristic_mesh_probe": {
+    "complete_validation_split": false,
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-heuristic-mesh-native-probe-v1/report.json",
+    "scope": "three-case diagnostic only",
+    "sha256": "c6d89e5ab6ae9ab393a802cd8e51696d35942987bd6372aebd8c8e0ff6fcde67",
+    "state": "three-case-probe-completed-target-failed",
+    "summary": {
+      "accepted": 3,
+      "all_capture_map_recall_3_320eq_px": 0.3733327107749296,
+      "all_capture_map_recall_3_source_px": 0.07638791614138302,
+      "all_source_replay_exact": true,
+      "captures": 3,
+      "cuda_peak_allocated_bytes": 44779520,
+      "geometry_total_ms_accepted": {
+        "maximum": 11760.767027037218,
+        "median": 11043.221768923104,
+        "p95": 11689.012501225807
+      },
+      "grid_error_320eq_px_all_captures": {
+        "maximum": 19.019227085375164,
+        "median": 5.283613386789367,
+        "p95": 15.7806174373043
+      },
+      "grid_error_source_px_all_captures": {
+        "maximum": 93.17501260186968,
+        "median": 22.619357410849375,
+        "p95": 77.8313110588645
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 5.49148080154402,
+        "p95": 16.099791126256022
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 23.44490871743816,
+        "p95": 78.80209525611039
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 8.467724792527953,
+              "p95": 18.649161276686936
+            },
+            "captures_with_region": 3,
+            "points": 2863,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 31.75131660298694,
+              "p95": 86.80324436209159
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 6.195688820190506,
+              "p95": 16.267083450728254
+            },
+            "captures_with_region": 3,
+            "points": 51516,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 27.39802476294157,
+              "p95": 78.0659719749399
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 5.382260224694392,
+              "p95": 15.854100624184365
+            },
+            "captures_with_region": 3,
+            "points": 61388,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 23.088377702184978,
+              "p95": 77.55698970247252
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.8975256589903062,
+              "p95": 14.671843150450377
+            },
+            "captures_with_region": 3,
+            "points": 12735,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 13.042931490570693,
+              "p95": 86.17803127353163
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 3,
+        "captures_with_line_scores": 3,
+        "horizontal": {
+          "captures_with_usable_lines": 3,
+          "curvature_rms_median": 3.8834740720948364,
+          "curvature_rms_p95": 4.511291099036955,
+          "mean_point_coverage": 0.9971509971509972
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 0,
+        "vertical": {
+          "captures_with_usable_lines": 3,
+          "curvature_rms_median": 3.4399276655056408,
+          "curvature_rms_p95": 7.102488087175432,
+          "mean_point_coverage": 0.9982905982905983
+        }
+      },
+      "process_peak_rss_bytes": 3118170112,
+      "rejected": 0,
+      "relative_aspect_error_all_captures": {
+        "maximum": 0.07895416115404008,
+        "median": 0.05907742663028859,
+        "p95": 0.07696648770166493
+      },
+      "resource_scope": "current evaluator process; resumed earlier workers excluded",
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    }
+  },
+  "heuristic_ribbon": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-heuristic-ribbon16-native-v1/report.json",
+    "protocol": {
+      "camera_intrinsics_supplied": false,
+      "camera_model": "estimated focal length and pose; centered principal point",
+      "complete_validation_split": true,
+      "composition_frame": "native-capture",
+      "exact_capture_recovery": true,
+      "ground_truth_in_scanner_inputs": false,
+      "illumination_applied_before_geometry_scoring": false,
+      "input_contract": [
+        "ordinary unmarked RGB photograph"
+      ],
+      "isotropic_augmentation": true,
+      "manifest_sha256": "5fa47856aa54056ec25cf94867d1d3d6d6aeb4431851b0a435cfd3284bc19069",
+      "metric_grid_hw": [
+        177,
+        121
+      ],
+      "model_sha256": {},
+      "normalized_metric_frame": "input x and y each scaled to a 320-pixel extent",
+      "phone_latency_measured": false,
+      "pipeline_source_sha256": {
+        "__init__.py": "cbf0aa2a33cc10de48c87e0688a0a025299a63a2e04e55f3b1536ebace9156f1",
+        "__main__.py": "f75987079faf17d46b4520dba1ba8fdc60c0bca41b0d6fb49b1a6c69593f76a2",
+        "_vendor/__init__.py": "f7241d722eb82f22ffc40cac34020dd580c32fdbf1685b8385fe5857603640c7",
+        "_vendor/uvdoc.py": "ba7deaca18318bb8d7a7c13386973b6827a874b835f433089f47873753d506a3",
+        "aspect/__init__.py": "450a3b1da7a061db099cd2238ca62f8159c16360a0eba4d36cb5f332109b985d",
+        "aspect/data.py": "f2478b002ab51c4250313629e0f4ae30d27a063317249d8bcff75397cc5eeb1f",
+        "aspect/image.py": "82863613315218e92e22d4e33f1e18cac4f600f493b768778e14ecd47aa5bf5b",
+        "aspect/image_training.py": "009d7b321c7a73bcce205c705e6780fe1820b90a54b8d72ecbec601282a769c2",
+        "aspect/model.py": "86fe675dca8c1346552133d5067ae5f9f794dec1e9b6f6a8b66231f599d6d431",
+        "aspect/shape.py": "43a3986b79deb6866c3d8770606a29dce2a05edcab48b2034a8ac1a32b6aec18",
+        "aspect/training.py": "4f58f7930440e005ac8b903bea759bd32a0c359af1530451a01bdeeb6471f992",
+        "boundary/__init__.py": "df2a82d1e31fcde7591b71d07ccba6ac3055d2bde789fae4324cac9e9a6ad596",
+        "boundary/model.py": "9bb53496d671d3c9f082f9d613ac5917c07a6d3b902fc46e548d69cec59022d0",
+        "cli.py": "09e054892593556f604e3f5acf177e08c81d7f3df005acf0f7648431a761be1f",
+        "data/__init__.py": "cf1fb9f407309812f0cbb19cb7b738af839be1807823c6604facc015f22852c8",
+        "data/benchmark_assets.py": "ca5a2d53258268f2cf88ea8f78943733471523d292ae18343d3f2ce4a45daf9d",
+        "data/capture_rgb.py": "e55a23d88c39194575677d2734cdb280fc602840366e47f4c6c08b678716b330",
+        "data/detail_rgb.py": "1e5ab88698580ab9062173d545eded84466868d7444e70d5795bb6eee2054d55",
+        "data/doc3d_data.py": "2db7ea40c171a0903db8aca8140b5c56962b25a30fb1278e27a4c353437707a7",
+        "data/foreground.py": "35cd8207875522985875d433a1742235b4aeb93bb21296ebf47a675b169da55b",
+        "data/io.py": "1efcfd47e113a68523be3a1ae526e720e8d52466d88f41aa0e11d1f40438d8e9",
+        "data/native_rgb_data.py": "f882b67970c46f49bb0617fd8a92a94cdb4c02d24555084e58e73b980bee882a",
+        "data/remote_zip.py": "6e5eeba713096a5485012324722e3cd31f22ba009df9697d570f07a50d0cae01",
+        "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31",
+        "data/source_warps.py": "9ebce789361e10550c61b2b1453051d34e20be7363d49737041a9fd401bee7aa",
+        "data/training_state.py": "66e43ac51d86fcd823a3ff96fdd46201c395ac396c9a2a1b3a8f6c5fc33d711f",
+        "data/uvdoc.py": "4a4598ee80966631f78a495d0795129a4a106614962a2f9721721b43c6d79747",
+        "data/uvdoc_mask.py": "cf897dd02d33e04e17bb48b416818386d640f0123c23134d302f18b863767b15",
+        "deployment/__init__.py": "69a53c11a87fa2b3397c13c2f6e964dc2b9e0e722f9558ea94adc3a701560e39",
+        "deployment/runtime.py": "23603fba8b26c7277cbee7f24aa1a81bdf411ab680371ca252e4b64f26ed12d6",
+        "evaluation/__init__.py": "7c561ae9eb7288f06585145650cc1d4e16fdab27cc7e6d574112d6314ee242b2",
+        "evaluation/architecture_audit.py": "db5d9d15226d5a2caa6914e540ba94081fd83b29d65d3fd60014a24f7637c6fe",
+        "evaluation/architecture_gallery.py": "575ed25e3dacad0481d2fa2f87c7a9f2b94fd04985a76e35c7c00ecfc47b8a5e",
+        "evaluation/composition_photometry.py": "cb14f6f5b19bc9205e10949b342b030d24ff82d8735570293340eb5f7857e6c6",
+        "evaluation/coupling_capacity.py": "0faac02b207e6b9637e403e9fbc2b1c98ffc3ed23fad34443daf63b72ef6dc4f",
+        "evaluation/curve_mesh_audit.py": "dd52cf0b8a5cd87e258775455df2d4c69b5a1b91a2607418516302eb570daf3a",
+        "evaluation/error_modes.py": "e727f53294d988bab5739655568c4da2c8eef7aa6f700681078914a96322276e",
+        "evaluation/fit_gap.py": "d3a9065fd79f4eb9c9d572e84628c317c41e195edd037bcbe2401ea39a7855a3",
+        "evaluation/fit_probe.py": "1597933c77c26a8423d97c04317423d8add9ab933c0c652a124c61317ff69b20",
+        "evaluation/format_geometry.py": "605e3773d78adea25c80e4116e5c94fbd337be3bfa9144151fb1a68e822ed36d",
+        "evaluation/gallery.py": "0ec55768237c6bd58fb470b70691418b5f74227869876ab735d061b6938b4897",
+        "evaluation/geometry_recovery.py": "0da0a07e489d651e98e958497a5fd22f92291fafe5f1a518e24e682ccdb35835",
+        "evaluation/geometry_regions.py": "d811df47b20659656d1c612d2e60dddd897a5ea9b95edac0e7927dae842eec7c",
+        "evaluation/heuristic_geometry.py": "a261d219eeec80ab692aaf87a7f8d376d1d0022704d58220513687fa7c507d7e",
+        "evaluation/inverse_map.py": "1220f6a31b0256add14752922405033a5f71b479dbb99546ff83722fe5144147",
+        "evaluation/label_integrity.py": "07c06ff70e81098ce23df9cad18462b9de3c5e0dc53c6dc96d3b84b013e2ea48",
+        "evaluation/metrics.py": "7a42f6b7f6ec03589c8ddabd62aa403181ce7362c134328b1d02c125e029f35c",
+        "evaluation/native_floor.py": "bfee0752b8a93724caa37c8f81b0552e95807397d94ea563af38281a4aa2b156",
+        "evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+        "evaluation/photo_geometry_metrics.py": "8daf57ad40c27af6d25cc09427404e969dfb9b68a92496448b402742bd539a3a",
+        "evaluation/photo_photometry.py": "6b65d0874e1fd04173692e703591966d65d218ad2eb68d2b71ea444bc4eb98a2",
+        "evaluation/roi_sampling.py": "05e59aab943a25d68d422fb66d2e21cbc179dbdc34fa2fad773a60589d17fa80",
+        "evaluation/straight_cue_audit.py": "d67dd5477fc45894dd87f9def5c8d33244aea4cf97bc05ce5d1634b295b75c13",
+        "evaluation/text_evaluation.py": "911871ee825fbc6ca3a92a13dcd7d67191eac1c01e928f819b35efb442385107",
+        "evaluation/training_fit.py": "9a08990b6c416e9c201af3da9293143265fee161089c4ae5c19d9e8e6a78693a",
+        "evaluation/visuals.py": "b5082a18e6be651b52c4eecc861ed4ec60bdeeb36c916ef2450a27fe8a431b9f",
+        "geometry/__init__.py": "bda7e03b3f6c1c7a0fd1ee1b5b9fa5ff54abf1c7f9ab1d6757425ce58a46b057",
+        "geometry/calibration.py": "b922c74fbf5cebfd0be987f2eae61c87bc83714305a72c3de5a247f353a82622",
+        "geometry/camera.py": "ef77b55bb83c2143a831151d9f095d4744b9752bc8c4b072a9eb191923db104a",
+        "geometry/cloud.py": "ea44fc3330b5c24ea8abc50260bd90baa449c66ef72df3b7a8bd521b42f2c1ac",
+        "geometry/compact_grid.py": "90d85f530dca5645aef94d6a8c1e98f5c4dd68a3631ba1ab5f551224c9207c4f",
+        "geometry/compact_grid_training.py": "6ad6bd60d864009951d9aaa2a4dadb785c23b64e40875c1f2910cc8bb10c39b1",
+        "geometry/content_loss.py": "b49ef567cc8fe3299cdc794ca3bcd6161b881e2a562e36359e30e8ff5518f338",
+        "geometry/coupling_flow.py": "00f62695b6c8481697321971bee2d91b66c39e16feea46c16a822fce1d656980",
+        "geometry/curve_mesh.py": "3fe4f0b638eeaeaf0dfbc51f0af2331fbcb036d92027fbc98b8ab400a468e1a2",
+        "geometry/dense_map.py": "37ed6355e0e5168087927c92c70aa676a4710f81538ca6d84661dd82b768fc3f",
+        "geometry/differential_map.py": "2f6c9d125fea6f074d551e7a527e25e85987e7dfa19da8c4b6d5bcdfe80ccdeb",
+        "geometry/dilated_surface.py": "159180bdb1139af826d8d46668c09919a4a8dc173b034bc337001528ae76b748",
+        "geometry/fold_regions.py": "961a568bd27f965a2e9545f6bc3dbaf2e0b7481cb4ac0fe39473790186eb9f26",
+        "geometry/foreground.py": "e1983188d634bf587ab07bf27992718e4a61eeb5febc967307b6218f0944c6f9",
+        "geometry/forward_inference.py": "a1c2c165dfce7dc9b25d56751106a9fb498205c2e4e9722eed3c1d43e6ac1038",
+        "geometry/forward_map_loss.py": "559deb5f55a3b78ea3f5f4e14097d43fc5140dd3732dffbba7a24b4aff907544",
+        "geometry/forward_query.py": "c89cdedf8ffee1ac4bbd498f90e4f5f4bd507c73c061846cf5a967dbb67ab7fe",
+        "geometry/forward_training.py": "d7c09ca6dea4f8c3fd1918cf0c5c784a39494248ddc5fb763addd02536a914cd",
+        "geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+        "geometry/grid_reprojection.py": "467c97c77e260249615f9c75db562248ff06e449aa1382c049bb7e70fc6c4bf8",
+        "geometry/heuristic_evidence.py": "b09b877b0e8e2454b0c1e213a0d1b48a3df695d210fd4f0297c5d70487e3056b",
+        "geometry/interpolation.py": "a1e2e92cd4e021ff11977c355a5fd739a0918547023290de1616dc97b62c6517",
+        "geometry/joint_inverse.py": "205e6a2d9d5941a1e49610b096eb12e1e11ebd0082665c69680465b6bb6aca92",
+        "geometry/label_consistency.py": "88e71966128c748a089b90b981edcc56f862d57b3a9f927111c0af5950365a17",
+        "geometry/latent_query.py": "b279b370089f7bb337dcdf64ecee76efddee58c20c13064abd890ff948b0cf31",
+        "geometry/latent_query_training.py": "ddd8531625ce7f28b1e1562846bafd17adc680be7ff8bb35126e69c03c28e8e7",
+        "geometry/line_conditioned.py": "e716ae00d63738cc5648c20dd06e4033a7f0f58ddec6df06e7b9d056fc7d2dc5",
+        "geometry/line_field.py": "82341ddc5f5a82c25805093171524b5cf2074b5b90329911122bcd14b2340a51",
+        "geometry/local_correspondence.py": "b84b1a64fb8f93fa2a5f9d2fdb3d43e79b8834b7fb79413ef6b1c3165bc2c8c2",
+        "geometry/map_inference.py": "16274077409b96da0ea1515b47a53689b834708f3df8ec4e00e8471b33be3f12",
+        "geometry/map_training.py": "d360e8bed67f1b727d64a310dd2786043b496446073a2f5dea052ecb6e04cb31",
+        "geometry/paper_attention.py": "1be6313e0631376595ce5ff063a2a03d1c4e129a687fe015e68355bb6f9d7d00",
+        "geometry/progressive_map.py": "cbc81d492cc8b1f4c2b461e0ded6c22c633d3f631e74dde0a86fb8ac25a784de",
+        "geometry/projective_map.py": "4fbc81f209cba988098c31f11a9e7236bd8986f207dcb53862afc2db1f56b595",
+        "geometry/rectified_residual.py": "56853acb7a356394b9fa3e2dc817cf3ff8e93018d73197561ab5fec7da2968e3",
+        "geometry/recurrent.py": "2f9ed0a6aa0e8cdcb18ecf69ed018ff5c80e6298964536cb566f8dd0586cccaa",
+        "geometry/recurrent_inference.py": "d3cf3a63106834e295af72e5c8e106f857e7d7af62a3b2f4f51042a321ed4811",
+        "geometry/render.py": "bc6d1da5770b41377f2b808a308df2eea8f616e652ed61282f463dcd3739b136",
+        "geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+        "geometry/rgb_grid.py": "3d482bf6ffed44d7ffdb2357763580a14320e2fa7cb1a9c52278d9f94a2bedfb",
+        "geometry/rgb_rectification.py": "62561dbf05488c7488beceeb38575d798039af1b6c037163acb5ba0d05c553cd",
+        "geometry/ribbon_geometry.py": "56f34e6897fe6a8834da57b245b9ff30413ddc984a6541a116902ab2827f6019",
+        "geometry/spatial_attention.py": "6356d53d23e154260b08d68027b1dd91d32e27ed5eecdf8fe4c63db818692f8c",
+        "geometry/spatial_correspondence.py": "00b8aa879ba655de614eebed950c3e2a5a0b4d247f0362231bd30d3a6dcbeb5c",
+        "geometry/spatial_refinement.py": "2205bbbce958fe06b32c9c6971ba876287a8b858bc765d5e56ba81e6d1fbff83",
+        "geometry/straight_field.py": "daaf5a3a08cb03db7d6b34726b6d46a061c10c7294c612f5929ddb82af719201",
+        "geometry/straightening.py": "82d64b935a4682fca6dafbd2b2ad5bdb2c95bf5e48aea1b0a89f99e60cb21143",
+        "geometry/surface.py": "2ed8f1223ec2b4d44327ef2c1116f10cde7a3d64fb59966e7a3439565bcf520d",
+        "geometry/tensor_sampling.py": "03bf2dd5a65f5554ebda384c591cdb0d11def5c6a4187b58e3f2de8f44efe7b7",
+        "lighting/__init__.py": "8624525a528916e26317b1972a03b9ed53ee78d3ce83f9381a9d3b3822e33994",
+        "lighting/conditioned_illumination.py": "ced53f9d72c3473a837195bab5dddde37f3812259b2914db83c1af82c157d436",
+        "lighting/experiment.py": "6a06223fbf8697ad41eea1e5f7277d6deacfec526b7bd3182b7fb3caf6f07266",
+        "lighting/illumination.py": "6ffd849913013451157d539d52da93559155279c34c22371aaa87307239965c3",
+        "lighting/illumination_data_v2.py": "9cf8ad10075a1bfb023dabea511a75de6875b8525d90ca29aab2bb00b3b30a21",
+        "lighting/illumination_inference.py": "61aad8e2d32a89484e8e37fb36b53a4754299d1072618cd87b7186356e7458fd",
+        "lighting/illumination_model.py": "21c1d3f47a1426416db740cebcae0adb7501da8fd6333ad110c6aa2e4f399558",
+        "lighting/illumination_native.py": "62293aff98871b7e8ac07ebcef15c640cf98d631c4dccb84f2efec39689be7dc",
+        "lighting/illumination_paper.py": "0078976701b83cd736c2cb5bba8b7a0ec0fcd9c7e0e799acc18e1ebbfc44ace4",
+        "lighting/illumination_shadow.py": "02b49c07027c6ca89124b8ce6fb2daf822c15f45742c490b8d8700d21b857392",
+        "lighting/illumination_shadow_data.py": "2dc54307252d51d9bf8d488d18978c63b7a0767bd214c07a866337d24c1185b2",
+        "lighting/illumination_shadow_inference.py": "c453f7057c0c281b295d8b290d63a2df33bd8d619bdf64512e255d5a9d156f96",
+        "lighting/lighting_stages_training.py": "9e7d2df28fec8c114dbc0ee0698c15519b74853fa80b21c1f68764705cdf26e5",
+        "lighting/mobile_correction.py": "1663bf59e69efca80130c8ea900ee6066b4c92f1ed9805031a6ab0367d4977ea",
+        "lighting/mobile_correction_training.py": "71cfb04437fbd997889e72cf4a929b517885451330c2e5f70159edd159e8a518",
+        "lighting/paired_data.py": "cb92360ffef4df32ec7af1d6f4748de35639a514d911ba631837227fcfce5967",
+        "lighting/photo_training.py": "3e5171d8892c1aa51628fa343a4ca1a48c8a51e449f7b54e60ad952b9e2fdc7c",
+        "lighting/prepare_pairs.py": "99cff9a9d57218b7ca32f4a6a627d777ac6dd7a5cb4ae26e95f8b326f3012640",
+        "lighting/raw_sh.py": "936976cee9b1339c7e658a423947673bf0e18f9516de9d175834a7b11806e6e8",
+        "lighting/roi_correction.py": "8ce45e94b2eda5293f619e8d466712a3aa2268e5ee7a850d5fc78b39bd9502a8",
+        "lighting/spherical_lighting.py": "d56405229638ea703253c7b51b6994d6c32178de9fabc31f01614ac75b1ad0e6",
+        "pipeline/__init__.py": "828a29979a9d42c84c5740b3a54041c02014bd8241ccc6c9f5ffb79749bae3f4",
+        "pipeline/heuristic_scanner.py": "8702e281d7b6e840c275702ac4c99cdac2c2472b5365b8964cf25356d92d9c32",
+        "pipeline/restoration.py": "13cc1d1116cdcf83273aa0461cd72287eeaf9367d5796a499a56035afc2d6baa",
+        "pipeline/scanner.py": "624ed268e1728b54f0b740485c908f8d9ed9c662cbbbf93ba639937e212ea78d",
+        "roi/__init__.py": "f5c89acd90e475a7e6795f9b42e5ae28b782ef7918740b5a3f2adcfbee6479db",
+        "roi/folds.py": "e55dc0ddd49ee2cc876be7849636bd7b60b592677f6c9911fe3b09b28844b95d",
+        "roi/model.py": "1a3709ee0a814a8b8b85e69573d2f158bdbaeaf6a81f8bdcc9b5b66ee16bc127",
+        "roi/sampling.py": "ff14e2ee9555e715002882ef83a691eeec90da750a97084cb5eb1f3707bd6140",
+        "roi/supervision.py": "aa86af5bd018d5c02f19f3c5eba46fbbdfcbcc8766b435ce08588794b7b36fdc",
+        "roi/training.py": "057b9f75d85564b0307ac123f7dc5d59d2a4aa6168e86805422b8277d228258f"
+      },
+      "role": "development validation used for method comparison",
+      "saved_example_ids": [
+        "08_00010_1",
+        "08_00018_1",
+        "10_00041_1"
+      ],
+      "scanner_options": {
+        "feature_edge": 1400,
+        "max_nfev": 180,
+        "strips": 16
+      },
+      "schema": "oneshotscan-heuristic-ribbon-native-v1",
+      "selected_ids": [
+        "08_00000_1",
+        "08_00001_1",
+        "08_00002_1",
+        "08_00003_1",
+        "08_00004_1",
+        "08_00005_1",
+        "08_00006_1",
+        "08_00007_1",
+        "08_00008_1",
+        "08_00009_1",
+        "08_00010_1",
+        "08_00011_1",
+        "08_00012_1",
+        "08_00013_1",
+        "08_00014_1",
+        "08_00015_1",
+        "08_00016_1",
+        "08_00017_1",
+        "08_00018_1",
+        "08_00019_1",
+        "08_00020_1",
+        "08_00021_1",
+        "08_00023_1",
+        "08_00025_1",
+        "08_00026_1",
+        "08_00027_1",
+        "08_00029_1",
+        "08_00030_1",
+        "08_00031_1",
+        "08_00032_1",
+        "08_00036_1",
+        "08_00038_1",
+        "08_00039_1",
+        "08_00040_1",
+        "08_00042_1",
+        "08_00043_1",
+        "08_00044_1",
+        "08_00046_1",
+        "08_00047_1",
+        "08_00048_1",
+        "08_00049_1",
+        "08_00050_1",
+        "08_00052_1",
+        "08_00053_1",
+        "08_00054_1",
+        "08_00055_1",
+        "08_00056_1",
+        "08_00057_1",
+        "08_00058_1",
+        "08_00059_1",
+        "08_00060_1",
+        "08_00061_1",
+        "08_00063_1",
+        "08_00064_1",
+        "08_00067_1",
+        "08_00068_1",
+        "08_00069_1",
+        "08_00070_1",
+        "08_00071_1",
+        "08_00072_1",
+        "08_00073_1",
+        "08_00074_1",
+        "08_00075_1",
+        "08_00076_1",
+        "08_00077_1",
+        "08_00078_1",
+        "08_00079_1",
+        "08_00081_1",
+        "08_00082_1",
+        "10_00000_1",
+        "10_00001_1",
+        "10_00002_1",
+        "10_00003_1",
+        "10_00004_1",
+        "10_00005_1",
+        "10_00006_1",
+        "10_00007_1",
+        "10_00008_1",
+        "10_00009_1",
+        "10_00010_1",
+        "10_00011_1",
+        "10_00012_1",
+        "10_00013_1",
+        "10_00014_1",
+        "10_00015_1",
+        "10_00016_1",
+        "10_00017_1",
+        "10_00018_1",
+        "10_00019_1",
+        "10_00020_1",
+        "10_00021_1",
+        "10_00022_1",
+        "10_00023_1",
+        "10_00024_1",
+        "10_00025_1",
+        "10_00027_1",
+        "10_00028_1",
+        "10_00029_1",
+        "10_00030_1",
+        "10_00031_1",
+        "10_00032_1",
+        "10_00033_1",
+        "10_00034_1",
+        "10_00035_1",
+        "10_00036_1",
+        "10_00037_1",
+        "10_00038_1",
+        "10_00039_1",
+        "10_00040_1",
+        "10_00041_1",
+        "10_00042_1",
+        "10_00044_1",
+        "10_00045_1",
+        "10_00047_1",
+        "10_00048_1",
+        "10_00049_1",
+        "10_00050_1",
+        "10_00051_1",
+        "10_00052_1",
+        "10_00053_1",
+        "10_00054_1",
+        "10_00055_1",
+        "10_00056_1",
+        "10_00057_1",
+        "10_00058_1",
+        "10_00059_1"
+      ],
+      "source_metric_frame": "actual input-photo pixels",
+      "training_captures": 0,
+      "uses_learned_weights": false
+    },
+    "sha256": "acac703548c2b99582d21656fff6c8f50f981b82986b59acef3fb287d49bed29",
+    "summary": {
+      "accepted": 116,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "geometry_total_ms_accepted": {
+        "maximum": 89367.01786099002,
+        "median": 22491.36033456307,
+        "p95": 55911.484114069026
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.8254696321428967,
+        "p95": 452.54833995939043
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 7.920327261346738,
+        "p95": 2202.9071700822983
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 3.1442874527189275,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 10,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 13.87178358479257,
+              "p95": 2202.9071700822983
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.9257519103279088,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 10,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 8.317577367140174,
+              "p95": 2202.9071700822983
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.7857808050200035,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 10,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 7.749363103192779,
+              "p95": 2202.9071700822983
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.4301500786000407,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 10,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 6.296013649460507,
+              "p95": 2202.9071700822983
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 116,
+        "horizontal": {
+          "captures_with_usable_lines": 116,
+          "curvature_rms_median": 1.473949799638234,
+          "curvature_rms_p95": 4.4361682373649725,
+          "mean_point_coverage": 0.9971706454465076
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 10,
+        "vertical": {
+          "captures_with_usable_lines": 116,
+          "curvature_rms_median": 1.7978043174733256,
+          "curvature_rms_p95": 5.774140404636765,
+          "mean_point_coverage": 0.996949602122016
+        }
+      },
+      "rejected": 10,
+      "relative_aspect_error_all_captures": {
+        "maximum": 24.0,
+        "median": 0.0332117694799926,
+        "p95": 24.0
+      }
+    }
+  },
+  "implementation_validation": {
+    "authored_python_file_count": 34,
+    "changed_python_formatting_passed": true,
+    "cpu_export_summary": "1232 passed, 42 skipped, 79 warnings in 59.34s",
+    "cuda_regression_summary": "46 passed, 1228 deselected in 4.54s",
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-mesh-validation-v1/receipt.json",
+    "prior_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-methods-inference-validation-v3/receipt.json",
+      "sha256": "23538d5ebde0511bb203a2bba9b1ff4813a4379e0143b1301a929babcf8d8e47"
+    },
+    "scope": "mesh-era implementation; excludes later geometry-code and exemplar-atlas files",
+    "sha256": "e7aaec33002936d0a6f251278d836cae7c7b51ee9a558a25909493151c775065",
+    "source_unchanged": true
+  },
+  "schema": "oneshotscan-fresh-method-results-v1",
+  "target": {
+    "achieved": false,
+    "median_below_native_px": 1.0,
+    "p95_below_native_px": 2.0
+  }
+}

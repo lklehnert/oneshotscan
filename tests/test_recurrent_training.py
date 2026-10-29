@@ -12,15 +12,15 @@ from oneshotscan.geometry.map_training import (
 )
 
 
-def coordinate_batch():
+def coordinate_batch(dtype=torch.float32):
     row, column = torch.meshgrid(
-        torch.linspace(0, 1, 13), torch.linspace(0, 1, 9), indexing="ij"
+        torch.linspace(0, 1, 13, dtype=dtype),
+        torch.linspace(0, 1, 9, dtype=dtype),
+        indexing="ij",
     )
     unit = torch.stack((column, row))[None]
     shape = torch.cat((unit - 0.5, torch.zeros_like(unit[:, :1])), dim=1)
-    transform = torch.tensor(
-        [[[600.0, 0, 100], [0, 400, 50], [0, 0, 1]]], dtype=torch.float32
-    )
+    transform = torch.tensor([[[600.0, 0, 100], [0, 400, 50], [0, 0, 1]]], dtype=dtype)
     source = torch.einsum("bij,bjhw->bihw", transform[:, :2, :2], unit)
     source = source + transform[:, :2, 2, None, None]
     batch = {
@@ -32,12 +32,19 @@ def coordinate_batch():
     return batch, unit, shape
 
 
-def test_targets_invert_crop_transform_and_retain_relative_shape():
-    batch, expected_xy, expected_shape = coordinate_batch()
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+def test_targets_invert_crop_transform_and_retain_relative_shape(dtype):
+    batch, expected_xy, expected_shape = coordinate_batch(dtype)
     actual_xy, actual_shape, source_scale = coordinate_targets(batch, (13, 9))
-    torch.testing.assert_close(actual_xy, expected_xy, rtol=0, atol=1e-7)
+
+    # The affine solve can round the unit endpoint by one machine epsilon.
+    torch.testing.assert_close(
+        actual_xy, expected_xy, rtol=0, atol=torch.finfo(dtype).eps
+    )
     torch.testing.assert_close(actual_shape, expected_shape, rtol=0, atol=0)
-    torch.testing.assert_close(source_scale, torch.tensor([[[200.0, 0], [0, 200]]]))
+    torch.testing.assert_close(
+        source_scale, torch.tensor([[[200.0, 0], [0, 200]]], dtype=dtype)
+    )
 
 
 def test_source_frame_loss_uses_both_affine_axes():
