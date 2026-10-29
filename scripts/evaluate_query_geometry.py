@@ -311,6 +311,7 @@ def main():
             "unet",
             "unet-forward",
             "projective-unet",
+            "progressive",
             "joint-inverse",
             "dilated-surface",
             "paper-attention",

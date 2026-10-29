@@ -302,6 +302,11 @@ def load_dense_checkpoint(path):
 
     payload = torch.load(path, map_location="cpu", weights_only=True)
 
+    if payload.get("format") == "oneshotscan-progressive-map-v1":
+        from oneshotscan.geometry.progressive_map import load_progressive_payload
+
+        return load_progressive_payload(payload)
+
     if payload.get("format") == "oneshotscan-projective-map-v1":
         from oneshotscan.geometry.projective_map import load_projective_payload
 

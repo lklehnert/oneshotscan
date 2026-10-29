@@ -777,13 +777,66 @@ A two-step CUDA preflight on four Doc3D and four UVDoc training captures produce
 finite losses and used 2,005,139,968 bytes of peak allocated GPU memory. This
 preflight checks implementation behavior and supplies no accuracy evidence.
 
+## Spatial progressive rectifier
+
+`ProgressiveMap` predicts a paper-to-photo sampling map from the isolated RGB
+foreground and its predicted mask. Its encoder retains spatial feature planes at
+one-eighth input resolution. Twelve recurrent updates sample these features at
+the current coordinate estimates and predict coordinate and relative-surface
+corrections. The model has its own initialization and uses neither a pretrained
+coarse mapper nor a globally pooled image vector.
+
+A learned convex combination of neighboring residuals supplies the finer output
+coordinates. Adding the identity coordinates after this interpolation preserves
+constant translations at the page edges. Training supervises every update and
+recomputes intermediate activations during backpropagation to reduce memory use.
+The scanner receives a 177 × 121 sampling lattice and resamples the original
+photograph. Interpolation within these cells still limits how precisely a crease
+between lattice points can be represented.
+
+This experiment draws on spatial recurrent refinement and convex upsampling in
+[DocScanner](https://arxiv.org/abs/2110.14968), with a separate implementation and
+training run. The current configuration has 3,584,709 parameters, 512 × 512 inputs
+and 96 hidden channels. A three-step CUDA optimizer check on two Doc3D and two
+UVDoc training captures produced finite gradients and allocated 1,602,518,528
+bytes of peak GPU memory on an RTX 2080. This check establishes numerical
+behavior only. Training and the complete native evaluation remain in progress;
+no accuracy result or gallery row is available yet.
+
+## Training with material-line and coordinate-cycle labels
+
+The trainer supports two additional losses for backward-map models. It samples
+the reference photo-to-paper UV field at predicted photograph locations. The
+line loss penalizes variation in the recovered paper ordinate along each
+material row and in the paper abscissa along each column. These photographed
+paths can bend or have sharp corners. The cycle loss compares the recovered UV
+coordinates with their known paper locations, retaining the absolute position
+information that straightness alone does not provide.
+
+These forward UV fields are training annotations. Inference continues to use
+ordinary RGB and a boundary predicted from RGB. Label residuals use locations
+where the target and predicted sampling taps have valid annotations. An
+additional penalty discourages predictions from leaving the supported region,
+and the existing coordinate objective continues to supervise every material
+point. Both additional weights default to zero. Their residual units are
+normalized paper coordinates multiplied by 320; they cannot qualify the
+native-source-pixel accuracy target.
+
+A separate three-step optimizer check with both weights set to 0.5 used the
+same source balance and allocated 1,603,205,120 peak CUDA bytes. At reference
+coordinates, its four training captures had mean absolute coordinate-cycle
+residuals between 0.0071 and 0.0587 in the paper-320 frame. This small diagnostic
+checks label composition and gradients on those captures. A matched training
+and full native comparison are still required.
+
 ## Implementation validation
 
-The current CPU/export regression suite passes 1,009 tests and skips 35
+The current CPU/export regression suite passes 1,058 tests and skips 37
 CUDA-only cases. Its validation receipt records the tested source hashes and
-verifies that the implementation remained unchanged during the run. An earlier
-CUDA run on the RTX 2080 passed 328 architecture, gradient, inference and audit
-tests.
+verifies that the implementation remained unchanged during the run. Separate
+CUDA tests for the progressive mapper and label-consistency losses pass
+deterministic-backward checks. An earlier CUDA run on the RTX 2080 passed 328
+architecture, gradient, inference and audit tests.
 That environment skips 12 export tests because ONNX is unavailable; the complete
 CPU/export suite covers those tests. An earlier focused CUDA run passed 54 tests
 covering the joint coordinate model, surface model and connected-curve fitters.

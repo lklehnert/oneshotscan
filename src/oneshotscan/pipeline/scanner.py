@@ -85,6 +85,7 @@ class GeometryScanner:
             "unet",
             "unet-forward",
             "projective-unet",
+            "progressive",
             "joint-inverse",
             "dilated-surface",
             "paper-attention",
@@ -137,6 +138,7 @@ class GeometryScanner:
                 "unet",
                 "unet-forward",
                 "projective-unet",
+                "progressive",
                 "joint-inverse",
                 "dilated-surface",
                 "paper-attention",
@@ -182,6 +184,7 @@ class GeometryScanner:
                 )
 
                 from oneshotscan.geometry.projective_map import ProjectiveBackwardMap
+                from oneshotscan.geometry.progressive_map import ProgressiveMap
 
                 self.grid = DenseGridPredictor(assets.grid, device=device)
                 model_types = {
@@ -189,6 +192,7 @@ class GeometryScanner:
                     "unet": DenseBackwardUNet,
                     "unet-forward": DenseForwardUNet,
                     "projective-unet": ProjectiveBackwardMap,
+                    "progressive": ProgressiveMap,
                     "joint-inverse": JointInverseMap,
                     "paper-attention": PaperAttentionMap,
                     "fold-regions": FoldRegionMap,
@@ -322,6 +326,7 @@ def grid_backend_name(backend):
         "unet": "direct spatial U-Net PAPER uv to IMAGE xy sampling map",
         "unet-forward": "image-aligned U-Net IMAGE xy to PAPER uv with classical inversion",
         "projective-unet": "projective-normalized spatial PAPER uv to IMAGE xy map",
+        "progressive": "spatial recurrent feature warping and learned residual upsampling",
         "joint-inverse": "joint forward/backward coordinate fields with safeguarded inversion",
         "dilated-surface": "dilated spatial features with separate mapping and surface heads",
         "paper-attention": "paper-query cross-attention with source-aligned refinement",

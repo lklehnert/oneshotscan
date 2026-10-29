@@ -39,6 +39,10 @@ from oneshotscan.geometry.recurrent import (
     save_recurrent_checkpoint,
 )
 from oneshotscan.geometry.map_inference import predict_backward_map
+from oneshotscan.geometry.label_consistency import (
+    label_cycle_losses,
+    validate_label_weights,
+)
 
 
 def fold_weights(shape):
@@ -128,9 +132,17 @@ def validate_surface_weights(shape_weight, normal_weight):
 
 
 def mapping_loss(
-    stages, batch, *, topology_weight=0.0, shape_weight=2.0, normal_weight=0.0
+    stages,
+    batch,
+    *,
+    topology_weight=0.0,
+    shape_weight=2.0,
+    normal_weight=0.0,
+    line_weight=0.0,
+    cycle_weight=0.0,
 ):
     validate_surface_weights(shape_weight, normal_weight)
+    validate_label_weights(line_weight, cycle_weight)
 
     target_xy, target_shape, source_scale = coordinate_targets(
         batch, stages[-1].shape[-2:]
@@ -180,6 +192,21 @@ def mapping_loss(
         topology = orientation_loss(stages[-1][:, :2], target_xy)
         loss = loss + topology_weight * topology
         components["orientation_violation"] = topology
+
+    if line_weight or cycle_weight:
+        label_components = label_cycle_losses(
+            stages[-1][:, :2],
+            target_xy,
+            batch["material_uv"],
+            batch["label_support"],
+        )
+        loss = loss + line_weight * label_components["label_line_paper320"]
+        loss = loss + cycle_weight * label_components["label_cycle_paper320"]
+        loss = (
+            loss
+            + (line_weight + cycle_weight) * label_components["label_escape_paper320"]
+        )
+        components.update(label_components)
 
     return loss, components
 
@@ -265,6 +292,34 @@ def create_geometry_model(
     coordinate_channels=False,
     coarse_checkpoint=None,
 ):
+    if architecture == "progressive":
+        if (
+            coarse_checkpoint is not None
+            or attention_layers
+            or attention_position != "none"
+            or coordinate_channels
+            or neighborhood_radius
+            or spatial_initialization
+            or encoder_width != 1
+            or feature_channels != 24
+            or image_latent != 256
+        ):
+            raise ValueError("Progressive maps require their own spatial settings")
+
+        from oneshotscan.geometry.progressive_map import (
+            ProgressiveMap,
+            ProgressiveMapConfig,
+        )
+
+        return ProgressiveMap(
+            ProgressiveMapConfig(
+                input_size=input_size,
+                base_channels=dense_channels,
+                hidden_channels=hidden_channels,
+                iterations=iterations,
+            )
+        )
+
     if architecture in {
         "rectified-residual",
         "local-correspondence",
@@ -514,6 +569,15 @@ def create_geometry_model(
 
 
 def save_geometry_checkpoint(path, model, metadata):
+    from oneshotscan.geometry.progressive_map import (
+        ProgressiveMap,
+        save_progressive_checkpoint,
+    )
+
+    if isinstance(model, ProgressiveMap):
+        save_progressive_checkpoint(path, model, metadata)
+        return
+
     from oneshotscan.geometry.projective_map import (
         ProjectiveBackwardMap,
         save_projective_checkpoint,
@@ -650,6 +714,8 @@ def train_geometry(
     shape_weight=2.0,
     normal_weight=0.0,
     source_warp="none",
+    line_weight=0.0,
+    cycle_weight=0.0,
 ):
     from oneshotscan.data.source_warps import validate_policy
 
@@ -666,6 +732,10 @@ def train_geometry(
         raise ValueError("Content supervision needs a valid weight and sampling size")
 
     validate_surface_weights(shape_weight, normal_weight)
+    validate_label_weights(line_weight, cycle_weight)
+
+    if architecture == "unet-forward" and (line_weight or cycle_weight):
+        raise ValueError("Label consistency currently requires a backward map")
 
     if architecture == "unet-forward" and (shape_weight != 2 or normal_weight):
         raise ValueError("Custom surface weights require a backward-map model")
@@ -810,6 +880,19 @@ def train_geometry(
         metadata["surface_normal_weight"] = normal_weight
         metadata["surface_weight_units"] = (
             "relative shape against position loss in 320-equivalent pixels"
+        )
+
+    if line_weight or cycle_weight:
+        metadata["label_line_weight"] = line_weight
+        metadata["label_cycle_weight"] = cycle_weight
+        metadata["label_consistency_scope"] = (
+            "training-only dense forward UV labels composed with the predicted "
+            "backward map; row/column deviation and absolute paper UV cycle"
+        )
+        metadata["label_consistency_units"] = "normalized paper UV multiplied by 320"
+        metadata["label_consistency_support"] = (
+            "fully supported target/predicted taps; support-escape penalty; "
+            "ordinary coordinate loss retained on every node"
         )
 
     if coarse_checkpoint is not None:
@@ -961,6 +1044,8 @@ def train_geometry(
                     topology_weight=topology_weight,
                     shape_weight=shape_weight,
                     normal_weight=normal_weight,
+                    line_weight=line_weight,
+                    cycle_weight=cycle_weight,
                 )
 
             if architecture == "joint-inverse":
@@ -1149,6 +1234,7 @@ def main():
         "--architecture",
         choices=(
             "recurrent",
+            "progressive",
             "unet",
             "unet-forward",
             "projective-unet",
@@ -1190,6 +1276,8 @@ def main():
     parser.add_argument("--content-size", type=int, default=256)
     parser.add_argument("--shape-weight", type=float, default=2.0)
     parser.add_argument("--normal-weight", type=float, default=0.0)
+    parser.add_argument("--line-weight", type=float, default=0.0)
+    parser.add_argument("--cycle-weight", type=float, default=0.0)
     parser.add_argument(
         "--source-warp",
         choices=("none", "projective", "projective-hinges"),
