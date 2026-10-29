@@ -26,8 +26,8 @@
       "model": "straight_followup"
     }
   ],
-  "gallery": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v13/gallery.json",
-  "gallery_sha256": "5b2efdc7c03606acc4f7ed356a7e6f8a23db41094af7d7b2f367c6f5c0fd47d7",
+  "gallery": "docs/examples/architecture-comparison-v14/gallery.json",
+  "gallery_sha256": "9007978586ff0f690dd8c40352e768640ac5c21986f35690308b739e2aead60c",
   "input_rgb_sha256": {
     "08_00010_1": "eb17435e88a97256657948c552448b865e7b56503a6856d343b0414db103e8ef",
     "08_00018_1": "5057b9b1971eb2f636853f4be9053c5716d37a806c232b70de470157f42133c4",
@@ -34204,6 +34204,1348 @@
         }
       },
       "trainability_scope": "loader flags; training metadata recorded separately"
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "backward_map_sha256": "d04444f035f5d99674a4cc19b2074133ca2ed2201d6c068da6a4bda7bd36adcd",
+          "input_rgb_sha256": "eb17435e88a97256657948c552448b865e7b56503a6856d343b0414db103e8ef",
+          "photo_hw": [
+            1920,
+            1080
+          ],
+          "predictions_sha256": "122e45af0ccdf80105e19b6fce7dc032e7514ee8c0211e8148ff98380b7cdf23",
+          "raw_to_final_change": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.18087681263344,
+              "median": 0.21519015267926442,
+              "p95": 2.2229730823270937,
+              "rms": 0.9387698271096145
+            }
+          },
+          "scan_rgb_sha256": "dca378b4c031e3c707f5af68147caf5f22af8e01def0a792347d5010481df872",
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "backward_map_sha256": "17b88a1aca7d136b69514e945725691435de22a01655a58e1b51efc34b88838d",
+          "input_rgb_sha256": "5057b9b1971eb2f636853f4be9053c5716d37a806c232b70de470157f42133c4",
+          "photo_hw": [
+            1920,
+            1080
+          ],
+          "predictions_sha256": "6076cf9f0a00260e2cce0e3f332c09d4a7779ab1793a2acb2443611214bf7bce",
+          "raw_to_final_change": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 15.812358641876203,
+              "median": 0.2597377008709357,
+              "p95": 3.10780671019678,
+              "rms": 1.4201302936064395
+            }
+          },
+          "scan_rgb_sha256": "8934b53b01f2fe4dcfc81a4c3f0c89cc8c122478d5e53141cf0756be860959ee",
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "backward_map_sha256": "8d491448b3dd61f034eb3ff07b7b90188b123fdbedd9b6f79012d7ec3a7926d9",
+          "input_rgb_sha256": "bf8c454d1a0d8a2638d69ad328259d076bdc1efa204a310f8124374d5004392b",
+          "photo_hw": [
+            1080,
+            1920
+          ],
+          "predictions_sha256": "abddbdea0e1ff2a2c3608789450168c951f66d63385b49af49542c4a18cced7c",
+          "raw_to_final_change": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.699323283986906,
+              "median": 0.22089743858575747,
+              "p95": 2.24172626514464,
+              "rms": 1.0232978484491182
+            }
+          },
+          "scan_rgb_sha256": "a71a1c03436315ec8637ef8b5b8147eb3ee35dc9a131cdc545fa33bda061ecef",
+          "status": "ok"
+        }
+      },
+      "checkpoint": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-context-hinge-augmentation512-25000-v1/best.pt",
+      "checkpoint_format": "oneshotscan-dense-backward-unet-v1",
+      "checkpoint_sha256": "1ebe9ee1d07261eaebdef31feef5fd6d1fa95f11e8f540aae42f9faff99e619e",
+      "config": {
+        "attention_layers": 4,
+        "attention_position": "xy",
+        "base_channels": 48,
+        "coordinate_channels": true,
+        "grid_cols": 61,
+        "grid_rows": 89,
+        "input_size": 512,
+        "maximum_displacement": 0.5
+      },
+      "embedded_coarse_state_sha256": null,
+      "key": "context_hinge_augmentation",
+      "label": "Global-context U-Net with projective and hinge augmentation",
+      "loader_requires_grad_parameters": 21543605,
+      "metadata": {
+        "architecture": "unet",
+        "best_step": 25000,
+        "initial_checkpoint_sha256": null,
+        "learning_rate": 0.0003,
+        "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+        "mapping_formulation": "direct material-to-source sampling lattice",
+        "seed": 743,
+        "steps": 25000,
+        "training_sources": [
+          "doc3d",
+          "uvdoc-raw"
+        ]
+      },
+      "model_class": "oneshotscan.geometry.dense_map.DenseBackwardUNet",
+      "module_parameter_structure_sha256": "cc615e1af677d12b38df17012f2d8e055a10e7066d03b71d3d1df304d4544ac3",
+      "parameter_sha256": "9ed69ea00bbe61339f242508228ae7b14bfad9f9a79ce087370a5c5e39b1a7a2",
+      "parameters": 21543605,
+      "state_sha256": "f974b4c7ac9cdb08eb94f6413c52b4a0307e2e2da57b5ffa24f3cf76a93c7073",
+      "state_tensors": {
+        "context.0.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 1327104,
+          "sha256": "2d71a8291103bb36621004fe3ac5763b93934d07b5b73d7c0276554905d239f1",
+          "shape": [
+            384,
+            384,
+            3,
+            3
+          ]
+        },
+        "context.0.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "34e39c5d59f6d66e6e233a054d35c70e61e2b84b64ca126208d4ebf6e7471644",
+          "shape": [
+            384
+          ]
+        },
+        "context.0.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "a9820c0703fa957f22390f3556e3bdaedc6a2b48742c205d167aa86a3289cb6e",
+          "shape": [
+            384
+          ]
+        },
+        "context.0.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 1327104,
+          "sha256": "bde859718bccebbc2d12fa33af8fe3ef8ed036ca315594842c63fa765b58c3c2",
+          "shape": [
+            384,
+            384,
+            3,
+            3
+          ]
+        },
+        "context.0.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "d37205f198b3942173215ee47af51feae84bf971f3a07f1e213f8387b65ac1d0",
+          "shape": [
+            384
+          ]
+        },
+        "context.0.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "3925606156f9dd804d83885d21f937319677ceb777a065c700c43363b803c340",
+          "shape": [
+            384
+          ]
+        },
+        "context.1.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 1327104,
+          "sha256": "c1d6d67cb813fcc963ef24c212d582e02149c8234b8d89b774c0bb3610832d51",
+          "shape": [
+            384,
+            384,
+            3,
+            3
+          ]
+        },
+        "context.1.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "a15a49da0127e71a1a29ffa000451675cc1c6ae4aafb1cc1def60020da37a8f2",
+          "shape": [
+            384
+          ]
+        },
+        "context.1.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "79708d329778b128a47bad150d696e340ef8d149581ca2a6461c8e74056b423c",
+          "shape": [
+            384
+          ]
+        },
+        "context.1.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 1327104,
+          "sha256": "6ec949cfb3e1bf3e9e9b9b19b4f7cfae74205d0bf2fa15202e30ba5f64a96261",
+          "shape": [
+            384,
+            384,
+            3,
+            3
+          ]
+        },
+        "context.1.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "1d47aecb99ace42ab8599796e4020e2fc52f4b1de50c19f645f366283bebd778",
+          "shape": [
+            384
+          ]
+        },
+        "context.1.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "c659cbac384293de97fe7baade7f44e6bef3d5fd579fb57ef9ebb009d84afc15",
+          "shape": [
+            384
+          ]
+        },
+        "decode.0.fuse.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 1492992,
+          "sha256": "b92fce2aa25bab72289c8b7a373bb4dbccda0755f216417ac195f69de1eb4737",
+          "shape": [
+            288,
+            576,
+            3,
+            3
+          ]
+        },
+        "decode.0.fuse.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "00e040801e9bfbcc67730afc9797e9b30e4b9884d7b3165656517c9a0d0134b7",
+          "shape": [
+            288
+          ]
+        },
+        "decode.0.fuse.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "1f1c82c3e79f41f4a1e58c1710d0b247b725b2e5d80075064f07895c923bccfc",
+          "shape": [
+            288
+          ]
+        },
+        "decode.0.fuse.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 746496,
+          "sha256": "b78bf84a5da4d166b20eeae273d25f633e8daecb287722fdc2ead2951f210915",
+          "shape": [
+            288,
+            288,
+            3,
+            3
+          ]
+        },
+        "decode.0.fuse.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "490a5209572f5616cadbb1efdbb81ded5dfe3acdd03acbf6fedd89f968cb77bc",
+          "shape": [
+            288
+          ]
+        },
+        "decode.0.fuse.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "492fbc9f4a470b054d4d8b7abe2c6ba96b38310a51b7671acff6daa22fe78ffd",
+          "shape": [
+            288
+          ]
+        },
+        "decode.0.fuse.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 165888,
+          "sha256": "d8336e8a6d03e68863063b8e335748509c665345c4a8b93e1c5d22bc29ba2dd1",
+          "shape": [
+            288,
+            576,
+            1,
+            1
+          ]
+        },
+        "decode.0.upsample.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "328f48be73f7ac690aaa0f460c5cb1417f3fa8e69a8f11feee3a38275ecf3500",
+          "shape": [
+            1152
+          ]
+        },
+        "decode.0.upsample.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 442368,
+          "sha256": "fba83cc25670e1e631bcc267843e0f54b79cf70e66782f53cbd4a278359617d3",
+          "shape": [
+            1152,
+            384,
+            1,
+            1
+          ]
+        },
+        "decode.1.fuse.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 663552,
+          "sha256": "d61b0752f331c80cc59166f3518451a8051a54a291c4541da9aecba7b16f8e3b",
+          "shape": [
+            192,
+            384,
+            3,
+            3
+          ]
+        },
+        "decode.1.fuse.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "649d25b87b4a22aade277f110fda8af8d2e879a39ee006ebbe768f1240922351",
+          "shape": [
+            192
+          ]
+        },
+        "decode.1.fuse.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "ef4d95e5033514948ec0252004cf1b2da3e944f1abcfca628140fac945a41109",
+          "shape": [
+            192
+          ]
+        },
+        "decode.1.fuse.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 331776,
+          "sha256": "00f6f24c275b8846c074f4d7c14e6f5d233ef668df47727a8d9d1c47b956495e",
+          "shape": [
+            192,
+            192,
+            3,
+            3
+          ]
+        },
+        "decode.1.fuse.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "bc2cbc36dd597ce0094319ab4b6115422ba908e28f43ad78406d5cab889a913c",
+          "shape": [
+            192
+          ]
+        },
+        "decode.1.fuse.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "38eaa94f13f079bfec9060fc7ec8ba8bb0e09cbad2593f9c48abbaaf327577d6",
+          "shape": [
+            192
+          ]
+        },
+        "decode.1.fuse.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 73728,
+          "sha256": "33dd5a997a16849428744f357093e4777d9c1ab721edb929392281a804e797c6",
+          "shape": [
+            192,
+            384,
+            1,
+            1
+          ]
+        },
+        "decode.1.upsample.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 768,
+          "sha256": "182c666383bf35c8ebc1b3b6c1c290027448e5a0f7986bcbc4635f8db5c12823",
+          "shape": [
+            768
+          ]
+        },
+        "decode.1.upsample.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 221184,
+          "sha256": "77037de9904abc2ee4485b50e684b8f9bc2751e22d0bc8c6883f3ff597b3feed",
+          "shape": [
+            768,
+            288,
+            1,
+            1
+          ]
+        },
+        "decode.2.fuse.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 165888,
+          "sha256": "b75eb8a066ba78af8e35aaf4190bc972242bbd6ea337760a963aaadb24a1350c",
+          "shape": [
+            96,
+            192,
+            3,
+            3
+          ]
+        },
+        "decode.2.fuse.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "9efe0374b66797547ca30f110032587ec8317e3b681d7d6de1a532d5bf70322b",
+          "shape": [
+            96
+          ]
+        },
+        "decode.2.fuse.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "2d0967db78aed77041ecd8b92b3775676b0fced033d23c99da103d270daeced3",
+          "shape": [
+            96
+          ]
+        },
+        "decode.2.fuse.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 82944,
+          "sha256": "0883c0f457cfe349e2fce1e7670eaf15ba67ade44135bdb75ba96ea3de306bab",
+          "shape": [
+            96,
+            96,
+            3,
+            3
+          ]
+        },
+        "decode.2.fuse.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "64a477dac46046cd0acf496239bc323597c9e8d0ccf04d5ee41c5ab32d7d16ff",
+          "shape": [
+            96
+          ]
+        },
+        "decode.2.fuse.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "52bd7d56f3227f4ce13615c887eefadf980a8e629037d71f3de6309bbfcc3673",
+          "shape": [
+            96
+          ]
+        },
+        "decode.2.fuse.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 18432,
+          "sha256": "3ff42be8282e7fef37076a5e588f3e3dd1d9d644e0ea8eccc74bcbd62163c5cc",
+          "shape": [
+            96,
+            192,
+            1,
+            1
+          ]
+        },
+        "decode.2.upsample.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "7f219b2c0d6970df6ca3ff4d792148a092c47723014e6e1333cf82e7f79b22ae",
+          "shape": [
+            384
+          ]
+        },
+        "decode.2.upsample.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 73728,
+          "sha256": "8a123788073a09290bfa7bcde348185ff493f9fbdde8bdcf11feab0c34000b07",
+          "shape": [
+            384,
+            192,
+            1,
+            1
+          ]
+        },
+        "decode.3.fuse.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 41472,
+          "sha256": "894b4b377c5c848623d6c89d06a1ab6f63e707e3b8803799bfaef02dd0239c86",
+          "shape": [
+            48,
+            96,
+            3,
+            3
+          ]
+        },
+        "decode.3.fuse.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "b90758a62064d369d86e30d573d7a8f66488e8e1ba0fc5debd70fa4916c0a990",
+          "shape": [
+            48
+          ]
+        },
+        "decode.3.fuse.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "9dfac32ae43605c4befb5ed91dd70d7ebb2a7702a2180ad3cbcd79e6edf56ce6",
+          "shape": [
+            48
+          ]
+        },
+        "decode.3.fuse.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 20736,
+          "sha256": "ee8cfa07a49dc55c648635080738ec367aeeee41a18613b2fcd3aa209c3c5fec",
+          "shape": [
+            48,
+            48,
+            3,
+            3
+          ]
+        },
+        "decode.3.fuse.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "3c868fae9db14475bf1035ac1f57593d46dcb77f7334eec6bbd0596f443ef0d3",
+          "shape": [
+            48
+          ]
+        },
+        "decode.3.fuse.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "3f845da122fd6a3f6f9d7596f5beca252c833daf5f7cecc7c8e07d20a358b9b6",
+          "shape": [
+            48
+          ]
+        },
+        "decode.3.fuse.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 4608,
+          "sha256": "f0ec0c3d08f35a8e24b4fd111920bbf0b4dc5b6ca4092485a434314a36843211",
+          "shape": [
+            48,
+            96,
+            1,
+            1
+          ]
+        },
+        "decode.3.upsample.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "8c020aacaedbcbc3379c4a278a053bd84b19bf55c640d7a96ba9d8cc216f426c",
+          "shape": [
+            192
+          ]
+        },
+        "decode.3.upsample.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 18432,
+          "sha256": "d639103c18fbbe90a8c429ddc0e031340f76df5e98a27da0877e8117f5da0407",
+          "shape": [
+            192,
+            96,
+            1,
+            1
+          ]
+        },
+        "downsample.0.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 41472,
+          "sha256": "bf3168d431100653059ed235f04e83b7372cff77c467636856573d4fb3319ea2",
+          "shape": [
+            96,
+            48,
+            3,
+            3
+          ]
+        },
+        "downsample.0.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "677632b99ae9fc6057d0bce6bdf17198829382165b5fce7248a504420c7c771d",
+          "shape": [
+            96
+          ]
+        },
+        "downsample.0.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "7fc5b341431b51df09ed942da6af0a64ca19753fbe5cdd71f45bb1ba2c4588d5",
+          "shape": [
+            96
+          ]
+        },
+        "downsample.0.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 82944,
+          "sha256": "b16249b032994b70181334f56c84c7eee923b8dc3bc5a7cc1aee2392db492891",
+          "shape": [
+            96,
+            96,
+            3,
+            3
+          ]
+        },
+        "downsample.0.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "46d64923a3224d5998fd2442bd000bf355598efc2bed718c39458002edd2b2ed",
+          "shape": [
+            96
+          ]
+        },
+        "downsample.0.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 96,
+          "sha256": "5b358b4cfae5675294fe23204b8da0094d23d174f742948d95363a102991db3d",
+          "shape": [
+            96
+          ]
+        },
+        "downsample.0.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 4608,
+          "sha256": "7138aef055cd92991a0f7ddc5dcb4da38c0694bd5dad798494223dcddf2d6697",
+          "shape": [
+            96,
+            48,
+            1,
+            1
+          ]
+        },
+        "downsample.1.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 165888,
+          "sha256": "9473d1c8878892dc1359882969c563731f4d95534b770afa86784f73bc420826",
+          "shape": [
+            192,
+            96,
+            3,
+            3
+          ]
+        },
+        "downsample.1.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "e8cf4e9c67b3745f1eaab2f1c6951ed8c70ebd6077e81aee9176a5474c70c1b9",
+          "shape": [
+            192
+          ]
+        },
+        "downsample.1.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "cf63fea4c813a89d4d3f4b6f1999f234cd58e16f002ef1374b6ebc12da7271fa",
+          "shape": [
+            192
+          ]
+        },
+        "downsample.1.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 331776,
+          "sha256": "755e87ac6ca303ff5f828711a9a6a581c4fbd0d9a803fa90cf61e422eded8fcc",
+          "shape": [
+            192,
+            192,
+            3,
+            3
+          ]
+        },
+        "downsample.1.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "e36e9c3364e3d85067653605ba1d3b42369810ee114f6bd76cfaf89c92b3cd10",
+          "shape": [
+            192
+          ]
+        },
+        "downsample.1.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 192,
+          "sha256": "f8e772264e66ae65c713e1d6a5db959eb5792e386e93802173e8a15a3e096ab5",
+          "shape": [
+            192
+          ]
+        },
+        "downsample.1.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 18432,
+          "sha256": "c520f507d05c19f3aa3649b5bbde2c01154c6f8a9f5d8c10aaa9aa5e7d8d9a46",
+          "shape": [
+            192,
+            96,
+            1,
+            1
+          ]
+        },
+        "downsample.2.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 497664,
+          "sha256": "49a0743c7ffb1c47d58b34281e71b91152e5eab86e26c546715bb2369507d60a",
+          "shape": [
+            288,
+            192,
+            3,
+            3
+          ]
+        },
+        "downsample.2.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "a32411a15b41a4d7315066523378a9be738edef1f93aeafc08bced39419e5b22",
+          "shape": [
+            288
+          ]
+        },
+        "downsample.2.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "aaf355182b04a685934ad85bd40a869a7b72c8fa885a613593f81052ceab756e",
+          "shape": [
+            288
+          ]
+        },
+        "downsample.2.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 746496,
+          "sha256": "2b36fff0be45290440ab0012390ded70f554c1604601fbfcc7b4f66bc9193820",
+          "shape": [
+            288,
+            288,
+            3,
+            3
+          ]
+        },
+        "downsample.2.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "e8b3a756f4ae0cc82cee8f40981a5f4a5bfd1604577885e2bd43b7c875f918ac",
+          "shape": [
+            288
+          ]
+        },
+        "downsample.2.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 288,
+          "sha256": "39d5607e0f059e42731feb0256907333cca0da8e106e52d5c04be02efd72279d",
+          "shape": [
+            288
+          ]
+        },
+        "downsample.2.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 55296,
+          "sha256": "7d28bce8df58c1258a6978a3892f7f76b009612c985124de350284006b85e57d",
+          "shape": [
+            288,
+            192,
+            1,
+            1
+          ]
+        },
+        "downsample.3.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 995328,
+          "sha256": "be5439fbe218feecbac3e377f5e07ada63a3b9f924fa6becbdbe5dc1b765c196",
+          "shape": [
+            384,
+            288,
+            3,
+            3
+          ]
+        },
+        "downsample.3.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "17ad7791e731ac3196d0f5b62a385ccd813e6a8405e0ce9f4598ee88d5fd3468",
+          "shape": [
+            384
+          ]
+        },
+        "downsample.3.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "007690cf24831c5c2b075f672b731383ae5840e66e3ca754b3aaf8dda15bf1bd",
+          "shape": [
+            384
+          ]
+        },
+        "downsample.3.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 1327104,
+          "sha256": "c59b9eebadac698ef1b205370be5ef198d76aa1e946a3be8ad9536957d3912da",
+          "shape": [
+            384,
+            384,
+            3,
+            3
+          ]
+        },
+        "downsample.3.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "d1b28734135537724115650039fe8c088936a7f4e2448a2cb9b38e48f7f45407",
+          "shape": [
+            384
+          ]
+        },
+        "downsample.3.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "1e9a7901f2d6d1fdd1d75e62586bd4ca7a736d78df603a329c155698d012cf3c",
+          "shape": [
+            384
+          ]
+        },
+        "downsample.3.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 110592,
+          "sha256": "ea267a31496f868db57a686ca1f8ce606eeef46387cbc9538cd3973e828d3de7",
+          "shape": [
+            384,
+            288,
+            1,
+            1
+          ]
+        },
+        "field.bias": {
+          "dtype": "torch.float32",
+          "elements": 5,
+          "sha256": "5ab899f50884f4c732f20c9408d551cc6a9ed145c0fb3e87000ef452cd089ec6",
+          "shape": [
+            5
+          ]
+        },
+        "field.weight": {
+          "dtype": "torch.float32",
+          "elements": 2160,
+          "sha256": "b7e711daee70a75994b76ab3f5cf70e64c571c630c7886a3aa2d65a3ef91740e",
+          "shape": [
+            5,
+            48,
+            3,
+            3
+          ]
+        },
+        "global_context.blocks.0.attention_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "0c9be1cca71b0af9009e37cc0dd1fabaae64b04037c6929838194d4993df3e6e",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.attention_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "99d492eeffe6cc36d0734c0c9e156875b75bbed3d37f9e4d5d3d24e1fd9327e0",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.feedforward.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 1536,
+          "sha256": "fa362be6216d0aab231010ac5cf70c885bed2220e47007deb5e0e3b6fbd92eed",
+          "shape": [
+            1536
+          ]
+        },
+        "global_context.blocks.0.feedforward.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "d6469175251c723c48d68dde44f35d6e0f450b5286987fb9854b5054cae5a11b",
+          "shape": [
+            1536,
+            384
+          ]
+        },
+        "global_context.blocks.0.feedforward.2.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "08194854d2d3ac099e991c801002e624552eca81c928b803a18558f9e07034a0",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.feedforward.2.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "6013bf04d27e39f53cc871574567ad6b282f1fb311cb04826826da6da02a9495",
+          "shape": [
+            384,
+            1536
+          ]
+        },
+        "global_context.blocks.0.feedforward_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "12d3b6c6add86788ceaf03206f1bdebc34206eeec1fa4a62f8d1130b86898ac6",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.feedforward_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "0b5ddea9a354aacbee3e687ab20fdd3f082bfffa1ff0bd8073cb0da651c08eff",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.projection.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "a8d9db65321dac36c53bf6d062549016b5d99440c6bd30a774584de8a1ce1100",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.0.projection.weight": {
+          "dtype": "torch.float32",
+          "elements": 147456,
+          "sha256": "fb612572ee76850beeebf928bae26a54036b24fb5113eb8193c4b0bfe743fb95",
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "global_context.blocks.0.qkv.bias": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "a75b60d4afa911605459f59c22098752e6ca9d9df05325619dc43efa6e59691d",
+          "shape": [
+            1152
+          ]
+        },
+        "global_context.blocks.0.qkv.weight": {
+          "dtype": "torch.float32",
+          "elements": 442368,
+          "sha256": "10b4082ea19d126c46f67b08091f43daf68f79bd66424a18d5380c90bb497888",
+          "shape": [
+            1152,
+            384
+          ]
+        },
+        "global_context.blocks.1.attention_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "fb2f90c6e50960c511b2d48cf27481837dec15b102e6fc7f28f3cc6f224126cd",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.attention_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "39d30e170b756ce4e7198832664fa02fdcb524617d3a3aff9f3490c8f4938ab2",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.feedforward.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 1536,
+          "sha256": "91677c1cd01ea00a27d6d804ed05c88a2ebd45b157f259361117405ffa5b54bf",
+          "shape": [
+            1536
+          ]
+        },
+        "global_context.blocks.1.feedforward.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "4e93bc4c2c0de8f8983fec66488512f39785d382de9a1e82bccc252f1fb87ff0",
+          "shape": [
+            1536,
+            384
+          ]
+        },
+        "global_context.blocks.1.feedforward.2.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "7ebf86c08c3f0df51c8976688654b956f8cd43074970ed093da23871d8569404",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.feedforward.2.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "a1b912637f9326f16f152012af44e8790034beb54d9e5f6e4f42bcd78fc512a9",
+          "shape": [
+            384,
+            1536
+          ]
+        },
+        "global_context.blocks.1.feedforward_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "3e85eb0cff7fc033614b60d0588cbe5fb5fc0edb459cab32815443e9e65b3283",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.feedforward_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "95b83a502104e260bbf3b1dd3a3edddc0f3d09cf307b2e49f5709c6af84336cc",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.projection.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "82af91ff5245efc5c9e1ca1d8843bf45b3953f10de3f3c50cc06b1beeb67188f",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.1.projection.weight": {
+          "dtype": "torch.float32",
+          "elements": 147456,
+          "sha256": "8ed9c15187d6511f9994addd8f211ffb4d2ca32fdc0667ab857b2a1f5ac20445",
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "global_context.blocks.1.qkv.bias": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "41d05b154f3c47a8720d2316af02aac1530c03b9c6c1623ed09f8ee9b5635b17",
+          "shape": [
+            1152
+          ]
+        },
+        "global_context.blocks.1.qkv.weight": {
+          "dtype": "torch.float32",
+          "elements": 442368,
+          "sha256": "3eba73f6feaf5ebefb3fd2cd495ba3b8271406a3a43c0f64b4f7d7b676967802",
+          "shape": [
+            1152,
+            384
+          ]
+        },
+        "global_context.blocks.2.attention_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "34b561389282fde1d8cc3f834b24895120f7951841bba57ea135a91e4fb3683e",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.attention_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "d4c0d4e3724e15f1f5c72c7eb4025435fa5fef22eb75db1260ebfc537ba9e8df",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.feedforward.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 1536,
+          "sha256": "7cebd44e72487309baab485c46b63a84949c11c7a0a022e68917e92e966ea57c",
+          "shape": [
+            1536
+          ]
+        },
+        "global_context.blocks.2.feedforward.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "a6826482a2935733142f89593afbbb52c7372b605ea821e5a84450bbd53261a6",
+          "shape": [
+            1536,
+            384
+          ]
+        },
+        "global_context.blocks.2.feedforward.2.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "faaef4af8e7d9b6ab2f3d0dcd33d7fa3eabea1f2909b36c1db85249d569522ca",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.feedforward.2.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "d68de3614e70d3b45cb16e75638d8d5b83ea7fd7afa1aa0a44471321ca4e24d5",
+          "shape": [
+            384,
+            1536
+          ]
+        },
+        "global_context.blocks.2.feedforward_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "1af6df3ae110b6e5ca44383710f7066261abe05e41b14f50a679bed0a0be0dda",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.feedforward_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "3245fe611f9a7a07249ac08318bc58c6f23298dce28c6df21bd8d082ba7898be",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.projection.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "5b4c984e98714c4eced304520471fd26e3d22cdb6f2cef6d22a5e6c53b5ae05e",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.2.projection.weight": {
+          "dtype": "torch.float32",
+          "elements": 147456,
+          "sha256": "c1c2ed3e6a12e0a7259449f6254840d91b8551d79f4a3a770df2e49ed89a746c",
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "global_context.blocks.2.qkv.bias": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "67e13cffa539b20af6a9886ec57e46cd9116d4431acedc40a1e9d3b02d1b86cf",
+          "shape": [
+            1152
+          ]
+        },
+        "global_context.blocks.2.qkv.weight": {
+          "dtype": "torch.float32",
+          "elements": 442368,
+          "sha256": "d12d6f2b848cc752b94603d17653ef1d92c6ccf3582e9363912274e5f178e491",
+          "shape": [
+            1152,
+            384
+          ]
+        },
+        "global_context.blocks.3.attention_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "f9c2798a65ff6b0e5b6bf7349faa78ce40a91790e82a50d579caff9f10621dc7",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.attention_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "5cb282d9f0e6c6d213586e9719b4ef11451dbe9bb794bf7107cf7e74c492d880",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.feedforward.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 1536,
+          "sha256": "12359e2883af314b1702cd126cc40c840fe3b6b69c96d37c6bdf74966a997799",
+          "shape": [
+            1536
+          ]
+        },
+        "global_context.blocks.3.feedforward.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "411066e83c2bed18c887e078290b5fd7c71c71aaf6b5710fea963c2db48c2cfe",
+          "shape": [
+            1536,
+            384
+          ]
+        },
+        "global_context.blocks.3.feedforward.2.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "9821107d007208ac66a21276f369bf3d8140ad5b93db72da760933b5616d3438",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.feedforward.2.weight": {
+          "dtype": "torch.float32",
+          "elements": 589824,
+          "sha256": "9c43aa5ef528651a7319948da5afb2a73eb30882b63e070a530c079c36c8d28f",
+          "shape": [
+            384,
+            1536
+          ]
+        },
+        "global_context.blocks.3.feedforward_norm.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "947b0b470e0216f1159d587603d519f751346558867b1a85781741e17c62f0a1",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.feedforward_norm.weight": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "1be783344db51a3c63063d8d3621ad7ee0593012d5e793447ba8a2178a5479f3",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.projection.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "bcae4ee91c3b062bdf8ecdb4d8108082a39340b53cd888daf2dbea9b13d077de",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.blocks.3.projection.weight": {
+          "dtype": "torch.float32",
+          "elements": 147456,
+          "sha256": "1baa46724c0dd28228c3ac1bf982c7e513518c7baa1754d0531a369f10d53c56",
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "global_context.blocks.3.qkv.bias": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "285f9c2614274a008e2b09e956d499ba5beed8b94a3cde8597ff5b1272d3428e",
+          "shape": [
+            1152
+          ]
+        },
+        "global_context.blocks.3.qkv.weight": {
+          "dtype": "torch.float32",
+          "elements": 442368,
+          "sha256": "85f23c223637da258185ea2b4b0df969abb3880b934ec1cb8e18f9f39b450d1c",
+          "shape": [
+            1152,
+            384
+          ]
+        },
+        "global_context.position.0.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "8265b17691c86286502f40ba999b7d6997bb6a70132a91d3ebd3f884690237be",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.position.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 768,
+          "sha256": "400b01e490ca632116bcb85bfb35ba30c1ff46227242f43e227d1d7c8898994b",
+          "shape": [
+            384,
+            2
+          ]
+        },
+        "global_context.position.2.bias": {
+          "dtype": "torch.float32",
+          "elements": 384,
+          "sha256": "c80f901132ac1a7ef22f4cacbbb6b7d0427136d92da01169cd0e9f6d3b5023f1",
+          "shape": [
+            384
+          ]
+        },
+        "global_context.position.2.weight": {
+          "dtype": "torch.float32",
+          "elements": 147456,
+          "sha256": "c4b30e4b079fd4dcfba8f70fbfbdd8ac651ad25f4aa897c8bae619877a3a1ba5",
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "material": {
+          "dtype": "torch.float32",
+          "elements": 10858,
+          "sha256": "e45443eade58a1c704a12762d0dfd129b8be04b131e9f54c16a8772af718a107",
+          "shape": [
+            1,
+            2,
+            89,
+            61
+          ]
+        },
+        "stem.1.path.0.weight": {
+          "dtype": "torch.float32",
+          "elements": 10368,
+          "sha256": "f03669393e3f5ed0a2986f9a3601cf7e209233be68569321fa50c8d3433bc7bf",
+          "shape": [
+            48,
+            24,
+            3,
+            3
+          ]
+        },
+        "stem.1.path.1.bias": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "d4d1528a680251239bac1c8bfca691c9701e0d1f75b56dc1ab05f6d7d17b57ec",
+          "shape": [
+            48
+          ]
+        },
+        "stem.1.path.1.weight": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "57e1a8ed5514c204d8d461afec2bbba1e6c6e9c94668da8de1147b0c2450f8a0",
+          "shape": [
+            48
+          ]
+        },
+        "stem.1.path.3.weight": {
+          "dtype": "torch.float32",
+          "elements": 20736,
+          "sha256": "ebe567ea82be107e54adea91c10c6802ce730f94e05b51a7003b2ac5d54e4072",
+          "shape": [
+            48,
+            48,
+            3,
+            3
+          ]
+        },
+        "stem.1.path.4.bias": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "2f0956a6eae3e29ac041d0f34560a02c1955b9f9c2aa1663bed543dd8f459a23",
+          "shape": [
+            48
+          ]
+        },
+        "stem.1.path.4.weight": {
+          "dtype": "torch.float32",
+          "elements": 48,
+          "sha256": "b98fd2eb0dd9cdc48de3d6b29f51de54243b120397cc5558f45c589b45ddd054",
+          "shape": [
+            48
+          ]
+        },
+        "stem.1.skip.weight": {
+          "dtype": "torch.float32",
+          "elements": 1152,
+          "sha256": "b7314b2ff4a077d51d451f9d522c92fd4af770e9231fcbd6e6f32fa508807fa7",
+          "shape": [
+            48,
+            24,
+            1,
+            1
+          ]
+        }
+      },
+      "trainability_scope": "loader flags; training metadata recorded separately"
     }
   ],
   "pairs": [
@@ -35943,6 +37285,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 12.679528943238427,
+              "median": 4.028770767740791,
+              "p95": 8.385346795080494,
+              "rms": 4.958654125841882
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.96802916247109,
+              "median": 4.319762235856121,
+              "p95": 8.562621582988484,
+              "rms": 5.150517319773437
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 38.603074668234136,
+              "median": 16.7924884607074,
+              "p95": 33.565291835488395,
+              "rms": 20.09830573831463
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 68.91595052025218,
+              "median": 17.51997939297754,
+              "p95": 33.757146933536525,
+              "rms": 20.675933170568552
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.778134351173167,
+              "median": 3.2057651374457823,
+              "p95": 8.569513167875076,
+              "rms": 4.427084277924138
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.457224320780675,
+              "median": 3.082399476810206,
+              "p95": 8.433879586779389,
+              "rms": 4.240525987625963
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "spatial_query_native",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 0,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 1701443,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 4.742790468996115,
               "median": 1.71933848339812,
               "p95": 3.200240020041729,
@@ -37578,6 +39013,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 10.524460367879557,
+              "median": 3.14407600443505,
+              "p95": 8.439733537578347,
+              "rms": 4.258191110853216
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.547523195702201,
+              "median": 3.080774202686447,
+              "p95": 8.431009312964065,
+              "rms": 4.248815563908919
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.20500084334174,
+              "median": 27.776357646487153,
+              "p95": 50.01370445067913,
+              "rms": 31.362315252809076
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.23925790391897,
+              "median": 27.74744153611432,
+              "p95": 50.01763092649283,
+              "rms": 31.390593268022453
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 0.9999533081197179,
+            "joint_supported_points": 21416,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.876577182145125,
+              "median": 5.417047412357749,
+              "p95": 8.697618268311334,
+              "rms": 5.696256624582652
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.520143213147465,
+              "median": 5.449524002288562,
+              "p95": 8.669167033767772,
+              "rms": 5.733533363057091
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "recurrent_native",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 0,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 999244,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 8.172606333136757,
               "median": 2.2680286560120626,
               "p95": 5.419347522361588,
@@ -39120,6 +40648,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 9.393844581829706,
+              "median": 2.410179760771433,
+              "p95": 6.353872659582788,
+              "rms": 3.338513957327421
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.431755362204433,
+              "median": 2.49870233634198,
+              "p95": 6.331796291237955,
+              "rms": 3.3692565920188025
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.08381179896748,
+              "median": 26.00485247189739,
+              "p95": 47.41763552819537,
+              "rms": 29.687906842589562
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.120003288657855,
+              "median": 25.97187118490876,
+              "p95": 47.426362770786646,
+              "rms": 29.73284291252527
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.059436007582278,
+              "median": 5.370553896593103,
+              "p95": 9.049672347705368,
+              "rms": 5.660760760722774
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.2219447547953,
+              "median": 5.410795292670559,
+              "p95": 9.102743523683516,
+              "rms": 5.709655689382247
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "spatial_neighborhood_recurrent_native",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 0,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 1057065,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 16.914219261350173,
               "median": 2.8189890492824317,
               "p95": 5.353419353651238,
@@ -40569,6 +42190,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 9.175188999246785,
+              "median": 2.7236297747279004,
+              "p95": 6.481047030026021,
+              "rms": 3.470190865900956
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.137865289170527,
+              "median": 2.788962993375277,
+              "p95": 6.474162594808202,
+              "rms": 3.492572703010322
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 54.64182311457965,
+              "median": 21.326117824539615,
+              "p95": 45.97876186325619,
+              "rms": 26.844537001062424
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 54.6753105341159,
+              "median": 23.23164722927929,
+              "p95": 45.983717338124855,
+              "rms": 27.428302044599274
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 15.065110875329715,
+              "median": 4.666553041666818,
+              "p95": 11.166015518294945,
+              "rms": 6.003634735312457
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 14.585623886173055,
+              "median": 4.572594039948625,
+              "p95": 11.27243579109472,
+              "rms": 5.972146916002353
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "direct_unet_native",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.00170504965105212,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 6368143,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 2
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 14.923733578078204,
               "median": 2.433736403702553,
               "p95": 4.947138234610872,
@@ -41925,6 +43639,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 14.939531105012227,
+              "median": 2.557817753781049,
+              "p95": 6.658289766101226,
+              "rms": 3.5501322082537268
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 15.518139812298383,
+              "median": 2.306350525871046,
+              "p95": 6.633924907936484,
+              "rms": 3.4431617389219578
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 0.999906616239436,
+            "joint_supported_points": 21415,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.544915700291085,
+              "median": 27.659750568975614,
+              "p95": 47.92106305852917,
+              "rms": 30.68069363703667
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.58290700189242,
+              "median": 26.667846004053708,
+              "p95": 47.9300378283173,
+              "rms": 29.91077592793919
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 16.88900553385406,
+              "median": 4.525167702553742,
+              "p95": 7.6834088478661045,
+              "rms": 4.969670046036004
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 16.37337920318305,
+              "median": 4.25993386993451,
+              "p95": 7.765414567031112,
+              "rms": 4.844167418415763
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "direct_forward_unet_native",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 84,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.0015743610846011015,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 6896766,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 8.17988186129643,
               "median": 3.1436254936848824,
               "p95": 6.131126635760349,
@@ -43188,6 +44995,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 8.52842588480093,
+              "median": 3.136418477890571,
+              "p95": 7.046874797329492,
+              "rms": 3.8948522541264556
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 8.501900619026573,
+              "median": 3.1552408895737623,
+              "p95": 7.052532495707233,
+              "rms": 3.9048496272712274
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.48096310861242,
+              "median": 28.00025820450277,
+              "p95": 49.08750215559033,
+              "rms": 30.947534497397537
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.511606389587165,
+              "median": 28.257422908220896,
+              "p95": 49.09722086835312,
+              "rms": 31.217253715945734
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.07546371043718,
+              "median": 3.613536500782461,
+              "p95": 6.548077317924358,
+              "rms": 4.095062593062618
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.54553794588453,
+              "median": 3.5338917450674674,
+              "p95": 6.340593931327834,
+              "rms": 4.037952101974272
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "global_context_unet",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": true,
+      "state_overlap": {
+        "common_tensor_names": 138,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.0005037471821960956,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 21554463,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 138
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 11.74296205029422,
               "median": 4.889107296603338,
               "p95": 8.325053057638714,
@@ -44358,6 +46258,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 7.642090511282449,
+              "median": 3.0074757188300163,
+              "p95": 5.555557606387694,
+              "rms": 3.397335735668887
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.8355988375855175,
+              "median": 3.0552479563754704,
+              "p95": 5.6096711268037165,
+              "rms": 3.451184115547337
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 50.088286022365956,
+              "median": 21.16760423963408,
+              "p95": 43.32279606717225,
+              "rms": 25.43363259931901
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 50.113261573214906,
+              "median": 21.4488771475767,
+              "p95": 43.324559928477505,
+              "rms": 25.49241906164276
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.512798376785112,
+              "median": 5.259770655699051,
+              "p95": 7.894705052041393,
+              "rms": 5.479668261546658
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.772248071692697,
+              "median": 5.229616647765058,
+              "p95": 7.91387796292341,
+              "rms": 5.492380694705562
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "paper_attention",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 36,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.001036195458261211,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 10478718,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 14.379542852239421,
               "median": 5.206159743788458,
               "p95": 9.930158742722147,
@@ -45435,6 +47428,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 10.915729744245702,
+              "median": 4.394670454233622,
+              "p95": 8.23591113753824,
+              "rms": 5.0622675082312485
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 19.68275846442316,
+              "median": 4.133702734245807,
+              "p95": 8.671741812760786,
+              "rms": 5.1168637481874235
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 60.61323829798374,
+              "median": 27.18206506953864,
+              "p95": 54.34369246985311,
+              "rms": 32.21578356762149
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 60.637851486204205,
+              "median": 32.07664059093599,
+              "p95": 54.34666887392521,
+              "rms": 34.18120919720512
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 0.9994396974366158,
+            "joint_supported_points": 21405,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 25.4201571888645,
+              "median": 6.398331222409921,
+              "p95": 10.48936865898367,
+              "rms": 6.839564869922849
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 21.624279579948457,
+              "median": 6.103660037616947,
+              "p95": 8.92632104966118,
+              "rms": 6.294078142833278
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "fold_regions",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 138,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 21807975,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 137
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 3.4124538656180188,
               "median": 0.8564836745897576,
               "p95": 1.5006288805950319,
@@ -46419,6 +48505,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 9.178356735801316,
+              "median": 2.864739792760461,
+              "p95": 6.958020348823727,
+              "rms": 3.7760856059511934
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.008609066432447,
+              "median": 3.016101627465051,
+              "p95": 6.977064415324064,
+              "rms": 3.8998458045300968
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 52.56135399466022,
+              "median": 25.371570061389527,
+              "p95": 46.123577281208796,
+              "rms": 28.839202179405635
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 52.5902564991968,
+              "median": 25.762861119887685,
+              "p95": 46.12901414449269,
+              "rms": 29.013648692649067
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.207143147786496,
+              "median": 4.3727462185001365,
+              "p95": 7.496697522906537,
+              "rms": 4.696437353096303
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.111683645985954,
+              "median": 4.524288816510466,
+              "p95": 7.438858148045915,
+              "rms": 4.774679545773473
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "content_control",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": true,
+      "state_overlap": {
+        "common_tensor_names": 138,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.0005037471821960956,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 21554463,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 138
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 6.526636918297779,
               "median": 1.8838358914631104,
               "p95": 4.024359693493516,
@@ -47305,6 +49484,99 @@
     {
       "cases": {
         "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.341815619046969,
+              "median": 3.1224461805794137,
+              "p95": 7.407946175912071,
+              "rms": 4.130301531090022
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.28780080940049,
+              "median": 3.325992175999584,
+              "p95": 7.416507600635909,
+              "rms": 4.263010797332111
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 52.264627034582965,
+              "median": 25.980222555403916,
+              "p95": 46.26823850994388,
+              "rms": 29.227434225885766
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 52.28464204524023,
+              "median": 26.308253537160972,
+              "p95": 46.26854906390394,
+              "rms": 29.32519326707643
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.207176208496094,
+              "median": 4.747639364659309,
+              "p95": 7.5000152587890625,
+              "rms": 4.849980866451954
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.749169305627712,
+              "median": 4.874561227529875,
+              "p95": 7.298396786749467,
+              "rms": 4.959146872793727
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "content_supervised",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": true,
+      "state_overlap": {
+        "common_tensor_names": 138,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.0005037471821960956,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 21554463,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 138
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
           "status": "unavailable; a capture was rejected or missing"
         },
         "08_00018_1": {
@@ -48103,6 +50375,99 @@
     {
       "cases": {
         "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.9980456710743,
+              "median": 3.4325811341378456,
+              "p95": 6.562180550878135,
+              "rms": 3.936003354819742
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 8.010846131792833,
+              "median": 3.41786519339554,
+              "p95": 6.553634258947834,
+              "rms": 3.928198034688904
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.47113278609965,
+              "median": 28.2654293414996,
+              "p95": 49.15542998852956,
+              "rms": 31.19588698431998
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.50128222292917,
+              "median": 28.562374280798558,
+              "p95": 49.16118253714649,
+              "rms": 31.462883669077616
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.070770058921724,
+              "median": 3.484446239335653,
+              "p95": 6.695030255043275,
+              "rms": 4.043163702198907
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.743126869050354,
+              "median": 3.397522984358589,
+              "p95": 6.567287293384618,
+              "rms": 3.997524836813578
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "rectified_residual",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 27966102,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
           "status": "unavailable; a capture was rejected or missing"
         },
         "08_00018_1": {
@@ -48341,6 +50706,33 @@
         "left_elements": 21588171,
         "right_elements": 2450665,
         "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        },
+        "08_00018_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        },
+        "10_00041_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        }
+      },
+      "left": "differential",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 138,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 21588171,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 135
       }
     },
     {
@@ -49029,6 +51421,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 9.972427531697578,
+              "median": 3.0543453468777653,
+              "p95": 6.841304950130223,
+              "rms": 3.820573625347782
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.113890698723925,
+              "median": 3.0036176927928415,
+              "p95": 6.767267331417215,
+              "rms": 3.786403396610283
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 54.59688118349296,
+              "median": 28.12114112856725,
+              "p95": 48.70391741496745,
+              "rms": 30.883787940174717
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 54.62772320630139,
+              "median": 28.262072188246822,
+              "p95": 48.71188639643245,
+              "rms": 31.023260983789616
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.790916621209401,
+              "median": 3.9644509659363845,
+              "p95": 7.1326501440432954,
+              "rms": 4.451092823816476
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.681515965698244,
+              "median": 3.9592560612994214,
+              "p95": 6.73844300324855,
+              "rms": 4.3693929597216865
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "local_correspondence",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 1,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 21747705,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 3.4716523582197953,
               "median": 0.7873186187179534,
               "p95": 2.0000156749378677,
@@ -49614,6 +52099,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 9.651578894195607,
+              "median": 3.1194871651134592,
+              "p95": 7.528974585292131,
+              "rms": 3.9870900819240194
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.476654627881086,
+              "median": 3.1100000624502457,
+              "p95": 7.513601454970006,
+              "rms": 3.9777906988767646
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.60435180076892,
+              "median": 28.0163173272851,
+              "p95": 48.90553430676705,
+              "rms": 30.8423261585503
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.636849583881705,
+              "median": 28.25728647593921,
+              "p95": 48.9031608800019,
+              "rms": 31.098751672791966
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.073607906282232,
+              "median": 3.488421855295391,
+              "p95": 6.364116869374086,
+              "rms": 3.9466981655086077
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.545565214309427,
+              "median": 3.405836312812271,
+              "p95": 6.19384308213882,
+              "rms": 3.8952135407249346
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "line_field",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 25251390,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 7.071942518061182,
               "median": 1.100280744658833,
               "p95": 3.5940717125368993,
@@ -50106,6 +52684,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 8.137648900663041,
+              "median": 3.165378338971131,
+              "p95": 6.224350105874872,
+              "rms": 3.6962071882006935
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.672828083304625,
+              "median": 3.114699754044236,
+              "p95": 6.175618103363925,
+              "rms": 3.6553049796981503
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.36839120524052,
+              "median": 27.96761597476378,
+              "p95": 49.01864940673379,
+              "rms": 31.009775415309342
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.40243218065794,
+              "median": 28.19125507749602,
+              "p95": 49.01668786081308,
+              "rms": 31.214482337693322
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.073589652481399,
+              "median": 3.268368233943838,
+              "p95": 6.249699506982609,
+              "rms": 3.795251074273947
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.564989566358506,
+              "median": 3.235332596398225,
+              "p95": 6.203618302738204,
+              "rms": 3.8061507547332827
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "line_followup",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 50437964,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 7.426059021511363,
               "median": 1.116037256556888,
               "p95": 3.6797387939369326,
@@ -50505,6 +53176,99 @@
             "joint_supported_points": 21417,
             "points": 21417,
             "source_px_conditional_on_joint_support": {
+              "maximum": 13.656615355257692,
+              "median": 3.130893299844073,
+              "p95": 7.808727499606295,
+              "rms": 4.139641885069353
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.681861465467017,
+              "median": 3.112775407709791,
+              "p95": 7.689856020414426,
+              "rms": 4.154444304836691
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.791048382870976,
+              "median": 28.397984607467368,
+              "p95": 49.31948063820091,
+              "rms": 31.026712080155196
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.79690341568981,
+              "median": 28.687933520500764,
+              "p95": 49.32331676826303,
+              "rms": 31.313784837386596
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.27025890931355,
+              "median": 4.001356439129086,
+              "p95": 7.425702410729799,
+              "rms": 4.493890757950122
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 11.221510079123309,
+              "median": 3.911923631221677,
+              "p95": 7.4061029772657765,
+              "rms": 4.448573455908216
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "straight_field",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 25184220,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
               "maximum": 12.128841127834816,
               "median": 2.9178250968305117,
               "p95": 6.2835241546599025,
@@ -50806,6 +53570,99 @@
     {
       "cases": {
         "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.957011399024841,
+              "median": 3.083509553443245,
+              "p95": 6.020820159212217,
+              "rms": 3.5998234450264985
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 7.596323999801353,
+              "median": 3.0525366409877797,
+              "p95": 5.978895248781702,
+              "rms": 3.5643912925532106
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.084280894510954,
+              "median": 28.051344765310493,
+              "p95": 48.90260967856106,
+              "rms": 31.010482984533265
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 55.11516535573995,
+              "median": 28.307716281660966,
+              "p95": 48.902521960698735,
+              "rms": 31.176380913900402
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.073613990882519,
+              "median": 3.479347679309585,
+              "p95": 6.393312212299716,
+              "rms": 3.949392717077241
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.48964455956111,
+              "median": 3.429248179500815,
+              "p95": 6.295991397030717,
+              "rms": 3.9123244428276642
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "straight_followup",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 86,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 53154162,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
           "status": "unavailable; a capture was rejected or missing"
         },
         "08_00018_1": {
@@ -51019,6 +53876,99 @@
     {
       "cases": {
         "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.939672698791721,
+              "median": 4.073943324250539,
+              "p95": 8.017333933236221,
+              "rms": 4.831825260285629
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.482309379561105,
+              "median": 4.743032137870036,
+              "p95": 8.054178819869113,
+              "rms": 5.156639973027103
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 57.22794618635206,
+              "median": 25.220474851835338,
+              "p95": 48.907030333102085,
+              "rms": 29.717744371118975
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 57.25180027740476,
+              "median": 28.645454639477624,
+              "p95": 48.9073419212795,
+              "rms": 30.925213726731528
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 12.926154318194765,
+              "median": 4.250924883636108,
+              "p95": 8.046975661477928,
+              "rms": 4.914297993664591
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 14.266506674980336,
+              "median": 5.13705591048474,
+              "p95": 8.299463008968274,
+              "rms": 5.479205531475202
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "dilated_surface",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 1,
+        "complete_state_identical": false,
+        "identical_elements": 10858,
+        "identical_fraction_of_left": 0.0037580101720315856,
+        "identical_fraction_of_right": 0.0005037471821960956,
+        "identical_tensors": 1,
+        "left_elements": 2889295,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
           "status": "unavailable; a capture was rejected or missing"
         },
         "08_00018_1": {
@@ -51068,6 +54018,33 @@
         "left_elements": 8051071,
         "right_elements": 2450665,
         "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        },
+        "08_00018_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        },
+        "10_00041_1": {
+          "status": "unavailable; a capture was rejected or missing"
+        }
+      },
+      "left": "joint_inverse",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 114,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 8051071,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 1
       }
     },
     {
@@ -51160,6 +54137,192 @@
         "identical_tensors": 0,
         "left_elements": 6445513,
         "right_elements": 2450665,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 16.907075435310038,
+              "median": 7.854677751792666,
+              "p95": 14.81230851333162,
+              "rms": 8.725478884461186
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 16.93719671729793,
+              "median": 8.008402304967841,
+              "p95": 14.805270292169888,
+              "rms": 8.772696051039397
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 0.9999533081197179,
+            "joint_supported_points": 21416,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 64.13780419596016,
+              "median": 35.429423843494625,
+              "p95": 57.97006970813528,
+              "rms": 38.03311871505665
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 64.17537507658486,
+              "median": 35.4266529122817,
+              "p95": 57.97137135498133,
+              "rms": 38.035469529058915
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.182973167126844,
+              "median": 4.460540183813274,
+              "p95": 9.140209129113218,
+              "rms": 5.421224073587673
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 13.156164927529618,
+              "median": 4.686232215033704,
+              "p95": 9.216923470058997,
+              "rms": 5.5386864824747875
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "projective_unet",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 1,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 6445513,
+        "right_elements": 21554463,
+        "shape_compatible_tensors": 0
+      }
+    },
+    {
+      "cases": {
+        "08_00010_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.324340236801781,
+              "median": 3.456541013538802,
+              "p95": 5.899652618450172,
+              "rms": 3.7843978934335363
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 9.364196006196057,
+              "median": 3.483689242001011,
+              "p95": 5.93757847134188,
+              "rms": 3.8117207400489392
+            }
+          },
+          "status": "ok"
+        },
+        "08_00018_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.577576339149275,
+              "median": 26.726658521036608,
+              "p95": 48.40664635603092,
+              "rms": 30.164347556250345
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 53.60541579837769,
+              "median": 26.890945778312325,
+              "p95": 48.39884366233796,
+              "rms": 30.545252091203725
+            }
+          },
+          "status": "ok"
+        },
+        "10_00041_1": {
+          "final": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 12.09647084783017,
+              "median": 5.1518827883048735,
+              "p95": 8.08333721999997,
+              "rms": 5.418539193194722
+            }
+          },
+          "raw": {
+            "joint_support_fraction": 1.0,
+            "joint_supported_points": 21417,
+            "points": 21417,
+            "source_px_conditional_on_joint_support": {
+              "maximum": 10.52823973438502,
+              "median": 5.151544319389612,
+              "p95": 8.058045864782336,
+              "rms": 5.433233899967157
+            }
+          },
+          "status": "ok"
+        }
+      },
+      "left": "spatial_correspondence",
+      "right": "context_hinge_augmentation",
+      "same_module_parameter_structure": false,
+      "state_overlap": {
+        "common_tensor_names": 0,
+        "complete_state_identical": false,
+        "identical_elements": 0,
+        "identical_fraction_of_left": 0.0,
+        "identical_fraction_of_right": 0.0,
+        "identical_tensors": 0,
+        "left_elements": 2450665,
+        "right_elements": 21554463,
         "shape_compatible_tensors": 0
       }
     }

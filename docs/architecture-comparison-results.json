@@ -875,6 +875,18 @@
       },
       "sha256": "93fae2f9e79baf1ca3ef1d1a70f7fc02f7e940c60753d9773a60a37799b64df6"
     },
+    "label_integrity_full_suite": {
+      "duration_seconds": 59.1,
+      "passed": 1071,
+      "qualifies_native_accuracy_target": false,
+      "receipt": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-label-integrity-validation-v1/receipt.json",
+        "sha256": "97f57b241f9115adadb35b3a1385c03d90769e02cdbb381c88f59a0255f87c95"
+      },
+      "skipped_cuda_only": 37,
+      "tested_implementation_unchanged": true,
+      "warnings": 79
+    },
     "paper_attention_cpu_export": {
       "duration_seconds": 46.78,
       "log": {
@@ -1101,6 +1113,156 @@
       "unique_training_ids_seen": 2111
     },
     "training_summary_sha256": "c1e831ddceb61bbf29bd633118b719c7ef45309f69962277b65fbf5ae165c852"
+  },
+  "label_integrity_diagnostic": {
+    "groups": {
+      "doc3d:train": {
+        "invalid_samples": 0,
+        "per_capture_distributions": {
+          "degenerate_normal_fraction": {
+            "maximum": 0.0009209799226376865,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "edge_support_fraction": {
+            "maximum": 0.36486486486486486,
+            "median": 0.06418918918918919,
+            "p95": 0.19932432432432431
+          },
+          "interior_first_order_cache_px_error_p95": {
+            "maximum": 0.055241085709572285,
+            "median": 0.019291230142902627,
+            "p95": 0.020557607770815202
+          },
+          "interior_support_fraction": {
+            "maximum": 1.0,
+            "median": 0.9984414572374829,
+            "p95": 1.0
+          },
+          "invalid_triangle_fraction": {
+            "maximum": 0.018465909090909092,
+            "median": 0.0008522727272727272,
+            "p95": 0.00909090909090909
+          },
+          "node_support_fraction": {
+            "maximum": 0.9603978633265795,
+            "median": 0.9462147725179592,
+            "p95": 0.9515564560692577
+          },
+          "supported_first_order_cache_px_error_p95": {
+            "maximum": 0.05607428738620428,
+            "median": 0.019461462019294346,
+            "p95": 0.020824565998535795
+          },
+          "supported_uv_error_p95": {
+            "maximum": 0.00022817627909319738,
+            "median": 5.7670486385030784e-05,
+            "p95": 9.343467793478395e-05
+          }
+        },
+        "samples": 1337
+      },
+      "uvdoc-raw:train": {
+        "invalid_samples": 0,
+        "per_capture_distributions": {
+          "degenerate_normal_fraction": {
+            "maximum": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "edge_support_fraction": {
+            "maximum": 0.11148648648648649,
+            "median": 0.0,
+            "p95": 0.060810810810810814
+          },
+          "interior_first_order_cache_px_error_p95": {
+            "maximum": 0.07406499749171729,
+            "median": 0.02992802033719162,
+            "p95": 0.044752810471303736
+          },
+          "interior_support_fraction": {
+            "maximum": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "invalid_triangle_fraction": {
+            "maximum": 0.0004734848484848485,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "node_support_fraction": {
+            "maximum": 0.9515564560692577,
+            "median": 0.945477988579849,
+            "p95": 0.9487935163013447
+          },
+          "supported_first_order_cache_px_error_p95": {
+            "maximum": 0.07406499749171729,
+            "median": 0.029922086013356837,
+            "p95": 0.044744619350692384
+          },
+          "supported_uv_error_p95": {
+            "maximum": 0.0001883923837742364,
+            "median": 6.901320618174218e-05,
+            "p95": 0.00011394549976412255
+          }
+        },
+        "samples": 774
+      },
+      "uvdoc-raw:validation": {
+        "invalid_samples": 0,
+        "per_capture_distributions": {
+          "degenerate_normal_fraction": {
+            "maximum": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "edge_support_fraction": {
+            "maximum": 0.0945945945945946,
+            "median": 0.013513513513513514,
+            "p95": 0.06418918918918919
+          },
+          "interior_first_order_cache_px_error_p95": {
+            "maximum": 0.06625130609038461,
+            "median": 0.03596765827201995,
+            "p95": 0.05313093474795641
+          },
+          "interior_support_fraction": {
+            "maximum": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "invalid_triangle_fraction": {
+            "maximum": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "node_support_fraction": {
+            "maximum": 0.95063547614662,
+            "median": 0.9462147725179592,
+            "p95": 0.9489777122858721
+          },
+          "supported_first_order_cache_px_error_p95": {
+            "maximum": 0.06625083713206416,
+            "median": 0.03600759559933302,
+            "p95": 0.05318611207518702
+          },
+          "supported_uv_error_p95": {
+            "maximum": 0.00016763083755250236,
+            "median": 8.598149272737331e-05,
+            "p95": 0.00013272743808893955
+          }
+        },
+        "samples": 126
+      }
+    },
+    "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+    "metric_frame": "prepared cache pixels; Jacobian conversion is first order",
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-label-integrity-expanded640-v1.json",
+    "qualifies_end_to_end_target": false,
+    "samples": 2237,
+    "schema": "oneshotscan-label-integrity-v1",
+    "scope": "annotation consistency before composition or RGB inference",
+    "sha256": "ad7eda6fe17cb6329432f6de8d2c78065467cb34083eeba19d19735fb3910103"
   },
   "local_correspondence_experiment": {
     "backend": "local-correspondence",
@@ -2247,6 +2409,440 @@
           }
         },
         "rejected": 1
+      }
+    },
+    "context_hinge_augmentation": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-context-hinge-augmentation512-eval-v1/report.json",
+      "protocol": {
+        "camera_intrinsics_used": false,
+        "complete_validation_split": true,
+        "composition_frame": "native-capture",
+        "device": "cuda",
+        "exact_capture_recovery": true,
+        "grid_backend": "unet",
+        "ground_truth_in_scanner_inputs": false,
+        "illumination_applied": false,
+        "input_contract": [
+          "unmarked RGB photograph"
+        ],
+        "installation_assets": {
+          "aspect": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-image-aspect-6000-v2/best.pt",
+          "boundary": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-boundary-mixed-6000-v1/best.pt",
+          "grid": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-context-hinge-augmentation512-25000-v1/best.pt",
+          "roi": "/home/cip/2022/at69yvos/flatscan-1shot/artifacts/oneshotscan-roi-foreground-4000-v3/best.pt"
+        },
+        "line_metric": "inverse annotated material lines; 1000-pixel output long edge",
+        "manifest_sha256": "5fa47856aa54056ec25cf94867d1d3d6d6aeb4431851b0a435cfd3284bc19069",
+        "metric_grid_hw": [
+          177,
+          121
+        ],
+        "model_sha256": {
+          "aspect": "c3e1493540305b42bd7bc70dee01b17c3bd4a706339da71a82c213e2920ea929",
+          "boundary": "bea5ace06b13e3b2d72f53d5ff1c5d9b73c545a8d3f89b363b67c23f4d19b03a",
+          "grid": "1ebe9ee1d07261eaebdef31feef5fd6d1fa95f11e8f540aae42f9faff99e619e",
+          "roi": "7eacc3ccd2fe0f7656a27dab2f583f9d381b787bd83642f7958aedd93a4b1b4f"
+        },
+        "normalized_metric_frame": "input x and y each scaled to a 320-pixel extent",
+        "official_uvdoc_line_metric": false,
+        "phone_latency_measured": false,
+        "pipeline_source_sha256": {
+          "src/oneshotscan/__init__.py": "cbf0aa2a33cc10de48c87e0688a0a025299a63a2e04e55f3b1536ebace9156f1",
+          "src/oneshotscan/__main__.py": "f75987079faf17d46b4520dba1ba8fdc60c0bca41b0d6fb49b1a6c69593f76a2",
+          "src/oneshotscan/_vendor/__init__.py": "f7241d722eb82f22ffc40cac34020dd580c32fdbf1685b8385fe5857603640c7",
+          "src/oneshotscan/_vendor/uvdoc.py": "ba7deaca18318bb8d7a7c13386973b6827a874b835f433089f47873753d506a3",
+          "src/oneshotscan/aspect/__init__.py": "450a3b1da7a061db099cd2238ca62f8159c16360a0eba4d36cb5f332109b985d",
+          "src/oneshotscan/aspect/data.py": "f2478b002ab51c4250313629e0f4ae30d27a063317249d8bcff75397cc5eeb1f",
+          "src/oneshotscan/aspect/image.py": "82863613315218e92e22d4e33f1e18cac4f600f493b768778e14ecd47aa5bf5b",
+          "src/oneshotscan/aspect/image_training.py": "009d7b321c7a73bcce205c705e6780fe1820b90a54b8d72ecbec601282a769c2",
+          "src/oneshotscan/aspect/model.py": "86fe675dca8c1346552133d5067ae5f9f794dec1e9b6f6a8b66231f599d6d431",
+          "src/oneshotscan/aspect/shape.py": "43a3986b79deb6866c3d8770606a29dce2a05edcab48b2034a8ac1a32b6aec18",
+          "src/oneshotscan/aspect/training.py": "4f58f7930440e005ac8b903bea759bd32a0c359af1530451a01bdeeb6471f992",
+          "src/oneshotscan/boundary/__init__.py": "df2a82d1e31fcde7591b71d07ccba6ac3055d2bde789fae4324cac9e9a6ad596",
+          "src/oneshotscan/boundary/model.py": "9bb53496d671d3c9f082f9d613ac5917c07a6d3b902fc46e548d69cec59022d0",
+          "src/oneshotscan/cli.py": "09e054892593556f604e3f5acf177e08c81d7f3df005acf0f7648431a761be1f",
+          "src/oneshotscan/data/__init__.py": "cf1fb9f407309812f0cbb19cb7b738af839be1807823c6604facc015f22852c8",
+          "src/oneshotscan/data/benchmark_assets.py": "ca5a2d53258268f2cf88ea8f78943733471523d292ae18343d3f2ce4a45daf9d",
+          "src/oneshotscan/data/capture_rgb.py": "e55a23d88c39194575677d2734cdb280fc602840366e47f4c6c08b678716b330",
+          "src/oneshotscan/data/detail_rgb.py": "1e5ab88698580ab9062173d545eded84466868d7444e70d5795bb6eee2054d55",
+          "src/oneshotscan/data/doc3d_data.py": "2db7ea40c171a0903db8aca8140b5c56962b25a30fb1278e27a4c353437707a7",
+          "src/oneshotscan/data/foreground.py": "35cd8207875522985875d433a1742235b4aeb93bb21296ebf47a675b169da55b",
+          "src/oneshotscan/data/io.py": "1efcfd47e113a68523be3a1ae526e720e8d52466d88f41aa0e11d1f40438d8e9",
+          "src/oneshotscan/data/native_rgb_data.py": "f882b67970c46f49bb0617fd8a92a94cdb4c02d24555084e58e73b980bee882a",
+          "src/oneshotscan/data/remote_zip.py": "6e5eeba713096a5485012324722e3cd31f22ba009df9697d570f07a50d0cae01",
+          "src/oneshotscan/data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31",
+          "src/oneshotscan/data/source_warps.py": "9ebce789361e10550c61b2b1453051d34e20be7363d49737041a9fd401bee7aa",
+          "src/oneshotscan/data/training_state.py": "66e43ac51d86fcd823a3ff96fdd46201c395ac396c9a2a1b3a8f6c5fc33d711f",
+          "src/oneshotscan/data/uvdoc.py": "4a4598ee80966631f78a495d0795129a4a106614962a2f9721721b43c6d79747",
+          "src/oneshotscan/data/uvdoc_mask.py": "cf897dd02d33e04e17bb48b416818386d640f0123c23134d302f18b863767b15",
+          "src/oneshotscan/deployment/__init__.py": "69a53c11a87fa2b3397c13c2f6e964dc2b9e0e722f9558ea94adc3a701560e39",
+          "src/oneshotscan/deployment/runtime.py": "23603fba8b26c7277cbee7f24aa1a81bdf411ab680371ca252e4b64f26ed12d6",
+          "src/oneshotscan/evaluation/__init__.py": "7c561ae9eb7288f06585145650cc1d4e16fdab27cc7e6d574112d6314ee242b2",
+          "src/oneshotscan/evaluation/architecture_audit.py": "db5d9d15226d5a2caa6914e540ba94081fd83b29d65d3fd60014a24f7637c6fe",
+          "src/oneshotscan/evaluation/architecture_gallery.py": "575ed25e3dacad0481d2fa2f87c7a9f2b94fd04985a76e35c7c00ecfc47b8a5e",
+          "src/oneshotscan/evaluation/composition_photometry.py": "cb14f6f5b19bc9205e10949b342b030d24ff82d8735570293340eb5f7857e6c6",
+          "src/oneshotscan/evaluation/curve_mesh_audit.py": "dd52cf0b8a5cd87e258775455df2d4c69b5a1b91a2607418516302eb570daf3a",
+          "src/oneshotscan/evaluation/error_modes.py": "e727f53294d988bab5739655568c4da2c8eef7aa6f700681078914a96322276e",
+          "src/oneshotscan/evaluation/fit_gap.py": "d3a9065fd79f4eb9c9d572e84628c317c41e195edd037bcbe2401ea39a7855a3",
+          "src/oneshotscan/evaluation/fit_probe.py": "ffb49732ba0204672e55471badfd4b7da90cf32793babee11d8b711b49227b84",
+          "src/oneshotscan/evaluation/format_geometry.py": "605e3773d78adea25c80e4116e5c94fbd337be3bfa9144151fb1a68e822ed36d",
+          "src/oneshotscan/evaluation/gallery.py": "0ec55768237c6bd58fb470b70691418b5f74227869876ab735d061b6938b4897",
+          "src/oneshotscan/evaluation/geometry_recovery.py": "0da0a07e489d651e98e958497a5fd22f92291fafe5f1a518e24e682ccdb35835",
+          "src/oneshotscan/evaluation/geometry_regions.py": "d811df47b20659656d1c612d2e60dddd897a5ea9b95edac0e7927dae842eec7c",
+          "src/oneshotscan/evaluation/inverse_map.py": "1220f6a31b0256add14752922405033a5f71b479dbb99546ff83722fe5144147",
+          "src/oneshotscan/evaluation/metrics.py": "7a42f6b7f6ec03589c8ddabd62aa403181ce7362c134328b1d02c125e029f35c",
+          "src/oneshotscan/evaluation/native_floor.py": "bfee0752b8a93724caa37c8f81b0552e95807397d94ea563af38281a4aa2b156",
+          "src/oneshotscan/evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+          "src/oneshotscan/evaluation/photo_geometry_metrics.py": "8daf57ad40c27af6d25cc09427404e969dfb9b68a92496448b402742bd539a3a",
+          "src/oneshotscan/evaluation/photo_photometry.py": "6b65d0874e1fd04173692e703591966d65d218ad2eb68d2b71ea444bc4eb98a2",
+          "src/oneshotscan/evaluation/roi_sampling.py": "05e59aab943a25d68d422fb66d2e21cbc179dbdc34fa2fad773a60589d17fa80",
+          "src/oneshotscan/evaluation/straight_cue_audit.py": "d67dd5477fc45894dd87f9def5c8d33244aea4cf97bc05ce5d1634b295b75c13",
+          "src/oneshotscan/evaluation/text_evaluation.py": "911871ee825fbc6ca3a92a13dcd7d67191eac1c01e928f819b35efb442385107",
+          "src/oneshotscan/evaluation/training_fit.py": "9a08990b6c416e9c201af3da9293143265fee161089c4ae5c19d9e8e6a78693a",
+          "src/oneshotscan/evaluation/visuals.py": "b5082a18e6be651b52c4eecc861ed4ec60bdeeb36c916ef2450a27fe8a431b9f",
+          "src/oneshotscan/geometry/__init__.py": "bda7e03b3f6c1c7a0fd1ee1b5b9fa5ff54abf1c7f9ab1d6757425ce58a46b057",
+          "src/oneshotscan/geometry/calibration.py": "b922c74fbf5cebfd0be987f2eae61c87bc83714305a72c3de5a247f353a82622",
+          "src/oneshotscan/geometry/camera.py": "ef77b55bb83c2143a831151d9f095d4744b9752bc8c4b072a9eb191923db104a",
+          "src/oneshotscan/geometry/cloud.py": "ea44fc3330b5c24ea8abc50260bd90baa449c66ef72df3b7a8bd521b42f2c1ac",
+          "src/oneshotscan/geometry/compact_grid.py": "90d85f530dca5645aef94d6a8c1e98f5c4dd68a3631ba1ab5f551224c9207c4f",
+          "src/oneshotscan/geometry/compact_grid_training.py": "6ad6bd60d864009951d9aaa2a4dadb785c23b64e40875c1f2910cc8bb10c39b1",
+          "src/oneshotscan/geometry/content_loss.py": "b49ef567cc8fe3299cdc794ca3bcd6161b881e2a562e36359e30e8ff5518f338",
+          "src/oneshotscan/geometry/curve_mesh.py": "3fe4f0b638eeaeaf0dfbc51f0af2331fbcb036d92027fbc98b8ab400a468e1a2",
+          "src/oneshotscan/geometry/dense_map.py": "d967b2302b21689d25a85df83722d99905118b1d8593452e2d3a7ab092344ffa",
+          "src/oneshotscan/geometry/differential_map.py": "2f6c9d125fea6f074d551e7a527e25e85987e7dfa19da8c4b6d5bcdfe80ccdeb",
+          "src/oneshotscan/geometry/dilated_surface.py": "159180bdb1139af826d8d46668c09919a4a8dc173b034bc337001528ae76b748",
+          "src/oneshotscan/geometry/fold_regions.py": "961a568bd27f965a2e9545f6bc3dbaf2e0b7481cb4ac0fe39473790186eb9f26",
+          "src/oneshotscan/geometry/foreground.py": "e1983188d634bf587ab07bf27992718e4a61eeb5febc967307b6218f0944c6f9",
+          "src/oneshotscan/geometry/forward_inference.py": "a1c2c165dfce7dc9b25d56751106a9fb498205c2e4e9722eed3c1d43e6ac1038",
+          "src/oneshotscan/geometry/forward_map_loss.py": "559deb5f55a3b78ea3f5f4e14097d43fc5140dd3732dffbba7a24b4aff907544",
+          "src/oneshotscan/geometry/forward_query.py": "c89cdedf8ffee1ac4bbd498f90e4f5f4bd507c73c061846cf5a967dbb67ab7fe",
+          "src/oneshotscan/geometry/forward_training.py": "d7c09ca6dea4f8c3fd1918cf0c5c784a39494248ddc5fb763addd02536a914cd",
+          "src/oneshotscan/geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+          "src/oneshotscan/geometry/grid_reprojection.py": "467c97c77e260249615f9c75db562248ff06e449aa1382c049bb7e70fc6c4bf8",
+          "src/oneshotscan/geometry/interpolation.py": "a1e2e92cd4e021ff11977c355a5fd739a0918547023290de1616dc97b62c6517",
+          "src/oneshotscan/geometry/joint_inverse.py": "205e6a2d9d5941a1e49610b096eb12e1e11ebd0082665c69680465b6bb6aca92",
+          "src/oneshotscan/geometry/latent_query.py": "b279b370089f7bb337dcdf64ecee76efddee58c20c13064abd890ff948b0cf31",
+          "src/oneshotscan/geometry/latent_query_training.py": "ddd8531625ce7f28b1e1562846bafd17adc680be7ff8bb35126e69c03c28e8e7",
+          "src/oneshotscan/geometry/line_conditioned.py": "e716ae00d63738cc5648c20dd06e4033a7f0f58ddec6df06e7b9d056fc7d2dc5",
+          "src/oneshotscan/geometry/line_field.py": "82341ddc5f5a82c25805093171524b5cf2074b5b90329911122bcd14b2340a51",
+          "src/oneshotscan/geometry/local_correspondence.py": "b84b1a64fb8f93fa2a5f9d2fdb3d43e79b8834b7fb79413ef6b1c3165bc2c8c2",
+          "src/oneshotscan/geometry/map_inference.py": "16274077409b96da0ea1515b47a53689b834708f3df8ec4e00e8471b33be3f12",
+          "src/oneshotscan/geometry/map_training.py": "ed1b635379d7e1a93b145410ab0be59e8b4e4fd10c36abd152d484a06113175b",
+          "src/oneshotscan/geometry/paper_attention.py": "1be6313e0631376595ce5ff063a2a03d1c4e129a687fe015e68355bb6f9d7d00",
+          "src/oneshotscan/geometry/projective_map.py": "4fbc81f209cba988098c31f11a9e7236bd8986f207dcb53862afc2db1f56b595",
+          "src/oneshotscan/geometry/rectified_residual.py": "56853acb7a356394b9fa3e2dc817cf3ff8e93018d73197561ab5fec7da2968e3",
+          "src/oneshotscan/geometry/recurrent.py": "2f9ed0a6aa0e8cdcb18ecf69ed018ff5c80e6298964536cb566f8dd0586cccaa",
+          "src/oneshotscan/geometry/recurrent_inference.py": "d3cf3a63106834e295af72e5c8e106f857e7d7af62a3b2f4f51042a321ed4811",
+          "src/oneshotscan/geometry/render.py": "bc6d1da5770b41377f2b808a308df2eea8f616e652ed61282f463dcd3739b136",
+          "src/oneshotscan/geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+          "src/oneshotscan/geometry/rgb_grid.py": "3d482bf6ffed44d7ffdb2357763580a14320e2fa7cb1a9c52278d9f94a2bedfb",
+          "src/oneshotscan/geometry/rgb_rectification.py": "62561dbf05488c7488beceeb38575d798039af1b6c037163acb5ba0d05c553cd",
+          "src/oneshotscan/geometry/spatial_attention.py": "6356d53d23e154260b08d68027b1dd91d32e27ed5eecdf8fe4c63db818692f8c",
+          "src/oneshotscan/geometry/spatial_correspondence.py": "00b8aa879ba655de614eebed950c3e2a5a0b4d247f0362231bd30d3a6dcbeb5c",
+          "src/oneshotscan/geometry/spatial_refinement.py": "2205bbbce958fe06b32c9c6971ba876287a8b858bc765d5e56ba81e6d1fbff83",
+          "src/oneshotscan/geometry/straight_field.py": "daaf5a3a08cb03db7d6b34726b6d46a061c10c7294c612f5929ddb82af719201",
+          "src/oneshotscan/geometry/straightening.py": "82d64b935a4682fca6dafbd2b2ad5bdb2c95bf5e48aea1b0a89f99e60cb21143",
+          "src/oneshotscan/geometry/surface.py": "2ed8f1223ec2b4d44327ef2c1116f10cde7a3d64fb59966e7a3439565bcf520d",
+          "src/oneshotscan/geometry/tensor_sampling.py": "03bf2dd5a65f5554ebda384c591cdb0d11def5c6a4187b58e3f2de8f44efe7b7",
+          "src/oneshotscan/lighting/__init__.py": "8624525a528916e26317b1972a03b9ed53ee78d3ce83f9381a9d3b3822e33994",
+          "src/oneshotscan/lighting/conditioned_illumination.py": "ced53f9d72c3473a837195bab5dddde37f3812259b2914db83c1af82c157d436",
+          "src/oneshotscan/lighting/experiment.py": "6a06223fbf8697ad41eea1e5f7277d6deacfec526b7bd3182b7fb3caf6f07266",
+          "src/oneshotscan/lighting/illumination.py": "6ffd849913013451157d539d52da93559155279c34c22371aaa87307239965c3",
+          "src/oneshotscan/lighting/illumination_data_v2.py": "9cf8ad10075a1bfb023dabea511a75de6875b8525d90ca29aab2bb00b3b30a21",
+          "src/oneshotscan/lighting/illumination_inference.py": "61aad8e2d32a89484e8e37fb36b53a4754299d1072618cd87b7186356e7458fd",
+          "src/oneshotscan/lighting/illumination_model.py": "21c1d3f47a1426416db740cebcae0adb7501da8fd6333ad110c6aa2e4f399558",
+          "src/oneshotscan/lighting/illumination_native.py": "62293aff98871b7e8ac07ebcef15c640cf98d631c4dccb84f2efec39689be7dc",
+          "src/oneshotscan/lighting/illumination_paper.py": "0078976701b83cd736c2cb5bba8b7a0ec0fcd9c7e0e799acc18e1ebbfc44ace4",
+          "src/oneshotscan/lighting/illumination_shadow.py": "02b49c07027c6ca89124b8ce6fb2daf822c15f45742c490b8d8700d21b857392",
+          "src/oneshotscan/lighting/illumination_shadow_data.py": "2dc54307252d51d9bf8d488d18978c63b7a0767bd214c07a866337d24c1185b2",
+          "src/oneshotscan/lighting/illumination_shadow_inference.py": "c453f7057c0c281b295d8b290d63a2df33bd8d619bdf64512e255d5a9d156f96",
+          "src/oneshotscan/lighting/lighting_stages_training.py": "9e7d2df28fec8c114dbc0ee0698c15519b74853fa80b21c1f68764705cdf26e5",
+          "src/oneshotscan/lighting/mobile_correction.py": "1663bf59e69efca80130c8ea900ee6066b4c92f1ed9805031a6ab0367d4977ea",
+          "src/oneshotscan/lighting/mobile_correction_training.py": "71cfb04437fbd997889e72cf4a929b517885451330c2e5f70159edd159e8a518",
+          "src/oneshotscan/lighting/paired_data.py": "cb92360ffef4df32ec7af1d6f4748de35639a514d911ba631837227fcfce5967",
+          "src/oneshotscan/lighting/photo_training.py": "3e5171d8892c1aa51628fa343a4ca1a48c8a51e449f7b54e60ad952b9e2fdc7c",
+          "src/oneshotscan/lighting/prepare_pairs.py": "99cff9a9d57218b7ca32f4a6a627d777ac6dd7a5cb4ae26e95f8b326f3012640",
+          "src/oneshotscan/lighting/raw_sh.py": "936976cee9b1339c7e658a423947673bf0e18f9516de9d175834a7b11806e6e8",
+          "src/oneshotscan/lighting/roi_correction.py": "8ce45e94b2eda5293f619e8d466712a3aa2268e5ee7a850d5fc78b39bd9502a8",
+          "src/oneshotscan/lighting/spherical_lighting.py": "d56405229638ea703253c7b51b6994d6c32178de9fabc31f01614ac75b1ad0e6",
+          "src/oneshotscan/pipeline/__init__.py": "828a29979a9d42c84c5740b3a54041c02014bd8241ccc6c9f5ffb79749bae3f4",
+          "src/oneshotscan/pipeline/restoration.py": "13cc1d1116cdcf83273aa0461cd72287eeaf9367d5796a499a56035afc2d6baa",
+          "src/oneshotscan/pipeline/scanner.py": "bd2d334f6c67bcb87a06dbdbbae5306c65c1511a1bf4e23967f183b412785628",
+          "src/oneshotscan/roi/__init__.py": "f5c89acd90e475a7e6795f9b42e5ae28b782ef7918740b5a3f2adcfbee6479db",
+          "src/oneshotscan/roi/folds.py": "e55dc0ddd49ee2cc876be7849636bd7b60b592677f6c9911fe3b09b28844b95d",
+          "src/oneshotscan/roi/model.py": "1a3709ee0a814a8b8b85e69573d2f158bdbaeaf6a81f8bdcc9b5b66ee16bc127",
+          "src/oneshotscan/roi/sampling.py": "ff14e2ee9555e715002882ef83a691eeec90da750a97084cb5eb1f3707bd6140",
+          "src/oneshotscan/roi/supervision.py": "aa86af5bd018d5c02f19f3c5eba46fbbdfcbcc8766b435ce08588794b7b36fdc",
+          "src/oneshotscan/roi/training.py": "057b9f75d85564b0307ac123f7dc5d59d2a4aa6168e86805422b8277d228258f"
+        },
+        "role": "development validation used for model comparison",
+        "saved_example_ids": [
+          "08_00010_1",
+          "08_00018_1",
+          "10_00041_1"
+        ],
+        "schema": "oneshotscan-photo-query-geometry-development-v1",
+        "selected_ids": [
+          "08_00000_1",
+          "08_00001_1",
+          "08_00002_1",
+          "08_00003_1",
+          "08_00004_1",
+          "08_00005_1",
+          "08_00006_1",
+          "08_00007_1",
+          "08_00008_1",
+          "08_00009_1",
+          "08_00010_1",
+          "08_00011_1",
+          "08_00012_1",
+          "08_00013_1",
+          "08_00014_1",
+          "08_00015_1",
+          "08_00016_1",
+          "08_00017_1",
+          "08_00018_1",
+          "08_00019_1",
+          "08_00020_1",
+          "08_00021_1",
+          "08_00023_1",
+          "08_00025_1",
+          "08_00026_1",
+          "08_00027_1",
+          "08_00029_1",
+          "08_00030_1",
+          "08_00031_1",
+          "08_00032_1",
+          "08_00036_1",
+          "08_00038_1",
+          "08_00039_1",
+          "08_00040_1",
+          "08_00042_1",
+          "08_00043_1",
+          "08_00044_1",
+          "08_00046_1",
+          "08_00047_1",
+          "08_00048_1",
+          "08_00049_1",
+          "08_00050_1",
+          "08_00052_1",
+          "08_00053_1",
+          "08_00054_1",
+          "08_00055_1",
+          "08_00056_1",
+          "08_00057_1",
+          "08_00058_1",
+          "08_00059_1",
+          "08_00060_1",
+          "08_00061_1",
+          "08_00063_1",
+          "08_00064_1",
+          "08_00067_1",
+          "08_00068_1",
+          "08_00069_1",
+          "08_00070_1",
+          "08_00071_1",
+          "08_00072_1",
+          "08_00073_1",
+          "08_00074_1",
+          "08_00075_1",
+          "08_00076_1",
+          "08_00077_1",
+          "08_00078_1",
+          "08_00079_1",
+          "08_00081_1",
+          "08_00082_1",
+          "10_00000_1",
+          "10_00001_1",
+          "10_00002_1",
+          "10_00003_1",
+          "10_00004_1",
+          "10_00005_1",
+          "10_00006_1",
+          "10_00007_1",
+          "10_00008_1",
+          "10_00009_1",
+          "10_00010_1",
+          "10_00011_1",
+          "10_00012_1",
+          "10_00013_1",
+          "10_00014_1",
+          "10_00015_1",
+          "10_00016_1",
+          "10_00017_1",
+          "10_00018_1",
+          "10_00019_1",
+          "10_00020_1",
+          "10_00021_1",
+          "10_00022_1",
+          "10_00023_1",
+          "10_00024_1",
+          "10_00025_1",
+          "10_00027_1",
+          "10_00028_1",
+          "10_00029_1",
+          "10_00030_1",
+          "10_00031_1",
+          "10_00032_1",
+          "10_00033_1",
+          "10_00034_1",
+          "10_00035_1",
+          "10_00036_1",
+          "10_00037_1",
+          "10_00038_1",
+          "10_00039_1",
+          "10_00040_1",
+          "10_00041_1",
+          "10_00042_1",
+          "10_00044_1",
+          "10_00045_1",
+          "10_00047_1",
+          "10_00048_1",
+          "10_00049_1",
+          "10_00050_1",
+          "10_00051_1",
+          "10_00052_1",
+          "10_00053_1",
+          "10_00054_1",
+          "10_00055_1",
+          "10_00056_1",
+          "10_00057_1",
+          "10_00058_1",
+          "10_00059_1"
+        ],
+        "source_metric_frame": "actual input-photo pixels",
+        "source_sha256": "bbb3aba6d8c61e808a9a0ea8ef04b03deec6955af805193837ccbce4a777005e"
+      },
+      "qualifies_native_accuracy_target": false,
+      "sha256": "de850580ea5d5ed24845f47b54e8b808cd74cf3328b6fca14339ebe26b0daa2b",
+      "summary": {
+        "accepted": 125,
+        "all_capture_map_recall_3_320eq_px": 0.8510788418338495,
+        "all_capture_map_recall_3_source_px": 0.22542098659201895,
+        "all_source_replay_exact": true,
+        "captures": 126,
+        "geometry_total_ms_accepted": {
+          "maximum": 2734.7428649991343,
+          "median": 929.0252370010421,
+          "p95": 1553.5321003982972
+        },
+        "grid_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 1.2392584318995723,
+          "p95": 4.951722768131412
+        },
+        "grid_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 5.667507976286839,
+          "p95": 24.1700057508998
+        },
+        "map_error_320eq_px_all_captures": {
+          "maximum": 452.54833995939043,
+          "median": 1.259472402370774,
+          "p95": 4.967074816105731
+        },
+        "map_error_source_px_all_captures": {
+          "maximum": 2202.9071700822983,
+          "median": 5.717868026996635,
+          "p95": 24.300357981867972
+        },
+        "mapping_regions": {
+          "aggregation": "pooled material-lattice points, including rejection penalties",
+          "annotation_role": "post-inference region labels only",
+          "fold_threshold_normal_turn_degrees": 10.0,
+          "page_margin_fraction_per_edge": 0.05,
+          "regions": {
+            "fold_normal_turn_ge10deg": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.965547631606429,
+                "p95": 10.53065027900234
+              },
+              "captures_with_region": 126,
+              "points": 118391,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 8.667987144486238,
+                "p95": 50.95299258529679
+              }
+            },
+            "interior": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.3506753098227098,
+                "p95": 5.123685220951262
+              },
+              "captures_with_region": 126,
+              "points": 2163672,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 6.183716893732795,
+                "p95": 24.95279415986128
+              }
+            },
+            "nonfold": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 1.237731034953504,
+                "p95": 4.7985197955196774
+              },
+              "captures_with_region": 126,
+              "points": 2580151,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 5.626356694032763,
+                "p95": 23.53149026755094
+              }
+            },
+            "page_margin_5percent": {
+              "320eq_px": {
+                "maximum": 452.54833995939043,
+                "median": 0.956378693061578,
+                "p95": 4.172927390152665
+              },
+              "captures_with_region": 126,
+              "points": 534870,
+              "rejected_captures_with_region": 1,
+              "source_px": {
+                "maximum": 2202.9071700822983,
+                "median": 4.193775495550174,
+                "p95": 19.663102775808138
+              }
+            }
+          },
+          "scoring_grid_hw": [
+            177,
+            121
+          ]
+        },
+        "material_lines": {
+          "aggregation": "equal capture weights, conditional on usable lines",
+          "captures": 126,
+          "captures_with_line_scores": 125,
+          "horizontal": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.9093934159805173,
+            "curvature_rms_p95": 3.6989167511062995,
+            "mean_point_coverage": 1.0
+          },
+          "normalization": "1000-pixel output long edge",
+          "rejected_captures": 1,
+          "vertical": {
+            "captures_with_usable_lines": 125,
+            "curvature_rms_median": 1.7285932993016457,
+            "curvature_rms_p95": 3.766942272861309,
+            "mean_point_coverage": 1.0
+          }
+        },
+        "rejected": 1,
+        "relative_aspect_error_all_captures": {
+          "maximum": 24.0,
+          "median": 0.01625839932396489,
+          "p95": 0.06527142600986363
+        }
       }
     },
     "differential": {
@@ -9780,6 +10376,445 @@
   "schema": "oneshotscan-architecture-comparison-v1",
   "selected_scanner_checkpoints_changed": false,
   "selection_scope": "repeatedly used development set; no unseen-generalization claim",
+  "source_warp_experiment": {
+    "full_native_evaluation": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-context-hinge-augmentation512-eval-v1/report.json",
+      "sha256": "de850580ea5d5ed24845f47b54e8b808cd74cf3328b6fca14339ebe26b0daa2b"
+    },
+    "qualifies_native_accuracy_target": false,
+    "source_warp": "projective-hinges",
+    "state": "completed",
+    "training_artifact": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-context-hinge-augmentation512-25000-v1",
+    "training_summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-context-hinge-augmentation512-25000-v1/summary.json",
+      "sha256": "0d09ba72f916a98e84c83b5e7de6c5f1a95779dfecbe54ab579638e27da8d791",
+      "summary": {
+        "architecture": "unet",
+        "best_raw_native_grid_median_source_px": 5.700611966306891,
+        "best_raw_native_grid_p95_source_px": 22.8237050159901,
+        "best_step": 25000,
+        "cuda_peak_allocated_bytes": 2028403200,
+        "duration_seconds": 18342.07143076903,
+        "duration_seconds_this_invocation": 8345.180980546,
+        "parameters": 21543605,
+        "qualifies_end_to_end_target": false,
+        "samples_seen": 99895,
+        "seen_sources": {
+          "doc3d": 63240,
+          "uvdoc-raw": 36655
+        },
+        "training_rejections": [
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_438_7-pp_Page_388-Oam0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 719
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_409_8-pr_Page_244-faq0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 861
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-705_1-tc_Page_293-PWz0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 1051
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_503_5-pp_Page_095-fLs0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 1328
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-936_1-pr_Page_475-DAG0001",
+            "reason": "Insufficient finite visible material-coordinate supervision",
+            "rejected": true,
+            "step": 1425
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_245_2-tc_Page_391-yrj0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 1448
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_841_7-tc_Page_287-Fl00001",
+            "reason": "The page boundary reaches the photo edge",
+            "rejected": true,
+            "step": 2226
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_235_2-tc_Page_269-BY90001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 2269
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_911_1-tc_Page_401-SyV0001",
+            "reason": "Insufficient finite visible material-coordinate supervision",
+            "rejected": true,
+            "step": 2306
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_792_3-tc_Page_316-d5o0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 2439
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_722_5-pr_Page_065-U5M0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 2865
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-376_4-pr_Page_219-VhL0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 2894
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_840_1-pp_Page_178-65U0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 3401
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-380_1-tc_Page_271-G0j0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 3540
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-557_5-pp_Page_557-kjV0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 3559
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_922_5-tc_Page_524-YJB0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 5598
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_879_1-tc_Page_345-v4T0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 6001
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_537_6-tc_Page_102-xvL0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 6305
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-271_8-pr_Page_453-0Kc0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 7975
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-852_4-tc_Page_282-CX50001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 8482
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_357_3-pp_Page_707-sre0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 9161
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-988_4-tc_Page_088-kHM0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 10639
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-852_4-tc_Page_282-CX50001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 13315
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-376_4-pr_Page_219-VhL0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 13374
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-704_8-pp_Page_256-RYS0001",
+            "reason": "Insufficient finite visible material-coordinate supervision",
+            "rejected": true,
+            "step": 13549
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_994_5-pp_Page_089-Kvj0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 13668
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_230_7-pr_Page_458-aYE0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 13981
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_792_3-tc_Page_316-d5o0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 14546
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_357_3-pp_Page_707-sre0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 14797
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-185_2-tc_Page_372-5ig0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 14927
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_235_2-tc_Page_269-BY90001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 15374
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_25_6-pp_Page_183-RKu0001",
+            "reason": "Insufficient finite visible material-coordinate supervision",
+            "rejected": true,
+            "step": 15384
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_839_5-pp_Page_554-r6u0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 15766
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-271_8-pr_Page_453-0Kc0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 17287
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_879_1-tc_Page_345-v4T0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 17660
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-748_3-pp_Page_323-huJ0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 17815
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-271_8-pr_Page_453-0Kc0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 18052
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_727_2-tc_Page_315-NaE0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 18885
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_792_3-tc_Page_316-d5o0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 19026
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_881_2-tc_Page_454-sHO0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 20214
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_381_1-tc_Page_522-Kys0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 20537
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_39_2-pr_Page_466-9H30001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 20567
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_39_2-pr_Page_466-9H30001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 20887
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_498_1-tc_Page_325-hW80001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 20960
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_792_3-tc_Page_316-d5o0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 22395
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_62_1-pp_Page_838-yAo0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 22653
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_245_2-tc_Page_391-yrj0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 23247
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_393_7-tc_Page_501-Ohw0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 23397
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-863_1-tc_Page_023-wy30001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 23537
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_789_2-tc_Page_001-foO0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 23552
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_438_7-pp_Page_388-Oam0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 23593
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-922_6-tc_Page_458-JzI0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24007
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_54_4-pr_Page_310-8He0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24077
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_700_2-pp_Page_458-oYN0001",
+            "reason": "Insufficient finite visible material-coordinate supervision",
+            "rejected": true,
+            "step": 24190
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_752_2-pp_Page_131-EFL0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24363
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_295_1-tc_Page_269-s4J0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24458
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-1_409_8-pr_Page_244-faq0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24704
+          },
+          {
+            "batch_attempt": 1,
+            "id": "doc3d-hf1-2_373_8-pr_Page_226-NaF0001",
+            "reason": "The predicted page is too small to scan reliably",
+            "rejected": true,
+            "step": 24962
+          }
+        ],
+        "unique_training_ids_seen": 2111
+      }
+    }
+  },
   "spatial_correspondence_experiment": {
     "qualifies_native_accuracy_target": false,
     "state": "completed",
@@ -9920,6 +10955,34 @@
     "median_strictly_below": 1,
     "p95_strictly_below": 2
   },
+  "topology_label_conflict_diagnostic": {
+    "limitations": [
+      "Bounding-box normalization differs from the predicted foreground crop.",
+      "This diagnoses exact labels, not gradients at trained model predictions.",
+      "The position term is smoothed close to zero; its exact-target gradient is zero.",
+      "Tail, increment and shape losses are outside this gradient comparison."
+    ],
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-topology-label-conflict-v1.json",
+    "qualifies_end_to_end_target": false,
+    "scope": "training-only target self-consistency diagnostic",
+    "sha256": "2ed46853c313aeaf10dc529a4bf267b5e73e99bb13b27222e2076b3ddfefcecb",
+    "summary": {
+      "doc3d": {
+        "maximum_relative_gradient": 0.5933659076690674,
+        "maximum_weighted_self_penalty": 0.019852863624691963,
+        "median_nonzero_gradient_node_fraction": 0.004038847517222166,
+        "nonzero_self_penalty_captures": 22,
+        "training_captures": 32
+      },
+      "uvdoc-raw": {
+        "maximum_relative_gradient": 0.3690530061721802,
+        "maximum_weighted_self_penalty": 8.791523578111082e-05,
+        "median_nonzero_gradient_node_fraction": 0.0,
+        "nonzero_self_penalty_captures": 1,
+        "training_captures": 32
+      }
+    }
+  },
   "visual_comparison": {
     "all_displayed_source_replays_exact": true,
     "capture_ids": [
@@ -9928,10 +10991,10 @@
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 21,
+    "completed_architectures": 22,
     "gallery": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v13/gallery.json",
-      "sha256": "5b2efdc7c03606acc4f7ed356a7e6f8a23db41094af7d7b2f367c6f5c0fd47d7"
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v14/gallery.json",
+      "sha256": "9007978586ff0f690dd8c40352e768640ac5c21986f35690308b739e2aead60c"
     },
     "illumination_applied": false,
     "image_resizing_applied": false,
@@ -9942,8 +11005,8 @@
     "qualifies_native_accuracy_target": false,
     "selection": "fixed curled-portrait, deep-fold and landscape development captures",
     "specification": {
-      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-architecture-gallery-v13-specification.json",
-      "sha256": "9e4c60e90810ff5678a9551169e3d87764cb3b32f9bd65f36a2922fa2efff528"
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-architecture-gallery-v14-specification.json",
+      "sha256": "008fe8a2f463ca863bed6750d6ddc5dacc9dd7d2f7876cd95fbbb4c1d808d793"
     }
   }
 }
