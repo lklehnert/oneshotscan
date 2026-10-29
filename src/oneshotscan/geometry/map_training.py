@@ -649,7 +649,12 @@ def train_geometry(
     content_size=256,
     shape_weight=2.0,
     normal_weight=0.0,
+    source_warp="none",
 ):
+    from oneshotscan.data.source_warps import validate_policy
+
+    validate_policy(source_warp, "train")
+
     if (
         type(content_weight) not in (int, float)
         or not np.isfinite(content_weight)
@@ -723,6 +728,7 @@ def train_geometry(
         boundary_device="cuda",
         seed=743,
         isotropic_augmentation=True,
+        source_warp=source_warp,
     )
     validation = RGBPages(manifest, "validation", seed=743)
     sources = sorted({entry["source_dataset"] for entry in training.pages.entries})
@@ -790,6 +796,15 @@ def train_geometry(
         "validation_geometries": sorted(validation_groups),
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
     }
+    if source_warp != "none":
+        metadata["source_warp"] = source_warp
+        metadata["source_warp_probability"] = 0.75
+        metadata["source_warp_scope"] = (
+            "exactly labeled image-plane augmentation of training captures; "
+            "material coordinates and surface XYZ retained; "
+            "no new physical capture or camera calibration claimed"
+        )
+
     if shape_weight != 2 or normal_weight:
         metadata["relative_shape_weight"] = shape_weight
         metadata["surface_normal_weight"] = normal_weight
@@ -1175,6 +1190,11 @@ def main():
     parser.add_argument("--content-size", type=int, default=256)
     parser.add_argument("--shape-weight", type=float, default=2.0)
     parser.add_argument("--normal-weight", type=float, default=0.0)
+    parser.add_argument(
+        "--source-warp",
+        choices=("none", "projective", "projective-hinges"),
+        default="none",
+    )
     parser.add_argument("--encoder-width", type=int, default=1)
     parser.add_argument("--hidden-channels", type=int, default=32)
     parser.add_argument("--feature-channels", type=int, default=24)

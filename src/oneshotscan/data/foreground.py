@@ -85,6 +85,7 @@ class ForegroundPages(Dataset):
         boundary_checkpoint=None,
         boundary_device="cpu",
         isotropic_augmentation=False,
+        source_warp="none",
     ):
         if split not in {"train", "validation"}:
             raise ValueError(
@@ -104,7 +105,7 @@ class ForegroundPages(Dataset):
 
         self.manifest = Path(manifest)
         self.isotropic_augmentation = isotropic_augmentation
-        self.pages = RGBPages(manifest, split, seed=seed)
+        self.pages = RGBPages(manifest, split, seed=seed, source_warp=source_warp)
         self.split = split
         self.input_size = input_size
         self.boundary = None

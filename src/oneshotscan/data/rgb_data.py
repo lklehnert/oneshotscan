@@ -13,6 +13,7 @@ from oneshotscan.geometry.camera import Camera
 from oneshotscan.data.io import read_rgb, write_json
 from oneshotscan.geometry.grid import GridSpec
 from oneshotscan.geometry.render import Mesh, rasterize, sample_texture
+from oneshotscan.data.source_warps import augment_composition, validate_policy
 
 
 SCHEMA = "oneshotscan-unmarked-rgb-data-v1"
@@ -218,7 +219,10 @@ def validate_composition_frame(sample, source_dataset, input_hw):
 class RGBPages(Dataset):
     """Use native Doc3D RGB or compose text on captured UVDoc blank RGB."""
 
-    def __init__(self, manifest, split, *, seed=101):
+    def __init__(self, manifest, split, *, seed=101, source_warp="none"):
+        validate_policy(source_warp, split)
+        self.source_warp = source_warp
+
         if split not in {"train", "validation"}:
             raise ValueError("RGB model development accepts train/validation only")
 
@@ -300,6 +304,11 @@ class RGBPages(Dataset):
         Optional reference fields describe the known UVDoc RGB composition for
         scoring after inference. Native Doc3D images have no such reference.
         """
+        if self.source_warp != "none" and (return_reference or intrinsics is not None):
+            raise ValueError(
+                "Source-image warp training does not expose reference or camera inputs"
+            )
+
         sample = self.samples[index]
         rng = (
             self.rng if self.split == "train" else np.random.default_rng(10000 + index)
@@ -432,6 +441,11 @@ class RGBPages(Dataset):
                 for name, value in geometry.items()
             }
             geometry["support"] = geometry["support"] >= 1.0 - 1e-6
+
+        if self.source_warp != "none" and rng.random() < 0.75:
+            image, mask, xy, geometry = augment_composition(
+                image, mask, xy, geometry, rng, self.source_warp
+            )
 
         result = (image, mask, xy)
 

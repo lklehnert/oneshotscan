@@ -40,6 +40,27 @@ def small_model():
     )
 
 
+def test_scanner_accepts_projective_backend_before_loading_assets(monkeypatch):
+    from oneshotscan.pipeline import scanner
+
+    class AssetsReached(Exception):
+        pass
+
+    def require_assets(assets):
+        raise AssetsReached
+
+    monkeypatch.setattr(scanner, "require_assets", require_assets)
+    assert scanner.grid_backend_name("projective-unet") == (
+        "projective-normalized spatial PAPER uv to IMAGE xy map"
+    )
+
+    with pytest.raises(AssetsReached):
+        scanner.GeometryScanner(grid_backend="projective-unet")
+
+    with pytest.raises(ValueError, match="Unknown grid backend"):
+        scanner.GeometryScanner(grid_backend="unsupported-projective-backend")
+
+
 def test_projective_default_configuration_and_validation():
     config = ProjectiveMapConfig()
     assert config.grid_hw == (177, 121)

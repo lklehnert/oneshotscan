@@ -106,6 +106,7 @@ def test_composition_reference_does_not_change_rgb_or_camera():
     visible[40:280, 50:270] = True
     dataset = SimpleNamespace(
         split="validation",
+        source_warp="none",
         input_hw=(size, size),
         samples=[
             {
