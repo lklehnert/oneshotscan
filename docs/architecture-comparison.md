@@ -824,6 +824,52 @@ contribution of this conflict to the measured RGB mapping errors.
 Report paths, hashes, support statistics and diagnostic limitations are
 recorded in [the comparison receipt](architecture-comparison-results.json).
 
+## Invertible-coordinate fitting control
+
+A coordinate-flow control composes 24 alternating affine transforms, each with
+129 control knots. Each transform scales and shifts one coordinate using a
+function of the other coordinate. These mathematical transforms have analytic
+inverses and positive Jacobian determinants wherever they are differentiable.
+The probe separately checks topology and source support on the sampled
+177 × 121 bilinear lattice.
+
+The experiment fits coefficients directly to four Doc3D and four UVDoc training
+captures using annotation-derived bounding boxes. Every lattice point is retained.
+Native-frame label errors use prepared coordinates resized to the original image
+dimensions. This annotation-assisted experiment cannot qualify the RGB-only
+scanner.
+
+| Fitting control | Raw median (native px) | Raw p95 (native px) | Rejected sampled grids |
+|---|---:|---:|---:|
+| Identity in the annotation box | 21.362 | 53.530 | not scored |
+| Flow, initial learning rate 0.03 | 28.549 | 174.527 | 8 / 8 |
+| Flow, initial learning rate 0.001 | 0.728 | 11.259 | 4 / 8 |
+
+Both flow runs use the same captures, representation, objective, seed and 4,000
+optimization steps. A separate known-function control confirms instability at
+learning rate 0.03: its p95 error is 234.331 on a 1,000-unit mathematical plane,
+compared with 0.085 at learning rate 0.001. These mathematical units are separate
+from the native-photo pixel units in the table.
+
+At learning rate 0.001, the four UVDoc fits have per-capture p95 errors between
+0.550 and 1.321 native pixels, with no topology rejection or unsupported points.
+All four Doc3D fits fail the sampled-grid topology check; their p95 errors range
+from 1.550 to 15.674 native pixels. Including the rejection penalties gives a
+pooled median of 318.752 pixels and p95 of 633.568 pixels. An RGB predictor has
+not been trained for this flow configuration.
+
+Selection uses unique training capture IDs and distinct coordinate-label hashes.
+Physical-mesh independence remains unresolved for the conservatively grouped
+Doc3D records. Where the prepared manifest lacks native dimensions, the probe
+reads an original image header only after its SHA-256 matches the sample's
+recorded source identity. The fixed corpus manifest is unchanged.
+
+[The machine-readable evidence](coupling-flow-capacity.json) includes both runs,
+the known-function control, per-capture failures, source hashes and measured
+resources. The implementation is in
+[`coupling_flow.py`](../src/oneshotscan/geometry/coupling_flow.py) and
+[`coupling_capacity.py`](../src/oneshotscan/evaluation/coupling_capacity.py).
+
 ## Spatial progressive rectifier
 
 `ProgressiveMap` predicts a paper-to-photo sampling map from the isolated RGB
