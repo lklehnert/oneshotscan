@@ -21,7 +21,9 @@ class StatisticalShapeSpace(nn.Module):
     ):
         super().__init__()
         mean = torch.as_tensor(mean, dtype=torch.float64)
-        components = torch.as_tensor(components, dtype=torch.float64, device=mean.device)
+        components = torch.as_tensor(
+            components, dtype=torch.float64, device=mean.device
+        )
         singular_values = torch.as_tensor(
             singular_values, dtype=torch.float64, device=mean.device
         )
@@ -43,7 +45,9 @@ class StatisticalShapeSpace(nn.Module):
             or not math.isfinite(centered_sum_squares)
             or centered_sum_squares < 0
         ):
-            raise ValueError("Finite statistical shape means and valid orthogonal modes are required")
+            raise ValueError(
+                "Finite statistical shape means and valid orthogonal modes are required"
+            )
 
         if len(components):
             flattened = components.reshape(len(components), -1)
@@ -83,7 +87,9 @@ class StatisticalShapeSpace(nn.Module):
             or canonical_geometry.dtype != self.mean.dtype
             or not torch.isfinite(canonical_geometry).all()
         ):
-            raise ValueError("Finite canonical geometry in the fitted tensor frame is required")
+            raise ValueError(
+                "Finite canonical geometry in the fitted tensor frame is required"
+            )
 
         dimensions = self.mean.numel()
         centered = (canonical_geometry - self.mean).reshape(
@@ -102,7 +108,9 @@ class StatisticalShapeSpace(nn.Module):
             or coefficients.dtype != self.mean.dtype
             or not torch.isfinite(coefficients).all()
         ):
-            raise ValueError("Finite shape coefficients in the fitted tensor frame are required")
+            raise ValueError(
+                "Finite shape coefficients in the fitted tensor frame are required"
+            )
 
         modes = self.components[:rank].reshape(rank, self.mean.numel())
         decoded = coefficients @ modes + self.mean.reshape(-1)
@@ -114,7 +122,10 @@ class StatisticalShapeSpace(nn.Module):
         if self.centered_sum_squares == 0:
             return 1.0
 
-        return float(self.singular_values[:rank].square().sum()) / self.centered_sum_squares
+        return (
+            float(self.singular_values[:rank].square().sum())
+            / self.centered_sum_squares
+        )
 
     def checkpoint(self):
         return {
@@ -162,7 +173,9 @@ def fit_statistical_shape_space(
         or type(seed) is not int
         or seed < 0
     ):
-        raise ValueError("Finite training fields and valid statistical-fit settings are required")
+        raise ValueError(
+            "Finite training fields and valid statistical-fit settings are required"
+        )
 
     count = len(fields)
     dimensions = int(np.prod(fields.shape[1:]))
@@ -221,7 +234,9 @@ def fit_statistical_shape_space(
         return value - mean
 
     with torch.no_grad():
-        scores = torch.empty((count, range_dimension), dtype=torch.float64, device=device)
+        scores = torch.empty(
+            (count, range_dimension), dtype=torch.float64, device=device
+        )
 
         for start in range(0, count, chunk):
             block = centered_block(start)

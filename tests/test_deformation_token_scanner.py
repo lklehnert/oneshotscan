@@ -74,3 +74,24 @@ def test_unsupported_predicted_geometry_is_not_replaced_by_a_crop(tmp_path):
 
     with pytest.raises(ValueError):
         scanner.scan(photo)
+
+
+def test_material_origin_uses_native_photo_axes_after_square_analysis(tmp_path):
+    path = tmp_path / "checkpoint.pt"
+    payload = save_tiny_checkpoint(path)
+    payload["model"]["pose.2.bias"] = torch.tensor(
+        [0.6, -0.2, 0.0, 0.1, 0.7, 0.0, np.log(2)], dtype=torch.float32
+    )
+    torch.save(payload, path)
+    scanner = DeformationTokenScanner(path, maximum_output_edge=256)
+    photo = np.full((180, 1000, 3), 0.8, dtype=np.float32)
+    result = scanner.scan(photo)
+    grid = result["grid"]["xy"]
+    corners = grid[[0, 0, -1, -1], [0, -1, -1, 0]]
+    assert grid.shape == (13, 17, 2)
+    assert corners.sum(-1).argmin() == 0
+    assert result["diagnostics"]["native_material_quarter_turns_ccw"] == 3
+    np.testing.assert_allclose(result["aspect"]["width_over_height"], 0.5, rtol=1e-6)
+    np.testing.assert_allclose(grid[0, 0], [99.5, 143.5], atol=3e-5)
+    replay = resample(photo, result["restoration"].backward)
+    np.testing.assert_array_equal(replay.image, result["restoration"].result.image)

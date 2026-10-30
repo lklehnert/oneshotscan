@@ -33,12 +33,14 @@ from oneshotscan.evaluation.photo_geometry import (
 from oneshotscan.pipeline.energy_scanner import EnergyGeometryScanner
 from oneshotscan.pipeline.flow_scanner import FlowGeometryScanner
 from oneshotscan.pipeline.mesh_scanner import MeshGeometryScanner
+from oneshotscan.pipeline.incidence_scanner import IncidenceGeometryScanner
 
 
 METHODS = {
     "geometry-flow": FlowGeometryScanner,
     "distortion-energy": EnergyGeometryScanner,
     "heuristic-mesh": MeshGeometryScanner,
+    "heuristic-incidence": IncidenceGeometryScanner,
 }
 
 
@@ -94,6 +96,19 @@ def save_prediction(output, photo, result=None, *, reason=None):
             location = tuple(np.rint(point).astype(int))
             cv2.circle(overlay, location, 5, (25, 220, 65), 2, cv2.LINE_AA)
 
+    cue_xy = np.asarray(
+        result["diagnostics"].get("source_cue_xy", []), dtype=float
+    ).reshape(-1, 2)
+    cue_density = np.zeros(source_hw, dtype=np.float32)
+
+    for point in cue_xy:
+        location = tuple(np.rint(point).astype(int))
+        cv2.circle(overlay, location, 2, (25, 220, 65), -1, cv2.LINE_AA)
+        cv2.circle(cue_density, location, 3, 1.0, -1)
+
+    if len(cue_xy):
+        write_rgb(output / "constraint-cue-density.png", cue_density)
+
     write_rgb(output / "sampled-points.png", overlay)
     write_rgb(output / "source-sampling-density.png", display_density)
     write_rgb(
@@ -112,6 +127,8 @@ def save_prediction(output, photo, result=None, *, reason=None):
         displayed_sample_xy=points,
         displayed_sample_valid=valid,
         energy_patch_center_xy=patch_xy,
+        constraint_cue_source_xy=cue_xy,
+        constraint_cue_density=cue_density,
         illumination=restoration.illumination,
         **result.get("geometry_parameters", {}),
     )
@@ -122,7 +139,7 @@ def save_prediction(output, photo, result=None, *, reason=None):
             "scanner": result["diagnostics"],
             "sampling_display": {
                 "red_points": "actual backward-map samples at the stored output stride",
-                "green_rings": "candidate-energy patch centers, when present",
+                "green_rings": "candidate-energy centers; green dots mark detected drawing constraints",
                 "output_stride": stride,
                 "density_image": "log1p count of valid source samples per source pixel",
                 "uses_learned_heatmap": False,
@@ -167,9 +184,10 @@ def evaluate_new_method(
     manifest, output = Path(manifest), Path(output)
     options = dict(scanner_options or {})
 
-    if method == "heuristic-mesh":
+    if method in {"heuristic-mesh", "heuristic-incidence"}:
         if checkpoint is not None:
-            raise ValueError("The non-ML mesh scanner accepts no checkpoint")
+            scanner_kind = method.removeprefix("heuristic-")
+            raise ValueError(f"The non-ML {scanner_kind} scanner accepts no checkpoint")
 
         scanner = METHODS[method](device=device, **options)
     else:

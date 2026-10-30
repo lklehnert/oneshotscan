@@ -38,6 +38,14 @@ class DeformationTokenScanner:
             "boundary": "decoded complete-map perimeter",
             "source_resampling": "classical bilinear original-pixel sampling",
             "prior_coarse_model": None,
+            "runtime_device": {
+                "requested": str(device),
+                "cuda_name": (
+                    torch.cuda.get_device_name()
+                    if str(device).startswith("cuda")
+                    else None
+                ),
+            },
         }
 
     def scan(self, photo):
@@ -65,6 +73,14 @@ class DeformationTokenScanner:
             raise ValueError("Predicted page proportion is outside supported limits")
 
         grid = (normalized + 1) * np.array(source.shape[1::-1]) / 2 - 0.5
+        corners = grid[[0, 0, -1, -1], [0, -1, -1, 0]]
+        turns = int(np.argmin(corners.sum(-1)))
+        grid = np.rot90(grid, turns).copy()
+        ratio = float(np.exp(log_aspect))
+
+        if turns % 2:
+            ratio = 1 / ratio
+
         diagnostics = {
             "uses_learned_weights": True,
             "uses_learned_heatmap": False,
@@ -73,12 +89,14 @@ class DeformationTokenScanner:
             "residual_stages": self.config.stages,
             "vocabulary_per_stage": self.config.vocabulary,
             "supplied_geometry_at_inference": False,
+            "native_material_quarter_turns_ccw": turns,
+            "material_origin_rule": "minimum predicted native-source corner x+y",
             "timing_ms": {"geometry_total": (time.perf_counter() - start) * 1000},
         }
         result = render_geometry_prediction(
             source,
             grid,
-            np.exp(log_aspect),
+            ratio,
             diagnostics=diagnostics,
             maximum_output_edge=self.maximum_output_edge,
         )

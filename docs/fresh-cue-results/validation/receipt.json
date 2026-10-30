@@ -1,0 +1,123 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "black",
+        "--check",
+        "src/oneshotscan/geometry/texture_regularity.py",
+        "src/oneshotscan/geometry/repeated_motifs.py",
+        "src/oneshotscan/geometry/ordinal_geometry.py",
+        "src/oneshotscan/evaluation/texture_screen.py",
+        "src/oneshotscan/evaluation/motif_probe.py",
+        "tests/test_texture_regularity.py",
+        "tests/test_repeated_motifs.py",
+        "tests/test_motif_probe.py",
+        "tests/test_ordinal_geometry.py"
+      ],
+      "environment_overrides": {},
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-cue-validation-v1/authored-black.log",
+      "log_sha256": "92aa03151aac11a6a2858431d3a65e1d3a9c02b208849bad15a5d01e63497b9e",
+      "name": "authored-black",
+      "returncode": 0,
+      "seconds": 0.15342330210842192,
+      "tail": [
+        "All done! \u2728 \ud83c\udf70 \u2728",
+        "9 files would be left unchanged."
+      ]
+    },
+    {
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "environment_overrides": {
+        "CUDA_VISIBLE_DEVICES": ""
+      },
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-cue-validation-v1/cpu-regression.log",
+      "log_sha256": "1e3254c5d4c4acf8dd861e51d4ead0f1462779dc604eddf8e9ed4b64244fdfc2",
+      "name": "cpu-regression",
+      "returncode": 0,
+      "seconds": 59.75855478900485,
+      "tail": [
+        "SKIPPED [1] tests/test_recurrent_backward.py:159: CUDA runtime required",
+        "SKIPPED [1] tests/test_recurrent_context.py:198: CUDA runtime required",
+        "SKIPPED [2] tests/test_spatial_attention_map.py:196: CUDA runtime required",
+        "SKIPPED [1] tests/test_spatial_coordinate_refinement.py:124: CUDA runtime required",
+        "SKIPPED [1] tests/test_spatial_correspondence.py:222: CUDA runtime required",
+        "SKIPPED [1] tests/test_statistical_shape.py:229: CUDA runtime required",
+        "SKIPPED [1] tests/test_training_boundary_control.py:17: CUDA runtime required",
+        "1429 passed, 46 skipped, 80 warnings in 56.06s"
+      ]
+    },
+    {
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_texture_regularity.py",
+        "tests/test_repeated_motifs.py",
+        "tests/test_motif_probe.py",
+        "tests/test_ordinal_geometry.py"
+      ],
+      "environment_overrides": {},
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-cue-validation-v1/new-cues-cuda.log",
+      "log_sha256": "a90e22745a1e1f7565ddfe4fa5d81a699e42d62147d960615a3123487b07e6a8",
+      "name": "new-cues-cuda",
+      "returncode": 0,
+      "seconds": 7.05162015510723,
+      "tail": [
+        "......................................................                   [100%]",
+        "=============================== warnings summary ===============================",
+        "tests/test_ordinal_geometry.py::test_comparator_and_ordinal_realization_cuda",
+        "  /proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/lib/python3.13/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML",
+        "    warnings.warn(\"Can't initialize NVML\")",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "54 passed, 1 warning in 3.36s"
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "environment_overrides": {},
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fresh-cue-validation-v1/whitespace.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "whitespace",
+      "returncode": 0,
+      "seconds": 0.14057232695631683,
+      "tail": []
+    }
+  ],
+  "qualifying_scanner_accuracy_evidence": false,
+  "source_sha256_after": {
+    "src/oneshotscan/evaluation/motif_probe.py": "a4b2b2293961fc173c5357fa7ba2d1523ead4ef68820a8dc37dd96a6b10b05ec",
+    "src/oneshotscan/evaluation/texture_screen.py": "489a11aae8524e75257dabb77789015575a4f69a5e0d92e4771f85d927607009",
+    "src/oneshotscan/geometry/ordinal_geometry.py": "8848e38d8ff4dcbbb998f16f6fd239776a46f1bf963fb1ed1955ba278ba04783",
+    "src/oneshotscan/geometry/repeated_motifs.py": "1a0c8dd83f707af06efb030a8adcb0b0bb6e3f6d1f8032674b1de652f81f8bca",
+    "src/oneshotscan/geometry/texture_regularity.py": "2a3dfb1613e31d05f5612c974e9d65b4daebc15d5bed276ae62af6a8cb55afdd",
+    "tests/test_motif_probe.py": "21aeb1e0cd86e85c58088dacb19047b6ab9e2ab900de24a57f94c6a05098b52e",
+    "tests/test_ordinal_geometry.py": "baddc7820d3940196da47b0ee18140e54768cb8da818b91ee82914b76c6cfb47",
+    "tests/test_repeated_motifs.py": "f5355b99c7a8d496919116e57ad21f984e0fc1a9143fd50ea8f46445777636f8",
+    "tests/test_texture_regularity.py": "0db5e16840cdea659254d3210aa5c017dd277bc83638365375c46474514ae1a5"
+  },
+  "source_sha256_before": {
+    "src/oneshotscan/evaluation/motif_probe.py": "a4b2b2293961fc173c5357fa7ba2d1523ead4ef68820a8dc37dd96a6b10b05ec",
+    "src/oneshotscan/evaluation/texture_screen.py": "489a11aae8524e75257dabb77789015575a4f69a5e0d92e4771f85d927607009",
+    "src/oneshotscan/geometry/ordinal_geometry.py": "8848e38d8ff4dcbbb998f16f6fd239776a46f1bf963fb1ed1955ba278ba04783",
+    "src/oneshotscan/geometry/repeated_motifs.py": "1a0c8dd83f707af06efb030a8adcb0b0bb6e3f6d1f8032674b1de652f81f8bca",
+    "src/oneshotscan/geometry/texture_regularity.py": "2a3dfb1613e31d05f5612c974e9d65b4daebc15d5bed276ae62af6a8cb55afdd",
+    "tests/test_motif_probe.py": "21aeb1e0cd86e85c58088dacb19047b6ab9e2ab900de24a57f94c6a05098b52e",
+    "tests/test_ordinal_geometry.py": "baddc7820d3940196da47b0ee18140e54768cb8da818b91ee82914b76c6cfb47",
+    "tests/test_repeated_motifs.py": "f5355b99c7a8d496919116e57ad21f984e0fc1a9143fd50ea8f46445777636f8",
+    "tests/test_texture_regularity.py": "0db5e16840cdea659254d3210aa5c017dd277bc83638365375c46474514ae1a5"
+  },
+  "source_unchanged": true
+}

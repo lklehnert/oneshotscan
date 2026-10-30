@@ -8,8 +8,18 @@ at inference.
 
 ## Current experiments
 
-Work has moved to a fully heuristic scanner and two newly initialized learned
-methods: conditional flow matching over geometry and candidate-distortion
+New non-ML cue screens test local texture regularity and repeated printed
+shapes. Across 126 captures, local rank preferred the annotation-derived
+reference in 63.7% of supported perturbations with a maximum displacement of
+2 native source pixels. On the three shared cases, repeated-shape matches
+occupied 3.5–20.7% of page bins and none of the outer bins. These diagnostic
+measurements do not provide a complete scanner mapping or meet the accuracy
+target.
+
+### Earlier scanner trials
+
+Earlier experiments included a fully heuristic scanner and two newly initialized
+learned methods: conditional flow matching over geometry and candidate-distortion
 scoring. The heuristic trial accepted 116 of the fixed 126 native captures,
 with 7.920 pixels median mapping error and 2,202.907 pixels p95 including failure
 penalties. The candidate-distortion model changed the median to 7.916 pixels and

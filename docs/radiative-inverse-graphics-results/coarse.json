@@ -1,0 +1,705 @@
+{
+  "benchmark_captures_evaluated": 0,
+  "camera": "analytic orthographic projection, unavailable to proposed scanner inference",
+  "candidate_projected_facet_locations_identical": true,
+  "experiment": "Synthetic diffuse interreflection geometry/light identifiability",
+  "facets": 256,
+  "input_observations": "ideal linear facet radiance with known image locations",
+  "material_scoring_lattice_hw": [
+    177,
+    121
+  ],
+  "mesh_hw": [
+    9,
+    17
+  ],
+  "nuisance_parameters": "nonnegative light powers per channel; optional uniform reflectance",
+  "observation_limits": [
+    "No sensor noise, lens effects, ink, colored albedo, or camera response is modeled",
+    "Linear eight-bit quantization is a declared diagnostic, not an sRGB camera model",
+    "Centroid form factors require a separate mesh-refinement check",
+    "This tests radiometric sensitivity, not source-native scanner mapping accuracy"
+  ],
+  "qualifying_scanner_result": false,
+  "records": [
+    {
+      "height_scale": 0.5,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 16.71032598493946,
+        "median": 12.039360606326682,
+        "p95": 16.652163679847263
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.06380208333333333,
+        "light_powers": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.46122386050242775,
+            0.45170697961991213,
+            0.46002211524911735
+          ],
+          [
+            0.3552977791567568,
+            0.41639828583802196,
+            0.5306395028129001
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 8.795070051916449,
+        "maximum_absolute_linear_radiance_error": 0.03449047079182921,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.01621168517454757
+      },
+      "maximum_transport_row_sum": 0.020084097845527435,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.0625,
+        "light_powers": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2378391523546584,
+            1.2132918445875007,
+            1.2371760188400662
+          ],
+          [
+            0.9562737447463346,
+            1.1194367087180583,
+            1.4248862905789506
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 8.821413892690751,
+        "maximum_absolute_linear_radiance_error": 0.03459377997133628,
+        "reflectance": 0.3,
+        "rmse_linear_radiance": 0.01569135844995774
+      }
+    },
+    {
+      "height_scale": 0.8,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 7.452203227106224,
+        "median": 5.273042214014708,
+        "p95": 7.4264114661858684
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.8502604166666666,
+        "light_powers": [
+          [
+            0.09094218466024424,
+            0.06924883139725901,
+            0.017708091278756433
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.4013125953762765,
+            0.41570476507231063,
+            0.47061103014240313
+          ],
+          [
+            0.3303703114551525,
+            0.39205733709860274,
+            0.5179058860898184
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.5370517076500309,
+        "maximum_absolute_linear_radiance_error": 0.0021060851280393367,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.0007818525230466403
+      },
+      "maximum_transport_row_sum": 0.04420355091550804,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.8671875,
+        "light_powers": [
+          [
+            0.10977815597676248,
+            0.0854833184508632,
+            0.027761771580554914
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.45526388736315504,
+            0.47158024852534325,
+            0.5338955654137286
+          ],
+          [
+            0.37460308364718753,
+            0.444693313953354,
+            0.5876694345577066
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.4001319995701502,
+        "maximum_absolute_linear_radiance_error": 0.0015691450963535303,
+        "reflectance": 0.7024999999999999,
+        "rmse_linear_radiance": 0.000720383730577802
+      }
+    },
+    {
+      "height_scale": 0.95,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 1.928566915627698,
+        "median": 1.3847258075035143,
+        "p95": 1.9211758879996523
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9700520833333334,
+        "light_powers": [
+          [
+            0.2596749392241191,
+            0.2554900740981275,
+            0.2455473490949907
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.3083850389967884,
+            0.3164364104396716,
+            0.3537411518446925
+          ],
+          [
+            0.2461308465114465,
+            0.2956850129445579,
+            0.39524394683492015
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.13750734169678536,
+        "maximum_absolute_linear_radiance_error": 0.0005392444772422955,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.00020267558994710861
+      },
+      "maximum_transport_row_sum": 0.05756726941116752,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9713541666666666,
+        "light_powers": [
+          [
+            0.263997577919259,
+            0.2597937207264426,
+            0.24980587290764
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.3126758048783044,
+            0.32084012886093366,
+            0.3586677914819052
+          ],
+          [
+            0.24954970964230203,
+            0.2997980971155997,
+            0.40075185497257376
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.11579208738991542,
+        "maximum_absolute_linear_radiance_error": 0.0004540866172153546,
+        "reflectance": 0.78875,
+        "rmse_linear_radiance": 0.00018780072771571612
+      }
+    },
+    {
+      "height_scale": 0.99,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 0.3885126183331522,
+        "median": 0.27718442126666787,
+        "p95": 0.38734886825227477
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9947916666666666,
+        "light_powers": [
+          [
+            0.29241198998909684,
+            0.29162450591177536,
+            0.28975354056655134
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2903966489140325,
+            0.29727093918526387,
+            0.33124656059852986
+          ],
+          [
+            0.22996641055461658,
+            0.2771275263987925,
+            0.37153338617147375
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.027629730700825528,
+        "maximum_absolute_linear_radiance_error": 0.00010835188510127658,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 4.086843751622083e-05
+      },
+      "maximum_transport_row_sum": 0.06153340556819024,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9947916666666666,
+        "light_powers": [
+          [
+            0.29241198998909684,
+            0.29162450591177536,
+            0.28975354056655134
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2903966489140325,
+            0.29727093918526387,
+            0.33124656059852986
+          ],
+          [
+            0.22996641055461658,
+            0.2771275263987925,
+            0.37153338617147375
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.027629730700825528,
+        "maximum_absolute_linear_radiance_error": 0.00010835188510127658,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 4.086843751622083e-05
+      }
+    },
+    {
+      "height_scale": 1.0,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 1.0,
+        "light_powers": [
+          [
+            0.29999999999999966,
+            0.3000000000000002,
+            0.29999999999999905
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.28623111018328534,
+            0.29283555449518206,
+            0.32604444311897846
+          ],
+          [
+            0.2262311101832849,
+            0.27283555449518226,
+            0.36604444311897877
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 2.5479618415147343e-13,
+        "maximum_absolute_linear_radiance_error": 9.992007221626409e-16,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 3.5126615517355057e-16
+      },
+      "maximum_transport_row_sum": 0.06254892411394583,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 1.0,
+        "light_powers": [
+          [
+            0.29999999999999966,
+            0.3000000000000002,
+            0.29999999999999905
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.28623111018328534,
+            0.29283555449518206,
+            0.32604444311897846
+          ],
+          [
+            0.2262311101832849,
+            0.27283555449518226,
+            0.36604444311897877
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 2.5479618415147343e-13,
+        "maximum_absolute_linear_radiance_error": 9.992007221626409e-16,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 3.5126615517355057e-16
+      }
+    },
+    {
+      "height_scale": 1.01,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 0.3898134276658993,
+        "median": 0.2772201784889603,
+        "p95": 0.38879132010356443
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9934895833333334,
+        "light_powers": [
+          [
+            0.30736828095079566,
+            0.3081329665744812,
+            0.30994976559697013
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2821878769452501,
+            0.2885314199005905,
+            0.32099764924275076
+          ],
+          [
+            0.2226084487719316,
+            0.26867161050948496,
+            0.3607172680249637
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.02768748189789838,
+        "maximum_absolute_linear_radiance_error": 0.00010857836038391522,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 4.102773429688557e-05
+      },
+      "maximum_transport_row_sum": 0.06356724003720045,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9934895833333334,
+        "light_powers": [
+          [
+            0.30736828095079566,
+            0.3081329665744812,
+            0.30994976559697013
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2821878769452501,
+            0.2885314199005905,
+            0.32099764924275076
+          ],
+          [
+            0.2226084487719316,
+            0.26867161050948496,
+            0.3607172680249637
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.02768748189789838,
+        "maximum_absolute_linear_radiance_error": 0.00010857836038391522,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 4.102773429688557e-05
+      }
+    },
+    {
+      "height_scale": 1.05,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 1.9618105191771065,
+        "median": 1.3856624900927272,
+        "p95": 1.9549734406291464
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.9479166666666666,
+        "light_powers": [
+          [
+            0.3348097346663631,
+            0.33842234719018677,
+            0.34700547036999185
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.26714688347474913,
+            0.272529032374566,
+            0.30224649884481086
+          ],
+          [
+            0.20915880468741344,
+            0.253199672778788,
+            0.34090521803636814
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.13895436437067588,
+        "maximum_absolute_linear_radiance_error": 0.0005449190759634348,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.00020666147452965786
+      },
+      "maximum_transport_row_sum": 0.06766593667236995,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.953125,
+        "light_powers": [
+          [
+            0.326730716610047,
+            0.3302061285238111,
+            0.33846327992316433
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2615134074912124,
+            0.26677717565726244,
+            0.29585887886159434
+          ],
+          [
+            0.2047395580238677,
+            0.24785255916814786,
+            0.33370811183982546
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.10166236266887341,
+        "maximum_absolute_linear_radiance_error": 0.0003986759320347977,
+        "reflectance": 0.8174999999999999,
+        "rmse_linear_radiance": 0.0001843420913616061
+      }
+    },
+    {
+      "height_scale": 1.2,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 7.991921812985993,
+        "median": 5.67210059275294,
+        "p95": 7.962667301484316
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.79296875,
+        "light_powers": [
+          [
+            0.4149623394392481,
+            0.426893097349804,
+            0.45523911123848954
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2234573177011268,
+            0.2261381580434866,
+            0.24800829376826042
+          ],
+          [
+            0.17036497312491355,
+            0.20844070985141536,
+            0.2834031901524032
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.5610077198142444,
+        "maximum_absolute_linear_radiance_error": 0.0022000302737813504,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.0008464857499710559
+      },
+      "maximum_transport_row_sum": 0.08412090147973134,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.8372395833333334,
+        "light_powers": [
+          [
+            0.3758240091497131,
+            0.38649846620638545,
+            0.41185966373055305
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.20416537940663937,
+            0.20656618423907697,
+            0.22647953677347313
+          ],
+          [
+            0.15549644078264158,
+            0.1903432046977445,
+            0.25892549585613794
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.3980288544246008,
+        "maximum_absolute_linear_radiance_error": 0.0015608974683317678,
+        "reflectance": 0.875,
+        "rmse_linear_radiance": 0.0007351143583146796
+      }
+    },
+    {
+      "height_scale": 1.5,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 20.28327625985071,
+        "median": 14.267420152768409,
+        "p95": 20.219530310276923
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.5013020833333334,
+        "light_powers": [
+          [
+            0.5111876839537236,
+            0.5330978904914908,
+            0.5851538473284009
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.17212835696257361,
+            0.17184904443833454,
+            0.18480625949458235
+          ],
+          [
+            0.12547514017338254,
+            0.1562979721752707,
+            0.2159084040207098
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 1.4058069085610403,
+        "maximum_absolute_linear_radiance_error": 0.005512968268866825,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.0021878599748503913
+      },
+      "maximum_transport_row_sum": 0.12008228382152203,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.6015625,
+        "light_powers": [
+          [
+            0.432744306785551,
+            0.4511644531030961,
+            0.49492845596554413
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14578123231218132,
+            0.14532827444886562,
+            0.1560180761122254
+          ],
+          [
+            0.10548114495183056,
+            0.13189491199541561,
+            0.18288480101912655
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 0.9515462933554175,
+        "maximum_absolute_linear_radiance_error": 0.0037315540915898726,
+        "reflectance": 0.9324999999999999,
+        "rmse_linear_radiance": 0.0017834324022279087
+      }
+    },
+    {
+      "height_scale": 2.0,
+      "intrinsic_mapping_difference_synthetic_source_px": {
+        "maximum": 39.878213152846,
+        "median": 27.994763045566742,
+        "p95": 39.743655898979114
+      },
+      "known_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.2565104166666667,
+        "light_powers": [
+          [
+            0.5902782069382021,
+            0.6203544993607955,
+            0.6918120722260247
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.13286018772258798,
+            0.13052241675445542,
+            0.13691326723130465
+          ],
+          [
+            0.09194654503527151,
+            0.1168845358586832,
+            0.1641890290228493
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 2.752673632734712,
+        "maximum_absolute_linear_radiance_error": 0.010794798559743968,
+        "reflectance": 0.8,
+        "rmse_linear_radiance": 0.00451587074866725
+      },
+      "maximum_transport_row_sum": 0.18314927688764104,
+      "profiled_reflectance": {
+        "fraction_identical_after_linear_8bit_quantization": 0.3502604166666667,
+        "light_powers": [
+          [
+            0.46872254909678923,
+            0.4925003142424849,
+            0.5489933607123524
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.10103003134931703,
+            0.0985556614718178,
+            0.10248131874662124
+          ],
+          [
+            0.06744841429017766,
+            0.08736178911877157,
+            0.12486906345271438
+          ]
+        ],
+        "maximum_absolute_error_in_linear_8bit_code_units": 1.772592264989072,
+        "maximum_absolute_linear_radiance_error": 0.006951342215643419,
+        "reflectance": 0.99,
+        "rmse_linear_radiance": 0.0032495317012746425
+      }
+    }
+  ],
+  "source_sha256": {
+    "radiance_identifiability.py": "41f2f48886a3c5dc2c8e3a9d5b66c4215b6b6a39e9f62ca628aec07af9a0d437",
+    "radiative_transfer.py": "52fd9f40750d8aab23042068058b5672cf5e067f543ec4762f5f9f975055289e"
+  },
+  "synthetic_source_hw": [
+    1080,
+    1920
+  ],
+  "visibility": "analytic convex graph, mutually visible front-facing segments"
+}

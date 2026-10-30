@@ -22,17 +22,26 @@ background slivers; the deep-fold case is rejected.
 
 [The fresh-method report](fresh-geometry-approaches.md) describes this result,
 conditional flow matching over geometry, and a learned candidate-distortion
-score. Both learned methods completed 25,000 steps from random weights. The
-distortion score inherits the new classical initialization; it has no retired
-coarse checkpoint. Their native accuracy results are pending. Exact measurements
-and validation receipts are recorded in
-[fresh-method-results.json](fresh-method-results.json).
+score. Both learned formulations completed 25,000 steps from random weights. The
+distortion score inherits the new classical initialization and contains no
+retired coarse checkpoint. The candidate-distortion scanner accepted 116
+captures and rejected ten; its median mapping error was 7.916 native pixels and
+p95 was 2,202.907 pixels. The conditional-flow report accepted 126 captures, but
+both aggregate error quantiles equal the 2,202.907-pixel failure penalty. Neither
+result meets the accuracy target. Exact measurements and validation receipts
+are recorded in [fresh-method-results.json](fresh-method-results.json).
+
+A further weight-free scanner uses image-domain harmonic coordinates and an RGB
+contrast outline. Its complete native trial accepted 117 captures and rejected
+nine, with 7.490 pixels median error and 2,202.907 pixels p95. The
+[image-domain report](image-domain-and-function-program-results.md) includes this
+trial, the same three gallery cases and separate capacity controls for two new
+ML representations.
 
 ## Architecture and checkpoint identity
 
 The [checkpoint and output audit](architecture-identity-audit.json) covers the
-22 completed learned rows and the same three gallery captures. The fully
-heuristic row added below has no model weights and is outside that weight audit. It found 22 distinct
+22 completed learned rows and the same three gallery captures. The heuristic rows below have no model weights and are outside that weight audit. It found 22 distinct
 weight sets and 19 distinct fingerprints of module classes and parameter shapes.
 Those fingerprints describe the models loaded by the current inference code;
 they do not establish how independently the models were trained.
@@ -163,6 +172,9 @@ rows have no completed native comparison and provide no quality evidence.
 | Independent spatial source-correspondence prediction | <a href="examples/architecture-comparison-v15/spatial_correspondence-08_00010_1-scan.png"><img src="examples/architecture-comparison-v15/spatial_correspondence-08_00010_1-scan.png" width="240" alt="Independent spatial source-correspondence prediction: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v15/spatial_correspondence-08_00018_1-scan.png"><img src="examples/architecture-comparison-v15/spatial_correspondence-08_00018_1-scan.png" width="240" alt="Independent spatial source-correspondence prediction: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v15/spatial_correspondence-10_00041_1-scan.png"><img src="examples/architecture-comparison-v15/spatial_correspondence-10_00041_1-scan.png" width="240" alt="Independent spatial source-correspondence prediction: 10_00041_1 rectified scan"></a> |
 | Global-context U-Net with projective and hinge augmentation | <a href="examples/architecture-comparison-v15/context_hinge_augmentation-08_00010_1-scan.png"><img src="examples/architecture-comparison-v15/context_hinge_augmentation-08_00010_1-scan.png" width="240" alt="Global-context U-Net with projective and hinge augmentation: 08_00010_1 rectified scan"></a> | <a href="examples/architecture-comparison-v15/context_hinge_augmentation-08_00018_1-scan.png"><img src="examples/architecture-comparison-v15/context_hinge_augmentation-08_00018_1-scan.png" width="240" alt="Global-context U-Net with projective and hinge augmentation: 08_00018_1 rectified scan"></a> | <a href="examples/architecture-comparison-v15/context_hinge_augmentation-10_00041_1-scan.png"><img src="examples/architecture-comparison-v15/context_hinge_augmentation-10_00041_1-scan.png" width="240" alt="Global-context U-Net with projective and hinge augmentation: 10_00041_1 rectified scan"></a> |
 | Heuristic contrast, curved traces and physical ribbon | <a href="examples/architecture-comparison-v15/heuristic_ribbon-08_00010_1-scan.png"><img src="examples/architecture-comparison-v15/heuristic_ribbon-08_00010_1-scan.png" width="240" alt="Heuristic contrast, curved traces and physical ribbon: 08_00010_1 rectified scan"></a> | Rejected: The fitted sheet has folded-over or degenerate image cells | <a href="examples/architecture-comparison-v15/heuristic_ribbon-10_00041_1-scan.png"><img src="examples/architecture-comparison-v15/heuristic_ribbon-10_00041_1-scan.png" width="240" alt="Heuristic contrast, curved traces and physical ribbon: 10_00041_1 rectified scan"></a> |
+| Heuristic image-domain harmonic coordinates | <a href="examples/image-domain-v1/image_domain-08_00010_1-scan.png"><img src="examples/image-domain-v1/image_domain-08_00010_1-scan.png" width="240" alt="Heuristic image-domain harmonic coordinates: 08_00010_1 saved geometry output"></a> | Rejected: The source-domain mesh contains a collapsed or folded face | <a href="examples/image-domain-v1/image_domain-10_00041_1-scan.png"><img src="examples/image-domain-v1/image_domain-10_00041_1-scan.png" width="240" alt="Heuristic image-domain harmonic coordinates: 10_00041_1 saved geometry output"></a> |
+| Learned candidate-distortion score | <a href="examples/image-domain-v1/distortion_energy-08_00010_1-scan.png"><img src="examples/image-domain-v1/distortion_energy-08_00010_1-scan.png" width="240" alt="Learned candidate-distortion score: 08_00010_1 saved geometry output"></a> | Rejected: The fitted sheet has folded-over or degenerate image cells | <a href="examples/image-domain-v1/distortion_energy-10_00041_1-scan.png"><img src="examples/image-domain-v1/distortion_energy-10_00041_1-scan.png" width="240" alt="Learned candidate-distortion score: 10_00041_1 saved geometry output"></a> |
+| Conditional geometry flow; penalty-level mapping errors | <a href="examples/image-domain-v1/conditional_flow-08_00010_1-scan.png"><img src="examples/image-domain-v1/conditional_flow-08_00010_1-scan.png" width="240" alt="Conditional geometry flow; penalty-level mapping errors: 08_00010_1 saved geometry output"></a> | <a href="examples/image-domain-v1/conditional_flow-08_00018_1-scan.png"><img src="examples/image-domain-v1/conditional_flow-08_00018_1-scan.png" width="240" alt="Conditional geometry flow; penalty-level mapping errors: 08_00018_1 saved geometry output"></a> | <a href="examples/image-domain-v1/conditional_flow-10_00041_1-scan.png"><img src="examples/image-domain-v1/conditional_flow-10_00041_1-scan.png" width="240" alt="Conditional geometry flow; penalty-level mapping errors: 10_00041_1 saved geometry output"></a> |
 
 ## Direct spatial U-Net experiment
 

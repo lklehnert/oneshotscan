@@ -18,6 +18,7 @@ class TokenConfig:
     width: int = 128
     layers: int = 3
     image_edge: int = 640
+    pose_grid: int = 1
 
     def __post_init__(self):
         if (
@@ -32,6 +33,8 @@ class TokenConfig:
             or not 1 <= self.layers <= 8
             or self.image_edge < 128
             or self.image_edge % 16
+            or self.pose_grid not in (1, 4, 8)
+            or (self.image_edge // 16) % self.pose_grid
         ):
             raise ValueError("Invalid deformation-token configuration")
 
@@ -262,8 +265,12 @@ class RGBDeformationTokens(nn.Module):
         self.layers = nn.ModuleList(
             [ImageAttention(config.width) for _ in range(config.layers)]
         )
+        pose_inputs = config.width * config.pose_grid**2
+        pose_hidden = config.width if config.pose_grid == 1 else 512
         self.pose = nn.Sequential(
-            nn.Linear(config.width, config.width), nn.GELU(), nn.Linear(config.width, 7)
+            nn.Linear(pose_inputs, pose_hidden),
+            nn.GELU(),
+            nn.Linear(pose_hidden, 7),
         )
         self.previous = nn.ModuleList(
             [nn.Linear(config.dimensions, config.width) for _ in range(config.stages)]
@@ -284,14 +291,21 @@ class RGBDeformationTokens(nn.Module):
             torch.tensor([0.7, 0, 0, 0, 0.7, 0, 0], dtype=torch.float32)
         )
 
-    def forward(self, image, *, target=None):
+    def forward(self, image, *, target=None, stable_codes=False):
         if image.ndim != 4 or image.shape[1] != 3:
             raise ValueError("Deformation-token input must be batched RGB")
 
         spatial = chart_basis(image.shape[-2:]).to(image)[:2]
         spatial = spatial[None].expand(image.shape[0], -1, -1, -1)
         features = self.image_encoder(torch.cat((image * 2 - 1, spatial), 1))
-        pose = self.pose(features.mean((-2, -1)))
+        if self.config.pose_grid == 1:
+            pose_features = features.mean((-2, -1))
+        else:
+            bins = self.config.pose_grid
+            kernel = tuple(size // bins for size in features.shape[-2:])
+            pose_features = F.avg_pool2d(features, kernel_size=kernel).flatten(1)
+
+        pose = self.pose(pose_features)
         affine = pose[:, :6].reshape(-1, 2, 3)
         memory = features.flatten(2).transpose(1, 2)
         positions = chart_basis(self.config.token_hw).to(image)[:2]
@@ -310,7 +324,11 @@ class RGBDeformationTokens(nn.Module):
         remaining = None
 
         if target is not None:
-            residual = target - self.codec.affine_grid(affine.detach())
+            if stable_codes:
+                _, residual = self.codec.split_affine(target)
+            else:
+                residual = target - self.codec.affine_grid(affine.detach())
+
             remaining = self.codec.patches(residual).detach()
 
         losses, selected = [], []
@@ -327,7 +345,11 @@ class RGBDeformationTokens(nn.Module):
                     desired = self.codec.nearest(remaining, book)
 
                 losses.append(F.cross_entropy(logits.flatten(0, 1), desired.flatten()))
-                remaining = remaining - hard.detach()
+                if stable_codes:
+                    remaining = remaining - book[desired]
+                else:
+                    remaining = remaining - hard.detach()
+
                 soft = logits.softmax(-1) @ book
                 addition = hard + (soft - soft.detach())
             else:

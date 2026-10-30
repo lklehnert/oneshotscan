@@ -1,0 +1,253 @@
+{
+  "annotation_role": "post-inference differential and coverage diagnostics only",
+  "captures": 3,
+  "complete_geometry_pipeline_implemented": false,
+  "differential_probe_warning": "Local 10px affine residuals are not native mapping accuracy",
+  "experiment": "RGB-only repeated-motif constraint reliability and coverage",
+  "font_scale_ambiguity": "Area normalization removes scale changes but does not identify font style or paper geometry",
+  "inference_input": "ordinary unmarked RGB photograph only",
+  "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+  "peak_process_ram_bytes": 2034950144,
+  "qualifying_scanner_result": false,
+  "records": [
+    {
+      "composition": {
+        "affine": [
+          [
+            0.6653293371200562,
+            0.0,
+            180.55482482910156
+          ],
+          [
+            0.0,
+            0.6653293371200562,
+            321.11651611328125
+          ]
+        ],
+        "composition_hw": [
+          1920,
+          1080
+        ],
+        "exposure_gain": 1.147639776990279,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "isotropic_augmentation": true,
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 2,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "f29f92ef9eb901f3d729d30d0f6be7bf20dae93c04850234d88ca9baacd20226",
+        "texture_hw": [
+          1651,
+          1275
+        ],
+        "texture_sha256": "6c8f079228e4ebf392ec32a993c305f81133cce42b1b0e5353c35924a78685e6"
+      },
+      "id": "08_00010_1",
+      "post_inference_summary": {
+        "area_normalized_residual_at_10px_probe": {
+          "maximum": 3.341576517018148,
+          "median": 1.6470762460573694,
+          "p95": 3.1814113813779494
+        },
+        "cycle_selected_pairs": 12,
+        "cycle_selected_pairs_outside_geometry_support": 0,
+        "distance_to_nearest_selected_cue_source_px": {
+          "maximum": 396.1017664577701,
+          "median": 102.1834428511253,
+          "p95": 250.80437837898128
+        },
+        "motifs": 686,
+        "motifs_on_supported_page": 686,
+        "page_16x16_bins_with_selected_cue_fraction": 0.03515625,
+        "page_outer_bin_cue_coverage": {
+          "bottom": 0.0,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "raw_affine_residual_at_10px_probe": {
+          "maximum": 3.3805371713496943,
+          "median": 1.7517644546991489,
+          "p95": 3.157873700141633
+        },
+        "registered_pairs": 19,
+        "relative_linear_error": {
+          "maximum": 0.3342103292733539,
+          "median": 0.1743354056315649,
+          "p95": 0.3152620352711924
+        }
+      },
+      "rgb_inference": {
+        "candidate_pairs": 1054,
+        "cyclic_pairs": 12,
+        "registered_pairs": 19,
+        "uses_learned_weights": false,
+        "uses_ocr": false,
+        "uses_reference_document": false
+      }
+    },
+    {
+      "composition": {
+        "affine": [
+          [
+            0.7662802934646606,
+            0.0,
+            126.0917739868164
+          ],
+          [
+            0.0,
+            0.7662802934646606,
+            224.25404357910156
+          ]
+        ],
+        "composition_hw": [
+          1920,
+          1080
+        ],
+        "exposure_gain": 0.9821049855876656,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "isotropic_augmentation": true,
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 2,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "84cbfed6dde2af754dfb89eba3e41f0f671b2cd1dd00e237d50cc59453c90194",
+        "texture_hw": [
+          1650,
+          1275
+        ],
+        "texture_sha256": "aa05f6330f8763be2a70f58af2c4c50c8106430293b30695765aee71d0fa1ecf"
+      },
+      "id": "08_00018_1",
+      "post_inference_summary": {
+        "area_normalized_residual_at_10px_probe": {
+          "maximum": 5.628141804763505,
+          "median": 1.2684553410704988,
+          "p95": 4.016891923388771
+        },
+        "cycle_selected_pairs": 119,
+        "cycle_selected_pairs_outside_geometry_support": 0,
+        "distance_to_nearest_selected_cue_source_px": {
+          "maximum": 336.5288934798815,
+          "median": 66.4709460778138,
+          "p95": 215.53101603557485
+        },
+        "motifs": 1500,
+        "motifs_on_supported_page": 1487,
+        "page_16x16_bins_with_selected_cue_fraction": 0.1796875,
+        "page_outer_bin_cue_coverage": {
+          "bottom": 0.0,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "raw_affine_residual_at_10px_probe": {
+          "maximum": 5.936013329714425,
+          "median": 1.4549789438141487,
+          "p95": 4.023528595808626
+        },
+        "registered_pairs": 190,
+        "relative_linear_error": {
+          "maximum": 0.506248200694453,
+          "median": 0.14946496154355543,
+          "p95": 0.3782990837583689
+        }
+      },
+      "rgb_inference": {
+        "candidate_pairs": 4334,
+        "cyclic_pairs": 119,
+        "registered_pairs": 190,
+        "uses_learned_weights": false,
+        "uses_ocr": false,
+        "uses_reference_document": false
+      }
+    },
+    {
+      "composition": {
+        "affine": [
+          [
+            0.8042601346969604,
+            0.0,
+            187.81239318847656
+          ],
+          [
+            0.0,
+            0.8042601346969604,
+            105.60165405273438
+          ]
+        ],
+        "composition_hw": [
+          1080,
+          1920
+        ],
+        "exposure_gain": 0.8659598253740698,
+        "geometry_annotation_role": "composition synthesis and scoring only",
+        "isotropic_augmentation": true,
+        "pixels_upscaled_from_320_composition": false,
+        "quarter_turns_ccw": 3,
+        "source_rgb_hw": [
+          1920,
+          1080
+        ],
+        "source_rgb_sha256": "57247cf27f085e4d4811e0a432062dc6414acb73ba26a926620bc9201259de74",
+        "texture_hw": [
+          1651,
+          1275
+        ],
+        "texture_sha256": "3df2c332d908b9dca545c80f3deaa1be45fc03ad69066fa7b76ac815d3357c21"
+      },
+      "id": "10_00041_1",
+      "post_inference_summary": {
+        "area_normalized_residual_at_10px_probe": {
+          "maximum": 4.166844279637481,
+          "median": 0.6662295532372493,
+          "p95": 2.192552803216776
+        },
+        "cycle_selected_pairs": 109,
+        "cycle_selected_pairs_outside_geometry_support": 0,
+        "distance_to_nearest_selected_cue_source_px": {
+          "maximum": 245.39956748479221,
+          "median": 54.123496618152956,
+          "p95": 153.33634858761044
+        },
+        "motifs": 1500,
+        "motifs_on_supported_page": 1500,
+        "page_16x16_bins_with_selected_cue_fraction": 0.20703125,
+        "page_outer_bin_cue_coverage": {
+          "bottom": 0.0,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "raw_affine_residual_at_10px_probe": {
+          "maximum": 3.9451834868836704,
+          "median": 0.8403099317764131,
+          "p95": 2.1038532765248137
+        },
+        "registered_pairs": 162,
+        "relative_linear_error": {
+          "maximum": 0.4184803073207814,
+          "median": 0.08444834277891339,
+          "p95": 0.22346366625982736
+        }
+      },
+      "rgb_inference": {
+        "candidate_pairs": 3618,
+        "cyclic_pairs": 109,
+        "registered_pairs": 162,
+        "uses_learned_weights": false,
+        "uses_ocr": false,
+        "uses_reference_document": false
+      }
+    }
+  ],
+  "source_hashes": {
+    "/home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/evaluation/motif_probe.py": "a4b2b2293961fc173c5357fa7ba2d1523ead4ef68820a8dc37dd96a6b10b05ec",
+    "/home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/geometry/repeated_motifs.py": "1a0c8dd83f707af06efb030a8adcb0b0bb6e3f6d1f8032674b1de652f81f8bca"
+  },
+  "wall_seconds": 87.34715287799918
+}

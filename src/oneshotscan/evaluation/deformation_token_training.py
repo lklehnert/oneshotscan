@@ -343,6 +343,10 @@ def train(
     batch_size,
     fixed_eight=False,
     resume=False,
+    stable_codes=False,
+    width=None,
+    layers=None,
+    pose_grid=None,
 ):
     configure(seed, device)
     start = time.perf_counter()
@@ -352,7 +356,13 @@ def train(
     if codec_payload["identity"]["manifest_sha256"] != file_hash(manifest):
         raise ValueError("RGB and codebook training manifests differ")
 
-    config = TokenConfig(**codec_payload["identity"]["config"])
+    model_config = dict(codec_payload["identity"]["config"])
+
+    for name, value in (("width", width), ("layers", layers), ("pose_grid", pose_grid)):
+        if value is not None:
+            model_config[name] = value
+
+    config = TokenConfig(**model_config)
     model = RGBDeformationTokens(config, codec_payload["books"]).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4)
     identity = {
@@ -365,6 +375,9 @@ def train(
         "steps": steps,
         "batch_size": batch_size,
         "fixed_eight": fixed_eight,
+        "code_target_mode": (
+            "fixed-target-affine" if stable_codes else "adaptive-predicted-affine"
+        ),
         "input_contract": "ordinary unmarked RGB photograph only",
         "boundary": "decoded map perimeter; no supplied geometry",
         "normalization": "pixel centers: 2*(xy+0.5)/photo_wh-1",
@@ -460,7 +473,7 @@ def train(
         for group in optimizer.param_groups:
             group["lr"] = float(learning_rate)
 
-        prediction = model(image, target=target)
+        prediction = model(image, target=target, stable_codes=stable_codes)
         affine_target, _ = model.codec.split_affine(target)
         pose_loss = 160 * F.l1_loss(
             model.codec.affine_grid(prediction["affine"]),
@@ -569,6 +582,10 @@ def main():
     training.add_argument("--batch-size", type=int, default=4)
     training.add_argument("--fixed-eight", action="store_true")
     training.add_argument("--resume", action="store_true")
+    training.add_argument("--stable-codes", action="store_true")
+    training.add_argument("--width", type=int)
+    training.add_argument("--layers", type=int)
+    training.add_argument("--pose-grid", type=int)
     arguments = vars(parser.parse_args())
     command = arguments.pop("command")
     {"codec": fit_codec, "floor": codec_floor, "train": train}[command](**arguments)

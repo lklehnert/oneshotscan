@@ -1,0 +1,235 @@
+{
+  "cases": [
+    "08_00010_1",
+    "08_00018_1",
+    "10_00041_1"
+  ],
+  "copies_are_byte_identical": true,
+  "files": [
+    {
+      "bytes": 2274127,
+      "path": "docs/fresh-cue-results/texture-rank-report.json",
+      "role": "report",
+      "sha256": "85d03a3107da7a2b23ecbe75f936ee0acf4a72d7686cd163dd5fd2e6b9903b61",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/report.json"
+    },
+    {
+      "bytes": 8078,
+      "path": "docs/fresh-cue-results/repeated-motifs-report.json",
+      "role": "report",
+      "sha256": "59c514effe74e6a0e85044cacb6f3f319578617c6f8f624c6499a1e23bb2b74e",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/report.json"
+    },
+    {
+      "bytes": 884814,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-input.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00010_1/input.png"
+    },
+    {
+      "bytes": 897175,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-matches.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "5f614ffc4a2693ac52ad196b5176e7e4a82cc251c3fdb224b3e592004fa1a21f",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00010_1/rgb-only-matches.png"
+    },
+    {
+      "bytes": 2591,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-motif-scores.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "a6350ab0657b547b54a3036addd426de9d3d461d673e0a3c629ac5a5ed5adbe8",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00010_1/actual-motif-score-locations.png"
+    },
+    {
+      "bytes": 8537,
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-constraints.npz",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "c32a5d645b4648f6fc119ddd87dde21ceff1e05c8026f6622b62423ff0070889",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00010_1/rgb-only-constraints.npz"
+    },
+    {
+      "bytes": 8831,
+      "path": "docs/fresh-cue-results/08_00010_1-motif-scores.json",
+      "role": "post-inference-annotation-diagnostics",
+      "sha256": "09f98659cd4a3a929ec650576663cd6f5e19c06df6d2051366c7ba93acf99896",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00010_1-post-inference-scores.json"
+    },
+    {
+      "bytes": 703658,
+      "image_hw": [
+        1000,
+        710
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-annotation-reference.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "5cf2926c2c80bc69276047a406e421c4acf6f7455180143271f9424438af2ef4",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/08_00010_1/oracle-rectification.png"
+    },
+    {
+      "bytes": 703482,
+      "image_hw": [
+        1000,
+        710
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00010_1-lower-rank-wrong.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "989703f8d89a79eaca391a106d644716a50bb0863f1bee8f3fd9ff31ec375692",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/08_00010_1/lower-rank-wrong-rectification.png"
+    },
+    {
+      "bytes": 1107813,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-input.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00018_1/input.png"
+    },
+    {
+      "bytes": 1195005,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-matches.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "594ebf390e2a8092e78e5ec8a3c652bc9d8c13f227f21add918f71cdd6f1accf",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00018_1/rgb-only-matches.png"
+    },
+    {
+      "bytes": 4871,
+      "image_hw": [
+        1920,
+        1080
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-motif-scores.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "2bd7d8a6b59c11622b45379cb4cbbd2f857047a477b50242f8246d21b54ea442",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00018_1/actual-motif-score-locations.png"
+    },
+    {
+      "bytes": 20151,
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-constraints.npz",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "183aa32cf500ba71c02894a8b2fab8a1f26f2defa241f4f440a59d5b47b4f35d",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00018_1/rgb-only-constraints.npz"
+    },
+    {
+      "bytes": 88724,
+      "path": "docs/fresh-cue-results/08_00018_1-motif-scores.json",
+      "role": "post-inference-annotation-diagnostics",
+      "sha256": "3b83a0ad9f8096d5cde5060d7c6747dc6f650c349f4cfc7cd33d0488de743645",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/08_00018_1-post-inference-scores.json"
+    },
+    {
+      "bytes": 703455,
+      "image_hw": [
+        1000,
+        706
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-annotation-reference.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "ced52a6c926f81ff754b9f4431730a600495d0a1d48a198efd6210a93556344f",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/08_00018_1/oracle-rectification.png"
+    },
+    {
+      "bytes": 702973,
+      "image_hw": [
+        1000,
+        706
+      ],
+      "path": "docs/examples/fresh-cues-v1/08_00018_1-lower-rank-wrong.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "fe5c662313e622df80479d085d263d68f162832348a7e3e30f37ab41abf1fd38",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/08_00018_1/lower-rank-wrong-rectification.png"
+    },
+    {
+      "bytes": 1143257,
+      "image_hw": [
+        1080,
+        1920
+      ],
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-input.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/10_00041_1/input.png"
+    },
+    {
+      "bytes": 1245245,
+      "image_hw": [
+        1080,
+        1920
+      ],
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-matches.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "53bc7aed6f8ac48cff731a59dc5c62e8b71012b29e725bec3c431a493166b26e",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/10_00041_1/rgb-only-matches.png"
+    },
+    {
+      "bytes": 4899,
+      "image_hw": [
+        1080,
+        1920
+      ],
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-motif-scores.png",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "d5a1884ccc9e2639862a30f479c754a919f25023fd132877038bdb148ee28ee6",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/10_00041_1/actual-motif-score-locations.png"
+    },
+    {
+      "bytes": 19959,
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-constraints.npz",
+      "role": "rgb-only-motif-evidence",
+      "sha256": "b17135d39d5f1d13251fb9ab83d44df2f15dc7f094611168ef878954e7865c0b",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/10_00041_1/rgb-only-constraints.npz"
+    },
+    {
+      "bytes": 75717,
+      "path": "docs/fresh-cue-results/10_00041_1-motif-scores.json",
+      "role": "post-inference-annotation-diagnostics",
+      "sha256": "474e03934a7e776cd70845827f40a1dcb05ac7ba64436b1619e56ef1551b1703",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-motif-native-probe-v2/10_00041_1-post-inference-scores.json"
+    },
+    {
+      "bytes": 797635,
+      "image_hw": [
+        712,
+        1000
+      ],
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-annotation-reference.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "d9caf52eb96af9686dac813d010905bef69ca93a88e44e613f80bd0220929a87",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/10_00041_1/oracle-rectification.png"
+    },
+    {
+      "bytes": 797356,
+      "image_hw": [
+        712,
+        1000
+      ],
+      "path": "docs/examples/fresh-cues-v1/10_00041_1-lower-rank-wrong.png",
+      "role": "annotation-assisted-texture-diagnostic",
+      "sha256": "4c8b8839a1f7ca7075c421c03bcd1418981d1fa88e0f92551e940f186a86d026",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-texture-rank-native-screen-all-v1/10_00041_1/lower-rank-wrong-rectification.png"
+    }
+  ],
+  "images_resized_during_export": false,
+  "input_pixels_identical_between_cue_experiments": true,
+  "qualifying_scanner_result": false,
+  "total_bytes": 13398353
+}

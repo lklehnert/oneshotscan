@@ -1,0 +1,213 @@
+........................................................................ [  4%]
+....................s.......................................s........... [  9%]
+................................s..............s........................ [ 14%]
+......s.................s............................................... [ 19%]
+........s........................................................s...... [ 24%]
+.................................s.......s.........................s.... [ 29%]
+....................s.............................................s..... [ 34%]
+............................ss.......................................... [ 39%]
+......s............s.................................................... [ 43%]
+ss.......s......s.....s............s.................s.................. [ 48%]
+..........s..........................ssss............................... [ 53%]
+....s....................s....s.......................s................. [ 58%]
+...............................s.......................s..............s. [ 63%]
+........................................................................ [ 68%]
+.............................s..............s........................... [ 73%]
+.....................s...............s.................................. [ 78%]
+........................................................................ [ 82%]
+...................................................................ss... [ 87%]
+s...............................s...............................s....... [ 92%]
+........................................................................ [ 97%]
+.......................s...........                                      [100%]
+=============================== warnings summary ===============================
+tests/test_dense_forward_map.py: 1 warning
+tests/test_dense_map.py: 1 warning
+tests/test_deployment.py: 3 warnings
+tests/test_grid_global_context.py: 1 warning
+tests/test_grid_resolution.py: 1 warning
+tests/test_image_aspect.py: 1 warning
+tests/test_latent_query.py: 4 warnings
+tests/test_mobile_correction.py: 2 warnings
+tests/test_paper_attention.py: 1 warning
+tests/test_photo_tooling.py: 12 warnings
+tests/test_recurrent_backward.py: 1 warning
+tests/test_recurrent_context.py: 1 warning
+tests/test_spatial_attention_map.py: 1 warning
+  /proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/lib/python3.13/site-packages/torch/onnx/utils.py:185: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+tests/test_dense_map.py: 1 warning
+tests/test_latent_query.py: 2 warnings
+tests/test_paper_attention.py: 1 warning
+tests/test_photo_tooling.py: 5 warnings
+tests/test_recurrent_backward.py: 1 warning
+tests/test_recurrent_context.py: 1 warning
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/geometry/latent_query.py:149: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    pixels = queries * queries.new_tensor([width - 1, height - 1])
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:156: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or image.shape[1] != 3
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:157: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or normals.shape != image.shape
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:158: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or valid.shape != (image.shape[0], 1, *image.shape[2:])
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/conditioned_illumination.py:67: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or image.shape[1] != 3
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/conditioned_illumination.py:68: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or prior.shape != image.shape
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/conditioned_illumination.py:69: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or support.shape != (image.shape[0], 1, *image.shape[2:])
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/conditioned_illumination.py:70: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or geometry.shape != (image.shape[0], 8, *image.shape[2:])
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/conditioned_illumination.py:71: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or coefficients.shape != (image.shape[0], 3, 9)
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_paper.py:92: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or image.shape[1] != 3
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_paper.py:93: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or min(image.shape[2:]) < 8
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_paper.py:94: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or any(size % 8 for size in image.shape[2:])
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_paper.py:95: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or prior.shape != image.shape
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_paper.py:96: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or support.shape != image.shape[:1] + (1,) + image.shape[2:]
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_native.py:108: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if image.ndim != 4 or any(size % 8 for size in image.shape[2:]):
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_shadow.py:122: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or image.shape[1] != 3
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_shadow.py:123: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or prior.shape != image.shape
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_shadow.py:124: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or support.shape != image.shape[:1] + (1,) + image.shape[2:]
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/illumination_shadow.py:125: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    or min(image.shape[2:]) < 8
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape0]
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape1]
+tests/test_photo_tooling.py::test_raw_sh_and_roi_correction_float_exports_match_outputs
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:49: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if coefficients.ndim != 3 or coefficients.shape[1:] != (3, 9):
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape0]
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape1]
+tests/test_photo_tooling.py::test_raw_sh_and_roi_correction_float_exports_match_outputs
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:27: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if normals.ndim != 4 or normals.shape[1] != 3:
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape0]
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape1]
+tests/test_photo_tooling.py::test_raw_sh_and_roi_correction_float_exports_match_outputs
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/spherical_lighting.py:54: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if coefficients.shape[0] != basis.shape[0]:
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/lib/python3.13/site-packages/torch/onnx/_internal/jit_utils.py:309: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+    _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/lib/python3.13/site-packages/torch/onnx/utils.py:691: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+    _C._jit_pass_onnx_graph_shape_type_inference(
+
+tests/test_deployment.py::test_grid_sh_and_conditioned_correction_export_the_actual_forward_contract
+  /proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/lib/python3.13/site-packages/torch/onnx/utils.py:1161: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+    _C._jit_pass_onnx_graph_shape_type_inference(
+
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape0]
+tests/test_mobile_correction.py::test_continuous_field_exports_in_both_orientations[shape1]
+tests/test_photo_tooling.py::test_raw_sh_and_roi_correction_float_exports_match_outputs
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/mobile_correction.py:136: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    work_hw = (224, 320) if image.shape[-1] > image.shape[-2] else (320, 224)
+
+tests/test_photo_tooling.py::test_raw_sh_and_roi_correction_float_exports_match_outputs
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/lighting/roi_correction.py:86: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    work_hw = (224, 320) if image.shape[-1] > image.shape[-2] else (320, 224)
+
+tests/test_recurrent_context.py::test_context_model_exports_with_nonzero_spatial_and_neighbor_predictions
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/geometry/recurrent.py:132: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    / queries.new_tensor([field.shape[-1] - 1, field.shape[-2] - 1])
+
+tests/test_statistical_shape.py::test_read_only_float32_training_cache_is_supported
+  /home/cip/2022/at69yvos/flatscan-1shot/src/oneshotscan/geometry/statistical_shape.py:233: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+    value = torch.as_tensor(block, dtype=torch.float64, device=device)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_content_loss.py:172: CUDA runtime required
+SKIPPED [1] tests/test_coupling_flow.py:127: CUDA is required
+SKIPPED [1] tests/test_dense_forward_map.py:251: CUDA runtime required
+SKIPPED [1] tests/test_dense_map.py:200: CUDA runtime required
+SKIPPED [1] tests/test_developable_mesh.py:240: CUDA runtime required
+SKIPPED [1] tests/test_differential_map.py:185: CUDA runtime required
+SKIPPED [1] tests/test_distortion_energy.py:128: CUDA runtime required
+SKIPPED [1] tests/test_exemplar_atlas.py:176: CUDA runtime required
+SKIPPED [1] tests/test_flow_matching.py:178: CUDA runtime required
+SKIPPED [1] tests/test_fold_conditioned_query.py:102: CUDA runtime required
+SKIPPED [1] tests/test_fold_regions.py:190: CUDA runtime required
+SKIPPED [1] tests/test_forward_query.py:124: CUDA runtime required
+SKIPPED [1] tests/test_geometry_codes.py:220: CUDA runtime required
+SKIPPED [2] tests/test_geometry_fit_probe.py:111: CUDA runtime required
+SKIPPED [1] tests/test_grid_global_context.py:113: CUDA runtime required
+SKIPPED [1] tests/test_grid_reprojection.py:203: CUDA runtime required
+SKIPPED [2] tests/test_illumination_model.py:144: CUDA runtime required
+SKIPPED [1] tests/test_illumination_native.py:128: CUDA runtime required
+SKIPPED [1] tests/test_illumination_paper.py:162: CUDA runtime required
+SKIPPED [1] tests/test_illumination_shadow.py:120: CUDA runtime required
+SKIPPED [1] tests/test_image_aspect.py:140: CUDA runtime required
+SKIPPED [1] tests/test_joint_inverse.py:205: CUDA runtime required
+SKIPPED [1] tests/test_label_consistency.py:301: CUDA runtime required
+SKIPPED [4] tests/test_latent_query.py:155: CUDA runtime required
+SKIPPED [1] tests/test_line_field.py:152: CUDA runtime required
+SKIPPED [1] tests/test_local_correspondence.py:127: CUDA runtime required
+SKIPPED [1] tests/test_local_correspondence.py:274: CUDA runtime required
+SKIPPED [1] tests/test_mobile_correction.py:139: CUDA runtime required
+SKIPPED [1] tests/test_new_method_inference.py:258: CUDA runtime required
+SKIPPED [1] tests/test_ordinal_geometry.py:118: CUDA runtime required
+SKIPPED [1] tests/test_paper_attention.py:296: CUDA runtime required
+SKIPPED [1] tests/test_progressive_map.py:233: CUDA runtime required
+SKIPPED [1] tests/test_projective_map.py:226: CUDA runtime required
+SKIPPED [1] tests/test_recurrent_backward.py:159: CUDA runtime required
+SKIPPED [1] tests/test_recurrent_context.py:198: CUDA runtime required
+SKIPPED [2] tests/test_spatial_attention_map.py:196: CUDA runtime required
+SKIPPED [1] tests/test_spatial_coordinate_refinement.py:124: CUDA runtime required
+SKIPPED [1] tests/test_spatial_correspondence.py:222: CUDA runtime required
+SKIPPED [1] tests/test_statistical_shape.py:229: CUDA runtime required
+SKIPPED [1] tests/test_training_boundary_control.py:17: CUDA runtime required
+1429 passed, 46 skipped, 80 warnings in 56.06s
