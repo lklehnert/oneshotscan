@@ -1,0 +1,203 @@
+{
+  "accepted": 126,
+  "all_source_replay_exact": true,
+  "captures": 126,
+  "checkpoint_sha256": {
+    "configuration": "3cca9f03959c1bea01b31cade76d1be3fc353851d8af87cd40bf397d79f78278",
+    "kernel": "5b5d50dc9b250cb6629dd5fc6ae2eb63b892817ec227137fc34076612d03f27a"
+  },
+  "examples": [
+    {
+      "capture": "08_00010_1",
+      "kind": "scan",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00010_1-scan.png",
+      "sha256": "12d25937a273968cea27f9f65325291d6b9bcd183b3757bbca4ffdc085311e19",
+      "width_height": [
+        725,
+        890
+      ]
+    },
+    {
+      "capture": "08_00010_1",
+      "kind": "sampled-points",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00010_1-sampled-points.png",
+      "sha256": "24e11ef67b9780c9bc9692cd1c7a60de3960676bcbfa65203cfbe213238e00ba",
+      "width_height": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "capture": "08_00010_1",
+      "kind": "source-sampling-density",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00010_1-source-sampling-density.png",
+      "sha256": "268cbd33043147f5954d4ebe0dc76802c2703fb2760cf7832eb985212a5d74a6",
+      "width_height": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "capture": "08_00010_1",
+      "kind": "illumination",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00010_1-illumination.png",
+      "sha256": "34cc0c0e88e73e905369facd4a83d61f805fe0cc9c180356b33accac9b7cb1f0",
+      "width_height": [
+        725,
+        890
+      ]
+    },
+    {
+      "capture": "08_00010_1",
+      "kind": "corrected",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00010_1-corrected.png",
+      "sha256": "083e5b9f89f1327d4b56696ad084df9d271d4b2730e1299edfb6cfae9c3b9492",
+      "width_height": [
+        725,
+        890
+      ]
+    },
+    {
+      "capture": "08_00018_1",
+      "kind": "scan",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00018_1-scan.png",
+      "sha256": "b80452dbf338a7ee7fc7412c2e1a821cbe73474be73a15ac6261b607b9293853",
+      "width_height": [
+        792,
+        1090
+      ]
+    },
+    {
+      "capture": "08_00018_1",
+      "kind": "sampled-points",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00018_1-sampled-points.png",
+      "sha256": "ed2b92b7cee8ba2e8c5a8a246890f7293a191a139537fd23e8bdfa58ee281f58",
+      "width_height": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "capture": "08_00018_1",
+      "kind": "source-sampling-density",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00018_1-source-sampling-density.png",
+      "sha256": "64cb96c6cf5214d6679f147749cf8a36e9fa4f31012e93501ce265f5134a90df",
+      "width_height": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "capture": "08_00018_1",
+      "kind": "illumination",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00018_1-illumination.png",
+      "sha256": "2abac7b41e44adabb4382b68bd5efdc71c70f56a170082fb1c5af78611b0a1ac",
+      "width_height": [
+        792,
+        1090
+      ]
+    },
+    {
+      "capture": "08_00018_1",
+      "kind": "corrected",
+      "path": "docs/examples/kernel-operator-v1/kernel-08_00018_1-corrected.png",
+      "sha256": "73e99d56e69540af5d70e10b21653178172a93a68c05f7e8b6a4823c167076b1",
+      "width_height": [
+        792,
+        1090
+      ]
+    },
+    {
+      "capture": "10_00041_1",
+      "kind": "scan",
+      "path": "docs/examples/kernel-operator-v1/kernel-10_00041_1-scan.png",
+      "sha256": "88e4211c9c932e9082bb6c04bcfa0015f7eb29fb2ade83ca48e9478e12a3aab2",
+      "width_height": [
+        1092,
+        1071
+      ]
+    },
+    {
+      "capture": "10_00041_1",
+      "kind": "sampled-points",
+      "path": "docs/examples/kernel-operator-v1/kernel-10_00041_1-sampled-points.png",
+      "sha256": "be01898319628a290670df5ddd521da24a7aca7adceb2cc38fffce6ee0bdb21c",
+      "width_height": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "capture": "10_00041_1",
+      "kind": "source-sampling-density",
+      "path": "docs/examples/kernel-operator-v1/kernel-10_00041_1-source-sampling-density.png",
+      "sha256": "74f481caf514889dd5819bcb52c60a5fb9acba596b6bc7079a76015fe3bc94a9",
+      "width_height": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "capture": "10_00041_1",
+      "kind": "illumination",
+      "path": "docs/examples/kernel-operator-v1/kernel-10_00041_1-illumination.png",
+      "sha256": "12e7bf975c35a0c7349bddac09ee5c791c332a772c55f43d3b5a7137947810dd",
+      "width_height": [
+        1092,
+        1071
+      ]
+    },
+    {
+      "capture": "10_00041_1",
+      "kind": "corrected",
+      "path": "docs/examples/kernel-operator-v1/kernel-10_00041_1-corrected.png",
+      "sha256": "7f90b456c39271f49fd0f1b3b97af1e024ebf8f177de491af0aaa456df879522",
+      "width_height": [
+        1092,
+        1071
+      ]
+    }
+  ],
+  "map_error_320eq_px_all_captures": {
+    "maximum": 452.54833995939043,
+    "median": 6.778841017745744,
+    "p95": 18.11416069522548
+  },
+  "map_error_source_px_all_captures": {
+    "maximum": 2202.9071700822983,
+    "median": 32.39243961888075,
+    "p95": 84.88978295277641
+  },
+  "native_sampling_contract": {
+    "camera_intrinsics_supplied": false,
+    "ground_truth_in_scanner_inputs": false,
+    "input_contract": [
+      "ordinary unmarked RGB photograph"
+    ],
+    "isotropic_augmentation": true,
+    "manual_page_dimensions_supplied": false,
+    "metric_grid_hw": [
+      177,
+      121
+    ]
+  },
+  "rejected": 0,
+  "report": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-kernel-operator-native126-v1/report.json",
+    "sha256": "74a5efb996f85c3fde6a3fe14aecc9115b4cedf9182e389a3c75603b7bd2d89f"
+  },
+  "same_raw_input_hashes_as_gallery_v18": true,
+  "target": {
+    "achieved": false,
+    "frame": "native source-photo pixels, including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  },
+  "validation_receipt": {
+    "cpu_passed": 2203,
+    "cpu_skipped": 79,
+    "cuda_kernel_passed": 11,
+    "path": "docs/kernel-operator-validation.json",
+    "sha256": "1b47fce8e8bba378b755ea67098ebf685607439015389ee8cce2ef33dee226bd"
+  }
+}

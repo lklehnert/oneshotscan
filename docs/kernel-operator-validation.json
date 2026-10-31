@@ -1,0 +1,49 @@
+{
+  "canonical_report": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-kernel-operator-native126-v1/report.json",
+    "sha256": "74a5efb996f85c3fde6a3fe14aecc9115b4cedf9182e389a3c75603b7bd2d89f"
+  },
+  "gallery_images_verified": 15,
+  "kernel_row_links_verified": 19,
+  "results": [
+    {
+      "log_sha256": "7657c5ec367da2c8d4deead1b5f1f8eca9c1b89120ad13df7f855ca4005696b6",
+      "name": "format",
+      "return_code": 0,
+      "wall_seconds": 0.11846802500076592
+    },
+    {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "whitespace",
+      "return_code": 0,
+      "wall_seconds": 0.16730387799907476
+    },
+    {
+      "log_sha256": "8343a288a54db05d8196ddea3972a562416a62d48f481be682f1002d3ad9977d",
+      "name": "cpu-all",
+      "return_code": 0,
+      "wall_seconds": 132.61079768801574
+    },
+    {
+      "log_sha256": "991637622d581283f0e881f54d0e045e72e9208a7a79cba5ba58d7f3dd0bf213",
+      "name": "cuda-kernel",
+      "return_code": 0,
+      "wall_seconds": 4.999411274999147
+    }
+  ],
+  "scope": "completed kernel integration after stale-fixture repair",
+  "source_sha256": {
+    "src/oneshotscan/evaluation/kernel_training.py": "3b7b3706a44b062a86217d6324032f5e08ea7e12839511487ef99624c62e1085",
+    "src/oneshotscan/geometry/kernel_operator.py": "131aa0ff6ca8c4324785e91981f48e8347c766c2ddb36a2755f6a3c5a8a3fdf4",
+    "src/oneshotscan/pipeline/kernel_scanner.py": "789930181dbf07c2d4b53227a319508ab510ea9be470f08d666b883cab7ee2b3",
+    "tests/test_forest_training.py": "26855246086310a659e13896d75d1edf30440cbc63e7231471e2bbdfcfc2dc2d",
+    "tests/test_kernel_operator.py": "5f912ce72cc27ed5f278cd037a4dc3425fe5ada29039b3fbb4d93f4770834b6b",
+    "tests/test_kernel_training.py": "2373f7c9748fb5d273457431f570f1af8ecc29f029eaea817f19b180b60158f2"
+  },
+  "target": {
+    "achieved": false,
+    "frame": "native source-photo pixels, including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  }
+}

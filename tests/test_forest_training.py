@@ -9,6 +9,7 @@ import pytest
 
 from oneshotscan.evaluation.forest_training import (
     CACHE_SCHEMA,
+    COORDINATE_GAUGE,
     audit_splits,
     create_training_arrays,
     fixed_eight_indices,
@@ -93,6 +94,7 @@ def make_cache(path):
     np.save(path / "targets.npy", targets)
     metadata = {
         "schema": CACHE_SCHEMA,
+        "coordinate_gauge": COORDINATE_GAUGE,
         "split": "train",
         "analysis_edge": 32,
         "grid_hw": [89, 61],
@@ -143,8 +145,20 @@ def test_fixed_capacity_selection_is_balanced_unique_and_seeded(tmp_path):
     assert len(set(first.tolist())) == 8
     assert sum(rows[index]["source_dataset"] == "doc3d" for index in first) == 4
 
-    with pytest.raises(ValueError, match="four geometries"):
+    with pytest.raises(ValueError, match="four captures"):
         fixed_eight_indices(rows[:7], 9)
+
+
+def test_cache_rejects_missing_or_changed_coordinate_gauge(tmp_path):
+    path = tmp_path / "cache"
+    metadata = make_cache(path)
+
+    for gauge in (None, "different-gauge"):
+        metadata["coordinate_gauge"] = gauge
+        (path / "metadata.json").write_text(json.dumps(metadata))
+
+        with pytest.raises(ValueError, match="identity or split has changed"):
+            load_cache(path)
 
 
 def test_cache_checks_recorded_array_hashes_before_training(tmp_path):
