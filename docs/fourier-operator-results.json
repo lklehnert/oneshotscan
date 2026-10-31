@@ -1,0 +1,109 @@
+{
+  "architecture": "RGB global Fourier integral operator; no earlier learned mapper or learned boundary",
+  "capacity_control": {
+    "checkpoint_sha256": "bf86c00716e80ce3a08e88cc7a592cc2199ad7d7eddebfbf703548a9774f57fb",
+    "configuration": {
+      "grid_hw": [
+        89,
+        61
+      ],
+      "input_edge": 640,
+      "layers": 6,
+      "modes": 20,
+      "padding": 8,
+      "patch_size": 8,
+      "width": 64
+    },
+    "final": {
+      "aspect_relative_error_median": 0.0006115436553955078,
+      "compositions_presented": 20000,
+      "learning_rate": 5e-05,
+      "loss": 0.29596006870269775,
+      "mapping_training_prepared_px": {
+        "maximum": 1.4601984024047852,
+        "median": 0.11004059761762619,
+        "p95": 0.228322833776474
+      },
+      "optimizer_wall_seconds": 201.21751302698976,
+      "seen_training_ids": 8,
+      "step": 2500,
+      "terms": {
+        "absolute_log_aspect": 0.000835765153169632,
+        "mean_prepared_px": 0.1178702563047409,
+        "perimeter_prepared_px": 0.10725753009319305,
+        "tail_10_percent_prepared_px": 0.2322068214416504
+      }
+    },
+    "frame": "prepared 640 x 640 source pixels on eight fixed training compositions",
+    "model_sha256": "81ddf6d13cf8041a0e24a0dbd48b0ded3a1fe0f16b280f385981b6e13bf077ef",
+    "parameters_real_scalar": 39472195,
+    "qualifies_native_scanner_accuracy": false,
+    "report": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fourier-fixed8-640-2500-v1/summary.json",
+      "sha256": "10d6d1385e3d88b67883526caf5d98a230dd540ee1160d4a3ea85cf3aa96f1bb"
+    },
+    "resources": {
+      "optimizer_wall_seconds": 209.8494917920034,
+      "peak_cuda_allocated_bytes": 1564749312,
+      "peak_process_ram_bytes": 16943480832,
+      "segment_wall_seconds": 305.7011438400077
+    },
+    "training_provenance": {
+      "coordinate_convention": "cyclic image-top-left corner; (source xy + 0.5) / source WH",
+      "development_capture_count": 126,
+      "fixed_batch_sha256": [
+        "ea3b9f00ccb62c15cc2438dcb38a6b4a533869189872e826270f87666049c64b",
+        "882e183a0bb674234d47758aa3dfb1351083bcd2207841137824082ca25d07b6",
+        "ac75611b6b0a89f9e084d505068721b11146c3798895c1949b1cdab29bd7bfa2"
+      ],
+      "fixed_eight": true,
+      "implementation_sha256": {
+        "data/fourier_data.py": "bb5953669113562a612e64e3330c47e8c6e6f86e989d68630d6751686062767e",
+        "geometry/fourier_operator.py": "e4ea3da37495d58d9f3b8f01576be31483ea5a9b46848b0ab3a6ac1aaa18e9fa",
+        "geometry/fourier_training.py": "2b577d29ec3700ea3d25651c4415cdb0095ae4431bcd71f592a2b9c7024494cf",
+        "pipeline/fourier_scanner.py": "a60cde8647f3ac5681d28a96d575c2e69ce204ca20e1213b14ed93e26ae8bc65"
+      },
+      "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+      "prepared_source_hw": [
+        640,
+        640
+      ],
+      "split_validation": "shared manifest loader checks capture, geometry and texture-family separation",
+      "training_capture_ids": [
+        "00_00015_1",
+        "00_00040_1",
+        "04_00001_1",
+        "04_00027_1",
+        "doc3d-996_5-vc_Page_001-tMJ0001",
+        "doc3d-hf1-2_124_6-pr_Page_169-7Fg0001",
+        "doc3d-hf1-2_403_2-tc_Page_525-Ab00001",
+        "doc3d-hf1-2_740_1-pr_Page_309-Eis0001"
+      ],
+      "training_geometry_group_counts": {
+        "doc3d": 2,
+        "uvdoc-raw": 4
+      },
+      "training_source_counts": {
+        "doc3d": 4,
+        "uvdoc-raw": 4
+      }
+    }
+  },
+  "inference_inputs": [
+    "ordinary unmarked RGB photograph"
+  ],
+  "schema": "oneshotscan-fourier-geometry-experiment-v1",
+  "validation": {
+    "entire_working_tree_passed": false,
+    "failed_family_unchanged_from_commit": "76448f4",
+    "failed_test_file": "tests/test_forest_training.py",
+    "focused_cpu_cuda_tests_passed": 33,
+    "full_cpu_tests_failed": 3,
+    "full_cpu_tests_passed": 2118,
+    "full_cpu_tests_skipped": 75,
+    "regression_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-fourier-regression-v1/receipt.json",
+      "sha256": "03faab9085ab1ec28e5e68e6149372696144680ef428bfeaa032df8f43e1b454"
+    }
+  }
+}

@@ -60,9 +60,7 @@ class FourierGeometryScanner:
             "input_analysis_hw": [edge, edge],
             "image_observations": "all RGB analysis pixels; no sparse cue detector",
             "source_cue_xy": [],
-            "timing_ms": {
-                "geometry_total": (time.perf_counter() - started) * 1000
-            },
+            "timing_ms": {"geometry_total": (time.perf_counter() - started) * 1000},
         }
         return render_geometry_prediction(
             source,

@@ -54,10 +54,13 @@ def canonical_training_target(xy, xyz, source_hw, output_hw=(89, 61)):
         or xyz.shape != (*xy.shape[:2], 3)
         or source_hw.shape != (2,)
         or (source_hw <= 0).any()
+        or not np.isfinite(source_hw).all()
         or not np.isfinite(xy).all()
         or not np.isfinite(xyz).all()
     ):
-        raise ValueError("Finite complete training geometry and source dimensions are required")
+        raise ValueError(
+            "Finite complete training geometry and source dimensions are required"
+        )
 
     corners = xy[[0, 0, -1, -1], [0, -1, -1, 0]]
     origin = int(np.argmin(corners.sum(axis=-1)))
@@ -83,7 +86,9 @@ def select_training_captures(entries, seed, *, fixed_eight=False):
         or {entry["source_dataset"] for entry in entries} != TRAINING_SOURCES
         or len({entry["id"] for entry in entries}) != len(entries)
     ):
-        raise ValueError("Only unique Doc3D and UVDoc training captures may be selected")
+        raise ValueError(
+            "Only unique Doc3D and UVDoc training captures may be selected"
+        )
 
     if not fixed_eight:
         return list(range(len(entries)))
@@ -92,8 +97,11 @@ def select_training_captures(entries, seed, *, fixed_eight=False):
     selected = []
 
     for source in sorted(TRAINING_SOURCES):
-        candidates = [index for index, entry in enumerate(entries)
-                      if entry["source_dataset"] == source]
+        candidates = [
+            index
+            for index, entry in enumerate(entries)
+            if entry["source_dataset"] == source
+        ]
 
         if len(candidates) < 4:
             raise ValueError("Four distinct training captures per source are required")
@@ -118,16 +126,22 @@ def load_training_pages(manifest, seed, *, fixed_eight=False):
         "manifest_sha256": file_sha256(manifest),
         "coordinate_convention": FOURIER_COORDINATES,
         "training_capture_ids": [entry["id"] for entry in pages.entries],
-        "training_source_counts": dict(Counter(
-            entry["source_dataset"] for entry in pages.entries
-        )),
+        "training_source_counts": dict(
+            Counter(entry["source_dataset"] for entry in pages.entries)
+        ),
         "training_geometry_group_counts": {
-            source: len({entry["geometry_id"] for entry in pages.entries
-                         if entry["source_dataset"] == source})
+            source: len(
+                {
+                    entry["geometry_id"]
+                    for entry in pages.entries
+                    if entry["source_dataset"] == source
+                }
+            )
             for source in sorted(TRAINING_SOURCES)
         },
-        "development_capture_count": sum(entry["split"] == "validation"
-                                         for entry in payload["samples"]),
+        "development_capture_count": sum(
+            entry["split"] == "validation" for entry in payload["samples"]
+        ),
         "split_validation": "shared manifest loader checks capture, geometry and texture-family separation",
         "fixed_eight": fixed_eight,
         "prepared_source_hw": list(pages.input_hw),
@@ -145,7 +159,9 @@ def compose_training_batch(pages, indices, input_edge, output_hw):
         grid, log_ratio = canonical_training_target(
             xy, pages.samples[int(index)]["xyz"], pages.input_hw, output_hw
         )
-        resized = cv2.resize(photo, (input_edge, input_edge), interpolation=cv2.INTER_AREA)
+        resized = cv2.resize(
+            photo, (input_edge, input_edge), interpolation=cv2.INTER_AREA
+        )
         images.append(np.moveaxis(resized, -1, 0))
         targets.append(grid)
         log_aspects.append(log_ratio)
