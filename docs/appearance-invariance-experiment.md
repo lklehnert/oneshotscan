@@ -34,7 +34,7 @@ The supervised objective combines mean coordinate error, the worst 10% of coordi
 
 Full-corpus trials start from the same seed, 10403, and prescribe 50,000 AdamW updates. Each arm presents the same capture IDs and geometric transformations in the same order. The final prescribed checkpoint is used for evaluation; development scores do not select a checkpoint. Source hashes, the manifest hash, initialization, configuration and training schedule form the resume identity. Checkpoints save the optimizer, random-number states and seen capture IDs every 500 updates through an atomic file replacement.
 
-The full trials run on an RTX 2080, an RTX 3070 and a GTX 1070. Deterministic operations and FP32 settings are fixed within each run. Numerical equivalence across GPU models has not been established.
+The natural and texture-intervention trials completed on an RTX 2080. The paired-invariance trial completed on an RTX 3070. Deterministic operations and FP32 settings are fixed within each run. Numerical equivalence across GPU models has not been established.
 
 ## Validation and evaluation
 
@@ -52,5 +52,25 @@ Two capacity controls completed 2,500 updates on four Doc3D and four UVDoc captu
 The two conditions use different printed inputs, so these values describe fitting capacity for each task. They do not measure native development accuracy or unseen-data generalization. [Machine-readable results](appearance-invariance-results.json) retain the exact values and report hashes. The [validation receipt](appearance-invariance-validation.json) links the frozen source to the completed regression run.
 
 Native evaluation uses every capture in the fixed 126-capture development protocol. Rejections and unsupported points retain the source-diagonal penalty. Inference predicts the complete page grid and aspect directly from RGB, without a boundary refit. Classical resampling reads the original source pixels, followed by classical illumination correction. The target remains below 1 pixel median and 2 pixels p95 in native source-photo coordinates. Repeated use of this development set for method selection limits claims about unseen photographs.
+
+## Completed native results
+
+All three conditions completed 50,000 updates and used all 2,111 training capture IDs. Evaluation includes all 126 native development photographs. Every capture produced a scan; unsupported mapping points retain the source-diagonal penalty. The saved backward maps reproduce every scan exactly from its source pixels.
+
+| Training condition | Median source-photo error | p95 source-photo error | Median 320-equivalent error | p95 320-equivalent error |
+| --- | ---: | ---: | ---: | ---: |
+| Natural control | 8.203 px | 26.663 px | 1.882 px | 5.914 px |
+| Independent texture changes | 8.223 px | 25.394 px | 1.883 px | 5.497 px |
+| Texture changes with paired agreement | 8.187 px | 25.623 px | 1.872 px | 5.640 px |
+
+None meets the native-source target. Independent texture changes reduced p95 relative to the natural control. Adding paired agreement produced a slightly lower median and a slightly higher p95 than texture changes alone. A single run per condition and different GPU models limit conclusions about these small differences.
+
+The common curled-portrait case, `08_00010_1`, has median errors of 32.152, 27.915 and 23.571 native pixels for the natural, texture and paired conditions. The deep-fold case, `08_00018_1`, has medians of 15.863, 15.928 and 15.525 pixels. These failures remain in the [shared visual comparison](architecture-comparison.md#visual-comparison-on-the-same-three-captures), alongside the landscape case `10_00041_1`.
+
+Invalid sampling interrupts text in both portrait outputs. The paired curled-portrait scan contains 19,636 invalid output pixels (2.24%); the deep-fold scan contains 8,125 (0.76%). Their predicted grids contain 118 and 39 invalid bilinear cells. These outputs fail the requirement to preserve complete page content. The gallery retains the invalid regions without cropping or padding them away.
+
+The natural and texture evaluations saved every capture's errors before report aggregation failed on a missing total-timing field. Report recovery verified the original checkpoint, frozen source, input identities and saved errors, then pooled the original arrays without rerunning inference. Hash checks confirmed that the capture artifacts were unchanged. Their total inference timings remain unavailable. The paired evaluation records total timings after source-pixel resampling.
+
+The [native validation receipt](appearance-invariance-native-validation.json) records 2,244 passing CPU/export tests, 80 CUDA-only skips and 53 passing focused CUDA tests. These checks validate implementation behavior; the mapping errors above determine whether the accuracy target is met.
 
 Implementation: `data/counterfactual_rgb.py`, `data/native_frame_manifest.py`, `geometry/appearance_invariant_map.py`, `geometry/appearance_training.py` and `pipeline/appearance_scanner.py` under `src/oneshotscan`.

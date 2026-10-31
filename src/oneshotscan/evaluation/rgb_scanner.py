@@ -148,6 +148,30 @@ def target_status(report):
     }
 
 
+def summarize_rgb_captures(protocol, records, pooled, pooled_regions):
+    """Summarize original errors, keeping absent total timings explicitly missing."""
+    accepted = [record for record in records if record["status"] == "ok"]
+    total_timings = [
+        record["timing_ms"]["geometry_total"]
+        for record in accepted
+        if "geometry_total" in record["timing_ms"]
+    ]
+    report = {
+        "protocol": protocol,
+        **summarize_geometry(records, pooled),
+        "mapping_regions": summarize_mapping_regions(records, pooled_regions),
+        "geometry_total_ms_accepted": distribution(total_timings),
+        "geometry_total_timed_captures": len(total_timings),
+        "geometry_total_untimed_captures": len(accepted) - len(total_timings),
+        "process_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        * 1024,
+        "resource_scope": "current evaluator process; earlier resumed workers excluded",
+        "per_sample": records,
+    }
+    report["target"] = target_status(report)
+    return report
+
+
 def evaluate_rgb_scanner(scanner, manifest, native_rgb_root, output, *, resume=False):
     manifest, output = Path(manifest), Path(output)
     pages = RGBPages(manifest, "validation")
@@ -261,24 +285,11 @@ def evaluate_rgb_scanner(scanner, manifest, native_rgb_root, output, *, resume=F
             flush=True,
         )
 
-    accepted = [record for record in records if record["status"] == "ok"]
-    report = {
-        "protocol": protocol,
-        **summarize_geometry(records, pooled),
-        "mapping_regions": summarize_mapping_regions(records, pooled_regions),
-        "geometry_total_ms_accepted": distribution(
-            [record["timing_ms"]["geometry_total"] for record in accepted]
-        ),
-        "process_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        * 1024,
-        "resource_scope": "current evaluator process; earlier resumed workers excluded",
-        "per_sample": records,
-    }
+    report = summarize_rgb_captures(protocol, records, pooled, pooled_regions)
 
     if hasattr(scanner, "resource_snapshot"):
         report["scanner_resources"] = scanner.resource_snapshot()
 
-    report["target"] = target_status(report)
     write_json(output / "report.json", report)
     return report
 

@@ -1,5 +1,125 @@
 {
   "additional_completed_scanners": {
+    "appearance_natural": {
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "checkpoint_sha256": "1b87de6d29ef75f27c69c39fc681ca65abc31e4d2ca41dea54dd5abdb386fbe3",
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.881615593965103,
+        "p95": 5.914365586648206
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 8.202814866184168,
+        "p95": 26.66315105670302
+      },
+      "native_sampling_contract": {
+        "camera_intrinsics_supplied": false,
+        "ground_truth_in_scanner_inputs": false,
+        "input_contract": [
+          "ordinary unmarked RGB photograph"
+        ],
+        "isotropic_augmentation": true,
+        "manual_page_dimensions_supplied": false,
+        "metric_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "rejected": 0,
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-counterfactual-natural640-eval-v1/report.json",
+        "sha256": "3bec2ce14746dd85a6b9f16826c9aad7a1fcb78af56007ee54715d2c036ba86c"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    },
+    "appearance_paired": {
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "checkpoint_sha256": "322d4db23edcecc92df51476b1c6f54b63482450f0e808d9158d5c3799d3a95e",
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.8719150322202316,
+        "p95": 5.639530457640113
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 8.186686621410093,
+        "p95": 25.623161343408444
+      },
+      "native_sampling_contract": {
+        "camera_intrinsics_supplied": false,
+        "ground_truth_in_scanner_inputs": false,
+        "input_contract": [
+          "ordinary unmarked RGB photograph"
+        ],
+        "isotropic_augmentation": true,
+        "manual_page_dimensions_supplied": false,
+        "metric_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "rejected": 0,
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-counterfactual-paired640-eval-v1/report.json",
+        "sha256": "3a3a47130ea163fb3daa61c80c11cce44ec9178fae8e6e1e34a3f73c21a69fa1"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    },
+    "appearance_texture": {
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "checkpoint_sha256": "cff3510af72086a6b6e0dd52822713a5ccc4b247136f8e01745b1a456cd5e79a",
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.8825440871686345,
+        "p95": 5.497390367829847
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 8.223092977327358,
+        "p95": 25.39408165449859
+      },
+      "native_sampling_contract": {
+        "camera_intrinsics_supplied": false,
+        "ground_truth_in_scanner_inputs": false,
+        "input_contract": [
+          "ordinary unmarked RGB photograph"
+        ],
+        "isotropic_augmentation": true,
+        "manual_page_dimensions_supplied": false,
+        "metric_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "rejected": 0,
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-counterfactual-texture640-eval-v1/report.json",
+        "sha256": "09a6cf4cd88bfce232330305f3710aaedab699900974ced3764c65d0ad1ec923"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    },
     "camera_sheet": {
       "accepted": 126,
       "all_source_replay_exact": true,
@@ -592,6 +712,23 @@
         ],
         "sha256": "c8547e3d8df742e5b9a486608fdbee85b88be489addccdc575b2ac938ed8d3d8"
       }
+    }
+  },
+  "appearance_invariance_experiment": {
+    "architecture_count": 1,
+    "checkpoint_selection": "final prescribed update; no development selection",
+    "details": "docs/appearance-invariance-experiment.md",
+    "distinct_final_parameter_sets": 3,
+    "results": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/appearance-invariance-results.json",
+      "sha256": "6be49f70e71d15d652efd3807775d4658a4a94366b05558c4987c7ac9424aa71"
+    },
+    "selected_scanner_checkpoints_changed": false,
+    "shared_initialization": true,
+    "training_conditions": 3,
+    "validation": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/appearance-invariance-native-validation.json",
+      "sha256": "8e8861f6c3cb6931b4495df534972e0de612757bac5015d8dad8139c7b69b84f"
     }
   },
   "camera_sheet_experiment": {
@@ -33788,12 +33925,12 @@
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 38,
+    "completed_architectures": 44,
     "diagnostic_only_configurations": 1,
-    "full_native126_configurations": 37,
+    "full_native126_configurations": 43,
     "gallery": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v18/gallery.json",
-      "sha256": "6646d90638eb35b9ec84b242abceee9c64c181bda53619a87ecb70096a150bfb"
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/gallery.json",
+      "sha256": "7180a9abf10c41e32ba81dec2d3b60e796c09876f4ef13d95f6275b754ce11f8"
     },
     "illumination_applied": false,
     "image_resizing_applied": false,
@@ -33804,8 +33941,8 @@
     "qualifies_native_accuracy_target": false,
     "selection": "fixed curled-portrait, deep-fold and landscape development captures",
     "specification": {
-      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v18/specification.json",
-      "sha256": "a3d74001abdac213598594bb6ec20dfe2e87fdabd08adb9482da065e9c68dafd"
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/specification.json",
+      "sha256": "ff7f09c7e8a00341f65c95aa937875e87ed840a1466ce58515710c64a7320e48"
     }
   }
 }

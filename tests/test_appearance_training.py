@@ -241,7 +241,8 @@ def test_rgb_only_checkpoint_scanner_replays_original_source_pixels(
     np.testing.assert_array_equal(photo, original)
     assert state_fingerprint(scanner.model) == fingerprint
     assert result["grid"]["xy"].shape == (13, 9, 2)
-    assert result["diagnostics"]["timing_ms"]["geometry"] >= 0
+    timings = result["diagnostics"]["timing_ms"]
+    assert timings["geometry_total"] >= timings["geometry"] >= 0
     assert result["diagnostics"]["method"]["inference_input"] == (
         "ordinary unmarked RGB photograph only"
     )

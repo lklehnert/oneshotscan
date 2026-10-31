@@ -55,10 +55,14 @@ class AppearanceInvariantScanner:
             "raw_grid_hw": list(points.shape[:2]),
             "uses_learned_weights": True,
         }
-        return render_geometry_prediction(
+        result = render_geometry_prediction(
             photo,
             points,
             ratio,
             diagnostics=diagnostics,
             maximum_output_edge=self.maximum_output_edge,
         )
+        result["diagnostics"]["timing_ms"]["geometry_total"] = (
+            time.perf_counter() - started
+        ) * 1000
+        return result
