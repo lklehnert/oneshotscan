@@ -1,0 +1,568 @@
+{
+  "schema": "oneshotscan-ink-coding-gallery-v1",
+  "cases": [
+    "08_00010_1",
+    "08_00018_1",
+    "10_00041_1"
+  ],
+  "inputs": {
+    "08_00010_1": {
+      "filename": "input-08_00010_1.png",
+      "sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "hw": [
+        1920,
+        1080
+      ],
+      "rgb_pixel_sha256": "eb17435e88a97256657948c552448b865e7b56503a6856d343b0414db103e8ef",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/input.png"
+    },
+    "08_00018_1": {
+      "filename": "input-08_00018_1.png",
+      "sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "hw": [
+        1920,
+        1080
+      ],
+      "rgb_pixel_sha256": "5057b9b1971eb2f636853f4be9053c5716d37a806c232b70de470157f42133c4",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/input.png"
+    },
+    "10_00041_1": {
+      "filename": "input-10_00041_1.png",
+      "sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "hw": [
+        1080,
+        1920
+      ],
+      "rgb_pixel_sha256": "bf8c454d1a0d8a2638d69ad328259d076bdc1efa204a310f8124374d5004392b",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/input.png"
+    }
+  },
+  "architectures": {
+    "ink_coding": {
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/report.json",
+        "sha256": "647780d6c8c379aa962a0be12f25af91af6c3e74e111204ecb809fd24811a424"
+      },
+      "cases": {
+        "08_00010_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "ink_coding-08_00010_1-scan.png",
+              "sha256": "32419dafea08553210a0972874cb95036361242e8645a9a30d0b143a4f692f47",
+              "hw": [
+                930,
+                600
+              ],
+              "rgb_pixel_sha256": "3c05efbc1ea1a45f978279fae5d0406ff13804b5d2a1c66dd50a277e520988fa",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/scan.png"
+            },
+            "corrected": {
+              "filename": "ink_coding-08_00010_1-corrected.png",
+              "sha256": "239de6c782fd21a3aa69c4c9834e8ae35b18c1e228cc6d251bf43c70a07bb6fb",
+              "hw": [
+                930,
+                600
+              ],
+              "rgb_pixel_sha256": "c4083fb6dfdac8dbf2bc63aab3906a095cd212b659bbca94086af684cb15c07f",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "ink_coding-08_00010_1-illumination.png",
+              "sha256": "351681cb05d207aa0b1f783c4367d03d3938c18b8183cdf3ea92ada9762073e4",
+              "hw": [
+                930,
+                600
+              ],
+              "rgb_pixel_sha256": "9fd5ff983adb15890d04d3796cbbf7fbd272afb5dac3157271d72661d489de88",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "ink_coding-08_00010_1-sampled-points.png",
+              "sha256": "0998b30a7609f7bfb0ffda6e4cb45ca8694dfb24ff09144d1c37f2a31681a2f5",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "bbbe248fd2bd073fee4f6eef99a9c5c61ecaa14d7979eb770a3251f79eacaf86",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "ink_coding-08_00010_1-source-sampling-density.png",
+              "sha256": "b078a57d8c5c04ef6244b98d05f66681a5feb7d16e5e0d4eb65ad8f2e43f9574",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "f9ca0814322f2b6437d9f92e05d49ed3c58d80db19560fe87d032109ed88f122",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "ink_coding-08_00010_1-predicted-page-mask.png",
+              "sha256": "002a93937d66368e2aa9e48c540b4bdbdd71ab8070ac9218a2148164bc9e9fd9",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "00526313f8d48d512142a28333f680d8c41653c65021470f0b6e2a7ee2b9528f",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "ink_coding-08_00010_1-constraint-cue-density.png",
+              "sha256": "6c10372f674b91ff823524c4aa711f132ffce2a3d8ff1e0c1aab04cf49789077",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "3dd48926c661f6a2a63f6b894e34a8ba208d73a5ce18d54f9b6df76f3b92764e",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00010_1/geometry.npz",
+            "sha256": "8091cbe8280b169e017b500c4c3e354a472a5e776148f1d57007fee49b3f5eeb",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 90.35350978388149,
+            "median": 31.385639144896793,
+            "p95": 68.98086750151452
+          }
+        },
+        "08_00018_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "ink_coding-08_00018_1-scan.png",
+              "sha256": "ffe9c53b983fe7ca0d0b1e32e7964ee29b112414c36d93cde51cb42dff6f5627",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "2121f94660831a6a215cc5293351f0f6f755064eb210b3ebfa741736a836da49",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/scan.png"
+            },
+            "corrected": {
+              "filename": "ink_coding-08_00018_1-corrected.png",
+              "sha256": "68692a585ed292614db67b28b46a250930b9caefeeaa4cb19701413ef5af4406",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "bd7f989c926f018f690e67a68d97b80b7921385248cd2ed0f632e1f46a0f1c6a",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "ink_coding-08_00018_1-illumination.png",
+              "sha256": "0b9372bf805ddc520fe6e1d69c03a1cc6babe6334273ad44ffdf713cbe7a58df",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "593a29f0a0e4a87bae9d3cfeb66ddacb22203926891520267d4da989d148b83f",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "ink_coding-08_00018_1-sampled-points.png",
+              "sha256": "1ed0447a65083d1375913b90b7d6c8521ff566cbcc0031ab52c011da917fc88d",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "3c64bcefb3e8c8979200f86cd1e54d66ec1a5b1d070c2b2150256d75b4333513",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "ink_coding-08_00018_1-source-sampling-density.png",
+              "sha256": "c19d957b5743b52ee36471ce40d657512701816d92752650481a75ed17f8e649",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "0d4cf6dd9da61b7eab47ae4c32a1ae65a853be15e60fb045c6d3e1aced2a0f1a",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "ink_coding-08_00018_1-predicted-page-mask.png",
+              "sha256": "2a88992f810bcffaf228c578db22472f9dcbe7c2e9fbbe52d0c75af4c8397190",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "ff8dace54115dd2146d2e6511f0380ab8f360efa3f2264be8e6fa1627844a7e4",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "ink_coding-08_00018_1-constraint-cue-density.png",
+              "sha256": "9671e211d10e408c2cb1450109172f62149c6208260c4d0d33f526dd3da1f853",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "d53cc0f62970f4e6608a88a76c79614c6fa8eca15d2d57d66e99a0e65ea6e1b3",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/08_00018_1/geometry.npz",
+            "sha256": "206b0432ce1577ea0c4500ebe42fd3c463b1b44c85ec513fbb548d469a40ee54",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 2202.9071700822983,
+            "median": 74.67471471901533,
+            "p95": 2202.9071700822983
+          }
+        },
+        "10_00041_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "ink_coding-10_00041_1-scan.png",
+              "sha256": "e718cdac3c57cc2d3b404c081b767ed2bac03c0c276323baeff152dfcdbd72fa",
+              "hw": [
+                759,
+                1063
+              ],
+              "rgb_pixel_sha256": "d0cf1aea27edcb77b21d71fa0090fada6984d4c8401f046d4c2579c009c81571",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/scan.png"
+            },
+            "corrected": {
+              "filename": "ink_coding-10_00041_1-corrected.png",
+              "sha256": "fecf5c7fa2de52408d945491b00bacdf9646b967e3638675cba8f9e9a84982f5",
+              "hw": [
+                759,
+                1063
+              ],
+              "rgb_pixel_sha256": "c2ff7da6a1ba56883717c52ddb9ef9620eb8c45e2a921ca1cfdafc5f33e754e2",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "ink_coding-10_00041_1-illumination.png",
+              "sha256": "ec6be41824027c19242043eddbff51f2b60afca139d71348f70b63b1c1894423",
+              "hw": [
+                759,
+                1063
+              ],
+              "rgb_pixel_sha256": "2b57a0605fd1931f8396d3d13a5eb609485af94d4446bf7d615fb26aa5699ac0",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "ink_coding-10_00041_1-sampled-points.png",
+              "sha256": "b905b3ec1cde73610fa7cf836eec3e0e136f21ebf36eb0dbb2dabfcd59d5604a",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "6ed17d86b37c29b2f628d4a300978e269ca9daed1ec2595c0b455bf69a32e49d",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "ink_coding-10_00041_1-source-sampling-density.png",
+              "sha256": "a0901a09b115658ad69aa073b40098a9e03842410006b07f1ee717457c0c9a43",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "1a508854b7e494fdcad91e49b22dfc3720c38ee0ed31a56402935a1aef5d99c3",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "ink_coding-10_00041_1-predicted-page-mask.png",
+              "sha256": "bd87673ab289c37441633e841daeb0fdc1d9b9f6060ada80b1ab0345a9c13b0b",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "a729a6ff2181699cfcbc3c75629321888bf00a878d45239f481d07dee99b8598",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "ink_coding-10_00041_1-constraint-cue-density.png",
+              "sha256": "db9d0d0eb3151ebf9e8dc665a7b7e00475eaacae66d28bf182004c9086ab95b9",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "a1e0fb98c25aee2380733aa8588e5b2780b15901251b35b501f9f6d1f7e255b1",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-native126-v1/examples/10_00041_1/geometry.npz",
+            "sha256": "9f5924cb316413d8e230644286bc85de690a964de514c549e017819509b80468",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 23.40363738889712,
+            "median": 6.839711845591019,
+            "p95": 16.381684202863706
+          }
+        }
+      }
+    },
+    "boundary_control": {
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/report.json",
+        "sha256": "b7b6129830f153db752005c8920e051f7041e077069b89fed667800e16cf2fb4"
+      },
+      "cases": {
+        "08_00010_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "boundary_control-08_00010_1-scan.png",
+              "sha256": "ddd332b5fe6c37dbf7f7d939156cb7fe421e42397278989b37312cc5087621f9",
+              "hw": [
+                881,
+                568
+              ],
+              "rgb_pixel_sha256": "9d9ce1756002d5429a6a858b70b45ab1deabedc3a7ab3de272149cca63dc2122",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/scan.png"
+            },
+            "corrected": {
+              "filename": "boundary_control-08_00010_1-corrected.png",
+              "sha256": "8feb1e473f59481621a18d25cf3c428f2da6a4cba5bf4f241e325cbfde52a5bf",
+              "hw": [
+                881,
+                568
+              ],
+              "rgb_pixel_sha256": "c6717889ec92f28158d9b90a497c59f7d0df6fb9925509689be39eb406d0652e",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "boundary_control-08_00010_1-illumination.png",
+              "sha256": "f7f7b33eaf4e4e00a3f9e4c2357f6d7ed960ccb994d4ee7171d5b05c0129e82f",
+              "hw": [
+                881,
+                568
+              ],
+              "rgb_pixel_sha256": "c9cc753b8c3024ec7ed555c59a657dec96c607e2ba29028e5a98899639f266ee",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "boundary_control-08_00010_1-sampled-points.png",
+              "sha256": "f3bdc6d714521f1eb6b8aae5ebbc4f77b66e1d7e5c283d8b0bb02507e9d7c202",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "99dbde36f488cd6398bd95612e99dae976a4ce73ee523be4b72178ea54893845",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "boundary_control-08_00010_1-source-sampling-density.png",
+              "sha256": "e7a3f82e682a9ba1c9f34d9421462b8bdba71bb8e17a95533b2f3a10df2cfce2",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "3d15a7291b8e3630c9ef9850225a55bcbd564065d2c480bb1f11f27c5c43d5a0",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "boundary_control-08_00010_1-predicted-page-mask.png",
+              "sha256": "002a93937d66368e2aa9e48c540b4bdbdd71ab8070ac9218a2148164bc9e9fd9",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "00526313f8d48d512142a28333f680d8c41653c65021470f0b6e2a7ee2b9528f",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "boundary_control-08_00010_1-constraint-cue-density.png",
+              "sha256": "bc51add89341221815a21f3fc355688011ce336ba9d4d68996f4a608f23c3b0e",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "3044abe0b970c8408b887208caaa3c20ac748222ba112cbeef936c37f35218da",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00010_1/geometry.npz",
+            "sha256": "344c07650527ee599c934407e65f240c71ffe901c803cf1417e94c2f2618e320",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 90.35354306832677,
+            "median": 26.319713792296838,
+            "p95": 69.11283983618033
+          }
+        },
+        "08_00018_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "boundary_control-08_00018_1-scan.png",
+              "sha256": "bfc055a0e60ec3209db74761bb92bc006cd76f7486cbb5914a81812d1e69eff2",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "382aa07afb7d3830b107871846007f42fd4e765613f6cdc992c709d97e2f9109",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/scan.png"
+            },
+            "corrected": {
+              "filename": "boundary_control-08_00018_1-corrected.png",
+              "sha256": "990431f04d51506cffc8e690a79e6396ad616413501e57f0e93968075b2f6da2",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "30c8197d438bc1d30d6b7a4cf969df63bd042fb519d74a15facdb8bc590a48b2",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "boundary_control-08_00018_1-illumination.png",
+              "sha256": "49a3e41c72c0943b81ad83b9055c6248019a456add19096ff9ee6050b90c5a31",
+              "hw": [
+                1969,
+                1460
+              ],
+              "rgb_pixel_sha256": "4c183cc2bba10e316851ee453a3494c9cf46a61b14c2d05a3fdb7f20bc984fad",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "boundary_control-08_00018_1-sampled-points.png",
+              "sha256": "6591d493be5ff0842c5bf5f8b348f4bb25c4f0fa60aac38b739d5d261b2cfa19",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "c68f00886d450a86813459e05201cf4f9751d9e1f170598a9edbde5f4d58fa42",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "boundary_control-08_00018_1-source-sampling-density.png",
+              "sha256": "71db34fff5f929639038d6c15423d784557f3b5eaec57229d5c066fd34ddec03",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "7860150fa315b4bafb0c22f7e30666c234694e71bf75421ccb1fa609c3494d12",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "boundary_control-08_00018_1-predicted-page-mask.png",
+              "sha256": "2a88992f810bcffaf228c578db22472f9dcbe7c2e9fbbe52d0c75af4c8397190",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "ff8dace54115dd2146d2e6511f0380ab8f360efa3f2264be8e6fa1627844a7e4",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "boundary_control-08_00018_1-constraint-cue-density.png",
+              "sha256": "b93257bf7e31bda3eb059c1cc4b735abc0e80d16838ba59c1f30fd147c65aa93",
+              "hw": [
+                1920,
+                1080
+              ],
+              "rgb_pixel_sha256": "46a2fd328a78edd169af3d18ef0e6cfd97e9187e61bf9aeaf4198d0937fcd344",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/08_00018_1/geometry.npz",
+            "sha256": "4c0d262f9eab3b208138bcb26caab57c127ef27c3c163dd750b7a93e9b3ee02e",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 2202.9071700822983,
+            "median": 74.6043916959478,
+            "p95": 2202.9071700822983
+          }
+        },
+        "10_00041_1": {
+          "status": "ok",
+          "files": {
+            "scan": {
+              "filename": "boundary_control-10_00041_1-scan.png",
+              "sha256": "a42ef3326eede347a71531d8fb51b21cfd5f53dcf31d1b8178ef7a0c7fd235b6",
+              "hw": [
+                674,
+                944
+              ],
+              "rgb_pixel_sha256": "255122152788758d0d618369e34748cd0dcc51c8b3de8ab5e7c3b8a1493bd6d5",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/scan.png"
+            },
+            "corrected": {
+              "filename": "boundary_control-10_00041_1-corrected.png",
+              "sha256": "1119e2dad7ba11ec62e00afc9182cc7a7c5d845405392b1065d82ac8b32f709b",
+              "hw": [
+                674,
+                944
+              ],
+              "rgb_pixel_sha256": "99d6796dfb0537d3e2dbf2b9304a28d66fcd741f281bd8b7ac9967ff4bcfa325",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/corrected.png"
+            },
+            "illumination": {
+              "filename": "boundary_control-10_00041_1-illumination.png",
+              "sha256": "d06d317eca25c4486335fba38d59fb2061818756944e3344c77b5cf24dbfed19",
+              "hw": [
+                674,
+                944
+              ],
+              "rgb_pixel_sha256": "299d26e05a99a36f40b72245f50f25cb1c51a11ac38de8a793a06252bd44af68",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/illumination.png"
+            },
+            "sampled-points": {
+              "filename": "boundary_control-10_00041_1-sampled-points.png",
+              "sha256": "6bb6adac97c1572fe49144490ab83d3f57d35568f4cc0fc4f0800d9ad776185b",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "069fe50e6f5c995801e9a230c892aa40e182749d971536687cd32c3cde880076",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/sampled-points.png"
+            },
+            "source-sampling-density": {
+              "filename": "boundary_control-10_00041_1-source-sampling-density.png",
+              "sha256": "5af6de7851200b2882b0518d7e9954a9b0ad37296e7f29c7338d0018528f4ad6",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "19bf0d484f8b3ab464a26ebfaf98d0ae1d7846f5a5e22afb46b58bc5169b3456",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/source-sampling-density.png"
+            },
+            "predicted-page-mask": {
+              "filename": "boundary_control-10_00041_1-predicted-page-mask.png",
+              "sha256": "bd87673ab289c37441633e841daeb0fdc1d9b9f6060ada80b1ab0345a9c13b0b",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "a729a6ff2181699cfcbc3c75629321888bf00a878d45239f481d07dee99b8598",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/predicted-page-mask.png"
+            },
+            "constraint-cue-density": {
+              "filename": "boundary_control-10_00041_1-constraint-cue-density.png",
+              "sha256": "4a968b0e1f878eec6005104aa8ea5c267dd6b6231c94d29aa2e622f5ad9884af",
+              "hw": [
+                1080,
+                1920
+              ],
+              "rgb_pixel_sha256": "d341be421620652373bf103f6d71dcbd647a6df5abdd9987295bdff78cbe02c6",
+              "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/constraint-cue-density.png"
+            }
+          },
+          "geometry": {
+            "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-ink-coding-boundary-native126-v1/examples/10_00041_1/geometry.npz",
+            "sha256": "cd5539f5c27b38797a6a774428d63243ea6aaf9e758b84913baed231dc4f15b3",
+            "raw_illumination_key": "illumination"
+          },
+          "native_error": {
+            "maximum": 23.40364054749311,
+            "median": 7.689020113702439,
+            "p95": 14.60461323145537
+          }
+        }
+      }
+    }
+  }
+}
