@@ -1,0 +1,164 @@
+{
+  "schema": "oneshotscan-flat-density-results-v1",
+  "scope": "annotation-assisted appearance-objective falsification; not scanner accuracy",
+  "captures": 126,
+  "scanner_accuracy_measured": false,
+  "training": {
+    "identity": {
+      "batch": 128,
+      "cache_sha256": "c8b7ecc23ad660a54148e91e109b226bda17e7fb20008060dc2218d890c38ef4",
+      "config": {
+        "layers": 8,
+        "logit_margin": 0.05,
+        "scale_bound": 0.8,
+        "side": 24,
+        "width": 48
+      },
+      "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+      "objective": "positive-only continuous grayscale patch likelihood",
+      "schema": "oneshotscan-flat-density-control-v1",
+      "seed": 9401,
+      "sources": {
+        "data/native_rgb_data.py": "f882b67970c46f49bb0617fd8a92a94cdb4c02d24555084e58e73b980bee882a",
+        "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31",
+        "evaluation/flat_density.py": "f9f92807833528e3d2fde84aa709c4f29c8e050ee5349f9bd23ce7da43bcd808",
+        "geometry/flat_patch_density.py": "bbbc6701333e206e7f0269cc80b0ccf758e29731070b47a1c9ab56b045120cb8",
+        "geometry/material_patches.py": "d38e3312ee672b4f0a605582f02e9b69f4c5e949c984f280971aa39d06396c19",
+        "geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000"
+      },
+      "steps": 8000
+    },
+    "complete": true,
+    "completed_steps": 8000,
+    "best_internal_holdout_nll_per_pixel": -2.3483259677886963,
+    "initial_internal_holdout_nll_per_pixel": -0.16503629088401794,
+    "checkpoint_sha256": "b44c3d78ea2aefa12b280b23cbf092ab1f558d640e5c9434904311a3b9e4a415",
+    "resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 732974592,
+      "peak_process_ram_bytes": 1642700800,
+      "segment_wall_seconds": 2016.746697325987
+    }
+  },
+  "cache": {
+    "positive_patches": 67552,
+    "internal_holdout_patches": 13472,
+    "internal_split_unit": "training capture IDs; geometry groups are not separated",
+    "development_used_for_training": false,
+    "patches_per_capture": 16,
+    "repeats": 2,
+    "side": 24,
+    "supersampling": 3,
+    "unsupported_patches": 0
+  },
+  "correct_sampling_preferences": {
+    "native": {
+      "0.5": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.5277777777777778,
+        "correct_preferred_supported_fraction": 0.5277777777777778,
+        "nll_delta_median": 0.00042577584099490196,
+        "supported": 756
+      },
+      "2.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.49206349206349204,
+        "correct_preferred_supported_fraction": 0.49206349206349204,
+        "nll_delta_median": -0.0006243239040486515,
+        "supported": 756
+      },
+      "32.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.5595238095238095,
+        "correct_preferred_supported_fraction": 0.5595238095238095,
+        "nll_delta_median": 0.00733512151055038,
+        "supported": 756
+      },
+      "8.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.49206349206349204,
+        "correct_preferred_supported_fraction": 0.49206349206349204,
+        "nll_delta_median": -0.0004954685718985274,
+        "supported": 756
+      }
+    },
+    "prepared640": {
+      "0.5": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.4695767195767196,
+        "correct_preferred_supported_fraction": 0.4695767195767196,
+        "nll_delta_median": -0.00018651286518434063,
+        "supported": 756
+      },
+      "2.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.46164021164021163,
+        "correct_preferred_supported_fraction": 0.46164021164021163,
+        "nll_delta_median": -0.0008589625358581543,
+        "supported": 756
+      },
+      "32.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.5476190476190477,
+        "correct_preferred_supported_fraction": 0.5476190476190477,
+        "nll_delta_median": 0.004796067718416452,
+        "supported": 756
+      },
+      "8.0": {
+        "comparisons": 756,
+        "correct_preferred_all_fraction": 0.4775132275132275,
+        "correct_preferred_supported_fraction": 0.4775132275132275,
+        "nll_delta_median": -0.0008362432417925447,
+        "supported": 756
+      }
+    }
+  },
+  "nuisance_control_preferences": {
+    "native": {
+      "blurred": {
+        "captures": 126,
+        "preferred_count": 126
+      },
+      "constant_mean": {
+        "captures": 126,
+        "preferred_count": 124
+      },
+      "footprint_0.8": {
+        "captures": 126,
+        "preferred_count": 83
+      },
+      "footprint_1.2": {
+        "captures": 126,
+        "preferred_count": 33
+      }
+    },
+    "prepared640": {
+      "blurred": {
+        "captures": 126,
+        "preferred_count": 126
+      },
+      "constant_mean": {
+        "captures": 126,
+        "preferred_count": 124
+      },
+      "footprint_0.8": {
+        "captures": 126,
+        "preferred_count": 123
+      },
+      "footprint_1.2": {
+        "captures": 126,
+        "preferred_count": 10
+      }
+    }
+  },
+  "nuisance_preferred_when": "candidate negative log-likelihood minus reference negative log-likelihood is below zero",
+  "canonical_reports": {
+    "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-positive-8000-v1/summary.json": "bb819d8090637a6650ed58038b50fee976c414005cb88f5a8d5bd750a1ff2e42",
+    "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-native126-screen-v1/report.json": "28a24af59070d635cb6ee5dbc329ae3acf930698a96f62c5b7ab95f00e74f247"
+  },
+  "target": {
+    "frame": "native source-photo pixels including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  }
+}

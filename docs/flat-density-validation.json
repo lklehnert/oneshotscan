@@ -1,0 +1,79 @@
+{
+  "scope": "completed flat-density objective diagnostic; full working-tree CPU regression and focused CUDA tests",
+  "source_sha256": {
+    "src/oneshotscan/geometry/flat_patch_density.py": "bbbc6701333e206e7f0269cc80b0ccf758e29731070b47a1c9ab56b045120cb8",
+    "src/oneshotscan/geometry/material_patches.py": "d38e3312ee672b4f0a605582f02e9b69f4c5e949c984f280971aa39d06396c19",
+    "src/oneshotscan/evaluation/flat_density.py": "f9f92807833528e3d2fde84aa709c4f29c8e050ee5349f9bd23ce7da43bcd808",
+    "tests/test_flat_patch_density.py": "c2ea4db7eb103e1e9f9b5995999ea25e336c9f1187d79b13362b345c71d59614",
+    "tests/test_material_patches.py": "ababd02a9e901cbc49d1b54b27b434d52ee1c6eb34cc7e84e52414876e15a165",
+    "tests/test_flat_density_training.py": "9ccd31ed34b04df64a74a4d50164d08d4c6935b41b13637a47a288fae6edc74c"
+  },
+  "results": [
+    {
+      "name": "format",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "black",
+        "--check",
+        "src/oneshotscan/geometry/flat_patch_density.py",
+        "src/oneshotscan/geometry/material_patches.py",
+        "src/oneshotscan/evaluation/flat_density.py",
+        "tests/test_flat_patch_density.py",
+        "tests/test_material_patches.py",
+        "tests/test_flat_density_training.py"
+      ],
+      "return_code": 0,
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-validation-v1/format.log",
+      "log_sha256": "7657c5ec367da2c8d4deead1b5f1f8eca9c1b89120ad13df7f855ca4005696b6",
+      "tail": "All done! \u2728 \ud83c\udf70 \u2728\n6 files would be left unchanged.\n"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "return_code": 0,
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-validation-v1/whitespace.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    },
+    {
+      "name": "cpu-all",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra"
+      ],
+      "return_code": 0,
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-validation-v1/cpu-all.log",
+      "log_sha256": "bd828b135ef581fbd46a9a0c8071979eb21090c3a75c0af8c7164763b1b9f93c",
+      "tail": " runtime required\nSKIPPED [1] tests/test_normal_estimator.py:103: CUDA runtime required\nSKIPPED [1] tests/test_ordinal_geometry.py:118: CUDA runtime required\nSKIPPED [1] tests/test_paper_attention.py:296: CUDA runtime required\nSKIPPED [1] tests/test_paper_transport.py:129: CUDA runtime required\nSKIPPED [1] tests/test_phase_distance_models.py:42: CUDA runtime required\nSKIPPED [1] tests/test_phase_distance_models.py:84: CUDA runtime required\nSKIPPED [2] tests/test_phase_distance_models.py:175: CUDA runtime required\nSKIPPED [1] tests/test_program_model.py:99: CUDA runtime required\nSKIPPED [1] tests/test_progressive_map.py:233: CUDA runtime required\nSKIPPED [1] tests/test_projective_map.py:226: CUDA runtime required\nSKIPPED [1] tests/test_radiance_identifiability.py:94: CUDA runtime required\nSKIPPED [1] tests/test_radiative_transfer.py:200: CUDA runtime required\nSKIPPED [2] tests/test_radix_address.py:141: CUDA runtime required\nSKIPPED [1] tests/test_recurrent_backward.py:159: CUDA runtime required\nSKIPPED [1] tests/test_recurrent_context.py:198: CUDA runtime required\nSKIPPED [1] tests/test_selective_scan.py:103: CUDA runtime required\nSKIPPED [1] tests/test_shadow_optics.py:161: CUDA runtime required\nSKIPPED [2] tests/test_spatial_attention_map.py:196: CUDA runtime required\nSKIPPED [1] tests/test_spatial_coordinate_refinement.py:124: CUDA runtime required\nSKIPPED [1] tests/test_spatial_correspondence.py:222: CUDA runtime required\nSKIPPED [1] tests/test_spline_bijection.py:100: CUDA runtime required\nSKIPPED [1] tests/test_state_space_training.py:78: CUDA runtime required\nSKIPPED [1] tests/test_statistical_shape.py:229: CUDA runtime required\nSKIPPED [1] tests/test_training_boundary_control.py:17: CUDA runtime required\n2236 passed, 80 skipped, 82 warnings in 104.42s (0:01:44)\n"
+    },
+    {
+      "name": "cuda-density",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_flat_patch_density.py",
+        "tests/test_material_patches.py",
+        "tests/test_flat_density_training.py"
+      ],
+      "return_code": 0,
+      "log": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-validation-v1/cuda-density.log",
+      "log_sha256": "37f3751352c6159127241a307b4587486cf0ff148ebe0ee154f06bf7f9152423",
+      "tail": "..........................                                               [100%]\n26 passed in 3.82s\n"
+    }
+  ],
+  "canonical_reports": {
+    "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-positive-8000-v1/summary.json": "bb819d8090637a6650ed58038b50fee976c414005cb88f5a8d5bd750a1ff2e42",
+    "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-density-native126-screen-v1/report.json": "28a24af59070d635cb6ee5dbc329ae3acf930698a96f62c5b7ab95f00e74f247"
+  },
+  "scanner_accuracy_measured": false
+}
