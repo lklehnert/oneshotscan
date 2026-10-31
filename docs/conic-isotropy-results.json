@@ -1,0 +1,39 @@
+{
+  "schema": "oneshotscan-conic-isotropy-results-v1",
+  "method": "naturally printed concentric-ring isotropy; no learned weights or supplied calibration",
+  "target": {
+    "captures": 126,
+    "frame": "native source-photo pixels including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0,
+    "demonstrated": false
+  },
+  "native_accuracy_status": "evaluation and matched boundary-only control pending",
+  "native_evaluation": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-conic-isotropy-native126-v1",
+  "boundary_control": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-conic-boundary-native126-v1",
+  "validation": {
+    "receipt": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-conic-validation-v1/receipt.json",
+    "receipt_sha256": "137d1bafbeefe946ba40ef01414ad8562b0c7667d37cfff2fee4f4be4b26464e",
+    "focused_tests_passed": 22,
+    "working_tree_cpu_export": {
+      "passed": 2018,
+      "skipped": 69,
+      "warnings": 81
+    },
+    "clean_head_plus_family_cpu_export": {
+      "passed": 1972,
+      "skipped": 73,
+      "warnings": 81
+    },
+    "before_after_source_hashes_equal": true,
+    "formatting_and_whitespace_passed": true,
+    "native_accuracy_established_by_tests": false,
+    "cuda_required_by_this_method": false
+  },
+  "family_source_sha256": {
+    "src/oneshotscan/geometry/conic_isotropy.py": "ca2567afd58e1bf138dffaa388ea734f20a8b8d95acca0b0e8e8d5a03db30d30",
+    "src/oneshotscan/pipeline/conic_scanner.py": "9e3f6337391c042fce3170a3e6360e34dc9fb732e9699e4504dee85a7e427218",
+    "tests/test_conic_isotropy.py": "de80feffe797c6a6af0ae28f337cb5b44a907a64713a1261009cb77a80be5047",
+    "tests/test_conic_scanner.py": "ac7d521e02480664c57b83a3ade57a50c63e1d96beaa40bb1a58f857ecb1df66"
+  }
+}
