@@ -3,10 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 import pytest
 
 from oneshotscan.evaluation.architecture_gallery import (
+    RGB_SCANNER_SCHEMA,
     comparison_table,
     export_architecture_gallery,
 )
@@ -223,8 +225,33 @@ def convert_fresh_report(specification, schema):
                 (directory / "scan/restored.png").read_bytes()
             )
 
+        if record["status"] == "ok" and schema == RGB_SCANNER_SCHEMA:
+            save_rgb_diagnostics(directory, record)
+
     path.write_text(json.dumps(report))
     return path
+
+
+def save_rgb_diagnostics(directory, record):
+    source_roles = (
+        "sampled-points",
+        "constraint-cue-density",
+        "source-sampling-density",
+        "predicted-page-mask",
+    )
+
+    for role in (*source_roles, "corrected", "illumination"):
+        height, width = (
+            record["input_hw"] if role in source_roles else record["output_hw"]
+        )
+        Image.new("RGB", (width, height), (30, 60, 90)).save(
+            directory / (role + ".png")
+        )
+
+    np.savez_compressed(
+        directory / "geometry.npz",
+        illumination=np.ones((*record["output_hw"], 3), dtype=np.float32),
+    )
 
 
 @pytest.mark.parametrize(
@@ -232,6 +259,7 @@ def convert_fresh_report(specification, schema):
     [
         "oneshotscan-heuristic-ribbon-native-v1",
         "oneshotscan-fresh-method-native-evaluation-v1",
+        RGB_SCANNER_SCHEMA,
     ],
 )
 def test_gallery_supports_fresh_reports_and_verifies_rejected_inputs(
@@ -274,6 +302,99 @@ def test_gallery_keeps_strict_photo_only_checks_for_fresh_schemas(
 
     with pytest.raises(ValueError, match="native photo-only geometry reports"):
         export_architecture_gallery(specification, tmp_path / "invalid")
+
+
+def test_rgb_gallery_keeps_native_diagnostics_and_raw_array_references(
+    specification, tmp_path
+):
+    report = convert_fresh_report(specification, RGB_SCANNER_SCHEMA)
+    output = tmp_path / "rgb-gallery"
+    receipt = export_architecture_gallery(specification, output)
+    row = receipt["architectures"][0]
+    expected_roles = {
+        "input",
+        "scan",
+        "corrected",
+        "illumination",
+        "sampled-points",
+        "constraint-cue-density",
+        "source-sampling-density",
+        "predicted-page-mask",
+    }
+
+    for identifier, case in row["cases"].items():
+        if case["status"] == "rejected":
+            assert set(case["files"]) == {"input"}
+            assert "raw_illumination" not in case
+            continue
+
+        assert set(case["files"]) == expected_roles
+
+        for details in case["files"].values():
+            source = Path(details["source"])
+            copied = output / details["filename"]
+            assert copied.read_bytes() == source.read_bytes()
+            assert hashlib.sha256(copied.read_bytes()).hexdigest() == details["sha256"]
+
+        raw = case["raw_illumination"]
+        expected = report.parent / "examples" / identifier / "geometry.npz"
+        assert raw["source"] == str(expected)
+        assert raw["array"] == "illumination"
+        assert raw["sha256"] == hashlib.sha256(expected.read_bytes()).hexdigest()
+
+    assert len(list(output.glob("*.png"))) == 20
+    assert not list(output.glob("*.npz"))
+    assert receipt["image_bytes"] == sum(
+        path.stat().st_size for path in output.glob("*.png")
+    )
+    assert not receipt["image_resizing_applied"]
+    assert comparison_table(receipt).splitlines()[2].startswith("| Raw input |")
+
+
+@pytest.mark.parametrize(
+    "filename, failure",
+    [
+        ("corrected.png", "wrong-size"),
+        ("sampled-points.png", "wrong-size"),
+        ("source-sampling-density.png", "missing"),
+        ("geometry.npz", "missing"),
+    ],
+)
+def test_rgb_gallery_checks_diagnostics_before_creating_output(
+    specification, tmp_path, filename, failure
+):
+    report = convert_fresh_report(specification, RGB_SCANNER_SCHEMA)
+    source = report.parent / "examples" / "portrait" / filename
+
+    if failure == "wrong-size":
+        Image.new("RGB", (1, 1), "white").save(source)
+    else:
+        source.unlink()
+
+    output = tmp_path / "invalid-rgb-gallery"
+
+    with pytest.raises((ValueError, FileNotFoundError)):
+        export_architecture_gallery(specification, output)
+
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "ground_truth_in_scanner_inputs",
+        "camera_intrinsics_supplied",
+        "illumination_applied_before_geometry_scoring",
+    ],
+)
+def test_rgb_gallery_retains_photo_only_protocol_checks(specification, tmp_path, field):
+    convert_fresh_report(specification, RGB_SCANNER_SCHEMA)
+    change_report(
+        specification, 0, lambda report: report["protocol"].update({field: True})
+    )
+
+    with pytest.raises(ValueError, match="native photo-only geometry reports"):
+        export_architecture_gallery(specification, tmp_path / "invalid-protocol")
 
 
 def test_gallery_does_not_overwrite_existing_outputs_or_exceed_storage_cap(

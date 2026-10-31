@@ -13,6 +13,9 @@ from oneshotscan.data.rgb_data import file_hash, safe_path
 from oneshotscan.evaluation.gallery import safe_identifier
 
 
+RGB_SCANNER_SCHEMA = "oneshotscan-rgb-scanner-native-evaluation-v1"
+
+
 def image_details(path, filename, expected_hw):
     with Image.open(path) as image:
         image.verify()
@@ -34,6 +37,36 @@ def image_details(path, filename, expected_hw):
     }
 
 
+def rgb_diagnostic_images(directory, key, identifier, record):
+    source_roles = (
+        "sampled-points",
+        "constraint-cue-density",
+        "source-sampling-density",
+        "predicted-page-mask",
+    )
+    output_roles = ("corrected", "illumination")
+    files = {}
+
+    for role in (*source_roles, *output_roles):
+        expected_hw = (
+            record["input_hw"] if role in source_roles else record["output_hw"]
+        )
+        files[role] = image_details(
+            safe_path(directory, role + ".png"),
+            key + "-" + identifier + "-" + role + ".png",
+            expected_hw,
+        )
+
+    raw_path = safe_path(directory, "geometry.npz")
+    raw_illumination = {
+        "source": str(raw_path),
+        "sha256": file_hash(raw_path),
+        "array": "illumination",
+        "scope": "external raw array; illumination PNG is clipped for display",
+    }
+    return files, raw_illumination
+
+
 def read_architecture(row, identifiers):
     key = safe_identifier(row["key"])
     prepared = {"key": key, "label": row["label"], "cases": {}}
@@ -51,6 +84,7 @@ def read_architecture(row, identifiers):
     fresh_format = protocol.get("schema") in {
         "oneshotscan-heuristic-ribbon-native-v1",
         "oneshotscan-fresh-method-native-evaluation-v1",
+        RGB_SCANNER_SCHEMA,
     }
     camera_field = (
         "camera_intrinsics_supplied" if fresh_format else "camera_intrinsics_used"
@@ -117,6 +151,13 @@ def read_architecture(row, identifiers):
                 key + "-" + identifier + "-scan.png",
                 record["output_hw"],
             )
+
+            if protocol.get("schema") == RGB_SCANNER_SCHEMA:
+                diagnostics, raw_illumination = rgb_diagnostic_images(
+                    directory, key, identifier, record
+                )
+                case["files"].update(diagnostics)
+                case["raw_illumination"] = raw_illumination
 
         prepared["cases"][identifier] = case
 
@@ -220,7 +261,11 @@ def export_architecture_gallery(specification, output, *, max_bytes=128 * 1024**
                 inputs.setdefault(identifier, candidate)
 
             if case["status"] == "ok":
-                files.append(case["files"]["scan"])
+                files.extend(
+                    details
+                    for role, details in case["files"].items()
+                    if role != "input"
+                )
 
     if set(inputs) != set(identifiers):
         raise ValueError("Each comparison capture needs a verified raw input image")
