@@ -1,0 +1,239 @@
+{
+  "annotation_representation_control": {
+    "annotation_fit_error_source_px_all_captures": {
+      "maximum": 0.00016561994101488685,
+      "median": 1.781175637761819e-05,
+      "p95": 5.089435729726239e-05
+    },
+    "annotation_fit_node_error_source_px_all_captures": {
+      "maximum": 0.00016561994101488685,
+      "median": 2.6297108625060758e-05,
+      "p95": 6.196479614353873e-05
+    },
+    "annotation_role": "3D sheet and 2D points fit the camera for this control",
+    "camera_family": "uncalibrated central 3x4 projection with fixed scale",
+    "captures": 126,
+    "failed": 0,
+    "metric_grid_hw": [
+      177,
+      121
+    ],
+    "qualifies_scanner_accuracy": false,
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet-native126-control-v1/report.json",
+    "report_sha256": "95c192c3187a21520c03b074ec81ae1d80d73edaf6394f0e23e7593ba24eda4a",
+    "scope": "all fixed 126 repeatedly used native development captures",
+    "wall_seconds": 193.627929210008
+  },
+  "fixed_training_control": {
+    "checkpoint_sha256": "2956dd220cf63dd06068fb0ebb2cfbe56c7a8e928c620c48df6b14137048c743",
+    "completed_optimizer_steps": 2500,
+    "configuration": {
+      "decoder_width": 64,
+      "encoder_width": 16,
+      "grid_hw": [
+        89,
+        61
+      ],
+      "image_edge": 384,
+      "latent_width": 384
+    },
+    "coordinate_frame": "prepared 640-by-640 source frame, not native photographs",
+    "final": {
+      "compositions": 20000,
+      "learning_rate": 0.0001,
+      "loss": 0.9174957722425461,
+      "mapping_training_prepared640_px": {
+        "maximum": 5.22720193862915,
+        "median": 0.1282922327518463,
+        "p95": 0.3094721734523773
+      },
+      "seen_training_ids": 8,
+      "segment_wall_seconds": 150.36628654300875,
+      "step": 2500,
+      "terms": {
+        "aspect": 0.0005874726921319962,
+        "camera_depth": 0.0,
+        "edge": 0.231038648635149,
+        "intrinsic_metric": 0.016749623464420438,
+        "reprojection": 0.1474902369081974,
+        "reprojection_tail": 0.3633501008152962,
+        "sheet_3d": 0.0007879328186390921
+      }
+    },
+    "manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+    "parameters": 5639935,
+    "qualifies_scanner_accuracy": false,
+    "resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 250487296,
+      "peak_process_ram_bytes": 5992824832,
+      "segment_wall_seconds": 151.79084960601176
+    },
+    "scope": "training diagnostics only; full native evaluation required",
+    "summary": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet-fixed8-384-2500-v1/summary.json",
+    "summary_sha256": "b812a512e78861b9603948916a44c92d3fd856577e79dd093c3dd2a424331b45",
+    "training_configuration": {
+      "accumulation": 4,
+      "batch_size": 2,
+      "fixed_eight": true,
+      "image_edge": 384,
+      "learning_rate": 0.001,
+      "seed": 7193,
+      "steps": 2500
+    },
+    "training_ids": [
+      "01_00046_1",
+      "04_00017_1",
+      "07_00060_1",
+      "07_00071_1",
+      "doc3d-hf1-1_393_7-tc_Page_501-Ohw0001",
+      "doc3d-hf1-1_836_1-pp_Page_014-6YD0001",
+      "doc3d-hf1-2_967_2-tc_Page_293-Exc0001",
+      "doc3d-hf1-341_5-tc_Page_069-Izm0001"
+    ],
+    "unique_training_ids": 8
+  },
+  "full_corpus_trial": {
+    "completed_optimizer_steps": 25000,
+    "configuration": {
+      "decoder_width": 128,
+      "encoder_width": 32,
+      "grid_hw": [
+        89,
+        61
+      ],
+      "image_edge": 640,
+      "latent_width": 768
+    },
+    "final_checkpoint_sha256": "be4dbc63ee07f6080df1873a37205ba0ba47d124ea9dc057f09894cfc28d9450",
+    "final_training_batch": {
+      "compositions": 100000,
+      "learning_rate": 2.9999999999999997e-05,
+      "loss": 18.143667697906494,
+      "mapping_training_prepared640_px": {
+        "maximum": 27.44080924987793,
+        "median": 3.144174098968506,
+        "p95": 15.7615385055542
+      },
+      "seen_training_ids": 2111,
+      "segment_wall_seconds": 4603.062935958005,
+      "step": 25000,
+      "terms": {
+        "aspect": 0.009197115898132324,
+        "camera_depth": 0.0,
+        "edge": 6.025452673435211,
+        "intrinsic_metric": 0.05519160535186529,
+        "reprojection": 5.065017223358154,
+        "reprojection_tail": 9.189961194992065,
+        "sheet_3d": 0.026144801173359156
+      }
+    },
+    "frozen_source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet640-25000-v1-source",
+    "initialization": "from scratch; no previous mapper or external pretrained weights",
+    "native_evaluation_output": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-camera-sheet640-eval-v1",
+    "native_results": {
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.5805925823914821,
+        "p95": 5.06503550354937
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 7.051316044255936,
+        "p95": 22.754988760886473
+      },
+      "rejected": 0,
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-camera-sheet640-eval-v1/report.json",
+        "sha256": "0d1ccaf32328dd8bafa168054a89b4faefd045b970c630f36201d44ae520cba9"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    },
+    "parameters": 35091167,
+    "resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 1162370560,
+      "peak_process_ram_bytes": 17566818304,
+      "segment_wall_seconds": 4611.443342340994
+    },
+    "status": "completed; native accuracy target not achieved",
+    "summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet640-25000-v1/summary.json",
+      "sha256": "d41ad874b85b9c33943eadac3e477d0a5bfba5876dc34098bde81990d904ef0c"
+    },
+    "training_captures": {
+      "doc3d": 1337,
+      "uvdoc": 774
+    },
+    "training_configuration": {
+      "accumulation": 2,
+      "batch_size": 2,
+      "learning_rate": 0.0003,
+      "seed": 7193,
+      "steps": 25000
+    },
+    "training_output": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet640-25000-v1",
+    "unique_training_ids": 2111
+  },
+  "gallery": {
+    "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v18/gallery.json",
+    "sha256": "6646d90638eb35b9ec84b242abceee9c64c181bda53619a87ecb70096a150bfb"
+  },
+  "geometry_archives": {
+    "08_00010_1": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-camera-sheet640-eval-v1/examples/08_00010_1/geometry.npz",
+      "raw_illumination_key": "illumination",
+      "raw_illumination_shape": [
+        906,
+        634,
+        3
+      ],
+      "sha256": "c914762379a81270be306f714838f8b13a34284b92deab8eceadf289f98fde73"
+    },
+    "08_00018_1": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-camera-sheet640-eval-v1/examples/08_00018_1/geometry.npz",
+      "raw_illumination_key": "illumination",
+      "raw_illumination_shape": [
+        1192,
+        837,
+        3
+      ],
+      "sha256": "693163ad2041f7b489d17e05ac7827f0319e1f73ca5cbb74f7e36324927f95e0"
+    },
+    "10_00041_1": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-camera-sheet640-eval-v1/examples/10_00041_1/geometry.npz",
+      "raw_illumination_key": "illumination",
+      "raw_illumination_shape": [
+        682,
+        950,
+        3
+      ],
+      "sha256": "c1d25d96cb6a3ea2674f97f5de431f7cc964113fc878c4ed9dd9aac0d5a1ca2e"
+    }
+  },
+  "input_contract": "ordinary unmarked RGB photograph; no supplied camera, geometry or paper dimensions",
+  "schema": "oneshotscan-camera-sheet-results-v1",
+  "target": {
+    "captures": 126,
+    "coordinate_frame": "native source-photo pixels, including failures and unsupported points",
+    "demonstrated": false,
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  },
+  "validation": {
+    "all_checks_passed": true,
+    "native_accuracy_established_by_tests": false,
+    "receipt": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-camera-sheet-validation-v1/receipt.json",
+    "receipt_sha256": "2f12cc6e9772be325b2e0de37f8555e4b87745e91ac2f92f148f1f78c9b27c16",
+    "scope": "full CPU/export and focused CUDA implementation checks",
+    "source_before_after_equal": true
+  }
+}
