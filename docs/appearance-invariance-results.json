@@ -1,0 +1,124 @@
+{
+  "schema": "oneshotscan-appearance-invariance-results-v1",
+  "manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/manifest-expanded640-nativeframes-v1.json",
+  "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+  "parent_manifest_sha256": "358b232406a60e994ae7599886152eb9a54a2e46d822d716e25223d3bdace294",
+  "source_index_sha256": "2ca1a9f3d9b93b271eaffcc6cbcdf764bea7a88c6ce0c341f2cef7027488e629",
+  "recovered_native_frame_count": 880,
+  "capture_counts": {
+    "train/uvdoc-raw": 774,
+    "validation/uvdoc-raw": 126,
+    "train/doc3d": 1337
+  },
+  "capacity_controls": {
+    "natural": {
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-counterfactual-natural-fixed8-640-2500-v2/summary.json",
+      "report_sha256": "2aed187debeebfcbb13c34fbc09daab83754684599f5be07b1d95e9b76c89456",
+      "checkpoint_sha256": "8607a1e3dcdb1d4a7666425f17e71aa546412bae647e39974d4f3adec7e4ee36",
+      "arm": "natural-control",
+      "initial_state_sha256": "cf077e2d28dfa56d92219a4ab3ce3495c664fbef8816522ad251a5163de4c1d0",
+      "steps": 2500,
+      "selected_training_capture_ids": [
+        "00_00265_1",
+        "04_00034_1",
+        "07_00094_1",
+        "07_00104_1",
+        "doc3d-hf1-1_187_8-pp_Page_360-2IQ0001",
+        "doc3d-hf1-2_407_1-pr_Page_252-u8c0001",
+        "doc3d-hf1-2_824_5-pp_Page_624-ZuJ0001",
+        "doc3d-hf1-970_8-pp_Page_389-IJz0001"
+      ],
+      "mapping_analysis640_px": {
+        "median": 0.6247498989105225,
+        "p95": 1.4965187311172485,
+        "maximum": 9.313210487365723
+      },
+      "resources": {
+        "device": "NVIDIA GeForce RTX 2080",
+        "peak_cuda_allocated_bytes": 335176704,
+        "peak_process_ram_bytes": 17337643008,
+        "segment_wall_seconds": 62.97999444900779
+      },
+      "qualifies_native_scanner_accuracy": false
+    },
+    "paired": {
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-counterfactual-paired-fixed8-640-2500-v2/summary.json",
+      "report_sha256": "4a292ca65dae636bb4812d030a32d5ed01470493eb9525ee2bd43bea2d4a7512",
+      "checkpoint_sha256": "42b36877ff5f0acded57500914227a0efd7079e644266a90e4cc23cad6b40081",
+      "arm": "paired-invariance",
+      "initial_state_sha256": "cf077e2d28dfa56d92219a4ab3ce3495c664fbef8816522ad251a5163de4c1d0",
+      "steps": 2500,
+      "selected_training_capture_ids": [
+        "00_00265_1",
+        "04_00034_1",
+        "07_00094_1",
+        "07_00104_1",
+        "doc3d-hf1-1_187_8-pp_Page_360-2IQ0001",
+        "doc3d-hf1-2_407_1-pr_Page_252-u8c0001",
+        "doc3d-hf1-2_824_5-pp_Page_624-ZuJ0001",
+        "doc3d-hf1-970_8-pp_Page_389-IJz0001"
+      ],
+      "mapping_analysis640_px": {
+        "median": 0.5992293357849121,
+        "p95": 1.4749515056610107,
+        "maximum": 7.376091003417969
+      },
+      "resources": {
+        "device": "NVIDIA GeForce RTX 3070",
+        "peak_cuda_allocated_bytes": 324461568,
+        "peak_process_ram_bytes": 17266311168,
+        "segment_wall_seconds": 63.35535803300445
+      },
+      "qualifies_native_scanner_accuracy": false
+    }
+  },
+  "preflight": {
+    "scope": "synthetic resource and gradient preflight; no scanner accuracy",
+    "parameters": 2382099,
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "peak_cuda_allocated_bytes": 324462080,
+    "records": [
+      {
+        "step": 1,
+        "loss": 27.15294647216797,
+        "gradient_norm": 3299.285400390625,
+        "wall_seconds": 0.5551600530161522
+      },
+      {
+        "step": 2,
+        "loss": 11.760120391845703,
+        "gradient_norm": 2039.0045166015625,
+        "wall_seconds": 0.02194184501422569
+      },
+      {
+        "step": 3,
+        "loss": 20.09539222717285,
+        "gradient_norm": 3259.024658203125,
+        "wall_seconds": 0.023393048002617434
+      }
+    ],
+    "frozen_files": 278,
+    "source_snapshot": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-counterfactual-appearance-v1-source"
+  },
+  "full_corpus_protocol": {
+    "arm_names": [
+      "natural-control",
+      "texture-intervention",
+      "paired-invariance"
+    ],
+    "independent_architectures": 1,
+    "steps_per_arm": 50000,
+    "training_captures": 2111,
+    "geometry_groups_per_step": 2,
+    "rgb_views_per_group": 2,
+    "seed": 10403,
+    "development_checkpoint_selection": false,
+    "native_development_captures": 126,
+    "native_report_recorded": false
+  },
+  "target": {
+    "frame": "native source-photo pixels including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  }
+}
