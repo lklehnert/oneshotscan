@@ -7,8 +7,11 @@ selected pair came from concentric circles on the flat page.
 
 That hypothesis can fail for printed ellipses, letter outlines and other graphics.
 Concentric image ellipses do not establish that the printed object was circular.
-The full native evaluation and its boundary-only control are running; this method
-has no completed native accuracy result yet.
+The completed native evaluation returned 126 scans, with 10.316 pixels median
+mapping error and 52.428 pixels p95 in original source-photo coordinates. The
+boundary-only control returned 126 scans, with 10.141 pixels median error and
+51.893 pixels p95. Both scores include unsupported-point penalties. Adding
+conic observations slightly worsened both aggregate quantiles.
 
 ## Geometric constraints
 
@@ -75,5 +78,35 @@ learned checkpoints are unchanged.
 
 The full CPU/export suite passed 2,018 tests with 69 skips. A clean checkout containing
 only this new family passed 1,972 tests with 73 skips. Both runs emitted 81 warnings.
-Source hashes were unchanged during validation. The receipt and pending native
-evaluation paths are recorded in [conic-isotropy-results.json](conic-isotropy-results.json).
+Source hashes were unchanged during validation. The receipt, completed native
+reports and their hashes are recorded in
+[conic-isotropy-results.json](conic-isotropy-results.json).
+
+## Native examples and failures
+
+The detector found no rings in 70 of the 126 captures. Among the 56 captures with
+observations, 29 had a lower per-capture median error than the control and 27 did
+not. This diagnostic does not show an improvement in pooled mapping accuracy.
+
+The comparison uses the same curled portrait (`08_00010_1`), deep fold
+(`08_00018_1`) and landscape (`10_00041_1`) as every other gallery row. The
+[architecture comparison](architecture-comparison.md) links the saved images at
+their original dimensions. It includes the input photograph, actual sampling
+points, source-sampling density, conic-cue density, rectification, illumination
+field and corrected scan for this method and its matched control. The raw
+floating-point illumination arrays remain in the referenced geometry archives.
+
+No conic observations were found in the curled portrait or landscape example.
+Their median errors were 26.278 and 7.668 native pixels, respectively. Visible
+curvature remains. These scans retain the photographed text orientation: the
+portrait examples remain upside down and the landscape text remains sideways.
+
+The deep-fold example supplied two conic observations. Its isotropy residual
+fell from 0.05367 to 0.00625 during fitting, while its native mapping error
+remained 76.437 pixels at the median. Its p95 equals the 2,202.907-pixel
+unsupported-point penalty. The projected source mesh contains 1,450 invalid
+cells and 1,620 overlapping cell pairs; only 72.53% of rendered pixels have valid
+source support. The saved scan exposes large white holes and severely bent text.
+The conic objective and local inverse checks do not prevent these source-mesh
+failures. This configuration does not meet the scanner accuracy or orientation
+requirements.

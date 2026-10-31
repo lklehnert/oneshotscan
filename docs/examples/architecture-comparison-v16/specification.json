@@ -1,0 +1,138 @@
+{
+  "architectures": [
+    {
+      "key": "spatial_query_native",
+      "label": "Spatial image-to-paper query model",
+      "report": "artifacts/oneshotscan-architecture-gallery-v1/spatial_query_native/report.json"
+    },
+    {
+      "key": "recurrent_native",
+      "label": "Recurrent paper-to-photo map",
+      "report": "artifacts/oneshotscan-architecture-gallery-v1/recurrent_native/report.json"
+    },
+    {
+      "key": "spatial_neighborhood_recurrent_native",
+      "label": "Recurrent map with spatial initialization and neighborhood features",
+      "report": "artifacts/oneshotscan-architecture-gallery-v1/spatial_neighborhood_recurrent_native/report.json"
+    },
+    {
+      "key": "direct_unet_native",
+      "label": "Direct paper-to-photo U-Net",
+      "report": "artifacts/oneshotscan-architecture-gallery-v1/direct_unet_native/report.json"
+    },
+    {
+      "key": "direct_forward_unet_native",
+      "label": "Image-aligned photo-to-paper U-Net with classical inversion",
+      "report": "artifacts/oneshotscan-architecture-gallery-v1/direct_forward_unet_native/report.json"
+    },
+    {
+      "key": "global_context_unet",
+      "label": "Global-context spatial U-Net",
+      "report": "artifacts/oneshotscan-native-context-unet512-eval-v1/report.json"
+    },
+    {
+      "key": "paper_attention",
+      "label": "Paper-space cross-attention with aligned refinement",
+      "report": "artifacts/oneshotscan-native-paper-attention512-eval-v3/report.json"
+    },
+    {
+      "key": "context_without_position",
+      "label": "Global-context U-Net without positional inputs",
+      "state": "in-progress"
+    },
+    {
+      "key": "fold_regions",
+      "label": "U-Net with crease-defined region slopes",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-fold-regions512-eval-v3/report.json"
+    },
+    {
+      "key": "content_control",
+      "label": "Global-context U-Net, paired continuation control",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-content-control512-eval-v1/report.json"
+    },
+    {
+      "key": "content_supervised",
+      "label": "Global-context U-Net with paired RGB-content supervision",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-content-supervised512-eval-v1/report.json"
+    },
+    {
+      "key": "rectified_residual",
+      "label": "Rectified-RGB residual U-Net",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-rectified-residual512-eval-v2/report.json"
+    },
+    {
+      "key": "differential",
+      "label": "Integrated derivative-map U-Net",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-differential512-eval-v2/report.json"
+    },
+    {
+      "key": "local_correspondence",
+      "label": "Local correspondence heatmaps around a coarse map",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-local-correspondence512-eval-v1/report.json"
+    },
+    {
+      "key": "line_field",
+      "label": "Horizontal-content detector with geometric integration",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-line-field512-eval-v1/report.json"
+    },
+    {
+      "key": "line_followup",
+      "label": "Learned refinement conditioned on horizontal content",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-line-followup512-eval-v1/report.json"
+    },
+    {
+      "key": "straight_field",
+      "label": "Unoriented straight-content detector with geometric fitting",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-straight-field512-eval-v1/report.json"
+    },
+    {
+      "key": "straight_followup",
+      "label": "Learned refinement conditioned on unoriented straight content",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-straight-followup512-eval-v1/report.json"
+    },
+    {
+      "key": "dilated_surface",
+      "label": "Dilated spatial U-Net with three-dimensional surface supervision",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-dilated-surface512-shape160-eval-v2/report.json"
+    },
+    {
+      "key": "joint_inverse",
+      "label": "Joint forward and inverse coordinate prediction",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-joint-inverse512-eval-v2/report.json"
+    },
+    {
+      "key": "projective_unet",
+      "label": "Independently trained projective-normalized U-Net",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-projective512-eval-v3/report.json"
+    },
+    {
+      "key": "spatial_correspondence",
+      "label": "Independent spatial source-correspondence prediction",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-spatial-correspondence512-eval-v2/report.json"
+    },
+    {
+      "key": "context_hinge_augmentation",
+      "label": "Global-context U-Net with projective and hinge augmentation",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-context-hinge-augmentation512-eval-v1/report.json"
+    },
+    {
+      "key": "heuristic_ribbon",
+      "label": "Heuristic contrast, curved traces and physical ribbon",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-heuristic-ribbon16-native-v1/report.json"
+    }
+  ],
+  "cases": [
+    {
+      "description": "Curled portrait page",
+      "id": "08_00010_1"
+    },
+    {
+      "description": "Deep fold",
+      "id": "08_00018_1"
+    },
+    {
+      "description": "Landscape page",
+      "id": "10_00041_1"
+    }
+  ]
+}

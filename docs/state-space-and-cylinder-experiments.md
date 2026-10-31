@@ -1,14 +1,46 @@
 # State-space and physical-surface experiments
 
-Two new RGB-only geometry experiments are running on the full native development protocol. One
-trains a selective state-space model on Doc3D and UVDoc. The other fits a paper surface to
-contrast boundaries and connected character chains without learned weights. Neither has a native
-accuracy result yet.
+Full native evaluations are complete for the independent selective state-space model and the
+weight-free physical-surface scanner. The state-space model achieved 7.014 pixels median mapping
+error and 21.764 pixels p95. The physical-surface scanner achieved 6.914 pixels median and
+49.093 pixels p95. Both missed the accuracy target.
 
 The requirement remains a median mapping error below 1 pixel and a p95 below 2 pixels in
 original source-photo coordinates across all 126 captures. Rejections and unsupported points
 keep their penalties. Repeated use of this development split for model selection limits claims
 about unseen documents.
+
+## Full native results
+
+All three configurations returned scans for all 126 captures. Unsupported mapping points retain
+source-diagonal penalties. Source-pixel resampling replayed exactly for every capture.
+
+| Configuration | Accepted / 126 | Source median (px) | Source p95 (px) |
+| --- | --- | --- | --- |
+| Independent state-space model | 126 | 7.014 | 21.764 |
+| Physical surface with scored content chains | 126 | 6.914 | 49.093 |
+| Physical surface, boundary-only control | 126 | 7.234 | 46.231 |
+
+Content chains reduced the physical model's median error and increased its p95. The matched
+control provides no evidence that the current chain objective improves both target quantiles.
+The state-space scanner renders its predicted grid directly. It has no boundary-fitting stage
+that could make its output converge to an older mapper's solution.
+
+The [complete comparison](architecture-comparison.md#visual-comparison-on-the-same-three-captures)
+shows the same curled portrait, deep-fold and landscape photographs for each configuration.
+Both new methods retain visibly curved text in the curled-page case. The state-space model's
+deep-fold scan retains bent paragraph baselines. The physical model stretches the deep-fold
+page and leaves white unsupported regions. Its deep-fold output has 98.745% valid resampled
+pixels; its bilinear grid has zero invalid cells and zero overlapping cell pairs. The source
+mask also limits sampling, so grid validity alone does not establish complete content coverage.
+
+Exact measurements, report hashes, training resources and per-case diagnostics are recorded in
+[state-space-and-cylinder-results.json](state-space-and-cylinder-results.json). The exported
+[gallery metadata](examples/architecture-comparison-v16/gallery.json) records unchanged image
+hashes and links to the saved geometry arrays. Each new row includes the rectified scan,
+illumination-corrected scan, raw illumination display, actual sampling overlay and sampling
+density. Green overlay points show observations used by the fit; they are absent from the
+state-space model, which predicts geometry directly from RGB.
 
 ## Selective state-space mapper
 
@@ -24,8 +56,8 @@ Training starts from scratch. The model has no frozen coarse mapper, coordinate-
 deformation dictionary.
 
 The expanded training manifest contains 2,111 captures: 1,337 Doc3D and 774 UVDoc. The run
-schedules 25,000 optimizer steps, two images per microbatch and two accumulated microbatches per
-update. Source selection is balanced between the datasets. The objective includes every geometry
+completed 25,000 optimizer steps and 100,000 page compositions, with two images per microbatch
+and two accumulated microbatches per update. Source selection is balanced between the datasets. The objective includes every geometry
 node, the worst 10% of node errors within each capture, all four edges, supervised first
 differences and log aspect ratio. Geometry annotations construct training targets and score
 completed predictions.
@@ -40,6 +72,11 @@ weights. Its second and third forward/backward/optimizer steps took 0.832 and 0.
 focused CPU/CUDA suite passed 23 tests, including recurrence equivalence, gradient checks,
 strict deterministic CUDA backward and original-pixel replay. These checks measure
 implementation behavior and resource feasibility.
+
+Training took 45,205.7 seconds on the RTX 2080 and allocated a peak of 1,569,208,832 CUDA
+bytes. Native evaluation took 1.253 seconds median per scan, including geometry rendering.
+A separate recovery check passed 26 focused CPU/CUDA tests. Restoring the checkpoint reproduced
+the next batch, loss, parameters and AdamW moments bit-for-bit on both devices.
 
 ## Weight-free generalized cylinder
 
