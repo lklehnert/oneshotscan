@@ -3470,12 +3470,12 @@
     "training_artifact": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-rectified-residual512-12000-v2"
   },
   "relative_affine_experiment": {
-    "completed_configurations": 2,
-    "full_native126_configurations": 2,
-    "learned_verifier_state": "data preparation and implementation validation in progress",
+    "completed_configurations": 4,
+    "full_native126_configurations": 4,
+    "learned_verifier_state": "completed; both native evaluations fail the accuracy target",
     "results": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/affine-relations-results.json",
-      "sha256": "457ac97c84c14c7534c27512f524ff5e36a8f47cb5d4bf98d544203dd1205c1d"
+      "sha256": "a6c43d96fd7202d57c890a5a57af21e166911393f65fc791f0b48b24daeaafa3"
     },
     "target_achieved": false
   },
@@ -33929,25 +33929,33 @@
   },
   "visual_comparison": {
     "all_displayed_source_replays_exact": true,
+    "archived_supplemental_galleries": [
+      {
+        "completed_configurations": 2,
+        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/relative-affine-native-v1/gallery.json",
+        "pending_architecture_families": 1,
+        "sha256": "678bb0efaf6b665cba1e2f2a09a6eb6237118c6d8a145ae51bc9543558d13353",
+        "shared_input_pixels_identical_to_base_gallery": true
+      }
+    ],
     "capture_ids": [
       "08_00010_1",
       "08_00018_1",
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 46,
+    "completed_architectures": 48,
     "diagnostic_only_configurations": 1,
-    "full_native126_configurations": 45,
+    "full_native126_configurations": 47,
     "gallery": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/gallery.json",
       "sha256": "7180a9abf10c41e32ba81dec2d3b60e796c09876f4ef13d95f6275b754ce11f8"
     },
     "illumination_applied": false,
     "image_resizing_applied": false,
-    "pending_architectures": 2,
+    "pending_architectures": 1,
     "pending_scope": [
-      "context_without_position",
-      "learned_affine_verification"
+      "context_without_position"
     ],
     "qualifies_native_accuracy_target": false,
     "selection": "fixed curled-portrait, deep-fold and landscape development captures",
@@ -33957,10 +33965,10 @@
     },
     "supplemental_galleries": [
       {
-        "completed_configurations": 2,
-        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/relative-affine-native-v1/gallery.json",
-        "pending_architecture_families": 1,
-        "sha256": "678bb0efaf6b665cba1e2f2a09a6eb6237118c6d8a145ae51bc9543558d13353",
+        "completed_configurations": 4,
+        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/relative-affine-native-v2/gallery.json",
+        "pending_architecture_families": 0,
+        "sha256": "26a34b2bcee0bd7015fbf1d6546df7d5971f1a8cc36d8afc5ec7f0566ca98cf7",
         "shared_input_pixels_identical_to_base_gallery": true
       }
     ]

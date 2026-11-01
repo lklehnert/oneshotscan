@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "id": "08_00010_1",
+      "description": "Curled portrait page"
+    },
+    {
+      "id": "08_00018_1",
+      "description": "Deep fold"
+    },
+    {
+      "id": "10_00041_1",
+      "description": "Landscape page"
+    }
+  ],
+  "architectures": [
+    {
+      "key": "relative_affine",
+      "label": "Relative-affine integrable chart (non-ML)",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-native126-v1/report.json",
+      "report_sha256": "4872447c6ee98b64d1c88c9bd85f9df46b8002f444d45694fc8f5cbc12bc3e74"
+    },
+    {
+      "key": "relative_affine_boundary",
+      "label": "Relative-affine chart: boundary-only control",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-boundary-native126-v1/report.json",
+      "report_sha256": "90c65ef4fa8670f52badff82deecd0cd627a976c0c4ffa68616da225e8456f40"
+    },
+    {
+      "key": "affine_verifier_rgb",
+      "label": "Learned affine verifier: RGB context",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-verifier-rgb-native126-v1/report.json",
+      "report_sha256": "127581a9fefe07416b96eac7464209a5dd88f69f86c7a49eb929e5529c976e12"
+    },
+    {
+      "key": "affine_verifier_registration",
+      "label": "Learned affine verifier: registration-only control",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-verifier-registration-native126-v1/report.json",
+      "report_sha256": "70abfaba74b5a100fc9b6b3d1049fb02190083930c1b7d545d309608fc408393"
+    }
+  ]
+}

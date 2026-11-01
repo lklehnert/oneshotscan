@@ -8,14 +8,25 @@ at inference.
 
 ## Current experiments
 
-The [relative-affine scanner](docs/affine-relations-experiment.md) uses RGB
-boundaries and repeated printed shapes without learned weights. On all 126 native
-development captures it measured 8.261 pixels median mapping error and 80.468
-pixels p95, including six rejections. Its boundary-only control measured 7.694
-and 82.189 pixels. The report shows the same curled, deep-fold and landscape
-cases, actual cue locations and sampled points, raw illumination fields, and
-corrected scans. Both configurations fail the accuracy target. A learned local
-observation verifier and its registration-only control are being prepared.
+The [relative-affine experiment](docs/affine-relations-experiment.md) compares a
+weight-free scanner with two learned local observation verifiers. All four
+configurations completed the fixed 126-capture native development protocol,
+including rejection and unsupported-point penalties.
+
+| Configuration | Median, native px | p95, native px | Rejected / total |
+| --- | --- | --- | --- |
+| Relative-affine chart, non-ML | 8.261 | 80.468 | 6 / 126 |
+| Boundary-only control, non-ML | 7.694 | 82.189 | 6 / 126 |
+| Learned verifier with RGB context | 8.394 | 89.036 | 6 / 126 |
+| Learned registration-only verifier | 7.897 | 69.776 | 6 / 126 |
+
+All four miss the target of below 1 pixel median and 2 pixels p95 in original
+source-photo coordinates. The report shows the same curled, deep-fold and
+landscape cases, actual cue locations and sampled points, raw float32 illumination
+fields, and corrected scans. The learned models share their initial weights and
+training/calibration captures. RGB context improved calibration classification
+scores while worsening both scanner error quantiles relative to the
+registration-only control.
 
 New non-ML cue screens test local texture regularity and repeated printed
 shapes. Across 126 captures, local rank preferred the annotation-derived
