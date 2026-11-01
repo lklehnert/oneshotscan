@@ -8,6 +8,15 @@ at inference.
 
 ## Current experiments
 
+The [relative-affine scanner](docs/affine-relations-experiment.md) uses RGB
+boundaries and repeated printed shapes without learned weights. On all 126 native
+development captures it measured 8.261 pixels median mapping error and 80.468
+pixels p95, including six rejections. Its boundary-only control measured 7.694
+and 82.189 pixels. The report shows the same curled, deep-fold and landscape
+cases, actual cue locations and sampled points, raw illumination fields, and
+corrected scans. Both configurations fail the accuracy target. A learned local
+observation verifier and its registration-only control are being prepared.
+
 New non-ML cue screens test local texture regularity and repeated printed
 shapes. Across 126 captures, local rank preferred the annotation-derived
 reference in 63.7% of supported perturbations with a maximum displacement of

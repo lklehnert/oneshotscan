@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "id": "08_00010_1",
+      "description": "Curled portrait page"
+    },
+    {
+      "id": "08_00018_1",
+      "description": "Deep fold"
+    },
+    {
+      "id": "10_00041_1",
+      "description": "Landscape page"
+    }
+  ],
+  "architectures": [
+    {
+      "key": "relative_affine",
+      "label": "Relative-affine integrable chart (non-ML)",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-native126-v1/report.json",
+      "report_sha256": "4872447c6ee98b64d1c88c9bd85f9df46b8002f444d45694fc8f5cbc12bc3e74"
+    },
+    {
+      "key": "relative_affine_boundary",
+      "label": "Relative-affine chart: boundary-only control",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-boundary-native126-v1/report.json",
+      "report_sha256": "90c65ef4fa8670f52badff82deecd0cd627a976c0c4ffa68616da225e8456f40"
+    },
+    {
+      "key": "affine_verifier",
+      "label": "Learned affine-observation verifier",
+      "report": null,
+      "state": "in-progress"
+    }
+  ]
+}

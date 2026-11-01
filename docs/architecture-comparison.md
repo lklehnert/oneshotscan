@@ -1045,7 +1045,7 @@ and full native comparison are still required.
 
 ## Implementation validation
 
-The current CPU/export regression suite passes 1,071 tests and skips 37
+An earlier CPU/export regression suite passed 1,071 tests and skipped 37
 CUDA-only cases. Its validation receipt records the tested source hashes and
 verifies that the implementation remained unchanged during the run. Separate
 CUDA tests for the progressive mapper and label-consistency losses pass
@@ -1078,3 +1078,24 @@ A separate deterministic CUDA test passes. A two-step synthetic optimizer check
 at 512 pixels with batch size four allocated a peak of 1,992,960,512 CUDA bytes.
 These checks establish implementation behavior and do not measure held-out
 rectification quality.
+
+
+## Relative-affine observations and their learned verification
+
+The [relative-affine experiment](affine-relations-experiment.md) fits an integrable
+photo-to-paper field from within-photo printed-shape registrations and RGB
+boundaries. Its complete native trial accepted 120 of 126 captures, with 8.261
+pixels median mapping error and 80.468 pixels p95. The matched boundary-only
+control measured 7.694 and 82.189 pixels. Both reject the same six captures and
+miss the accuracy target. Across accepted captures, relative-affine observations
+improved the capture median in 28 cases, worsened it in 32 and left 60 unchanged.
+The report includes actual cue locations, sampled points, raw float32 illumination
+fields and corrected scans. Learned RGB observation verification and its matched
+registration-only control are still being prepared.
+
+| Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
+| --- | --- | --- | --- |
+| Raw input | <a href="examples/relative-affine-native-v1/08_00010_1-input.png"><img src="examples/relative-affine-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/relative-affine-native-v1/08_00018_1-input.png"><img src="examples/relative-affine-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/relative-affine-native-v1/10_00041_1-input.png"><img src="examples/relative-affine-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| Relative-affine integrable chart (non-ML) | <a href="examples/relative-affine-native-v1/relative_affine-08_00010_1-scan.png"><img src="examples/relative-affine-native-v1/relative_affine-08_00010_1-scan.png" width="240" alt="Relative-affine integrable chart (non-ML): 08_00010_1 rectified scan"></a> | Rejected: The boundary-only chart contains a local foldover | <a href="examples/relative-affine-native-v1/relative_affine-10_00041_1-scan.png"><img src="examples/relative-affine-native-v1/relative_affine-10_00041_1-scan.png" width="240" alt="Relative-affine integrable chart (non-ML): 10_00041_1 rectified scan"></a> |
+| Relative-affine chart: boundary-only control | <a href="examples/relative-affine-native-v1/relative_affine_boundary-08_00010_1-scan.png"><img src="examples/relative-affine-native-v1/relative_affine_boundary-08_00010_1-scan.png" width="240" alt="Relative-affine chart: boundary-only control: 08_00010_1 rectified scan"></a> | Rejected: The boundary-only chart contains a local foldover | <a href="examples/relative-affine-native-v1/relative_affine_boundary-10_00041_1-scan.png"><img src="examples/relative-affine-native-v1/relative_affine_boundary-10_00041_1-scan.png" width="240" alt="Relative-affine chart: boundary-only control: 10_00041_1 rectified scan"></a> |
+| Learned affine-observation verifier | Native evaluation pending | Native evaluation pending | Native evaluation pending |

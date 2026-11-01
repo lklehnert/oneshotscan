@@ -1,0 +1,378 @@
+{
+  "accepted_captures_with_relative_affines": 60,
+  "capture_median_comparison": {
+    "improved": 28,
+    "unchanged": 60,
+    "worsened": 32
+  },
+  "gallery": {
+    "capture_ids": [
+      "08_00010_1",
+      "08_00018_1",
+      "10_00041_1"
+    ],
+    "common_cases_have_no_selected_affines": true,
+    "image_resizing_applied": false,
+    "new_inference_for_export": false,
+    "path": "examples/relative-affine-native-v1/gallery.json",
+    "sha256": "678bb0efaf6b665cba1e2f2a09a6eb6237118c6d8a145ae51bc9543558d13353"
+  },
+  "implementation_validation": {
+    "focused_cuda": {
+      "passed": 77
+    },
+    "formatting": "13 affine-family files pass Black; grouping and wrapping inspected",
+    "qualifies_scanner_accuracy": false,
+    "standalone_cpu": {
+      "passed": 2276,
+      "skipped": 86,
+      "warnings": 82
+    },
+    "standalone_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-standalone-validation-v1/receipt.json",
+      "sha256": "38c4d3210a0ad4776abee72e785c8207a5326338dd21e1e11b92ab1ee5da13ff"
+    },
+    "working_tree_cpu": {
+      "passed": 2319,
+      "skipped": 82,
+      "warnings": 82
+    },
+    "working_tree_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-context-ablation-validation-v1/receipt.json",
+      "scope": "CPU and CUDA checks passed; two test files initially failed Black and were subsequently formatted with unchanged ASTs"
+    }
+  },
+  "learned_evidence_variants": {
+    "calibration_scope": "capture-separated holdout within training data; shape independence not established",
+    "initialization": "matched parameter initialization and decision head",
+    "prediction": "probability that an observed relative affine has relative Jacobian error <= 0.05",
+    "qualifies_native_accuracy_target": false,
+    "state": "data preparation and implementation validation in progress",
+    "training_sources": [
+      "Doc3D",
+      "UVDoc"
+    ],
+    "variants": [
+      "RGB-context plus observed registration",
+      "observed registration only"
+    ]
+  },
+  "new_component": "integrable photo-to-paper chart constrained by measured relative affines",
+  "raw_illumination_fields": {
+    "08_00010_1": {
+      "array_sha256": "de65ac7f63559f081dbe38a6cc451c1dfbcf9637cc8ff0c55287f42b88a91d55",
+      "dtype": "float32",
+      "identical_for_method_and_boundary_control": true,
+      "path": "examples/relative-affine-native-v1/08_00010_1-illumination-field.npz",
+      "scope": "exact original float32 estimated multiplicative illumination field",
+      "sha256": "af1319faa3c547735da1413811716c5fb43c0527f30c996dc2b03c4e3227bce8",
+      "shape": [
+        925,
+        602,
+        3
+      ],
+      "sources": {
+        "relative_affine": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-native126-v1/examples/08_00010_1/geometry.npz",
+          "sha256": "99854fad846998c334ee00553e577d46b2c9aa8ac0a1b2badec761514886d957"
+        },
+        "relative_affine_boundary": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-boundary-native126-v1/examples/08_00010_1/geometry.npz",
+          "sha256": "99854fad846998c334ee00553e577d46b2c9aa8ac0a1b2badec761514886d957"
+        }
+      }
+    },
+    "10_00041_1": {
+      "array_sha256": "ee5b77a3b9008362e0ef10e98fed3761283f7a5a9b8c89759eb7862308b8a47a",
+      "dtype": "float32",
+      "identical_for_method_and_boundary_control": true,
+      "path": "examples/relative-affine-native-v1/10_00041_1-illumination-field.npz",
+      "scope": "exact original float32 estimated multiplicative illumination field",
+      "sha256": "53c7151da80ac2daf6acd9b10c86bfbf43d766047c8cc08e282c1101e2a0e2e4",
+      "shape": [
+        719,
+        1021,
+        3
+      ],
+      "sources": {
+        "relative_affine": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-native126-v1/examples/10_00041_1/geometry.npz",
+          "sha256": "9fccffa309112bb590abac0075bc69f994dba5983203e05558f3bc4b9f27addf"
+        },
+        "relative_affine_boundary": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-boundary-native126-v1/examples/10_00041_1/geometry.npz",
+          "sha256": "9fccffa309112bb590abac0075bc69f994dba5983203e05558f3bc4b9f27addf"
+        }
+      }
+    }
+  },
+  "results": {
+    "relative_affine": {
+      "accepted": 120,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.8979558142233768,
+        "p95": 15.987941504439291
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 8.261243328226401,
+        "p95": 80.46751897882562
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 3.1836075024261725,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 13.197729560178479,
+              "p95": 2202.9071700822983
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.0940099372021947,
+              "p95": 15.671946934962307
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 9.064340957720205,
+              "p95": 75.78415866886698
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.858716971003872,
+              "p95": 13.671603053145834
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 8.097651519742657,
+              "p95": 61.89409616681348
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.1853438201490263,
+              "p95": 17.78710958425648
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 5.243344469720109,
+              "p95": 95.11266261553054
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "rejected": 6,
+      "rejected_captures": [
+        {
+          "id": "08_00011_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00015_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00018_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00026_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00029_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "10_00013_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        }
+      ],
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-native126-v1/report.json",
+        "sha256": "4872447c6ee98b64d1c88c9bd85f9df46b8002f444d45694fc8f5cbc12bc3e74"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    },
+    "relative_affine_boundary": {
+      "accepted": 120,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 1.7493694571731773,
+        "p95": 21.96946282618129
+      },
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 7.693861652231545,
+        "p95": 82.18919168349335
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 3.220060634959551,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 13.598647684135207,
+              "p95": 2202.9071700822983
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.9244876953785957,
+              "p95": 22.074187730833025
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 8.474027836022188,
+              "p95": 81.01379070524666
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.7100464473147883,
+              "p95": 18.730309542065907
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 7.521790958162008,
+              "p95": 71.28896148243042
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.0787188166937254,
+              "p95": 20.864548327545442
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 6,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 4.758546618219363,
+              "p95": 91.1973003454234
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "rejected": 6,
+      "rejected_captures": [
+        {
+          "id": "08_00011_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00015_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00018_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00026_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "08_00029_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        },
+        {
+          "id": "10_00013_1",
+          "reason": "The boundary-only chart contains a local foldover"
+        }
+      ],
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-affine-relations-boundary-native126-v1/report.json",
+        "sha256": "90c65ef4fa8670f52badff82deecd0cd627a976c0c4ffa68616da225e8456f40"
+      },
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      }
+    }
+  },
+  "scanner_input_contract": [
+    "ordinary unmarked RGB photograph"
+  ],
+  "schema": "oneshotscan-relative-affine-experiment-v1",
+  "scope": "RGB-only full126 development evaluation with all failure and unsupported-point penalties",
+  "selected_scanner_checkpoints_changed": false,
+  "shared_components": [
+    "contrast outline",
+    "within-photo printed-motif registration",
+    "source-pixel renderer"
+  ],
+  "target": {
+    "achieved": false,
+    "frame": "native source-photo pixels, including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0
+  },
+  "total_relative_affine_observations": 1879,
+  "uses_learned_weights": false
+}
