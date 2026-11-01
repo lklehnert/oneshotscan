@@ -430,6 +430,264 @@
         "median_below_px": 1.0,
         "p95_below_px": 2.0
       }
+    },
+    "print_lattice": {
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-print-lattice-native126-v1/report.json",
+        "sha256": "cac8efd2dc78aa2abacc463125464dc9401ef805051aed1c2ebfe38b23c466e8"
+      },
+      "uses_learned_weights": false,
+      "captures": 126,
+      "accepted": 126,
+      "rejected": 0,
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 10.144618943865172,
+        "p95": 52.07744523441047
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 2.432918918099314,
+        "p95": 11.275337436211938
+      },
+      "all_source_replay_exact": true,
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.8964360692901607,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 12.212923868227774,
+              "p95": 2202.9071700822983
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.6295232544648126,
+              "p95": 11.99942126694723
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 11.033417265840434,
+              "p95": 55.83891024832465
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.4181587546005887,
+              "p95": 10.654409126580688
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 10.07747429096798,
+              "p95": 50.14670310303751
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.5384592427536306,
+              "p95": 7.985364001888872
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 6.581561661876359,
+              "p95": 38.85646854982715
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 126,
+        "horizontal": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.9840282173894235,
+          "curvature_rms_p95": 4.3336418033276685,
+          "mean_point_coverage": 0.9715506715506717
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 0,
+        "vertical": {
+          "captures_with_usable_lines": 124,
+          "curvature_rms_median": 1.7508411931543966,
+          "curvature_rms_p95": 4.626156090650507,
+          "mean_point_coverage": 0.971062271062271
+        }
+      },
+      "relative_aspect_error_all_captures": {
+        "maximum": 1.1808557734715346,
+        "median": 0.011182988214909484,
+        "p95": 0.15020935326993085
+      },
+      "geometry_total_ms_accepted": {
+        "maximum": 578.1134860008024,
+        "median": 396.286910501658,
+        "p95": 482.30660674744286
+      },
+      "process_peak_rss_bytes": 3831042048
+    },
+    "print_lattice_boundary": {
+      "report": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-print-lattice-boundary-native126-v1/report.json",
+        "sha256": "3b107bf99c740a980592682eb131b668e697f0e25df3a6f6a6c3ba63b661096d"
+      },
+      "uses_learned_weights": false,
+      "captures": 126,
+      "accepted": 126,
+      "rejected": 0,
+      "map_error_source_px_all_captures": {
+        "maximum": 2202.9071700822983,
+        "median": 10.144618943865172,
+        "p95": 52.07744523441047
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 452.54833995939043,
+        "median": 2.432918918099314,
+        "p95": 11.275337436211938
+      },
+      "all_source_replay_exact": true,
+      "target": {
+        "achieved": false,
+        "frame": "native source-photo pixels, including failures and unsupported points",
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0
+      },
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.8964360692901607,
+              "p95": 452.54833995939043
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 12.212923868227774,
+              "p95": 2202.9071700822983
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.6295232544648126,
+              "p95": 11.99942126694723
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 11.033417265840434,
+              "p95": 55.83891024832465
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 2.4181587546005887,
+              "p95": 10.654409126580688
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 10.07747429096798,
+              "p95": 50.14670310303751
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 452.54833995939043,
+              "median": 1.5384592427536306,
+              "p95": 7.985364001888872
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 6.581561661876359,
+              "p95": 38.85646854982715
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 126,
+        "horizontal": {
+          "captures_with_usable_lines": 125,
+          "curvature_rms_median": 1.9840282173894235,
+          "curvature_rms_p95": 4.3336418033276685,
+          "mean_point_coverage": 0.9715506715506717
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 0,
+        "vertical": {
+          "captures_with_usable_lines": 124,
+          "curvature_rms_median": 1.7508411931543966,
+          "curvature_rms_p95": 4.626156090650507,
+          "mean_point_coverage": 0.971062271062271
+        }
+      },
+      "relative_aspect_error_all_captures": {
+        "maximum": 1.1808557734715346,
+        "median": 0.011182988214909484,
+        "p95": 0.15020935326993085
+      },
+      "geometry_total_ms_accepted": {
+        "maximum": 328.8131819863338,
+        "median": 310.06184552097693,
+        "p95": 318.1523182502133
+      },
+      "process_peak_rss_bytes": 3826753536
     }
   },
   "additional_geometry_archives": {
@@ -33970,10 +34228,10 @@
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 50,
+    "completed_architectures": 52,
     "count_scope": "Measured configurations; not necessarily independent architectures",
     "diagnostic_only_configurations": 1,
-    "full_native126_configurations": 49,
+    "full_native126_configurations": 51,
     "gallery": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/gallery.json",
       "sha256": "7180a9abf10c41e32ba81dec2d3b60e796c09876f4ef13d95f6275b754ce11f8"
@@ -34004,7 +34262,18 @@
         "pending_architecture_families": 0,
         "sha256": "7fdae335b9d020d592f1cbb49a20f42aec691c6bf967533178bd67ef6291a2fe",
         "shared_input_pixels_identical_to_base_gallery": true
+      },
+      {
+        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/print-lattice-native-v1/gallery.json",
+        "sha256": "927d5cbb673036372d58feaa70f63bf4b4c77bb2ddfc75b41c57a32dad533a7f",
+        "completed_configurations": 2,
+        "pending_architecture_families": 0,
+        "shared_input_pixels_identical_to_base_gallery": true
       }
     ]
+  },
+  "address_and_print_lattice_experiments": {
+    "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/address-and-print-lattice-results.json",
+    "sha256": "b66a1f649c70a87291bcd696e18c082a47b322d3b570cd89d029685f2c56b262"
   }
 }

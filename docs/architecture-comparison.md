@@ -205,8 +205,9 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-Forty-four completed configurations are shown. Forty-three have full 126-capture
-reports; the triangulated-sheet row remains a three-case probe. The three
+Across the base and supplemental galleries, 52 measured configurations are
+shown. Of these, 51 have full 126-capture reports; the triangulated-sheet row
+remains a three-case probe. The three
 appearance conditions share one architecture and initialization. Rejected
 captures show their failure reason in place of a scan. The derivative-map and
 joint-inverse models reject all three cases.
@@ -1119,3 +1120,26 @@ The table below adds two measured configurations of the same architecture. It pr
 | Raw input | <a href="examples/physical-bending-native-v1/08_00010_1-input.png"><img src="examples/physical-bending-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/physical-bending-native-v1/08_00018_1-input.png"><img src="examples/physical-bending-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/physical-bending-native-v1/10_00041_1-input.png"><img src="examples/physical-bending-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
 | Flat-render training control | <a href="examples/physical-bending-native-v1/physical_flat-08_00010_1-scan.png"><img src="examples/physical-bending-native-v1/physical_flat-08_00010_1-scan.png" width="240" alt="Flat-render training control: 08_00010_1 rectified scan"></a> | <a href="examples/physical-bending-native-v1/physical_flat-08_00018_1-scan.png"><img src="examples/physical-bending-native-v1/physical_flat-08_00018_1-scan.png" width="240" alt="Flat-render training control: 08_00018_1 rectified scan"></a> | <a href="examples/physical-bending-native-v1/physical_flat-10_00041_1-scan.png"><img src="examples/physical-bending-native-v1/physical_flat-10_00041_1-scan.png" width="240" alt="Flat-render training control: 10_00041_1 rectified scan"></a> |
 | Physical-bend training | <a href="examples/physical-bending-native-v1/physical_bend-08_00010_1-scan.png"><img src="examples/physical-bending-native-v1/physical_bend-08_00010_1-scan.png" width="240" alt="Physical-bend training: 08_00010_1 rectified scan"></a> | <a href="examples/physical-bending-native-v1/physical_bend-08_00018_1-scan.png"><img src="examples/physical-bending-native-v1/physical_bend-08_00018_1-scan.png" width="240" alt="Physical-bend training: 08_00018_1 rectified scan"></a> | <a href="examples/physical-bending-native-v1/physical_bend-10_00041_1-scan.png"><img src="examples/physical-bending-native-v1/physical_bend-10_00041_1-scan.png" width="240" alt="Physical-bend training: 10_00041_1 rectified scan"></a> |
+
+
+## Print-lattice phase and its matched boundary control
+
+Both weight-free configurations accepted all 126 native captures and measured
+10.1446 pixels median mapping error and 52.0774 pixels p95 in original source-photo
+coordinates, including unsupported-point penalties. No phase correction activated:
+all 126 captures lacked a pair of periodic print carriers that passed the detector's
+checks. Per-capture mapping-error summaries match the boundary control exactly.
+The rows below therefore show the same boundary-derived geometry.
+
+The saved deep-fold scan, `08_00018_1`, contains large white gaps and warped content. Invalid pixels occupy 30.76% of its output. The scoring lattice marks 7,144 of 21,417 points unsupported. This capture has a native median error of 81.9734 pixels and p95 equal to the 2,202.9072-pixel failure penalty. The [support audit](print-lattice-visible-support-audit.json) records these measurements from the saved validity mask.
+
+The categorical-address training control and these native measurements are
+recorded in [address-and-print-lattice-experiments.md](address-and-print-lattice-experiments.md).
+The following table retains the same three native inputs and uses the saved
+geometry-only scans without resizing or further inference.
+
+| Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
+| --- | --- | --- | --- |
+| Raw input | <a href="examples/print-lattice-native-v1/08_00010_1-input.png"><img src="examples/print-lattice-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/print-lattice-native-v1/08_00018_1-input.png"><img src="examples/print-lattice-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/print-lattice-native-v1/10_00041_1-input.png"><img src="examples/print-lattice-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| Print-lattice boundary control | <a href="examples/print-lattice-native-v1/print_lattice_boundary-08_00010_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-08_00010_1-scan.png" width="240" alt="Print-lattice boundary control: 08_00010_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice_boundary-08_00018_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-08_00018_1-scan.png" width="240" alt="Print-lattice boundary control: 08_00018_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice_boundary-10_00041_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-10_00041_1-scan.png" width="240" alt="Print-lattice boundary control: 10_00041_1 rectified scan"></a> |
+| Print-lattice phase; no corrections activated | <a href="examples/print-lattice-native-v1/print_lattice-08_00010_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-08_00010_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 08_00010_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice-08_00018_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-08_00018_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 08_00018_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice-10_00041_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-10_00041_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 10_00041_1 rectified scan"></a> |
