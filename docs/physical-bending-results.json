@@ -1,0 +1,131 @@
+{
+  "schema": "oneshotscan-physical-bending-experiment-v1",
+  "classification": "matched training regimes with a shared architecture",
+  "inference_input": "ordinary unmarked RGB photograph only",
+  "ground_truth_in_scanner_inputs": false,
+  "camera_intrinsics_supplied_at_inference": false,
+  "manual_page_dimensions_supplied_at_inference": false,
+  "source_pixel_resampling": true,
+  "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+  "training_captures": {
+    "doc3d": 1337,
+    "uvdoc-raw": 774
+  },
+  "capacity_controls": [
+    {
+      "regime": "flat-render",
+      "summary": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-flat-render-fixed8-640-2500-v1/summary.json",
+      "summary_sha256": "676241d53ee72fc7ca24cf43c504c344fcd2998513af40f1c4e5eb87fbf1ce3c",
+      "checkpoint_sha256": "80aebdc4e9f6531ac61eb646d26fefc9d0b26001af0c3784277980f5c1a8a0d8",
+      "initial_state_sha256": "20e3faeea21ad8e5accce0e0e212fdca3bdddd8a021ce50165b7c362546d14d6",
+      "training_capture_ids": [
+        "00_00118_1",
+        "00_00189_1",
+        "03_00028_1",
+        "06_00064_1",
+        "doc3d-hf1-1_39_7-pp_Page_704-NRY0001",
+        "doc3d-hf1-2_392_5-pp_Page_482-5ub0001",
+        "doc3d-hf1-2_719_5-tc_Page_152-uA00001",
+        "doc3d-hf1-685_5-pp_Page_829-MvW0001"
+      ],
+      "training_analysis640_mapping_px": {
+        "median": 0.5515673160552979,
+        "p95": 1.2652984857559204,
+        "maximum": 11.47977352142334
+      },
+      "geometry_groups_presented": {
+        "natural": 8750,
+        "flat-render": 1250
+      },
+      "scope": "eight frozen training compositions, seven natural and one re-rendered",
+      "qualifies_scanner_accuracy": false
+    },
+    {
+      "regime": "physical-bend",
+      "summary": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-physical-bend-fixed8-640-2500-v1/summary.json",
+      "summary_sha256": "8ef0366ebfda635109f12376082b887e2b2d316f4ec0dff246c5b8ddc106bdab",
+      "checkpoint_sha256": "a0a79112d160d6ba586cb369f76196894d98201780e0d05fa66fa91d251082e3",
+      "initial_state_sha256": "20e3faeea21ad8e5accce0e0e212fdca3bdddd8a021ce50165b7c362546d14d6",
+      "training_capture_ids": [
+        "00_00118_1",
+        "00_00189_1",
+        "03_00028_1",
+        "06_00064_1",
+        "doc3d-hf1-1_39_7-pp_Page_704-NRY0001",
+        "doc3d-hf1-2_392_5-pp_Page_482-5ub0001",
+        "doc3d-hf1-2_719_5-tc_Page_152-uA00001",
+        "doc3d-hf1-685_5-pp_Page_829-MvW0001"
+      ],
+      "training_analysis640_mapping_px": {
+        "median": 0.554010808467865,
+        "p95": 1.2445142269134521,
+        "maximum": 12.41844654083252
+      },
+      "geometry_groups_presented": {
+        "natural": 8750,
+        "physical-bend": 1250
+      },
+      "scope": "eight frozen training compositions, seven natural and one re-rendered",
+      "qualifies_scanner_accuracy": false
+    }
+  ],
+  "training_render_audit": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-physical-rebend-full2111-audit-v1/report.json",
+    "report_sha256": "a094e181f5530a73deef88e0d49476de6af2f27d54df2fe3ba775e5e2d7387db",
+    "counts": {
+      "flat-render/uvdoc-raw": 774,
+      "physical-bend/uvdoc-raw": 774,
+      "flat-render/doc3d": 1337,
+      "physical-bend/doc3d": 1337
+    },
+    "reported_failures": 0,
+    "maximum_permitted_unsupported_render_pixels": 4,
+    "render_wall_seconds": {
+      "median": 0.4067708619986661,
+      "p95": 0.9175687053037108
+    },
+    "scope": "training-only geometry and rendering support; no native accuracy",
+    "qualifies_scanner_accuracy": false
+  },
+  "software_validation": {
+    "receipt": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-physical-rebend-standalone-validation-v1/receipt.json",
+    "receipt_sha256": "1c8a7642fc4226b4a442a62c781e8ba34e98c9c2dc9e79f56506414fc7e0dcad",
+    "clean_cpu": {
+      "passed": 2297,
+      "skipped": 87,
+      "warnings": 82
+    },
+    "focused_cuda": {
+      "passed": 38
+    },
+    "implementation_ast_matches_audited_frozen_source": true
+  },
+  "full_training_protocol": {
+    "regimes": [
+      "flat-render",
+      "physical-bend"
+    ],
+    "steps": 50000,
+    "geometry_groups_per_update": 2,
+    "rgb_views_per_group": 2,
+    "seed": 10931,
+    "analysis_edge": 640,
+    "natural_view_probability": 0.5,
+    "pretrained_or_frozen_coarse_weights": false,
+    "checkpoint_selection": "final prescribed update"
+  },
+  "native_evaluation": {
+    "state": "pending",
+    "captures_required": 126,
+    "include_rejected_and_unsupported": true,
+    "median_below_native_source_px": 1.0,
+    "p95_below_native_source_px": 2.0,
+    "shared_example_ids": [
+      "08_00010_1",
+      "08_00018_1",
+      "10_00041_1"
+    ],
+    "unseen_generalization_claim": false
+  },
+  "scanner_accuracy_target_demonstrated": false
+}

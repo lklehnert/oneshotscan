@@ -137,6 +137,7 @@ def train(
     device="cuda",
     fixed_eight=False,
     resume=False,
+    geometry_regime="original",
 ):
     from oneshotscan.data.rgb_data import RGBPages, load_rgb_manifest
 
@@ -144,6 +145,12 @@ def train(
         raise ValueError(
             "Training requires a valid matched arm and positive work sizes"
         )
+
+    if geometry_regime not in ("original", "flat-render", "physical-bend"):
+        raise ValueError("Unknown training geometry regime")
+
+    if geometry_regime != "original" and arm != "natural-control":
+        raise ValueError("Physical geometry controls use natural appearance only")
 
     output = Path(output)
 
@@ -195,9 +202,23 @@ def train(
         "torch_version": str(torch.__version__),
         "device_type": torch.device(device).type,
     }
+
+    if geometry_regime != "original":
+        identity["physical_geometry_regime"] = geometry_regime
+        identity["natural_view_probability"] = 0.5
+        identity["rendering"] = (
+            "perspective-correct, piecewise-developable parallel-crease sheet; "
+            "bilinear training-chart lookup and original source RGB resampling"
+        )
+        identity["lighting_limit"] = (
+            "source RGB lighting retained; scalar gain only; "
+            "no physically identified relighting"
+        )
+
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0003, weight_decay=0.0001)
     start_step = 0
     seen = set()
+    geometry_views = {}
 
     if resume:
         state = torch.load(output / "last.pt", map_location="cpu", weights_only=True)
@@ -214,12 +235,26 @@ def train(
 
         start_step = state["step"]
         seen.update(state["seen_training_ids"])
+        geometry_views.update(state.get("geometry_views", {}))
     else:
         output.mkdir(parents=True)
         (output / "identity.json").write_text(json.dumps(identity, indent=2) + "\n")
 
     pages = RGBPages(manifest, "train", seed=seed)
-    pairs = CounterfactualPairs(pages, edge=edge, seed=seed, grid_hw=config.grid_hw)
+
+    if geometry_regime == "original":
+        pairs = CounterfactualPairs(pages, edge=edge, seed=seed, grid_hw=config.grid_hw)
+    else:
+        from oneshotscan.data.physical_rebend import PhysicalBendPairs
+
+        pairs = PhysicalBendPairs(
+            pages,
+            edge=edge,
+            seed=seed,
+            grid_hw=config.grid_hw,
+            geometry_regime=geometry_regime,
+        )
+
     indices = (
         capacity_indices(pages.entries, seed)
         if fixed_eight
@@ -247,6 +282,11 @@ def train(
             for index in selected
         ]
         seen.update(record["id"] for record in records)
+
+        for record in records:
+            view = record.get("geometry_view", "original")
+            geometry_views[view] = geometry_views.get(view, 0) + 1
+
         pixels, target, target_aspect = tensor_batch(records, device)
         warmup = min(500, max(1, steps // 10))
         progress = max(0, step - warmup) / max(1, steps - warmup)
@@ -302,6 +342,7 @@ def train(
                     else None
                 ),
                 seen_training_ids=sorted(seen),
+                geometry_views=geometry_views,
             )
             temporary = output / "last.pt.tmp"
             torch.save(state, temporary)
@@ -332,6 +373,7 @@ def train(
         "completed_steps": steps,
         "history": history,
         "seen_training_ids": sorted(seen),
+        "geometry_views": geometry_views,
         "checkpoint_sha256": sha256(output / "last.pt"),
         "final_parameter_sha256": state_fingerprint(model),
         "fixed_training_analysis_px": (
@@ -371,6 +413,11 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--fixed-eight", action="store_true")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--geometry-regime",
+        default="original",
+        choices=("original", "flat-render", "physical-bend"),
+    )
     train(**vars(parser.parse_args()))
 
 
