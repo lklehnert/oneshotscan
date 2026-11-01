@@ -1,6 +1,8 @@
 # Physical-bending training experiment
 
-This experiment tests whether additional 3D paper bends improve geometry prediction from ordinary RGB photographs. The treatment and control use the same fresh `AppearanceInvariantMap` network. Their difference is the geometry of the training re-renderings. Native scanner accuracy for these arms has not yet been measured.
+Both 50,000-update trials completed training and evaluation on all 126 native development captures. Physical-bend training measured 8.750 pixels median and 26.958 pixels p95 mapping error in native source-photo coordinates. The matched flat-render control measured 8.990 and 27.156 pixels. Both exceed the required errors of less than 1 pixel median and 2 pixels p95.
+
+The trials use the same fresh `AppearanceInvariantMap` network. Their difference is the geometry of the training re-renderings. They are two training regimes within one architecture.
 
 ## Matched training views
 
@@ -45,3 +47,25 @@ A clean checkout containing the implementation and its tests passed 2,297 CPU te
 The full-corpus comparison prescribes 50,000 updates per arm, with two geometry groups and four RGB views per update, seed 10931 and 640-pixel analysis frames. Both networks train from scratch with the same architecture and initialization. The final prescribed checkpoint is evaluated on every capture in the fixed 126-capture native development protocol. Rejected captures and unsupported mapping points retain their penalties. The required errors remain below 1 pixel median and 2 pixels p95 in native source-photo coordinates.
 
 The comparison must retain the same three examples used throughout the architecture gallery: `08_00010_1`, `08_00018_1` and `10_00041_1`, including any rejection. These repeatedly used development captures cannot establish unseen-data generalization.
+
+
+## Completed native results
+
+| Training regime | Captures accepted / total | Median, native source pixels | p95, native source pixels | Median / p95, 320-equivalent pixels |
+| --- | ---: | ---: | ---: | ---: |
+| Flat-render control | 126 / 126 | 8.990479 | 27.156032 | 2.026509 / 6.035472 |
+| Physical-bend training | 126 / 126 | 8.750013 | 26.957551 | 1.976214 / 5.934218 |
+
+Each arm saw all 2,111 training captures, 100,000 geometry groups and 200,000 RGB views. Both presented 49,816 natural groups and 50,184 re-rendered groups. The recorded training identities differ only in `physical_geometry_regime`. Evaluation used the prescribed final checkpoint without development-set checkpoint selection.
+
+The paired analysis verifies identical input pixels and scoring labels across all 252 saved capture-error files. Each arm contributes 2,698,542 dense mapping points. Unsupported points retain the 2,202.907170-pixel source-diagonal penalty even though no capture was rejected. Original-pixel resampling replay is exact for both arms.
+
+Physical bending improved 52.654% of point errors, worsened 47.229% and left 0.116% unchanged. The median signed pointwise change was −0.230154 native pixels; its p95 was +5.975828 pixels. Capture-level medians improved on 72 of 126 captures, and capture-level p95 errors improved on 65. The differences between the pooled median and p95 scores were −0.240467 and −0.198481 pixels, respectively. These are different summaries of the paired errors.
+
+This single-seed comparison shows a small aggregate improvement for the added bends. It does not establish statistical significance or unseen-data generalization. The fixed development set has been used repeatedly during this project.
+
+The physical-bend arm measured 12.282 / 36.232 pixels median / p95 in fold regions and 8.074 / 31.629 pixels in page margins. Its relative aspect error was 0.024258 median and 0.094924 p95. Warm CUDA geometry timing was 968.551 ms median and 1,252.996 ms p95 across all 126 captures. The final resumed training segments took 15,937.098 seconds for the flat control and 8,736.931 seconds for the bend arm. Those segment times exclude training before the saved resume points. Each segment used at most 325,230,592 allocated CUDA bytes; peak process RAM was approximately 22.4 GB.
+
+The [shared native examples](examples/physical-bending-native-v1/gallery.md) show the same curled portrait, deep fold and landscape cases as the architecture comparison, with the original photographs in the first row. Saved images are copied without resizing. Both models retain visibly curved text or table lines, background strips and white unsupported patches in these examples. Text orientation also remains unresolved on these cases.
+
+The report hashes, checkpoint hashes, resume records, region scores, material-line scores and gallery provenance are recorded in [physical-bending-results.json](physical-bending-results.json).

@@ -3413,6 +3413,32 @@
       }
     }
   },
+  "physical_bending_experiment": {
+    "arms": {
+      "flat-render": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-flat-render640-eval-v1/report.json",
+        "sha256": "22977a11469c3728da31575852369076619d31a73f03b6faf34dbe55eaa6e1c7"
+      },
+      "physical-bend": {
+        "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-physical-bend640-eval-v1/report.json",
+        "sha256": "06740226531fcf924899d3b0e6804ef3115ce05b8419becc6e0a05b98b2cd0c3"
+      }
+    },
+    "classification": "Two training regimes of the same architecture",
+    "native_target_achieved": false,
+    "paired_comparison": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-physical-bend-paired-native126-v1/paired-report.json",
+      "sha256": "4df6b9535ee0c4b06f1df8cef3f08ff0e8b1dac2f07e41fb8e80bb9a459fd04f"
+    },
+    "results": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/physical-bending-results.json",
+      "sha256": "657cd5d1ed91bbeba1dba6b8ceab9bb5c72c3ae1fcfabb9ac2f85979dbfc9c68"
+    },
+    "training_integrity": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-physical-bend-paired-native126-v1/training-integrity.json",
+      "sha256": "30e4f121df7a6d84be71c907f812e64226cdfe799ca0c6ee8be0ee2b276065ca"
+    }
+  },
   "position_free_experiment": {
     "attention_layers": 4,
     "attention_position": "none",
@@ -33944,9 +33970,10 @@
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 48,
+    "completed_architectures": 50,
+    "count_scope": "Measured configurations; not necessarily independent architectures",
     "diagnostic_only_configurations": 1,
-    "full_native126_configurations": 47,
+    "full_native126_configurations": 49,
     "gallery": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/gallery.json",
       "sha256": "7180a9abf10c41e32ba81dec2d3b60e796c09876f4ef13d95f6275b754ce11f8"
@@ -33969,6 +33996,13 @@
         "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/relative-affine-native-v2/gallery.json",
         "pending_architecture_families": 0,
         "sha256": "26a34b2bcee0bd7015fbf1d6546df7d5971f1a8cc36d8afc5ec7f0566ca98cf7",
+        "shared_input_pixels_identical_to_base_gallery": true
+      },
+      {
+        "completed_configurations": 2,
+        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/physical-bending-native-v1/gallery.json",
+        "pending_architecture_families": 0,
+        "sha256": "7fdae335b9d020d592f1cbb49a20f42aec691c6bf967533178bd67ef6291a2fe",
         "shared_input_pixels_identical_to_base_gallery": true
       }
     ]
