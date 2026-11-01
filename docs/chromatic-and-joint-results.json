@@ -1,0 +1,382 @@
+{
+  "schema": "oneshotscan-chromatic-and-joint-evidence-v1",
+  "target": {
+    "frame": "native source-photo pixels including rejected captures and unsupported points",
+    "captures": 126,
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0,
+    "achieved_by_diagnostics": false
+  },
+  "diagnostics": {
+    "edit_policy_capacity": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-edit-policy-fixed8-2500-v1/summary.json",
+      "sha256": "aafb1f9c38bf8eb567bc29ab27e1510d0119fb34e3a8c221f69115f240c06931",
+      "qualifies_scanner_accuracy": false,
+      "checkpoint_sha256": "b903c04572d83b181e664602b10e31d3a401c996855a0450de2bc6835924b679",
+      "completed_steps": 2500,
+      "scope": "eight frozen training compositions; square analysis640 units",
+      "measurements": {
+        "scope": "eight frozen training compositions; square analysis640 units",
+        "qualifies_scanner_accuracy": false,
+        "free_running_mapping_analysis_px": {
+          "median": 233.66468811035156,
+          "p95": 883.4522705078125,
+          "maximum": 30259.2734375
+        },
+        "aspect_relative_error_median": 0.4118487238883972,
+        "action_budget_per_amplitude": 512
+      }
+    },
+    "edit_policy_rollout_audit": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-edit-policy-fixed8-rollout-audit-v1/report.json",
+      "sha256": "0f021dabf4f5bcdd292a85a670e39f83ce86e7758fd7cc01bc63cb59585337ea",
+      "qualifies_scanner_accuracy": false,
+      "results": {
+        "learned_bootstrapped_return": {
+          "initial_mapping_analysis640_px": {
+            "median": 130.19140625,
+            "p95": 231.25779724121094,
+            "maximum": 323.5927734375
+          },
+          "final_mapping_analysis640_px": {
+            "median": 233.66468811035156,
+            "p95": 883.4522705078125,
+            "maximum": 30259.2734375
+          }
+        },
+        "learned_immediate": {
+          "initial_mapping_analysis640_px": {
+            "median": 130.19140625,
+            "p95": 231.25779724121094,
+            "maximum": 323.5927734375
+          },
+          "final_mapping_analysis640_px": {
+            "median": 707.49267578125,
+            "p95": 1273.345703125,
+            "maximum": 10212.0087890625
+          }
+        },
+        "annotation_reward_oracle": {
+          "initial_mapping_analysis640_px": {
+            "median": 130.19140625,
+            "p95": 231.25779724121094,
+            "maximum": 323.5927734375
+          },
+          "final_mapping_analysis640_px": {
+            "median": 0.10291746258735657,
+            "p95": 0.17940855026245117,
+            "maximum": 0.23411399126052856
+          }
+        }
+      }
+    },
+    "joint_2500_capacity": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-potentials-fixed8-2500-v1/summary.json",
+      "sha256": "5c5065bb14218b3bf4f1fadee91d74c3e049217493b94ed03794261ef4f4a6df",
+      "qualifies_scanner_accuracy": false,
+      "checkpoint_sha256": "f95d745d5aadab7026eecd3ffafb94be6ffe64ebb9d848da83d4c88f78ca7c83",
+      "completed_steps": 2500,
+      "scope": "eight frozen training captures; analysis640 pixels",
+      "measurements": {
+        "scope": "eight frozen training captures; analysis640 pixels",
+        "qualifies_scanner_accuracy": false,
+        "independent_hard_mode_analysis_px": {
+          "median": 20.78569793701172,
+          "p95": 77.478515625,
+          "maximum": 159.6417694091797
+        },
+        "joint_hard_mode_analysis_px": {
+          "median": 20.536704430007052,
+          "p95": 79.3531122806176,
+          "maximum": 159.3919524431572
+        },
+        "annotation_nearest_retained_candidate_analysis_px": {
+          "median": 4.247883319854736,
+          "p95": 27.937503814697266,
+          "maximum": 113.36943054199219
+        },
+        "aspect_relative_error": {
+          "median": 0.0070593953132629395,
+          "p95": 0.014927801676094532,
+          "maximum": 0.015438973903656006
+        },
+        "bound_scope": "supplied potentials on retained candidates only",
+        "annotation_role": "training targets and scores; nearest-candidate arm is an annotation-assisted diagnostic"
+      }
+    },
+    "joint_25000_capacity": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-potentials-fixed8-25000-capacity-v1/summary.json",
+      "sha256": "b5b01fdad7fe6ce55e4cf6e3eff9b4277ba298e3f90ce43918a08e7b5d33e0fe",
+      "qualifies_scanner_accuracy": false,
+      "checkpoint_sha256": "f037b57d01d6cebb83591e5b7ab5f6e143b22a326690b0ea31e4a987e8b5e4fb",
+      "completed_steps": 25000,
+      "scope": "eight frozen training captures; analysis640 pixels",
+      "measurements": {
+        "scope": "eight frozen training captures; analysis640 pixels",
+        "qualifies_scanner_accuracy": false,
+        "independent_hard_mode_analysis_px": {
+          "median": 0.012157397344708443,
+          "p95": 0.038209542632102966,
+          "maximum": 0.1839585304260254
+        },
+        "joint_hard_mode_analysis_px": {
+          "median": 0.012157397477528552,
+          "p95": 0.038209543791658536,
+          "maximum": 0.18395852667743687
+        },
+        "annotation_nearest_retained_candidate_analysis_px": {
+          "median": 0.012157397344708443,
+          "p95": 0.038209542632102966,
+          "maximum": 0.1839585304260254
+        },
+        "aspect_relative_error": {
+          "median": 0.001058816909790039,
+          "p95": 0.0016557038761675358,
+          "maximum": 0.0018241405487060547
+        },
+        "bound_scope": "supplied potentials on retained candidates only",
+        "annotation_role": "training targets and scores; nearest-candidate arm is an annotation-assisted diagnostic"
+      }
+    },
+    "chromatic_normal_calibration": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chromatic-normal-native126-v1/report.json",
+      "sha256": "ef2de59a48b9193f551da55a12268bf93c2bfeb0ae9f16b3afd084a081e5c215",
+      "qualifies_scanner_accuracy": false,
+      "summary": {
+        "captures": 126,
+        "selected_patches": 81254,
+        "unsupported_patches": 1732,
+        "calibrations": {
+          "observed/encoded": {
+            "measured_captures": 126,
+            "unmeasured_captures": 0,
+            "heldout_patch_count": 39635,
+            "normal_error_degrees_pooled": {
+              "median": 6.34639487093217,
+              "p95": 21.05769182847399,
+              "maximum": 92.41708010522657
+            },
+            "constant_normal_error_degrees_pooled": {
+              "median": 8.682173341214876,
+              "p95": 27.885034274353668,
+              "maximum": 93.29754992952277
+            },
+            "heldout_rgb_rms_per_channel_by_capture": {
+              "median": 0.053890946012579696,
+              "p95": 0.14755531857754114,
+              "maximum": 0.1727747582431995
+            }
+          },
+          "observed/srgb_inverse": {
+            "measured_captures": 126,
+            "unmeasured_captures": 0,
+            "heldout_patch_count": 39635,
+            "normal_error_degrees_pooled": {
+              "median": 6.306789005296047,
+              "p95": 21.15682795700845,
+              "maximum": 92.3658874928836
+            },
+            "constant_normal_error_degrees_pooled": {
+              "median": 8.682173341214876,
+              "p95": 27.885034274353668,
+              "maximum": 93.29754992952277
+            },
+            "heldout_rgb_rms_per_channel_by_capture": {
+              "median": 0.06408898992640871,
+              "p95": 0.12038713929664313,
+              "maximum": 0.17018246368857678
+            }
+          },
+          "blank_divisor/encoded": {
+            "measured_captures": 126,
+            "unmeasured_captures": 0,
+            "heldout_patch_count": 39635,
+            "normal_error_degrees_pooled": {
+              "median": 6.283457329236323,
+              "p95": 21.053255782754167,
+              "maximum": 92.68614139600552
+            },
+            "constant_normal_error_degrees_pooled": {
+              "median": 8.682173341214876,
+              "p95": 27.885034274353668,
+              "maximum": 93.29754992952277
+            },
+            "heldout_rgb_rms_per_channel_by_capture": {
+              "median": 0.04647290618096924,
+              "p95": 0.06355884551666056,
+              "maximum": 0.07979969009864048
+            }
+          },
+          "blank_divisor/srgb_inverse": {
+            "measured_captures": 126,
+            "unmeasured_captures": 0,
+            "heldout_patch_count": 39603,
+            "normal_error_degrees_pooled": {
+              "median": 6.246862322236234,
+              "p95": 21.093355615584453,
+              "maximum": 92.39489350966909
+            },
+            "constant_normal_error_degrees_pooled": {
+              "median": 8.685009543066839,
+              "p95": 27.88513831932089,
+              "maximum": 93.29754992952277
+            },
+            "heldout_rgb_rms_per_channel_by_capture": {
+              "median": 0.05906935812573847,
+              "p95": 0.09642680671943873,
+              "maximum": 0.12379117480562832
+            }
+          }
+        }
+      }
+    }
+  },
+  "training_cache": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-potentials-training-cache512-v1/report.json",
+    "sha256": "62a06ebd92df6f18d98b668aa13a9e4465109c83847f524bff8c1c704cb0fa40",
+    "captures": 2111,
+    "rows": 4222,
+    "storage_bytes": 3348198376,
+    "training_captures_by_source": {
+      "doc3d": 1337,
+      "uvdoc-raw": 774
+    },
+    "training_validation_capture_overlap": 0,
+    "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286"
+  },
+  "validation": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-color-joint-full-validation-v1/receipt.json",
+    "sha256": "5826151105c8b5962481d9cb43b2a9f1ae018064c5d4d8922ce684cb8b7003f6",
+    "checks": [
+      {
+        "name": "authored-format",
+        "argv": [
+          "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+          "-m",
+          "black",
+          "--check",
+          "src/oneshotscan/data/joint_potential_data.py",
+          "src/oneshotscan/evaluation/chromatic_cue_screen.py",
+          "src/oneshotscan/evaluation/chromatic_normal_audit.py",
+          "src/oneshotscan/evaluation/chromatic_reference_audit.py",
+          "src/oneshotscan/evaluation/edit_policy_training.py",
+          "src/oneshotscan/evaluation/joint_potential_control.py",
+          "src/oneshotscan/evaluation/joint_potential_training.py",
+          "src/oneshotscan/geometry/chromatic_illumination.py",
+          "src/oneshotscan/geometry/chromatic_quadric.py",
+          "src/oneshotscan/geometry/edit_mdp.py",
+          "src/oneshotscan/geometry/edit_policy.py",
+          "src/oneshotscan/geometry/joint_discrete_map.py",
+          "src/oneshotscan/geometry/joint_potentials.py",
+          "src/oneshotscan/pipeline/chromatic_quadric_scanner.py",
+          "src/oneshotscan/pipeline/joint_potential_scanner.py",
+          "tests/test_chromatic_illumination.py",
+          "tests/test_chromatic_normal_audit.py",
+          "tests/test_chromatic_quadric.py",
+          "tests/test_chromatic_quadric_scanner.py",
+          "tests/test_chromatic_reference_audit.py",
+          "tests/test_edit_mdp.py",
+          "tests/test_edit_policy.py",
+          "tests/test_edit_policy_training.py",
+          "tests/test_joint_discrete_map.py",
+          "tests/test_joint_potential_control.py",
+          "tests/test_joint_potential_data.py",
+          "tests/test_joint_potential_scanner.py",
+          "tests/test_joint_potential_training.py",
+          "tests/test_joint_potentials.py"
+        ],
+        "return_code": 0,
+        "wall_seconds": 0.22376980702392757,
+        "log_sha256": "f2e6de7517a8a4ee23e8af615954994abf014e1629f789dcfd39002389928f6a"
+      },
+      {
+        "name": "git-whitespace",
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "return_code": 0,
+        "wall_seconds": 0.12104632100090384,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "cpu-export-regression",
+        "argv": [
+          "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "return_code": 0,
+        "wall_seconds": 133.30810709303478,
+        "log_sha256": "0aaf7daa907c230cf2eb049cc69555c7d72571be8db205a2e55dbcbaf252a045"
+      },
+      {
+        "name": "cuda-new-families",
+        "argv": [
+          "/proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_joint_potential_training.py",
+          "tests/test_joint_potential_scanner.py",
+          "tests/test_joint_potential_data.py",
+          "tests/test_joint_potentials.py",
+          "tests/test_joint_discrete_map.py",
+          "tests/test_joint_potential_control.py",
+          "tests/test_edit_policy.py",
+          "tests/test_edit_mdp.py",
+          "tests/test_edit_policy_training.py",
+          "tests/test_chromatic_quadric.py",
+          "tests/test_chromatic_quadric_scanner.py",
+          "tests/test_chromatic_illumination.py",
+          "tests/test_chromatic_normal_audit.py",
+          "tests/test_chromatic_reference_audit.py"
+        ],
+        "return_code": 0,
+        "wall_seconds": 7.642786882002838,
+        "log_sha256": "c283b13950e60fef4c30cab3ee1d505b94c9d2b3b43a79072c8f73e229f0329f"
+      }
+    ],
+    "source_and_tests_unchanged": true,
+    "authored_python_sha256": {
+      "src/oneshotscan/data/joint_potential_data.py": "0d036cf33071ccb960948fe2243c7d811ff4fb6f982d43e88eafc82c74d166fd",
+      "src/oneshotscan/evaluation/chromatic_cue_screen.py": "800ff15f3aa637c74eb9f8c6a454513704af46987ea456b41c68dbe4f0a3876f",
+      "src/oneshotscan/evaluation/chromatic_normal_audit.py": "dcda94b1c5de2a9fcae709465bebac9eb59a5719ee4ae26be2649ee8529f449e",
+      "src/oneshotscan/evaluation/chromatic_reference_audit.py": "d482936de44a4552b4ab07d6d384c6471869a4370657f25029cd13f20128c083",
+      "src/oneshotscan/evaluation/edit_policy_training.py": "c8192ce1b112fcc5c68d272837e9844129eee42e300b013e78517a684f7aef9b",
+      "src/oneshotscan/evaluation/joint_potential_control.py": "f1331e1886473bdaa9adc5a2db1fa4e9f367804e1f5f03c1e80a428a7b0a9ea1",
+      "src/oneshotscan/evaluation/joint_potential_training.py": "9218c42204b90370c927499199e37f442ed77bbe9ed8dc82f53a46751b539156",
+      "src/oneshotscan/geometry/chromatic_illumination.py": "67facaf17bb7e43273c18840e151e6c355416d17fb1057c4ad253854dde95dec",
+      "src/oneshotscan/geometry/chromatic_quadric.py": "236a930ea1629402d8e2f65323c65ad9acd5daa47181678081b7920af7497ac2",
+      "src/oneshotscan/geometry/edit_mdp.py": "b5713a33e859b578f4ddd81671ef24c4573b9be9a9b88a32858ade6802937b80",
+      "src/oneshotscan/geometry/edit_policy.py": "15ffacba5dfe6a601397790976be1b81c322e9bda47cc3809f654f5a1ca6fa5e",
+      "src/oneshotscan/geometry/joint_discrete_map.py": "555bc3e2276ea752aff9041224e2e8f5695ce540aac85a61d16f925ebb5a0c65",
+      "src/oneshotscan/geometry/joint_potentials.py": "c00fdd98559400cbcf6d0495907ecd795b8b9cffc9d0f2464e40574242dbdb64",
+      "src/oneshotscan/pipeline/chromatic_quadric_scanner.py": "8de9afad6b5e06c2a6c77c20def9b2aff1e348d603995cd7ea57362f8ec4558b",
+      "src/oneshotscan/pipeline/joint_potential_scanner.py": "19ef628914a9c357be4690143987d601fb44e0e0059b7b52ab27f0061a2ac5e1",
+      "tests/test_chromatic_illumination.py": "8259ca92d5ae3a2deba670ab100bc5f5dccfc9b9d9281dd3e9d68d9f3ae66b09",
+      "tests/test_chromatic_normal_audit.py": "f188cdbba8b0956d523cca71380a461fcc204a0775cfa51da1b3c6198663a957",
+      "tests/test_chromatic_quadric.py": "2652b5a60cdf6694eb096cae16b5b0f4e1dad29863d3819b0ee45303ce79b3ca",
+      "tests/test_chromatic_quadric_scanner.py": "9c703b864e99870e41653a9cb8f2028a8fc16b1053794d91230cce997eea4b0d",
+      "tests/test_chromatic_reference_audit.py": "a48fc2046a8d169d9d6db09a5da5dd580e29c5ffa98d4fc5e4c2b3ba05019cfc",
+      "tests/test_edit_mdp.py": "5e92f9d02cc4defb4310e68a2ae44de61813627efe39f44d3e0b177cc1aa4bdd",
+      "tests/test_edit_policy.py": "b84439bac592105486825b6d6d03e4f70f4eb556019191e111b591813922d01d",
+      "tests/test_edit_policy_training.py": "652ec64936a01af644216c76d368a5f8bfa350e792f6e5ae51341ca9be4df374",
+      "tests/test_joint_discrete_map.py": "f3112f16c5e8e5b989195fbeb5efb1a8288559a93a23130f71e2cc1a6b8adaad",
+      "tests/test_joint_potential_control.py": "00fd23d7c71fa30f82f6797e644286b1ecea091e3ed82f1c001d7bb9569f0571",
+      "tests/test_joint_potential_data.py": "aeae621fbce075a062ace28d9e32a2a58a1bdab3ad28e5f0f48d91e0015b28fe",
+      "tests/test_joint_potential_scanner.py": "db643a86691c803a51a37a95f22cc4f4d39e71e414dcd30b25d533cb5105338c",
+      "tests/test_joint_potential_training.py": "6fa0a3fb2f8e3fefbaa2d0e0532c46610136494082958791945f077f62ec6d75",
+      "tests/test_joint_potentials.py": "787314e9c061ac0724c3e370bacf2e679e9aa1f46266f33c3f260f6b39abc9e3"
+    },
+    "cpu_passed": 2515,
+    "cpu_skipped": 88,
+    "cuda_family_passed": 137
+  },
+  "primary_sources": [
+    "https://arxiv.org/html/1904.02605v2",
+    "https://arxiv.org/abs/1702.00506"
+  ]
+}
