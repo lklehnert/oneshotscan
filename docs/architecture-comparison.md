@@ -146,6 +146,10 @@ Where an original trial saved no cue-density image, the gallery omits that link.
 | Conditional RGB geometry flow matching | 126 | 2202.907 | 2202.907 |
 | Learned candidate-distortion energy | 116 | 7.916 | 2202.907 |
 | Categorical deformation patches | 126 | 12.535 | 39.584 |
+| RGB color-quadric reconstruction (non-ML) | 118 | 10.250 | 2202.907 |
+| Zero-height geodesic control (non-ML) | 126 | 9.326 | 43.483 |
+| Hard joint categorical source sites | 126 | 22.109 | 53.820 |
+| Independent categorical sites, same weights | 126 | 22.065 | 54.499 |
 | Weight-free image-domain harmonic coordinates | 117 | 7.490 | 2202.907 |
 | Weight-free whitespace geometry | 126 | 13.626 | 88.493 |
 | Whitespace scanner: boundary-only control | 126 | 11.013 | 101.326 |
@@ -205,8 +209,8 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-Across the base and supplemental galleries, 54 measured configurations are
-shown. Of these, 53 have full 126-capture reports; the triangulated-sheet row
+Across the base and supplemental galleries, 58 measured configurations are
+shown. Of these, 57 have full 126-capture reports; the triangulated-sheet row
 remains a three-case probe. The three
 appearance conditions share one architecture and initialization. Rejected
 captures show their failure reason in place of a scan. The derivative-map and
@@ -1170,3 +1174,25 @@ complete native results, regional errors, source hashes and paired audit.
 | Raw input | <a href="examples/masked-page-native-v1/08_00010_1-input.png"><img src="examples/masked-page-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/masked-page-native-v1/08_00018_1-input.png"><img src="examples/masked-page-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/masked-page-native-v1/10_00041_1-input.png"><img src="examples/masked-page-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
 | Fresh photographic transformer | <a href="examples/masked-page-native-v1/masked_page_fresh-08_00010_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-08_00010_1-scan.png" width="240" alt="Fresh photographic transformer: 08_00010_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_fresh-08_00018_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-08_00018_1-scan.png" width="240" alt="Fresh photographic transformer: 08_00018_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_fresh-10_00041_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-10_00041_1-scan.png" width="240" alt="Fresh photographic transformer: 10_00041_1 rectified scan"></a> |
 | Masked-image-pretrained photographic transformer | <a href="examples/masked-page-native-v1/masked_page_pretrained-08_00010_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-08_00010_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 08_00010_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_pretrained-08_00018_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-08_00018_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 08_00018_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_pretrained-10_00041_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-10_00041_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 10_00041_1 rectified scan"></a> |
+
+## Color reconstruction and categorical geometry
+
+The [color and categorical study](chromatic-and-joint-experiments.md)
+adds four complete native126 configurations. Both non-ML configurations use
+contrast-derived boundaries. The categorical configurations use the same learned
+weights and differ in their selection of source positions. All four fail the
+native accuracy target.
+
+| Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
+| --- | --- | --- | --- |
+| Raw input | <a href="examples/chromatic-and-joint-native-v1/08_00010_1-input.png"><img src="examples/chromatic-and-joint-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/chromatic-and-joint-native-v1/08_00018_1-input.png"><img src="examples/chromatic-and-joint-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/chromatic-and-joint-native-v1/10_00041_1-input.png"><img src="examples/chromatic-and-joint-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| RGB color-quadric reconstruction, non-ML | Rejected: The fitted colors leave the supported normal hemisphere | Rejected: The fitted colors leave the supported normal hemisphere | <a href="examples/chromatic-and-joint-native-v1/chromatic_quadric-10_00041_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/chromatic_quadric-10_00041_1-scan.png" width="240" alt="RGB color-quadric reconstruction, non-ML: 10_00041_1 rectified scan"></a> |
+| Zero-height geodesic control, non-ML | <a href="examples/chromatic-and-joint-native-v1/chromatic_no_color-08_00010_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/chromatic_no_color-08_00010_1-scan.png" width="240" alt="Zero-height geodesic control, non-ML: 08_00010_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/chromatic_no_color-08_00018_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/chromatic_no_color-08_00018_1-scan.png" width="240" alt="Zero-height geodesic control, non-ML: 08_00018_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/chromatic_no_color-10_00041_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/chromatic_no_color-10_00041_1-scan.png" width="240" alt="Zero-height geodesic control, non-ML: 10_00041_1 rectified scan"></a> |
+| Hard joint categorical source sites | <a href="examples/chromatic-and-joint-native-v1/joint_categorical-08_00010_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/joint_categorical-08_00010_1-scan.png" width="240" alt="Hard joint categorical source sites: 08_00010_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/joint_categorical-08_00018_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/joint_categorical-08_00018_1-scan.png" width="240" alt="Hard joint categorical source sites: 08_00018_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/joint_categorical-10_00041_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/joint_categorical-10_00041_1-scan.png" width="240" alt="Hard joint categorical source sites: 10_00041_1 rectified scan"></a> |
+| Independent categorical sites, same weights | <a href="examples/chromatic-and-joint-native-v1/unary_categorical-08_00010_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/unary_categorical-08_00010_1-scan.png" width="240" alt="Independent categorical sites, same weights: 08_00010_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/unary_categorical-08_00018_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/unary_categorical-08_00018_1-scan.png" width="240" alt="Independent categorical sites, same weights: 08_00018_1 rectified scan"></a> | <a href="examples/chromatic-and-joint-native-v1/unary_categorical-10_00041_1-scan.png"><img src="examples/chromatic-and-joint-native-v1/unary_categorical-10_00041_1-scan.png" width="240" alt="Independent categorical sites, same weights: 10_00041_1 rectified scan"></a> |
+
+The [source and illumination diagnostics](examples/chromatic-and-joint-native-v1/diagnostics.md)
+include full-resolution sampled-point and cue overlays, bit-exact raw float32
+illumination fields, and corrected scans. The color method rejects both portrait
+examples. The separate annotation-assisted candidate audit is described in the
+study and does not qualify as scanner accuracy.

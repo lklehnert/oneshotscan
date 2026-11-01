@@ -1,0 +1,156 @@
+{
+  "scope": "bit-exact extraction of recorded raw float32 illumination arrays",
+  "bytes": 103465954,
+  "arrays": [
+    {
+      "filename": "chromatic_quadric-10_00041_1-raw-illumination.npz",
+      "sha256": "8b7986a605c6f1f7a6f5bb905ba4272e99ec53f1fc5dbfc9922de4890af4863b",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chromatic-quadric-native126-v1/examples/10_00041_1/geometry.npz",
+      "source_sha256": "b935dd6cc0b96f630c9a0d2db9903809990929ca24d26a753e8240803e4b251c",
+      "array": "illumination",
+      "shape": [
+        665,
+        931,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "af9dc6d40e8d322107b4192e8c83981837665f66a025df6d30925b7c86c6063b",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "chromatic_no_color-08_00010_1-raw-illumination.npz",
+      "sha256": "202591cfba91fb9962bc453c34a934de0a123a2ba86d216391ae2c747bcf63f5",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chromatic-quadric-no-color-native126-v1/examples/08_00010_1/geometry.npz",
+      "source_sha256": "7261f7b799e75d71d97e8cff17f07b899c83e7cbb929e0ac92d08ff862bcfc62",
+      "array": "illumination",
+      "shape": [
+        868,
+        560,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "9e013b3de2a34ab82d083879d715e9bfb505d657da1f74257517323f2d91a010",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "chromatic_no_color-08_00018_1-raw-illumination.npz",
+      "sha256": "012f8cc19bb399538980aee74a1b209961a0a908e0e576b6bbd06bef5b5b6cf1",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chromatic-quadric-no-color-native126-v1/examples/08_00018_1/geometry.npz",
+      "source_sha256": "b7ec95016de402d5c07782f502ebf60f7a7d47df693403462db87dcacaf238a1",
+      "array": "illumination",
+      "shape": [
+        1389,
+        961,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "94259c343313596728438bd9f279983fb9edca50a64985d77e7ee87c0df6dca1",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "chromatic_no_color-10_00041_1-raw-illumination.npz",
+      "sha256": "32582057d06b148f4828a8a22f25ab46205353fda83c194283579189dda7701c",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chromatic-quadric-no-color-native126-v1/examples/10_00041_1/geometry.npz",
+      "source_sha256": "5b5d2351fa2871f4d2137d68fbdebb3b5b4c4f2428496868fd651f23e26325b4",
+      "array": "illumination",
+      "shape": [
+        665,
+        931,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "50f720a089d55ab31efd025e32776808aa98084cc967cb0b30a6bac97b533907",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "joint_categorical-08_00010_1-raw-illumination.npz",
+      "sha256": "3c53c23f1e31ca809287ab515331e4156a7718db8d7b0ccb87ca12646d2a05c2",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-categorical512-native126-v1/examples/08_00010_1/geometry.npz",
+      "source_sha256": "58721e58769e577507bfc0c60719fd09dec43e045e7abce231d9ceb25be5c716",
+      "array": "illumination",
+      "shape": [
+        1139,
+        858,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "e150462dd4b8465d4f9539a7941296a6e3cebc2c850ea1f7110c4e73bc6a0912",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "joint_categorical-08_00018_1-raw-illumination.npz",
+      "sha256": "cd021c0ca2f5c790f9e84ba7cc2e5e892d05d4eecef7d0cca58fc827ba7d799d",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-categorical512-native126-v1/examples/08_00018_1/geometry.npz",
+      "source_sha256": "54af70b4d1253cf74542ed844a5575387ca72b4852654b75298847e0ac05f34f",
+      "array": "illumination",
+      "shape": [
+        1473,
+        1028,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "922d54cf1b23889b0930715c858d2027b84436a9c69ebd5cc47ba449981f908e",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "joint_categorical-10_00041_1-raw-illumination.npz",
+      "sha256": "cca3993df017d3c2ca3377bb8d88e3a936213d51ababa13a1ec3160dcd28aed7",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-categorical512-native126-v1/examples/10_00041_1/geometry.npz",
+      "source_sha256": "3f7bcba47bece85710ea45e4efd5bb0bcd4f239512e2bbd35a6d39f7e83fe03e",
+      "array": "illumination",
+      "shape": [
+        899,
+        1197,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "ec265dcbc4f49a10d6e94e06928c1d676b851a5dd73f6341af05e40f8cb93755",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "unary_categorical-08_00010_1-raw-illumination.npz",
+      "sha256": "614e40f6e3ebb21cfe62689a7a06216a6995f18f221eb2dcc7f73c62b7884268",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-unary-categorical512-native126-v1/examples/08_00010_1/geometry.npz",
+      "source_sha256": "eaa1c89f2006797be509ab563d1521e3cdf6e4dcc0e2b26d46574ceeb752cde3",
+      "array": "illumination",
+      "shape": [
+        1162,
+        875,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "ae244d543a5bb70aa1021db9b0b6fddafe8fa04ce20a18fa69db44c294e052ef",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "unary_categorical-08_00018_1-raw-illumination.npz",
+      "sha256": "f94d762c3a123ddd3d73cc2ad1790510e5541fcd8734e99f1eb2711e31ffb3fc",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-unary-categorical512-native126-v1/examples/08_00018_1/geometry.npz",
+      "source_sha256": "57ee06dd843de1f9dd77bd1922742e8ff3be046f2238a44b953db44c4308125a",
+      "array": "illumination",
+      "shape": [
+        1474,
+        1028,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "b19a11e89d5c3d07d3237dc6ed769e01fa7bbbd1776b32d4a2b83346d5268725",
+      "bit_exact_to_recorded_array": true
+    },
+    {
+      "filename": "unary_categorical-10_00041_1-raw-illumination.npz",
+      "sha256": "706a269a402b0c82c627dafb913977e55f0dbaeb857fbcdafe2f83e30af5131c",
+      "source": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-unary-categorical512-native126-v1/examples/10_00041_1/geometry.npz",
+      "source_sha256": "2bb2fb6e710b7c9a7ad3f11d47642c405010f0e9d7d2776af0fe1b64e56281a8",
+      "array": "illumination",
+      "shape": [
+        918,
+        1221,
+        3
+      ],
+      "dtype": "float32",
+      "array_sha256": "9e28198eaffc303e793a71d6fc9394bdc0049dcae07746c954853700c28dc9d8",
+      "bit_exact_to_recorded_array": true
+    }
+  ]
+}

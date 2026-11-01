@@ -8,6 +8,28 @@ at inference.
 
 ## Current experiments
 
+The [color and categorical study](docs/chromatic-and-joint-experiments.md)
+evaluated RGB color reconstruction without learned weights and joint categorical
+geometry with learned neighbor costs on all 126 native development captures.
+
+| Configuration | Accepted / 126 | Median error | p95 error |
+| --- | ---: | ---: | ---: |
+| Color-quadric reconstruction (non-ML) | 118 | 10.250 px | 2202.907 px |
+| Zero-height geodesic control (non-ML) | 126 | 9.326 px | 43.483 px |
+| Hard joint categorical geometry | 126 | 22.109 px | 53.820 px |
+| Independent categorical geometry, same weights | 126 | 22.065 px | 54.499 px |
+
+Errors use native source-photo pixels, including rejection and unsupported-point
+penalties. All four configurations fail the target of less than 1 pixel median
+and 2 pixels p95. The
+[native-resolution comparison](docs/chromatic-and-joint-experiments.md#the-same-three-native-photographs)
+shows both rejected portrait examples and the accepted geometry failures. Its
+[diagnostic links](docs/examples/chromatic-and-joint-native-v1/diagnostics.md)
+expose sampled points, cue and sampling density, raw illumination arrays, and
+corrected source-pixel scans.
+
+### Earlier relative-affine trials
+
 The [relative-affine experiment](docs/affine-relations-experiment.md) compares a
 weight-free scanner with two learned local observation verifiers. All four
 configurations completed the fixed 126-capture native development protocol,
