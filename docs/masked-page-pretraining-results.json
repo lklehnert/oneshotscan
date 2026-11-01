@@ -1,0 +1,356 @@
+{
+  "schema": "oneshotscan-masked-page-experiment-v1",
+  "classification": "Matched encoder pretraining regimes in a new photographic transformer",
+  "inference_input": "ordinary unmarked RGB photograph only",
+  "external_training_data_or_weights": false,
+  "source_pixel_resampling": true,
+  "learned_rgb_output_at_inference": false,
+  "boundary_refit": false,
+  "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+  "training_captures": {
+    "doc3d": 1337,
+    "uvdoc-raw": 774
+  },
+  "primary_research": [
+    "https://arxiv.org/html/2304.10341v1"
+  ],
+  "frozen_source": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page512-v1-source/freeze.json",
+    "sha256": "b5342a1799881a410dc2b6f7cd5abf5c3ce79e1a37cb733a7e1b0442c26f8794"
+  },
+  "gpu_preflight": {
+    "receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page512-preflight-v1/receipt.json",
+      "sha256": "fb340f2946f960939b7922f34509d74490ed90debac7e7fe000a6046d85849cd"
+    },
+    "records": [
+      {
+        "phase": "pretrain",
+        "parameters": 3337920,
+        "peak_cuda_allocated_bytes": 361790976,
+        "steps": [
+          {
+            "step": 1,
+            "loss": 1.3370763063430786,
+            "gradient_norm": 0.5396037697792053,
+            "wall_seconds": 4.068619664001744
+          },
+          {
+            "step": 2,
+            "loss": 1.2919241189956665,
+            "gradient_norm": 0.4611974060535431,
+            "wall_seconds": 0.06879583399859257
+          },
+          {
+            "step": 3,
+            "loss": 1.260619878768921,
+            "gradient_norm": 0.4082372784614563,
+            "wall_seconds": 0.04325575000257231
+          }
+        ]
+      },
+      {
+        "phase": "geometry",
+        "parameters": 5052547,
+        "peak_cuda_allocated_bytes": 671547392,
+        "steps": [
+          {
+            "step": 1,
+            "loss": 0.010100000537931919,
+            "gradient_norm": 0.6854194402694702,
+            "wall_seconds": 0.6578158139891457
+          },
+          {
+            "step": 2,
+            "loss": 0.008688334375619888,
+            "gradient_norm": 0.6378545165061951,
+            "wall_seconds": 0.08334363298490644
+          },
+          {
+            "step": 3,
+            "loss": 0.006196928676217794,
+            "gradient_norm": 0.8368661403656006,
+            "wall_seconds": 0.08314413600601256
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_eight_training_control": {
+    "summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fresh-fixed8-512-2500-v1/summary.json",
+      "sha256": "8e7b4d92ac8602becff6fa49b49c4061984dda96b2b139d592f2ba2bb0d2c0c3"
+    },
+    "training_capture_ids": [
+      "doc3d-hf1-2_919_4-pr_Page_028-8Wf0001",
+      "doc3d-hf1-1_454_7-tc_Page_428-Zlh0001",
+      "doc3d-hf1-436_8-pp_Page_550-bGf0001",
+      "doc3d-hf1-2_969_4-tc_Page_247-y4G0001",
+      "01_00062_1",
+      "05_00020_1",
+      "00_00099_1",
+      "00_00082_1"
+    ],
+    "checkpoint_sha256": "cf1a1778db2cc17a453d6fbb3f8ea7936eeaf85cd9da6d78b2773d219ec37308",
+    "mapping_analysis512_px": {
+      "median": 0.9978345632553101,
+      "p95": 10.979559898376465,
+      "maximum": 31.889657974243164
+    },
+    "resources": {
+      "device": "NVIDIA GeForce RTX 2080",
+      "peak_cuda_allocated_bytes": 634043392,
+      "peak_process_ram_bytes": 17224900608,
+      "wall_seconds": 222.0093739000149
+    },
+    "qualifies_native_accuracy": false
+  },
+  "prescribed_full_comparison": {
+    "geometry_steps_per_arm": 50000,
+    "extra_pretraining_steps": 25000,
+    "groups_per_update": 2,
+    "rgb_views_per_group": 2,
+    "seed": 12017,
+    "checkpoint_selection": "final prescribed checkpoint, without development selection",
+    "native_captures": 126,
+    "include_rejected_and_unsupported": true,
+    "native_source_median_below_px": 1.0,
+    "native_source_p95_below_px": 2.0,
+    "shared_example_ids": [
+      "08_00010_1",
+      "08_00018_1",
+      "10_00041_1"
+    ],
+    "unseen_generalization_claim": false,
+    "state": "Native evaluation pending"
+  },
+  "native_accuracy_target_demonstrated": false,
+  "decoder_capacity_diagnostic": {
+    "report": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fixed8-decoder-audit-v1/report.json",
+      "sha256": "fd4011e4edd69d1674008ec97a0c87b02469bc839451e78025877291ec3629e8"
+    },
+    "scope": "Annotation-assisted decoder capacity on the same eight training captures",
+    "qualifies_native_accuracy": false,
+    "geometry_decoder_weights_frozen": true,
+    "photographic_encoder_and_material_attention_bypassed": true,
+    "optimized": "one unconstrained material feature tensor per training capture",
+    "history": [
+      {
+        "step": 0,
+        "analysis_pixel_error": {
+          "median": 1.0116630792617798,
+          "p95": 10.997958183288574,
+          "maximum": 31.889657974243164
+        }
+      },
+      {
+        "step": 100,
+        "analysis_pixel_error": {
+          "median": 0.14629682898521423,
+          "p95": 0.36717188358306885,
+          "maximum": 11.234114646911621
+        }
+      },
+      {
+        "step": 500,
+        "analysis_pixel_error": {
+          "median": 0.11668260395526886,
+          "p95": 0.2916857600212097,
+          "maximum": 0.6534312963485718
+        }
+      },
+      {
+        "step": 1000,
+        "analysis_pixel_error": {
+          "median": 0.10805497318506241,
+          "p95": 0.2669331729412079,
+          "maximum": 0.5747145414352417
+        }
+      }
+    ],
+    "per_capture": [
+      {
+        "id": "doc3d-hf1-2_919_4-pr_Page_028-8Wf0001",
+        "source_dataset": "doc3d",
+        "rgb_training_analysis_error_px": {
+          "median": 0.7016361355781555,
+          "p95": 1.6750192642211914,
+          "maximum": 13.938121795654297
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.11572890728712082,
+          "p95": 0.29631778597831726,
+          "maximum": 0.5014128684997559
+        }
+      },
+      {
+        "id": "doc3d-hf1-1_454_7-tc_Page_428-Zlh0001",
+        "source_dataset": "doc3d",
+        "rgb_training_analysis_error_px": {
+          "median": 0.68571537733078,
+          "p95": 1.8301419019699097,
+          "maximum": 19.884414672851562
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.10358157753944397,
+          "p95": 0.2353803515434265,
+          "maximum": 0.4086877107620239
+        }
+      },
+      {
+        "id": "doc3d-hf1-436_8-pp_Page_550-bGf0001",
+        "source_dataset": "doc3d",
+        "rgb_training_analysis_error_px": {
+          "median": 0.9029430150985718,
+          "p95": 2.235217332839966,
+          "maximum": 21.108015060424805
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.1190330907702446,
+          "p95": 0.2689976990222931,
+          "maximum": 0.5649997591972351
+        }
+      },
+      {
+        "id": "doc3d-hf1-2_969_4-tc_Page_247-y4G0001",
+        "source_dataset": "doc3d",
+        "rgb_training_analysis_error_px": {
+          "median": 1.057015299797058,
+          "p95": 2.359433650970459,
+          "maximum": 15.538185119628906
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.13538621366024017,
+          "p95": 0.3330366611480713,
+          "maximum": 0.5424684286117554
+        }
+      },
+      {
+        "id": "01_00062_1",
+        "source_dataset": "uvdoc-raw",
+        "rgb_training_analysis_error_px": {
+          "median": 0.705189049243927,
+          "p95": 1.6309599876403809,
+          "maximum": 7.42305850982666
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.10508787631988525,
+          "p95": 0.2468348741531372,
+          "maximum": 0.5090664625167847
+        }
+      },
+      {
+        "id": "05_00020_1",
+        "source_dataset": "uvdoc-raw",
+        "rgb_training_analysis_error_px": {
+          "median": 0.7033672332763672,
+          "p95": 1.5204664468765259,
+          "maximum": 7.097082138061523
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.09709956496953964,
+          "p95": 0.23709991574287415,
+          "maximum": 0.5198217630386353
+        }
+      },
+      {
+        "id": "00_00099_1",
+        "source_dataset": "uvdoc-raw",
+        "rgb_training_analysis_error_px": {
+          "median": 5.570974826812744,
+          "p95": 13.766329765319824,
+          "maximum": 18.336702346801758
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.10240114480257034,
+          "p95": 0.2420773208141327,
+          "maximum": 0.42351171374320984
+        }
+      },
+      {
+        "id": "00_00082_1",
+        "source_dataset": "uvdoc-raw",
+        "rgb_training_analysis_error_px": {
+          "median": 7.567693710327148,
+          "p95": 13.921489715576172,
+          "maximum": 31.889657974243164
+        },
+        "free_material_feature_analysis_error_px": {
+          "median": 0.09738193452358246,
+          "p95": 0.22777850925922394,
+          "maximum": 0.5747145414352417
+        }
+      }
+    ]
+  },
+  "longer_fixed_eight_control": {
+    "training_steps": 10000,
+    "same_seed_and_capture_ids": true,
+    "output": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fresh-fixed8-512-10000-v1",
+    "purpose": "Measure the effect of training duration on the eight-capture RGB fit",
+    "qualifies_native_accuracy": false,
+    "summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fresh-fixed8-512-10000-v1/summary.json",
+      "sha256": "b739f75c1f27594e89cd9bf81d1c06adae6e3177302aa5a4567b8645a4805c52"
+    },
+    "complete": true,
+    "checkpoint_sha256": "e6191829553b5e446fa7bfa734508a41ef64e16228ff534cc8b36f7f4b1ad90e",
+    "mapping_analysis512_px": {
+      "median": 0.34490832686424255,
+      "p95": 0.8213412165641785,
+      "maximum": 8.542980194091797
+    },
+    "resources": {
+      "device": "NVIDIA GeForce RTX 2080",
+      "peak_cuda_allocated_bytes": 634043392,
+      "peak_process_ram_bytes": 17227063296,
+      "wall_seconds": 890.9059298799839
+    }
+  },
+  "semantic_text_upright_orientation_qualified": false,
+  "pretraining": {
+    "summary": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-pretraining512-25000-v1/summary.json",
+      "sha256": "7610c7e4734420dc9a04cb8acdaa3731fc0fdcbcec25c0d95139d04c15d30cb8"
+    },
+    "complete": true,
+    "training_steps": 25000,
+    "seen_training_captures": 2111,
+    "checkpoint_sha256": "6c8277f7fed18365b707f058419bc9bd1490954c03264662a84c46987543ed30",
+    "final_minibatch_normalized_patch_mse": 0.3370724022388458,
+    "resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 361878528,
+      "peak_process_ram_bytes": 21141573632,
+      "wall_seconds": 1988.7930334739794
+    },
+    "qualifies_native_accuracy": false
+  },
+  "validation": {
+    "cpu_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-family-validation-v1/receipt.json",
+      "sha256": "b4e54ec38fe439ba2cb81ed4f681c6f530720c6b3061e8ae9df691e096838870"
+    },
+    "cuda_receipt": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-cuda-validation-v1/receipt.json",
+      "sha256": "c787ac2704f516feca84b5d863b28aa68f733a45d0d6f999dacabe3171e00c5e"
+    },
+    "working_tree_cpu": {
+      "passed": 2382,
+      "skipped": 84,
+      "warnings": 83
+    },
+    "head_plus_family_cpu": {
+      "passed": 2339,
+      "skipped": 88,
+      "warnings": 83
+    },
+    "focused_cuda": {
+      "passed": 21,
+      "warnings": 1
+    },
+    "source_hashes_unchanged": true,
+    "qualifies_native_accuracy": false
+  }
+}
