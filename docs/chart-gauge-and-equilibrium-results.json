@@ -1,0 +1,1109 @@
+{
+  "schema": "oneshotscan-gauge-shell-selection-v1",
+  "target": {
+    "frame": "native source-photo pixels, including failures and unsupported points",
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0,
+    "achieved_by_scanner": false
+  },
+  "qualifies_scanner_accuracy": false,
+  "rgb_load_predictor_trained": false,
+  "references": {
+    "gauge_audit": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-chart-gauge-audit-v1.json",
+      "sha256": "c6bfe090be60ff6c4686ea63efab5bc278b23749dea4e6fb7bf0f97815523531"
+    },
+    "initial_shell_control": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-clamped-shell-control33-training8-v1/report.json",
+      "sha256": "7a83758a19e3d5555014a8f814f30916573948bf8d86420ae6dfa840c9c32cfd"
+    },
+    "cpu_export_validation": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-gauge-shell-cpu-validation-v1/receipt.json",
+      "sha256": "d34dca751af0d0ce72c0645c7f933bc22975e1482412f641f81f842f3d924fe5"
+    },
+    "long33": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-clamped-shell-convergence33-training8-v1/report.json",
+      "sha256": "90d2ed4dfa799cb873810ccf001e30db7c9734775de2f7b81a0e0a02ae673708"
+    },
+    "fine65": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-clamped-shell-refinement65-training8-v1/report.json",
+      "sha256": "d7cdd5e83498aa157dd543b29f6725cc4e0cf16519e180edb462642fadeda075"
+    }
+  },
+  "gauge_summaries": {
+    "uvdoc-raw/train": {
+      "captures": 774,
+      "capture_quarter_turn_states": 3096,
+      "switch_distance_degrees": {
+        "median": 43.48978047272021,
+        "p95": 46.2936504614107,
+        "maximum": 50.30839455906552
+      },
+      "states_with_switch_within_degrees": {
+        "1": 0,
+        "5": 0,
+        "10": 0
+      },
+      "native_square_origin_disagreements": 0
+    },
+    "uvdoc-raw/validation": {
+      "captures": 126,
+      "capture_quarter_turn_states": 504,
+      "switch_distance_degrees": {
+        "median": 43.73020324242115,
+        "p95": 46.26938509528342,
+        "maximum": 49.49922252651752
+      },
+      "states_with_switch_within_degrees": {
+        "1": 0,
+        "5": 0,
+        "10": 0
+      },
+      "native_square_origin_disagreements": 0
+    },
+    "doc3d/train": {
+      "captures": 1337,
+      "capture_quarter_turn_states": 5348,
+      "switch_distance_degrees": {
+        "median": 39.45851363972601,
+        "p95": 47.3218677669597,
+        "maximum": 57.02222332133021
+      },
+      "states_with_switch_within_degrees": {
+        "1": 0,
+        "5": 0,
+        "10": 0
+      },
+      "native_square_origin_disagreements": 0
+    }
+  },
+  "fixed_native126_gauge": {
+    "captures": 126,
+    "switch_distance_degrees": {
+      "median": 42.94736389881719,
+      "p95": 46.08225505403457,
+      "maximum": 49.1359262048196
+    },
+    "captures_with_switch_within_degrees": {
+      "1": 0,
+      "5": 0,
+      "10": 0
+    },
+    "existing_report_correlations": [
+      {
+        "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-joint-categorical512-native126-v1/report.json",
+        "report_sha256": "a7cdb21072f4edcd6b87b55f49cbba5cc0ca96f72db7b0554806b39bcc19cde5",
+        "margin_vs_capture_median_spearman": -0.03185901762279716,
+        "margin_vs_capture_p95_spearman": -0.07787926509186352,
+        "causal_explanation_established": false
+      },
+      {
+        "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-counterfactual-paired640-eval-v1/report.json",
+        "report_sha256": "3a3a47130ea163fb3daa61c80c11cce44ec9178fae8e6e1e34a3f73c21a69fa1",
+        "margin_vs_capture_median_spearman": -0.05614398200224972,
+        "margin_vs_capture_p95_spearman": -0.12757475100635327,
+        "causal_explanation_established": false
+      }
+    ]
+  },
+  "shell_controls": {
+    "initial33": {
+      "identity": {
+        "schema": "oneshotscan-clamped-shell-control-v1",
+        "mode": "training-eight",
+        "seed": 25711,
+        "configuration": {
+          "rows": 33,
+          "cols": 25,
+          "bending_ratio": 1e-06,
+          "poisson_ratio": 0.3,
+          "clamped_rings": 1,
+          "iterations": 150,
+          "body_mode": "zero"
+        },
+        "arms": {
+          "rings1-bend1e-08-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-08-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend1e-06-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-06-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend0.0001-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings1-bend0.0001-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-08-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-08-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-06-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-06-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend0.0001-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "zero"
+          },
+          "rings2-bend0.0001-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 150,
+            "body_mode": "initial-force-fit"
+          }
+        },
+        "manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/manifest-expanded640-nativeframes-v1.json",
+        "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+        "source_sha256": {
+          "geometry/clamped_shell.py": "6cae41f8998fa4a41bba38ae5c66b067ae9aff353cb7e79d9420543b2ea08088",
+          "geometry/camera_sheet.py": "4f03cf00887197677ad55539c06d1c2b5bdd1c41ac5009e4332a9c5fc6f09603",
+          "geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+          "geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+          "evaluation/clamped_shell_control.py": "508fdb2215e19c69124c5b0c8a4290f9198e5d705b65f61af44658c217f70365",
+          "evaluation/chart_gauge_audit.py": "bc694658a25d8ce14f88c460fcf15e5d6dd81c467c42c8c931cb4604f5af63b8",
+          "evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+          "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31"
+        },
+        "selected_ids": [
+          "doc3d-hf1-2_295_1-tc_Page_269-s4J0001",
+          "doc3d-hf1-1_956_1-pp_Page_006-ZIv0001",
+          "doc3d-hf1-536_3-pp_Page_372-N8W0001",
+          "doc3d-hf1-2_165_5-tc_Page_286-Wtz0001",
+          "00_00211_1",
+          "00_00217_1",
+          "06_00030_1",
+          "07_00025_1"
+        ],
+        "selection_unit": "distinct capture IDs; no geometry-group claim",
+        "device_type": "cuda",
+        "torch_version": "2.7.1+cu118",
+        "inference_input_contract": "no scanner inference in this diagnostic",
+        "annotation_role": "initial 3D state, all boundary clamps, camera fit and scores"
+      },
+      "captures": 8,
+      "summary": {
+        "unrelaxed": {
+          "source_px_all_captures_and_sites": {
+            "median": 0.1218968425974016,
+            "p95": 0.6164459339815702,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.09143894962482618,
+            "p95": 0.672012306723352,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": null
+        },
+        "rings1-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.7479849118211992,
+            "p95": 5.842389080917655,
+            "maximum": 18.470366544811288
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.4453048330921088,
+            "p95": 4.937289950868506,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 6.039997129742245,
+            "p95": 37.32313341262842,
+            "maximum": 71.89824794919417
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 5.302513810154522,
+            "p95": 25.968095002036893,
+            "maximum": 39.29063424533507
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.7654993623540394,
+            "p95": 6.16336059942862,
+            "maximum": 18.355210622129935
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.5327537210249882,
+            "p95": 4.854351807511422,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 6.04417468844936,
+            "p95": 36.84843360300629,
+            "maximum": 71.3919423484964
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 5.235076473285572,
+            "p95": 25.34921703287976,
+            "maximum": 39.33355400577502
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.049186152978974,
+            "p95": 7.094521211697156,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.7177267562214595,
+            "p95": 6.821014808608097,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 4.77306431556744,
+            "p95": 30.854454928937418,
+            "maximum": 52.18709186191469
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 3.916698489383596,
+            "p95": 22.27161199023355,
+            "maximum": 39.6974450797103
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.0998569870093875,
+            "p95": 4.506736488992583,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.9245841134902277,
+            "p95": 4.416521641249606,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.3030092210713238,
+            "p95": 12.818663746116526,
+            "maximum": 32.17693977223886
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.7664032555258822,
+            "p95": 11.637607342030424,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.1558968433066987,
+            "p95": 4.90383460602715,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.9804722238712411,
+            "p95": 4.0877089267122475,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.2449066086947536,
+            "p95": 12.37753701756732,
+            "maximum": 31.09969096668385
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.7076822925218775,
+            "p95": 11.413975199497157,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.1644155686110107,
+            "p95": 6.609883739038258,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.97415258754321,
+            "p95": 4.5010714546660004,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.640703061582179,
+            "p95": 12.977482456111808,
+            "maximum": 23.2558823921619
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.3326059952649243,
+            "p95": 10.582141320860242,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        }
+      },
+      "resources": {
+        "device": "NVIDIA GeForce RTX 3070",
+        "peak_cuda_allocated_bytes": 69672960,
+        "wall_seconds": 66.97492548596347
+      }
+    },
+    "long33": {
+      "identity": {
+        "schema": "oneshotscan-clamped-shell-control-v1",
+        "mode": "training-eight",
+        "seed": 25711,
+        "configuration": {
+          "rows": 33,
+          "cols": 25,
+          "bending_ratio": 1e-06,
+          "poisson_ratio": 0.3,
+          "clamped_rings": 1,
+          "iterations": 1500,
+          "body_mode": "zero"
+        },
+        "arms": {
+          "rings1-bend1e-08-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-08-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend1e-06-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-06-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend0.0001-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend0.0001-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-08-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-08-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-06-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-06-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend0.0001-zero": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend0.0001-initial-force-fit": {
+            "rows": 33,
+            "cols": 25,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          }
+        },
+        "manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/manifest-expanded640-nativeframes-v1.json",
+        "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+        "source_sha256": {
+          "geometry/clamped_shell.py": "6cae41f8998fa4a41bba38ae5c66b067ae9aff353cb7e79d9420543b2ea08088",
+          "geometry/camera_sheet.py": "4f03cf00887197677ad55539c06d1c2b5bdd1c41ac5009e4332a9c5fc6f09603",
+          "geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+          "geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+          "evaluation/clamped_shell_control.py": "508fdb2215e19c69124c5b0c8a4290f9198e5d705b65f61af44658c217f70365",
+          "evaluation/chart_gauge_audit.py": "bc694658a25d8ce14f88c460fcf15e5d6dd81c467c42c8c931cb4604f5af63b8",
+          "evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+          "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31"
+        },
+        "selected_ids": [
+          "doc3d-hf1-2_295_1-tc_Page_269-s4J0001",
+          "doc3d-hf1-1_956_1-pp_Page_006-ZIv0001",
+          "doc3d-hf1-536_3-pp_Page_372-N8W0001",
+          "doc3d-hf1-2_165_5-tc_Page_286-Wtz0001",
+          "00_00211_1",
+          "00_00217_1",
+          "06_00030_1",
+          "07_00025_1"
+        ],
+        "selection_unit": "distinct capture IDs; no geometry-group claim",
+        "device_type": "cuda",
+        "torch_version": "2.7.1+cu118",
+        "inference_input_contract": "no scanner inference in this diagnostic",
+        "annotation_role": "initial 3D state, all boundary clamps, camera fit and scores"
+      },
+      "captures": 8,
+      "summary": {
+        "unrelaxed": {
+          "source_px_all_captures_and_sites": {
+            "median": 0.1218968425974016,
+            "p95": 0.6164459339815702,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.09143894962482618,
+            "p95": 0.672012306723352,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": null
+        },
+        "rings1-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.059319535638878,
+            "p95": 7.6808801536906195,
+            "maximum": 20.954356909374077
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.6737562498713137,
+            "p95": 6.4264084361330855,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 6.458789640942658,
+            "p95": 37.06707608979955,
+            "maximum": 70.15584238750944
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 5.425349481322291,
+            "p95": 26.30833756713978,
+            "maximum": 41.873237819891244
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.286110208444849,
+            "p95": 8.448491344798642,
+            "maximum": 19.908719574108687
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.9155978099892497,
+            "p95": 7.25455125044209,
+            "maximum": 27.879743049142327
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 6.265677671267691,
+            "p95": 36.74382051060927,
+            "maximum": 70.21438066262724
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 5.33309310450426,
+            "p95": 26.19312380625169,
+            "maximum": 42.032112948571665
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.362235018990279,
+            "p95": 8.391164807299061,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.9125296150790967,
+            "p95": 10.13480043926317,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 5.9097384702365705,
+            "p95": 28.904969148148155,
+            "maximum": 58.2416105926464
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 4.830759704289081,
+            "p95": 23.52362173039191,
+            "maximum": 42.43753648297434
+          },
+          "stationary_captures": 2
+        },
+        "rings2-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.2469327097207918,
+            "p95": 5.221934758380126,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.015128929448689,
+            "p95": 5.763699306096982,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.7229494397399474,
+            "p95": 16.46020493152934,
+            "maximum": 38.216722620411154
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 2.315475523922726,
+            "p95": 12.788390948002204,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.388674523830825,
+            "p95": 6.954273475273761,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.1711188523341103,
+            "p95": 5.273550321064846,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.710301669461418,
+            "p95": 16.082271982264864,
+            "maximum": 38.04043315729313
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 2.2986426938237035,
+            "p95": 13.016862170966458,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 1
+        },
+        "rings2-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.2157932441251842,
+            "p95": 7.104202600935471,
+            "maximum": 18.29818088981104
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.0158959426101246,
+            "p95": 5.967014776394117,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.9270506688088167,
+            "p95": 13.009702516649668,
+            "maximum": 23.50861877081394
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.4662853572044265,
+            "p95": 10.744815813810833,
+            "maximum": 26.140258414015772
+          },
+          "stationary_captures": 0
+        }
+      },
+      "resources": {
+        "device": "NVIDIA GeForce RTX 3070",
+        "peak_cuda_allocated_bytes": 69673472,
+        "wall_seconds": 713.1156342090108
+      }
+    },
+    "fine65": {
+      "identity": {
+        "schema": "oneshotscan-clamped-shell-control-v1",
+        "mode": "training-eight",
+        "seed": 25711,
+        "configuration": {
+          "rows": 65,
+          "cols": 49,
+          "bending_ratio": 1e-06,
+          "poisson_ratio": 0.3,
+          "clamped_rings": 1,
+          "iterations": 1500,
+          "body_mode": "zero"
+        },
+        "arms": {
+          "rings1-bend1e-08-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-08-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend1e-06-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend1e-06-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings1-bend0.0001-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings1-bend0.0001-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 1,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-08-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-08-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-08,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend1e-06-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend1e-06-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 1e-06,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          },
+          "rings2-bend0.0001-zero": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "zero"
+          },
+          "rings2-bend0.0001-initial-force-fit": {
+            "rows": 65,
+            "cols": 49,
+            "bending_ratio": 0.0001,
+            "poisson_ratio": 0.3,
+            "clamped_rings": 2,
+            "iterations": 1500,
+            "body_mode": "initial-force-fit"
+          }
+        },
+        "manifest": "/proj/ciptmp/at69yvos/oneshotscan-training/manifest-expanded640-nativeframes-v1.json",
+        "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+        "source_sha256": {
+          "geometry/clamped_shell.py": "6cae41f8998fa4a41bba38ae5c66b067ae9aff353cb7e79d9420543b2ea08088",
+          "geometry/camera_sheet.py": "4f03cf00887197677ad55539c06d1c2b5bdd1c41ac5009e4332a9c5fc6f09603",
+          "geometry/grid.py": "1be5a77c084919eb7c29bf4ecf366d22f1d24363f035e971e578ae6bd9be5789",
+          "geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+          "evaluation/clamped_shell_control.py": "508fdb2215e19c69124c5b0c8a4290f9198e5d705b65f61af44658c217f70365",
+          "evaluation/chart_gauge_audit.py": "bc694658a25d8ce14f88c460fcf15e5d6dd81c467c42c8c931cb4604f5af63b8",
+          "evaluation/photo_geometry.py": "be66b260b1817c9c0b3e189c79fd0d668bff136ccb0e8adacee25548825df290",
+          "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31"
+        },
+        "selected_ids": [
+          "doc3d-hf1-2_295_1-tc_Page_269-s4J0001",
+          "doc3d-hf1-1_956_1-pp_Page_006-ZIv0001",
+          "doc3d-hf1-536_3-pp_Page_372-N8W0001",
+          "doc3d-hf1-2_165_5-tc_Page_286-Wtz0001",
+          "00_00211_1",
+          "00_00217_1",
+          "06_00030_1",
+          "07_00025_1"
+        ],
+        "selection_unit": "distinct capture IDs; no geometry-group claim",
+        "device_type": "cuda",
+        "torch_version": "2.7.1+cu118",
+        "inference_input_contract": "no scanner inference in this diagnostic",
+        "annotation_role": "initial 3D state, all boundary clamps, camera fit and scores"
+      },
+      "captures": 8,
+      "summary": {
+        "unrelaxed": {
+          "source_px_all_captures_and_sites": {
+            "median": 0.06070707976177593,
+            "p95": 0.33692791476536343,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 0.04640261263512763,
+            "p95": 0.4141947402381914,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": null
+        },
+        "rings1-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.8917961154125709,
+            "p95": 6.115469404908129,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.5683343557650578,
+            "p95": 6.013971337402543,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 10.7841486297904,
+            "p95": 52.54858186845903,
+            "maximum": 86.70625358844633
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 9.30801324151146,
+            "p95": 33.32479099291824,
+            "maximum": 45.07315530100954
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.103234846974122,
+            "p95": 7.027937396405857,
+            "maximum": 19.594454365255466
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.7601699479846893,
+            "p95": 6.63294135514055,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 10.667540925375002,
+            "p95": 52.513885440718,
+            "maximum": 86.59258527505183
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 9.181742857471304,
+            "p95": 34.31464597226027,
+            "maximum": 44.81859372769676
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.8102394389400178,
+            "p95": 6.937968000515303,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.4429045011950554,
+            "p95": 5.805176546421153,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings1-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 10.937306785959876,
+            "p95": 62.00235050523502,
+            "maximum": 98.36434454630331
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 7.50096954297501,
+            "p95": 76.34467443907322,
+            "maximum": 140.52049220900474
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-08-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.4127522024380887,
+            "p95": 5.505860192272152,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.1313886190423341,
+            "p95": 5.76863204553195,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-08-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 4.446515169822929,
+            "p95": 29.427258418988902,
+            "maximum": 52.953431002852696
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 3.6366309328572877,
+            "p95": 19.114291633912423,
+            "maximum": 28.528117853856624
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.6182795208298275,
+            "p95": 6.931795461577107,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.3472207356199553,
+            "p95": 5.4003613971716655,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend1e-06-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 4.096132914149794,
+            "p95": 29.353792750076703,
+            "maximum": 52.664774593316025
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 3.3700795050592864,
+            "p95": 19.079286603759236,
+            "maximum": 28.34623296171759
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend0.0001-zero": {
+          "source_px_all_captures_and_sites": {
+            "median": 1.360134892374717,
+            "p95": 7.376289968230263,
+            "maximum": 18.34812445360257
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.1473633837192305,
+            "p95": 5.969535268966428,
+            "maximum": 26.211606362289388
+          },
+          "stationary_captures": 0
+        },
+        "rings2-bend0.0001-initial-force-fit": {
+          "source_px_all_captures_and_sites": {
+            "median": 2.4456494958846546,
+            "p95": 18.024055970880582,
+            "maximum": 34.70427422941611
+          },
+          "analysis640_px_all_captures_and_sites": {
+            "median": 1.7403696680959877,
+            "p95": 16.2820540300574,
+            "maximum": 27.81305858321283
+          },
+          "stationary_captures": 0
+        }
+      },
+      "resources": {
+        "device": "NVIDIA GeForce RTX 2080",
+        "peak_cuda_allocated_bytes": 77054464,
+        "wall_seconds": 1288.658051645034
+      }
+    }
+  },
+  "evidence_validation": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-gauge-shell-evidence-initial-v1.json",
+    "sha256": "db588188b10da98e74e46f512d28fa29704db1b62c6fc2d78b2c11b8931cb96a"
+  },
+  "completed_evidence_validation": {
+    "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-gauge-shell-evidence-completed-v1.json",
+    "sha256": "58e0355e342edf1e5054c802100b67458e7358221f3c8941e5c563c30828bafe"
+  }
+}

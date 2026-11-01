@@ -1196,3 +1196,9 @@ include full-resolution sampled-point and cue overlays, bit-exact raw float32
 illumination fields, and corrected scans. The color method rejects both portrait
 examples. The separate annotation-assisted candidate audit is described in the
 study and does not qualify as scanner accuracy.
+
+The [chart-orientation and elastic-equilibrium study](chart-gauge-and-equilibrium.md)
+reports completed annotation diagnostics on target conventions and a proposed
+boundary-load decoder. It includes longer solves and a finer-mesh control. These
+experiments did not run a complete RGB scanner and therefore add no scanner row
+to this comparison.
