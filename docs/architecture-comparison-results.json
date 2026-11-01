@@ -34228,10 +34228,10 @@
       "10_00041_1"
     ],
     "comparison_pipeline": "shared raw pixels verified across saved reports; each completed report retains its recorded implementation snapshot",
-    "completed_architectures": 52,
+    "completed_architectures": 54,
     "count_scope": "Measured configurations; not necessarily independent architectures",
     "diagnostic_only_configurations": 1,
-    "full_native126_configurations": 51,
+    "full_native126_configurations": 53,
     "gallery": {
       "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/architecture-comparison-v19/gallery.json",
       "sha256": "7180a9abf10c41e32ba81dec2d3b60e796c09876f4ef13d95f6275b754ce11f8"
@@ -34269,11 +34269,22 @@
         "completed_configurations": 2,
         "pending_architecture_families": 0,
         "shared_input_pixels_identical_to_base_gallery": true
+      },
+      {
+        "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/masked-page-native-v1/gallery.json",
+        "sha256": "d17e9d978f877cdf9ccc1196553038df9efce859684c033b23b8be9ab73f62c7",
+        "completed_configurations": 2,
+        "pending_architecture_families": 0,
+        "shared_input_pixels_identical_to_base_gallery": true
       }
     ]
   },
   "address_and_print_lattice_experiments": {
     "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/address-and-print-lattice-results.json",
     "sha256": "b66a1f649c70a87291bcd696e18c082a47b322d3b570cd89d029685f2c56b262"
+  },
+  "masked_page_pretraining_experiment": {
+    "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/masked-page-pretraining-results.json",
+    "sha256": "f29de92b52b91b9eb314adabda4486b42e8a181c46f923e2a7361b29370142a0"
   }
 }

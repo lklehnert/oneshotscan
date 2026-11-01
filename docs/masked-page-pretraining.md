@@ -1,6 +1,6 @@
 # Masked-page pretraining experiment
 
-The 10,000-update RGB geometry control measured 0.344908 pixels median mapping error and 0.821341 pixels p95 on eight fixed training captures in the 512-pixel analysis frame. This experiment tests whether masked-image pretraining improves geometry inferred from ordinary photographs. Native scanner accuracy has not been measured.
+The fresh transformer measured 15.849 pixels median mapping error and 38.323 pixels p95 on all 126 native development photographs. Masked-image pretraining increased these errors to 16.675 pixels median and 54.853 pixels p95. Both models fail the required accuracy target of below 1 pixel median and 2 pixels p95 in original source-photo coordinates.
 
 ## Training task and scanner
 
@@ -25,6 +25,21 @@ Each update presents two capture groups with two RGB views per group. Both geome
 
 The final prescribed checkpoint from each geometry arm must be evaluated on all 126 native captures. Rejections and unsupported points retain their penalties. Required mapping errors remain below 1 pixel median and 2 pixels p95 in native source-photo coordinates. The comparison must retain the shared curled portrait, deep fold and landscape examples. Repeated use of this development set prevents an unseen-data generalization claim.
 
+## Completed native comparison
+
+Both geometry arms completed the prescribed 50,000 updates and encountered all 2,111 training captures. The pretrained arm also completed 25,000 masked-reconstruction updates. Evaluation used each arm's final checkpoint on the same 126 native photographs. All captures returned scans; unsupported mapping points retained source-diagonal error penalties.
+
+| Geometry training regime | Returned scans | Median native mapping error | p95 native mapping error |
+| --- | ---: | ---: | ---: |
+| Fresh photographic transformer | 126 / 126 | 15.849 px | 38.323 px |
+| Masked-image-pretrained transformer | 126 / 126 | 16.675 px | 54.853 px |
+
+The paired audit verified identical input pixels, annotations and scoring protocols, then recomputed the pooled errors from all 2,698,542 scoring points. Pretraining lowered error at 46.56% of points and increased it at 53.31%; 0.13% were unchanged. The median pointwise change was +0.965 native pixels. This comparison does not support the tested pretraining regime as an accuracy improvement. It does not establish how other pretraining data, objectives or architectures would perform.
+
+The [native-resolution comparison](examples/masked-page-native-v1/gallery.md) shows the same curled portrait, deep fold and landscape cases used elsewhere in the architecture comparison. Both models retain background and visibly bent text. The pretrained curled-portrait and landscape outputs also contain white gaps, and their per-capture p95 errors reach the unsupported-point penalty. Exact source-pixel replay passed for every output; page coverage and geometry still fail the scanner requirements. Text-upright orientation remains unqualified.
+
+The machine-readable results retain each training summary, final checkpoint hash, complete native report, regional errors, aspect errors and strict paired audit. Resource measurements from resumed training describe the final execution segment; they do not include earlier segments. These repeatedly used development captures provide no unseen-data generalization result.
+
 ## Completed checks
 
 The initial GPU check ran three optimizer steps for each phase with four 512 × 512 RGB views per update. Losses and gradients were finite with deterministic algorithms enabled. Recorded peak allocated CUDA memory was 361,790,976 bytes for the pretraining check and 671,547,392 bytes for the geometry check. Seventeen focused CUDA tests passed. These checks establish software and resource behavior on synthetic inputs.
@@ -35,7 +50,7 @@ The training-error tail is concentrated in two UVDoc captures, `00_00099_1` and 
 
 A separate annotation-assisted diagnostic supplied an adjustable 23 × 16 grid of internal features for each training capture. It optimized those features against annotation coordinates while leaving the trained grid-upsampling weights unchanged. This bypassed the photographic encoder and the material decoder's attention layers. After 1,000 updates, the frozen grid decoder fit the eight training targets with 0.108055 pixels median error and 0.266933 pixels p95 in the 512-pixel analysis frame. This measures decoder capacity under relaxed inputs. It does not establish that the RGB model can infer those features or meet the native accuracy target.
 
-The longer control completed 10,000 geometry updates from random weights using the same eight captures and seed. It measured 0.344908 pixels median error, 0.821341 pixels p95 and 8.542980 pixels maximum in the 512-pixel analysis frame. Training took 890.906 seconds on an RTX 2080, with 634,043,392 peak allocated CUDA bytes. The earlier 2,500-update trial remains unchanged. Both measurements describe fits to training captures; the full native comparison remains pending.
+The longer control completed 10,000 geometry updates from random weights using the same eight captures and seed. It measured 0.344908 pixels median error, 0.821341 pixels p95 and 8.542980 pixels maximum in the 512-pixel analysis frame. Training took 890.906 seconds on an RTX 2080, with 634,043,392 peak allocated CUDA bytes. The earlier 2,500-update trial remains unchanged. Both measurements describe fits to training captures.
 
 Masked-image pretraining completed 25,000 updates and presented all 2,111 training captures. The final minibatch had a normalized patch MSE of 0.337072. This reconstruction loss has no mapping-pixel units. Pretraining took 1,988.793 seconds on an RTX 3070, with 361,878,528 peak allocated CUDA bytes and 21,141,573,632 peak process-RAM bytes.
 

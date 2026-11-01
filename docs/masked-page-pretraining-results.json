@@ -122,7 +122,7 @@
       "10_00041_1"
     ],
     "unseen_generalization_claim": false,
-    "state": "Native evaluation pending"
+    "state": "Completed; both arms fail the native target"
   },
   "native_accuracy_target_demonstrated": false,
   "decoder_capacity_diagnostic": {
@@ -352,5 +352,450 @@
     },
     "source_hashes_unchanged": true,
     "qualifies_native_accuracy": false
+  },
+  "native_comparison": {
+    "arms": {
+      "fresh": {
+        "summary": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fresh512-50000-v1/summary.json",
+          "sha256": "6eb75d4521ae1b701176104d152b4241cf4fff121450483f64eac58a799e40a9"
+        },
+        "checkpoint": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-fresh512-50000-v1/last.pt",
+          "sha256": "f83c18f3a48bef983aab8a839fb140fb28cf88d1f4539bd4807ec5872385ec30"
+        },
+        "report": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-masked-page-fresh512-eval-v1/report.json",
+          "sha256": "88f354d81048d189162f9c5b51fa8c15ce87012d7e2188a1d7327881dd98ec38"
+        },
+        "completed_geometry_updates": 50000,
+        "unique_training_capture_ids_seen": 2111,
+        "encoder_before_transfer_sha256": "770b837709b0a87c99c2d63ad84028f602d8f76d89cd23387358329042b5f3dd",
+        "encoder_after_transfer_sha256": "770b837709b0a87c99c2d63ad84028f602d8f76d89cd23387358329042b5f3dd",
+        "encoder_checkpoint_sha256": null,
+        "training_resources_final_segment_only": {
+          "device": "NVIDIA GeForce RTX 2080",
+          "peak_cuda_allocated_bytes": 632355840,
+          "peak_process_ram_bytes": 21371252736,
+          "wall_seconds": 1880.5410332919855
+        },
+        "evaluation": {
+          "captures": 126,
+          "accepted": 126,
+          "rejected": 0,
+          "map_error_source_px_all_captures": {
+            "maximum": 2202.9071700822983,
+            "median": 15.849297804867906,
+            "p95": 38.322556842089185
+          },
+          "map_error_320eq_px_all_captures": {
+            "maximum": 452.54833995939043,
+            "median": 3.6238866948967514,
+            "p95": 8.594677362442646
+          },
+          "grid_error_source_px_all_captures": {
+            "maximum": 126.8210762734739,
+            "median": 15.848111487264378,
+            "p95": 38.19908825599638
+          },
+          "grid_error_320eq_px_all_captures": {
+            "maximum": 24.476518613496957,
+            "median": 3.6214721577221267,
+            "p95": 8.5975840626502
+          },
+          "mapping_regions": {
+            "aggregation": "pooled material-lattice points, including rejection penalties",
+            "annotation_role": "post-inference region labels only",
+            "fold_threshold_normal_turn_degrees": 10.0,
+            "page_margin_fraction_per_edge": 0.05,
+            "regions": {
+              "fold_normal_turn_ge10deg": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.9639258298477005,
+                  "p95": 10.69742014442667
+                },
+                "captures_with_region": 126,
+                "points": 118391,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 17.353652009421733,
+                  "p95": 42.76346232871971
+                }
+              },
+              "interior": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.5563398884024124,
+                  "p95": 8.231351084541519
+                },
+                "captures_with_region": 126,
+                "points": 2163672,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 15.543225113785445,
+                  "p95": 36.82368536434006
+                }
+              },
+              "nonfold": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.6079930628705847,
+                  "p95": 8.491342403151487
+                },
+                "captures_with_region": 126,
+                "points": 2580151,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 15.781655658617884,
+                  "p95": 38.061686375859836
+                }
+              },
+              "page_margin_5percent": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.928056343933019,
+                  "p95": 10.346637695763787
+                },
+                "captures_with_region": 126,
+                "points": 534870,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 17.302627588762334,
+                  "p95": 44.143935596075785
+                }
+              }
+            },
+            "scoring_grid_hw": [
+              177,
+              121
+            ]
+          },
+          "material_lines": {
+            "aggregation": "equal capture weights, conditional on usable lines",
+            "captures": 126,
+            "captures_with_line_scores": 126,
+            "horizontal": {
+              "captures_with_usable_lines": 126,
+              "curvature_rms_median": 2.5680042644920746,
+              "curvature_rms_p95": 5.772004571198892,
+              "mean_point_coverage": 0.999647266313933
+            },
+            "normalization": "1000-pixel output long edge",
+            "rejected_captures": 0,
+            "vertical": {
+              "captures_with_usable_lines": 126,
+              "curvature_rms_median": 2.2151841827776693,
+              "curvature_rms_p95": 5.4218098018657646,
+              "mean_point_coverage": 0.999335232668566
+            }
+          },
+          "relative_aspect_error_all_captures": {
+            "maximum": 0.049385767484313225,
+            "median": 0.006374452525931662,
+            "p95": 0.0249779512016563
+          },
+          "all_source_replay_exact": true,
+          "target": {
+            "achieved": false,
+            "frame": "native source-photo pixels, including failures and unsupported points",
+            "median_below_px": 1.0,
+            "p95_below_px": 2.0
+          },
+          "geometry_total_ms_accepted": {
+            "maximum": 1838.5131289833225,
+            "median": 1291.301552511868,
+            "p95": 1517.630726491916
+          },
+          "geometry_total_timed_captures": 126,
+          "geometry_total_untimed_captures": 0,
+          "cuda_peak_allocated_bytes": 70630400,
+          "cuda_device": "NVIDIA GeForce RTX 2080",
+          "process_peak_rss_bytes": 3516506112,
+          "resource_scope": "current evaluator process; earlier resumed workers excluded"
+        },
+        "shared_examples": [
+          {
+            "id": "08_00010_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 30.38017585088858,
+              "p95": 60.0815763248596
+            },
+            "relative_aspect_error": 0.02314085241159658,
+            "source_pixel_replay_exact": true
+          },
+          {
+            "id": "08_00018_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 107.11807340715265,
+              "median": 18.538905741268277,
+              "p95": 44.26263747229357
+            },
+            "relative_aspect_error": 0.0010950391287805061,
+            "source_pixel_replay_exact": true
+          },
+          {
+            "id": "10_00041_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 23.409683945615814,
+              "median": 11.297967687094578,
+              "p95": 18.149800468340892
+            },
+            "relative_aspect_error": 0.0012739839118478535,
+            "source_pixel_replay_exact": true
+          }
+        ]
+      },
+      "pretrained": {
+        "summary": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-pretrained512-50000-v1/summary.json",
+          "sha256": "fc7e87d3264a6fb44cc6dcf2ab1e4e6a690d1ae76cc261d9bb8e6e6daaa6436a"
+        },
+        "checkpoint": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-pretrained512-50000-v1/last.pt",
+          "sha256": "21ab80de61c0d14e5a93958573e92ba17b81ea063b733684aa2c19f02e45bd6e"
+        },
+        "report": {
+          "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-masked-page-pretrained512-eval-v1/report.json",
+          "sha256": "f02d03ef57aa759752191558d4c83c2e194d37c6272d8a747188e213770b29c2"
+        },
+        "completed_geometry_updates": 50000,
+        "unique_training_capture_ids_seen": 2111,
+        "encoder_before_transfer_sha256": "770b837709b0a87c99c2d63ad84028f602d8f76d89cd23387358329042b5f3dd",
+        "encoder_after_transfer_sha256": "af3c4b6161a676ec4cefa75c1a0e8a19267341499d4216bbb3088f33e631db71",
+        "encoder_checkpoint_sha256": "6c8277f7fed18365b707f058419bc9bd1490954c03264662a84c46987543ed30",
+        "training_resources_final_segment_only": {
+          "device": "NVIDIA GeForce RTX 3070",
+          "peak_cuda_allocated_bytes": 610252800,
+          "peak_process_ram_bytes": 21399760896,
+          "wall_seconds": 673.7781394959893
+        },
+        "evaluation": {
+          "captures": 126,
+          "accepted": 126,
+          "rejected": 0,
+          "map_error_source_px_all_captures": {
+            "maximum": 2202.9071700822983,
+            "median": 16.674545859253833,
+            "p95": 54.85258477661138
+          },
+          "map_error_320eq_px_all_captures": {
+            "maximum": 452.54833995939043,
+            "median": 3.8311876136861533,
+            "p95": 12.236637316344737
+          },
+          "grid_error_source_px_all_captures": {
+            "maximum": 123.5847345295738,
+            "median": 16.46327208069104,
+            "p95": 39.51891053914448
+          },
+          "grid_error_320eq_px_all_captures": {
+            "maximum": 24.197792605138773,
+            "median": 3.776738593499767,
+            "p95": 9.074045555761836
+          },
+          "mapping_regions": {
+            "aggregation": "pooled material-lattice points, including rejection penalties",
+            "annotation_role": "post-inference region labels only",
+            "fold_threshold_normal_turn_degrees": 10.0,
+            "page_margin_fraction_per_edge": 0.05,
+            "regions": {
+              "fold_normal_turn_ge10deg": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 4.382650410150624,
+                  "p95": 452.54833995939043
+                },
+                "captures_with_region": 126,
+                "points": 118391,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 18.964451223113063,
+                  "p95": 2202.9071700822983
+                }
+              },
+              "interior": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.7406246224765383,
+                  "p95": 9.823515229014065
+                },
+                "captures_with_region": 126,
+                "points": 2163672,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 16.296550941876898,
+                  "p95": 43.60220153228954
+                }
+              },
+              "nonfold": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 3.8098414284398676,
+                  "p95": 12.01525682532305
+                },
+                "captures_with_region": 126,
+                "points": 2580151,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 16.593814193154905,
+                  "p95": 53.832200809619906
+                }
+              },
+              "page_margin_5percent": {
+                "320eq_px": {
+                  "maximum": 452.54833995939043,
+                  "median": 4.2646116830788525,
+                  "p95": 452.54833995939043
+                },
+                "captures_with_region": 126,
+                "points": 534870,
+                "rejected_captures_with_region": 0,
+                "source_px": {
+                  "maximum": 2202.9071700822983,
+                  "median": 18.535217956482885,
+                  "p95": 2202.9071700822983
+                }
+              }
+            },
+            "scoring_grid_hw": [
+              177,
+              121
+            ]
+          },
+          "material_lines": {
+            "aggregation": "equal capture weights, conditional on usable lines",
+            "captures": 126,
+            "captures_with_line_scores": 126,
+            "horizontal": {
+              "captures_with_usable_lines": 126,
+              "curvature_rms_median": 3.0203150577594875,
+              "curvature_rms_p95": 5.851630125869547,
+              "mean_point_coverage": 0.983028083028083
+            },
+            "normalization": "1000-pixel output long edge",
+            "rejected_captures": 0,
+            "vertical": {
+              "captures_with_usable_lines": 126,
+              "curvature_rms_median": 3.3828056518051017,
+              "curvature_rms_p95": 6.236692955459966,
+              "mean_point_coverage": 0.9847510514177181
+            }
+          },
+          "relative_aspect_error_all_captures": {
+            "maximum": 0.2510703178375312,
+            "median": 0.01659948019995,
+            "p95": 0.11897250481135863
+          },
+          "all_source_replay_exact": true,
+          "target": {
+            "achieved": false,
+            "frame": "native source-photo pixels, including failures and unsupported points",
+            "median_below_px": 1.0,
+            "p95_below_px": 2.0
+          },
+          "geometry_total_ms_accepted": {
+            "maximum": 1370.6184000475332,
+            "median": 1016.2111414829269,
+            "p95": 1292.7060320071178
+          },
+          "geometry_total_timed_captures": 126,
+          "geometry_total_untimed_captures": 0,
+          "cuda_peak_allocated_bytes": 70630400,
+          "cuda_device": "NVIDIA GeForce RTX 3070",
+          "process_peak_rss_bytes": 3541905408,
+          "resource_scope": "current evaluator process; earlier resumed workers excluded"
+        },
+        "shared_examples": [
+          {
+            "id": "08_00010_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 44.35805457212262,
+              "p95": 2202.9071700822983
+            },
+            "relative_aspect_error": 0.007281911929819085,
+            "source_pixel_replay_exact": true
+          },
+          {
+            "id": "08_00018_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 14.91501297688949,
+              "p95": 30.45554100907467
+            },
+            "relative_aspect_error": 0.011235558090520459,
+            "source_pixel_replay_exact": true
+          },
+          {
+            "id": "10_00041_1",
+            "status": "ok",
+            "map_error_source_px": {
+              "maximum": 2202.9071700822983,
+              "median": 13.219193037892042,
+              "p95": 2202.9071700822983
+            },
+            "relative_aspect_error": 0.03457895026548641,
+            "source_pixel_replay_exact": true
+          }
+        ]
+      }
+    },
+    "strict_paired_report": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-native126-paired-v1.json",
+      "sha256": "387bce55bf64bdf41ccb54d2fe29069af5efd18aa9b6c27b5caf45c457323497"
+    },
+    "paired_dense_source_changes": {
+      "control": {
+        "median": 15.849297804867906,
+        "p95": 38.322556842089185,
+        "maximum": 2202.9071700822983
+      },
+      "treatment": {
+        "median": 16.674545859253833,
+        "p95": 54.85258477661138,
+        "maximum": 2202.9071700822983
+      },
+      "treatment_minus_control": {
+        "median": 0.9646384686274438,
+        "p95": 27.788553875659126,
+        "maximum": 2202.8092793636088,
+        "minimum": -2202.603649448606
+      },
+      "points": 2698542,
+      "improved_fraction": 0.4655773376882776,
+      "worsened_fraction": 0.5330745269111987,
+      "unchanged_fraction": 0.0013481354005236903
+    },
+    "identical_input_pixels_and_scoring_labels": true,
+    "gallery": {
+      "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/examples/masked-page-native-v1/gallery.json",
+      "sha256": "d17e9d978f877cdf9ccc1196553038df9efce859684c033b23b8be9ab73f62c7"
+    },
+    "training_resource_scope": "Final resumed segment only; earlier segments excluded",
+    "unseen_generalization_claim": false,
+    "validation": {
+      "path": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-masked-page-native126-validation-v1/receipt.json",
+      "sha256": "8424d4074f1928c2f3044772e35e622762e4a6084521e692c3c314d696985a16",
+      "cpu": "2382 passed, 84 skipped, 83 warnings in 127.32 seconds",
+      "cuda": "21 passed, 1 warning in 6.68 seconds",
+      "gallery_image_entries_verified": 51,
+      "documentation_links_verified": 370,
+      "previous_png_links_preserved": 153,
+      "source_unchanged": true
+    }
   }
 }

@@ -205,8 +205,8 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-Across the base and supplemental galleries, 52 measured configurations are
-shown. Of these, 51 have full 126-capture reports; the triangulated-sheet row
+Across the base and supplemental galleries, 54 measured configurations are
+shown. Of these, 53 have full 126-capture reports; the triangulated-sheet row
 remains a three-case probe. The three
 appearance conditions share one architecture and initialization. Rejected
 captures show their failure reason in place of a scan. The derivative-map and
@@ -1143,3 +1143,30 @@ geometry-only scans without resizing or further inference.
 | Raw input | <a href="examples/print-lattice-native-v1/08_00010_1-input.png"><img src="examples/print-lattice-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/print-lattice-native-v1/08_00018_1-input.png"><img src="examples/print-lattice-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/print-lattice-native-v1/10_00041_1-input.png"><img src="examples/print-lattice-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
 | Print-lattice boundary control | <a href="examples/print-lattice-native-v1/print_lattice_boundary-08_00010_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-08_00010_1-scan.png" width="240" alt="Print-lattice boundary control: 08_00010_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice_boundary-08_00018_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-08_00018_1-scan.png" width="240" alt="Print-lattice boundary control: 08_00018_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice_boundary-10_00041_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice_boundary-10_00041_1-scan.png" width="240" alt="Print-lattice boundary control: 10_00041_1 rectified scan"></a> |
 | Print-lattice phase; no corrections activated | <a href="examples/print-lattice-native-v1/print_lattice-08_00010_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-08_00010_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 08_00010_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice-08_00018_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-08_00018_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 08_00018_1 rectified scan"></a> | <a href="examples/print-lattice-native-v1/print_lattice-10_00041_1-scan.png"><img src="examples/print-lattice-native-v1/print_lattice-10_00041_1-scan.png" width="240" alt="Print-lattice phase; no corrections activated: 10_00041_1 rectified scan"></a> |
+
+## Masked photographic pretraining
+
+Masked-image pretraining increased full-split mapping error from 15.849 pixels
+median and 38.323 pixels p95 for the fresh transformer to 16.675 pixels median
+and 54.853 pixels p95. Both geometry arms completed 50,000 updates on the same
+2,111 training captures; the pretrained arm received another 25,000 updates of
+masked RGB reconstruction. Evaluation used the final prescribed checkpoints on
+all 126 native captures, including unsupported-point penalties.
+
+The strict paired audit verified the input pixels, annotations and scoring
+protocols. Pretraining lowered error at 46.56% of the 2,698,542 scoring points
+and increased it at 53.31%. This result applies to the tested model and training
+regime. Both models fail the required native accuracy and page-coverage targets.
+
+The same three cases below retain background and bent text. The pretrained
+curled-portrait and landscape outputs also contain white gaps; their p95 errors
+reach the unsupported-point penalty. Each image links to its native-resolution
+file. The [study report](masked-page-pretraining.md) and
+[machine-readable evidence](masked-page-pretraining-results.json) retain the
+complete native results, regional errors, source hashes and paired audit.
+
+| Architecture | 08_00010_1<br>Curled portrait page | 08_00018_1<br>Deep fold | 10_00041_1<br>Landscape page |
+| --- | --- | --- | --- |
+| Raw input | <a href="examples/masked-page-native-v1/08_00010_1-input.png"><img src="examples/masked-page-native-v1/08_00010_1-input.png" width="240" alt="08_00010_1 raw input"></a> | <a href="examples/masked-page-native-v1/08_00018_1-input.png"><img src="examples/masked-page-native-v1/08_00018_1-input.png" width="240" alt="08_00018_1 raw input"></a> | <a href="examples/masked-page-native-v1/10_00041_1-input.png"><img src="examples/masked-page-native-v1/10_00041_1-input.png" width="240" alt="10_00041_1 raw input"></a> |
+| Fresh photographic transformer | <a href="examples/masked-page-native-v1/masked_page_fresh-08_00010_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-08_00010_1-scan.png" width="240" alt="Fresh photographic transformer: 08_00010_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_fresh-08_00018_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-08_00018_1-scan.png" width="240" alt="Fresh photographic transformer: 08_00018_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_fresh-10_00041_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_fresh-10_00041_1-scan.png" width="240" alt="Fresh photographic transformer: 10_00041_1 rectified scan"></a> |
+| Masked-image-pretrained photographic transformer | <a href="examples/masked-page-native-v1/masked_page_pretrained-08_00010_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-08_00010_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 08_00010_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_pretrained-08_00018_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-08_00018_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 08_00018_1 rectified scan"></a> | <a href="examples/masked-page-native-v1/masked_page_pretrained-10_00041_1-scan.png"><img src="examples/masked-page-native-v1/masked_page_pretrained-10_00041_1-scan.png" width="240" alt="Masked-image-pretrained photographic transformer: 10_00041_1 rectified scan"></a> |
