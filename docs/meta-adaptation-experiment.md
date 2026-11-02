@@ -49,8 +49,17 @@ consistency loss cannot identify the correct page geometry by itself.
 The fixed fixture contains four Doc3D and four UVDoc training captures. These
 are distinct capture IDs; the selection does not establish eight distinct paper
 shapes. Provenance hashes and training-split membership are checked before
-loading. Both arms have 1,838,899 parameters and share the complete initial
-state, prepared RGB, capture draws, quarter-turn augmentations and probe seeds.
+loading.
+
+A subsequent [input audit](native-information-audit.md) found that
+`doc3d-9_8-vc_Page_039-jJr0001` in this fixture has a recorded black-background
+fraction of 0.626786100. The fixture fails the current requirement for a fraction
+below 0.5. These results remain historical diagnostics. The maintained trainer
+now rejects that selection before learner construction or output creation;
+the original models, reports and measurements are unchanged.
+
+Both arms have 1,838,899 parameters and share the complete initial state,
+prepared RGB, capture draws, quarter-turn augmentations and probe seeds.
 
 Training uses 257-pixel RGB, a 33-by-33 mapping grid, batch size four and 2,500
 AdamW updates. The meta arm minimizes supervised geometry error after the inner
@@ -127,12 +136,15 @@ The maintained implementation is in
 and
 [`evaluation/meta_adaptation_probe.py`](../src/oneshotscan/evaluation/meta_adaptation_probe.py).
 The [results index](meta-adaptation-results.json) records portable evidence paths
-and checksums. Final validation passed 2,830 CPU tests, with 95 skips and 94
-warnings, and 55 CUDA family tests. The formatter left all six new Python files
-unchanged. The [validation receipt](data/meta-adaptation-v1/implementation-validation.json)
-and its adjacent logs record these checks and source hashes. The
-[evidence-integrity check](data/meta-adaptation-v1/final-evidence-integrity.json)
-checks the copied reports, source hashes and local documentation links.
+and checksums. At commit `381d253`, validation passed 2,830 CPU tests, with 95
+skips and 94 warnings, and 55 CUDA family tests. The formatter left all six new
+Python files unchanged. The
+[historical validation receipt](data/meta-adaptation-v1/implementation-validation.json)
+and its adjacent logs record those checks and source hashes. The
+[historical evidence-integrity check](data/meta-adaptation-v1/final-evidence-integrity.json)
+records report, source and documentation hashes from that version. The
+[background-policy audit](native-information-audit.md) documents the later data
+limitation and training guard.
 
 This trial stopped before full-corpus training or scanner integration because
 both diagnostic gates failed. It supplies no source-resampling or illumination

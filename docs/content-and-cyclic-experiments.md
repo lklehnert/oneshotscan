@@ -31,12 +31,14 @@ candidate training pages automatically. Mutual descriptor matches and a robust
 homography select consistent correspondences; a thin-plate spline predicts the
 whole page map. The selected training page supplies an aspect-ratio prior.
 
-The library contains 320,064 descriptors from 2,111 permitted training captures:
+The library contains 320,064 descriptors from 2,111 training captures:
 1,337 Doc3D and 774 UVDoc. Training annotations prepare the library. Validation
 pages are excluded from it, and inference accepts only the photograph. The
-expanded matched Doc3D preparation excludes predominantly black backgrounds.
-The compressed feature archive occupies 42,662,515 bytes; the library stores no
-additional RGB copies.
+expanded matched Doc3D preparation applied a black-background filter. A later
+[input audit](native-information-audit.md) found three entries with recorded
+black-background fractions at or above 0.5, so this historical corpus fails the
+current background requirement. The compressed feature archive occupies
+42,662,515 bytes; the library stores no additional RGB copies.
 
 This is a printed-content retrieval hypothesis. The earlier shape-atlas screen
 selected geometry with annotations. Earlier repeated-glyph tests sought matches

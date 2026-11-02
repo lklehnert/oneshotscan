@@ -38,9 +38,12 @@ to the scanner problem.
 Both models started from the same randomly initialized image features, used the
 same two-view cache and per-step capture schedule, and trained for 50,000 steps
 with batch size four and 512-pixel inputs. Training covered 2,111 capture IDs:
-1,337 Doc3D and 774 UVDoc. The matched expanded Doc3D preparation excludes
-predominantly black backgrounds. The validation captures remain disjoint from
-training. Neither model contains the earlier frozen coarse mapper.
+1,337 Doc3D and 774 UVDoc. The matched expanded Doc3D preparation applied a
+black-background filter. A later [input audit](native-information-audit.md)
+found three entries with recorded black-background fractions at or above 0.5.
+This historical corpus fails the current nonblack-background requirement.
+The validation captures remain disjoint from training. Neither model contains
+the earlier frozen coarse mapper.
 
 The coordinate control directly predicts source positions. Its output head,
 objective and parameter count differ from the connection model, so this is a

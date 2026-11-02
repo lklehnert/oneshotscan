@@ -1,0 +1,37 @@
+{
+  "schema": "oneshotscan-native-input-policy-validation-v1",
+  "complete": true,
+  "source_sha256": {
+    "src/oneshotscan/data/training_policy.py": "5635227fa7988b799a3314624ed4110b240fa9617f3219eb4fe1f4ddee1b151d",
+    "src/oneshotscan/evaluation/native_information_audit.py": "8f75ba907d372e850bea35bb8f7eedc7f6a6c50682f0b003483997f24aafc87f",
+    "src/oneshotscan/evaluation/meta_adaptation_control.py": "eabc5bfb511bb5f4a89dca10ee022be9c8aeb830ef2a5bb1fcecdc38f424ab12",
+    "tests/test_training_policy.py": "d412e013c91951b98d7d96b08b8b86dddf352ef4ca081ab4037bed82c1e5b000",
+    "tests/test_native_information_audit.py": "89e84136c51db52aba60745fa4b3d621a1e520b96fb695f3e431eac53146a9f2",
+    "tests/test_meta_adaptation_control.py": "b019a33c5c100647d3d7a77454ace8f984c1a674ae521f8f38a33da357642220",
+    "tests/test_meta_adaptation_probe.py": "a17c231fa28b3bd7144e8f81fac75c4ebeb31323de6d0c758e2227a0823c8fa0"
+  },
+  "source_unchanged": true,
+  "runs": [
+    {
+      "name": "format",
+      "return_code": 0,
+      "wall_seconds": 0.22264365397859365,
+      "log": "format.log",
+      "log_sha256": "0b479fee9c3c70313b9c5c7a6339ecd413b78bbea93f1ad5050f49bdd3a655af"
+    },
+    {
+      "name": "cpu-all",
+      "return_code": 0,
+      "wall_seconds": 197.1143779970007,
+      "log": "cpu-all.log",
+      "log_sha256": "9def11288ac375941031bc92e0fa22813e4bea969bc295e168a7e14068df80dd"
+    },
+    {
+      "name": "cuda-family",
+      "return_code": 0,
+      "wall_seconds": 14.17727601598017,
+      "log": "cuda-family.log",
+      "log_sha256": "14871088fba4cc525dfb3b5da7538aad628c7edf920e1b7098572af278f2a336"
+    }
+  ]
+}

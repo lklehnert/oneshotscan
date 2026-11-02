@@ -16,6 +16,12 @@ The joint-trained model without adaptation scored 0.452 / 1.876 pixels. The
 capacity gate and a subsequent known-view comparison both failed. This
 training-only trial adds no native scanner result.
 
+A later [training-input audit](docs/native-information-audit.md) found one
+Doc3D capture with a recorded black-background fraction of 0.6268 in that
+fixture, and three entries at or above 0.5 in the shared full corpus. The new
+training guard requires a fraction below 0.5, leaving 2,108 eligible captures.
+The historical experiments do not satisfy that background requirement.
+
 ### Training-content retrieval and C4
 
 The [training-content retrieval experiment](docs/content-and-cyclic-experiments.md)
@@ -293,13 +299,15 @@ Phone GPU delegates, INT8 accuracy and the target of fewer than ten seconds per
 scan remain unqualified. Dense maps and native scan arrays also need memory
 qualification at 500-dpi-sized outputs.
 
-The models train only on UVDoc and Doc3D. The selected checkpoints use 774
-UVDoc training captures and four non-black public Doc3D examples. New geometry
-experiments use a broader corpus with 453 additional matched Doc3D RGB,
-backward-map, world-coordinate and UV samples. Import rejected 187 acquired
-samples with predominantly black backgrounds. All 126 validation captures retain
-their previous content hashes. The [fold and coordinate experiments](docs/fold-geometry-development.md)
-record the acquisition, supervision changes and failed trials; the selected
+The selected checkpoints described above use 774 UVDoc training captures and
+four public Doc3D examples. The first expansion added 453 matched Doc3D RGB,
+backward-map, world-coordinate and UV samples; import rejected 187 acquired
+samples with predominantly black backgrounds. All 126 validation captures
+retain their previous content hashes. The
+[fold and coordinate experiments](docs/fold-geometry-development.md) record that
+acquisition and its failed trials. The later
+[background audit](docs/native-information-audit.md) documents exceptions to the
+nonblack-background requirement in these historical corpora. The original
 checkpoints remain unchanged.
 
 The development split has been used repeatedly for model selection. The lighting

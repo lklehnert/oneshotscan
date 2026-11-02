@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 import torch
 
+from oneshotscan.data.training_policy import audit_training_backgrounds
 from oneshotscan.evaluation import meta_adaptation_probe as implementation
 from oneshotscan.evaluation.meta_adaptation_control import prepare_data, state_hash
 from oneshotscan.geometry.cyclic_equivariance import CyclicConfig, CyclicPageMap
@@ -65,7 +66,12 @@ def test_inverse_view_scoring_keeps_the_original_coordinate_frame_and_aspect():
 def test_known_view_lifecycle_scores_every_query_and_preserves_the_base_state(
     fixed_source, tmp_path, monkeypatch
 ):
-    data, manifest, _ = fixed_source
+    data, manifest, payload = fixed_source
+
+    for entry in payload["samples"]:
+        if entry["source_dataset"] == "doc3d":
+            entry["black_background_fraction"] = 0.0
+
     config = CyclicConfig(input_edge=65, grid_edge=9, mode="conventional-control")
     adaptation = AdaptationConfig()
     prepared, ids, fine, identity = prepare_data(data, manifest, config)
@@ -87,6 +93,7 @@ def test_known_view_lifecycle_scores_every_query_and_preserves_the_base_state(
             "self_supervision_weight": 0.1,
             "normalization": "pixel-extent",
             "data": identity,
+            "training_background_policy": audit_training_backgrounds(payload, ids),
             "prepared_rgb_sha256": hashlib.sha256(
                 prepared[0].numpy().tobytes()
             ).hexdigest(),

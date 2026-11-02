@@ -16,6 +16,7 @@ import torch
 from oneshotscan.data.fixed_training import canonical_target
 from oneshotscan.data.io import write_json
 from oneshotscan.data.rgb_data import file_hash
+from oneshotscan.data.training_policy import require_training_backgrounds
 from oneshotscan.evaluation.cyclic_training_control import (
     load_fixed_geometry,
     summarize_errors,
@@ -266,6 +267,9 @@ def train(
         raise ValueError("Deterministic CUDA requires a reviewed workspace setting")
 
     prepared, ids, fine, identity = prepare_data(data, manifest, learner)
+    background_policy = require_training_backgrounds(
+        manifest, [str(identifier) for identifier in ids]
+    )
     sources = [sample["source_dataset"] for sample in identity["samples"]]
     torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
@@ -288,6 +292,7 @@ def train(
             "seed": seed,
             "steps": steps,
             "data": identity,
+            "training_background_policy": background_policy,
             "normalization": NORMALIZATION,
             "initial_state_sha256": initial_state,
         },
@@ -395,6 +400,7 @@ def train(
         "self_supervision_weight": SELF_SUPERVISION_WEIGHT,
         "normalization": NORMALIZATION,
         "data": identity,
+        "training_background_policy": background_policy,
         "prepared_rgb_sha256": hashlib.sha256(
             prepared[0].numpy().tobytes()
         ).hexdigest(),
@@ -449,6 +455,7 @@ def compare_training_controls(meta, joint):
         "self_supervision_weight",
         "normalization",
         "data",
+        "training_background_policy",
         "prepared_rgb_sha256",
         "initial_state_sha256",
         "draw_schedule_sha256",

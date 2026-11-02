@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 import torch
 
+from oneshotscan.data import training_policy
 from oneshotscan.evaluation import meta_adaptation_control as implementation
 from oneshotscan.geometry.cyclic_equivariance import CyclicConfig, CyclicPageMap
 from oneshotscan.geometry.meta_adaptation import (
@@ -12,7 +13,19 @@ from oneshotscan.geometry.meta_adaptation import (
     probe_homography,
 )
 
-from test_cyclic_training_control import fixed_source  # noqa: F401
+from test_cyclic_training_control import fixed_source as base_fixed_source
+
+
+@pytest.fixture
+def fixed_source(base_fixed_source, monkeypatch):
+    data, manifest, payload = base_fixed_source
+
+    for entry in payload["samples"]:
+        if entry["source_dataset"] == "doc3d":
+            entry["black_background_fraction"] = 0.0
+
+    monkeypatch.setattr(training_policy, "load_rgb_manifest", lambda path: payload)
+    return data, manifest, payload
 
 
 def test_preparation_uses_pixel_extents_and_the_same_rgb_preprocessor(fixed_source):
@@ -155,6 +168,7 @@ def test_comparison_requires_improvement_in_both_quantiles():
                 "self_supervision_weight",
                 "normalization",
                 "data",
+                "training_background_policy",
                 "prepared_rgb_sha256",
                 "initial_state_sha256",
                 "draw_schedule_sha256",
@@ -196,5 +210,25 @@ def test_invalid_experiments_fail_before_loading_or_creating_output(tmp_path, op
 
     with pytest.raises(ValueError, match="Unsupported"):
         implementation.train("absent", "absent", output, device="cpu", **options)
+
+    assert not output.exists()
+
+
+def test_future_training_rejects_the_flagged_legacy_fraction_before_model_creation(
+    fixed_source, tmp_path, monkeypatch
+):
+    data, manifest, payload = fixed_source
+    payload["samples"][0]["black_background_fraction"] = 0.6267860997194042
+    output = tmp_path / "blocked"
+
+    def unexpected_learner(*args, **kwargs):
+        raise AssertionError("The learner must not be constructed for blocked data")
+
+    monkeypatch.setattr(implementation, "CyclicPageMap", unexpected_learner)
+
+    with pytest.raises(ValueError, match="background policy rejects"):
+        implementation.train(
+            data, manifest, output, steps=1, device="cpu", input_edge=65, grid_edge=9
+        )
 
     assert not output.exists()

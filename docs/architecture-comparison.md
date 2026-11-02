@@ -11,6 +11,14 @@ scanner receives ordinary RGB and estimates its page extent from that image. Sou
 resampling produces the scan. Geometry annotations supply training targets and
 post-inference scores; the scanner cannot use them as capture inputs.
 
+A later [training-input audit](native-information-audit.md) found three Doc3D
+entries with recorded black-background fractions at or above 0.5 in the shared
+2,111-capture training corpus. One also appears in the legacy eight-capture
+fixture. Those historical corpora fail the current nonblack-background
+requirement. The new guard leaves 1,334 Doc3D and 774 UVDoc captures eligible for
+training, without changing validation captures, split assignments or the
+measurements below.
+
 ## Image-local meta-adaptation diagnostic
 
 The [meta-adaptation pilot](meta-adaptation-experiment.md) trains through an

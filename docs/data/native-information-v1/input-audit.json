@@ -1,0 +1,388 @@
+{
+  "annotation_role": "representation audit only",
+  "complete": true,
+  "coordinate_units": "native source-photo pixel centers; canonicalization only reorders XY",
+  "grid33_annotation_floor_source_px": {
+    "maximum": 8.038887724051985,
+    "median": 0.07024349123773951,
+    "p95": 0.35294304423400846
+  },
+  "legacy_fixed_eight_background_policy": {
+    "blocked_captures": [
+      {
+        "black_background_fraction": 0.6267860997194042,
+        "id": "doc3d-9_8-vc_Page_039-jJr0001",
+        "reason": "at least half of the recorded background is black",
+        "source_dataset": "doc3d"
+      }
+    ],
+    "compliant": false,
+    "eligible_capture_ids_sha256": "ae867978a565b7edc40c2537c85f106ff5feec680493d210d0d08f988d47ca2d",
+    "eligible_counts_by_source": {
+      "doc3d": 3,
+      "uvdoc-raw": 4
+    },
+    "manifest_mutated": false,
+    "maximum_black_background_fraction_exclusive": 0.5,
+    "selected_captures": 8,
+    "split_assignments_changed": false
+  },
+  "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+  "model_trained": false,
+  "native_rgb_loaded_for_model": false,
+  "qualifies_scanner_accuracy": false,
+  "schema": "oneshotscan-native-information-input-audit-v2",
+  "selected_background_policy": {
+    "blocked_captures": [],
+    "captures": [
+      {
+        "black_background_fraction": 0.0,
+        "id": "doc3d-hf1-1_230_1-pr_Page_402-6es0001",
+        "source_dataset": "doc3d"
+      },
+      {
+        "black_background_fraction": 0.0,
+        "id": "doc3d-hf1-978_5-pp_Page_228-ZSO0001",
+        "source_dataset": "doc3d"
+      },
+      {
+        "black_background_fraction": 0.0,
+        "id": "doc3d-hf1-2_232_2-pp_Page_760-7OV0001",
+        "source_dataset": "doc3d"
+      },
+      {
+        "black_background_fraction": 0.0,
+        "id": "doc3d-hf1-2_701_4-pp_Page_082-HgM0001",
+        "source_dataset": "doc3d"
+      },
+      {
+        "id": "00_00000_1",
+        "source_dataset": "uvdoc-raw"
+      },
+      {
+        "id": "00_00001_1",
+        "source_dataset": "uvdoc-raw"
+      },
+      {
+        "id": "00_00002_1",
+        "source_dataset": "uvdoc-raw"
+      },
+      {
+        "id": "00_00003_1",
+        "source_dataset": "uvdoc-raw"
+      }
+    ],
+    "compliant": true,
+    "eligible_capture_ids": [
+      "doc3d-hf1-1_230_1-pr_Page_402-6es0001",
+      "doc3d-hf1-978_5-pp_Page_228-ZSO0001",
+      "doc3d-hf1-2_232_2-pp_Page_760-7OV0001",
+      "doc3d-hf1-2_701_4-pp_Page_082-HgM0001",
+      "00_00000_1",
+      "00_00001_1",
+      "00_00002_1",
+      "00_00003_1"
+    ],
+    "eligible_counts_by_source": {
+      "doc3d": 4,
+      "uvdoc-raw": 4
+    },
+    "manifest_mutated": false,
+    "maximum_black_background_fraction_exclusive": 0.5,
+    "schema": "oneshotscan-training-background-policy-v1",
+    "selected_capture_ids": [
+      "doc3d-hf1-1_230_1-pr_Page_402-6es0001",
+      "doc3d-hf1-978_5-pp_Page_228-ZSO0001",
+      "doc3d-hf1-2_232_2-pp_Page_760-7OV0001",
+      "doc3d-hf1-2_701_4-pp_Page_082-HgM0001",
+      "00_00000_1",
+      "00_00001_1",
+      "00_00002_1",
+      "00_00003_1"
+    ],
+    "split_assignments_changed": false
+  },
+  "source_index_sha256": "2ca1a9f3d9b93b271eaffcc6cbcdf764bea7a88c6ce0c341f2cef7027488e629",
+  "source_sha256": "8f75ba907d372e850bea35bb8f7eedc7f6a6c50682f0b003483997f24aafc87f",
+  "training_captures": [
+    {
+      "aspect": 1.321713924407959,
+      "black_background_fraction": 0.0,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 3.602017628032873,
+        "median": 0.037801269327010584,
+        "p95": 0.3024434220831679
+      },
+      "id": "doc3d-hf1-1_230_1-pr_Page_402-6es0001",
+      "native_xy_bounds_px": {
+        "maximum": [
+          347.71913146972656,
+          364.50881347656247
+        ],
+        "minimum": [
+          39.720442581176755,
+          100.212158203125
+        ]
+      },
+      "prepared_sample_sha256": "b1fbcb05e124f05c6cea2ae801002b47427449be4a0e7ac1df98b9ad3f123bae",
+      "source_dataset": "doc3d",
+      "source_rgb_hw": [
+        448,
+        448
+      ],
+      "source_rgb_sha256": "16a61c93a59f3db4e6664bc6bbfaf08e985e5c0817d42afe2cc6f885697f3137"
+    },
+    {
+      "aspect": 0.7114976048469543,
+      "black_background_fraction": 0.0,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 8.038887724051985,
+        "median": 0.04929616861060418,
+        "p95": 0.5627760312925556
+      },
+      "id": "doc3d-hf1-978_5-pp_Page_228-ZSO0001",
+      "native_xy_bounds_px": {
+        "maximum": [
+          363.9921875,
+          403.05683593749995
+        ],
+        "minimum": [
+          75.94552001953124,
+          77.63376693725586
+        ]
+      },
+      "prepared_sample_sha256": "f392a3556bec11e23d413048c5f336ae41e47bacd284f6582ed9ad97bfbe183d",
+      "source_dataset": "doc3d",
+      "source_rgb_hw": [
+        448,
+        448
+      ],
+      "source_rgb_sha256": "0dd0766cc75c37ca0113f19f395852668a175a0444f38f7314dc663f94a54507"
+    },
+    {
+      "aspect": 0.7718199491500854,
+      "black_background_fraction": 0.0,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 1.6598906602580175,
+        "median": 0.025570420282949143,
+        "p95": 0.24030712162459908
+      },
+      "id": "doc3d-hf1-2_232_2-pp_Page_760-7OV0001",
+      "native_xy_bounds_px": {
+        "maximum": [
+          288.6774169921875,
+          299.40063171386714
+        ],
+        "minimum": [
+          76.72014923095702,
+          18.559927558898924
+        ]
+      },
+      "prepared_sample_sha256": "b8195afbb342863810c2b8d97d1ae88d525664ed430494c194ff6debca8a53ec",
+      "source_dataset": "doc3d",
+      "source_rgb_hw": [
+        448,
+        448
+      ],
+      "source_rgb_sha256": "17e40f009fa81201b248481118f718c9ad7db24304b2d0ab53aadedde7a01da3"
+    },
+    {
+      "aspect": 0.8376295566558838,
+      "black_background_fraction": 0.0,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 2.207296790012545,
+        "median": 0.0428734168320073,
+        "p95": 0.19753141128883075
+      },
+      "id": "doc3d-hf1-2_701_4-pp_Page_082-HgM0001",
+      "native_xy_bounds_px": {
+        "maximum": [
+          381.0597290039062,
+          360.5317077636719
+        ],
+        "minimum": [
+          142.2138244628906,
+          71.60716171264647
+        ]
+      },
+      "prepared_sample_sha256": "bf89b71f500e6557dc0a59a9d67039aadddc031a1d8d1a3bd7a7991b09a7248f",
+      "source_dataset": "doc3d",
+      "source_rgb_hw": [
+        448,
+        448
+      ],
+      "source_rgb_sha256": "1751e31e53d7d8828c9ce026f0653b5689a7b42c720cec684d7e547e843b25ec"
+    },
+    {
+      "aspect": 0.7046168446540833,
+      "black_background_fraction": null,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 2.211911161269408,
+        "median": 0.11326153038954385,
+        "p95": 0.5248757874505452
+      },
+      "id": "00_00000_1",
+      "native_xy_bounds_px": {
+        "maximum": [
+          958.9999961853027,
+          1533.4896850585938
+        ],
+        "minimum": [
+          129.99999141693115,
+          355.0
+        ]
+      },
+      "prepared_sample_sha256": "104eabfecdef87e465ffd8ba5def626b089b7adf79d4c6d49ab46dd7c91e9bea",
+      "source_dataset": "uvdoc-raw",
+      "source_rgb_hw": [
+        1920,
+        1080
+      ],
+      "source_rgb_sha256": "214b867ca3c690b411817b05e83f9f0476773d377bf376a76ca4e5475715b481"
+    },
+    {
+      "aspect": 0.7047761082649231,
+      "black_background_fraction": null,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 1.4807704273841609,
+        "median": 0.11570490583303827,
+        "p95": 0.3415964725437398
+      },
+      "id": "00_00001_1",
+      "native_xy_bounds_px": {
+        "maximum": [
+          971.0000534057617,
+          1544.6270751953125
+        ],
+        "minimum": [
+          115.75099849700928,
+          310.2383117675781
+        ]
+      },
+      "prepared_sample_sha256": "2ac6f03e5b63316595deb96854abf867ada75e7f60f99a12e552ad1dbffbd06f",
+      "source_dataset": "uvdoc-raw",
+      "source_rgb_hw": [
+        1920,
+        1080
+      ],
+      "source_rgb_sha256": "9b386c5af8777c8679f5483755bfd7f3a07bea0ef41bff1684c0d0b3d6d8b35e"
+    },
+    {
+      "aspect": 0.7077028751373291,
+      "black_background_fraction": null,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 1.4770558099630797,
+        "median": 0.11821272193537004,
+        "p95": 0.3669688333968605
+      },
+      "id": "00_00002_1",
+      "native_xy_bounds_px": {
+        "maximum": [
+          1019.9999694824219,
+          1573.05859375
+        ],
+        "minimum": [
+          144.99999856948853,
+          358.0
+        ]
+      },
+      "prepared_sample_sha256": "11df9a15822d8407ebadbade076effabf83c728a307d81cb0d0e15e748f9e3a5",
+      "source_dataset": "uvdoc-raw",
+      "source_rgb_hw": [
+        1920,
+        1080
+      ],
+      "source_rgb_sha256": "10f46f0cef24ba2727d3dc0082d0b97bd4ea47e99913c332f504a71c60e3671a"
+    },
+    {
+      "aspect": 0.7085398435592651,
+      "black_background_fraction": null,
+      "grid33_annotation_floor_source_px": {
+        "maximum": 1.6292728029674122,
+        "median": 0.12358880315226244,
+        "p95": 0.35638302556231394
+      },
+      "id": "00_00003_1",
+      "native_xy_bounds_px": {
+        "maximum": [
+          1000.4999923706055,
+          1530.1797790527344
+        ],
+        "minimum": [
+          120.11407279968262,
+          332.21350860595703
+        ]
+      },
+      "prepared_sample_sha256": "0f73eb36b3078d2f058eaba5f8f806df995e61a7e51e16967b05eb96f68266c1",
+      "source_dataset": "uvdoc-raw",
+      "source_rgb_hw": [
+        1920,
+        1080
+      ],
+      "source_rgb_sha256": "b9877fefead84647661b7cd73b6fdda65c440a1dea99635fc663fb799bcbaac8"
+    }
+  ],
+  "training_textures": [
+    {
+      "family": "06",
+      "name": "UVDoc_raw/textures/06-01.png",
+      "sha256": "eafc3f30ee93deb1de4b3500df2e3bdb958b6f814dfd8d8c02726598d9051077",
+      "split": "train"
+    },
+    {
+      "family": "06",
+      "name": "UVDoc_raw/textures/06-05.png",
+      "sha256": "ca2e2ded8a6ea6750721a2fd18c340a378f8a439922666f7b424afb21989b21b",
+      "split": "train"
+    },
+    {
+      "family": "06",
+      "name": "UVDoc_raw/textures/06-10.png",
+      "sha256": "bcb6a1e32b636b2aac1d33aa89a66381410bba210d25fdd7a044b98e73a90216",
+      "split": "train"
+    },
+    {
+      "family": "07",
+      "name": "UVDoc_raw/textures/07-01.png",
+      "sha256": "3019a2689b61b8fe1c59579c16560264a1ba1db25ffc966ee2cc6cdcb5025725",
+      "split": "train"
+    }
+  ],
+  "unit_checks": [
+    "known 640-to-1920x1080 point conversion",
+    "canonicalization preserves every native XY value",
+    "pixel-extent encode/decode round trip"
+  ],
+  "whole_training_background_policy": {
+    "blocked_captures": [
+      {
+        "black_background_fraction": 0.6267860997194042,
+        "id": "doc3d-9_8-vc_Page_039-jJr0001",
+        "reason": "at least half of the recorded background is black",
+        "source_dataset": "doc3d"
+      },
+      {
+        "black_background_fraction": 0.5405703991949955,
+        "id": "doc3d-hf1-1_887_4-tc_Page_380-Xsv0001",
+        "reason": "at least half of the recorded background is black",
+        "source_dataset": "doc3d"
+      },
+      {
+        "black_background_fraction": 0.5221043124858885,
+        "id": "doc3d-hf1-1_922_7-pp_Page_222-i450001",
+        "reason": "at least half of the recorded background is black",
+        "source_dataset": "doc3d"
+      }
+    ],
+    "compliant": false,
+    "eligible_capture_ids_sha256": "2a9cc3cf41da2e9c0066a62ae71d052b022bb4162a443aeeb467d24356b24410",
+    "eligible_counts_by_source": {
+      "doc3d": 1334,
+      "uvdoc-raw": 774
+    },
+    "manifest_mutated": false,
+    "maximum_black_background_fraction_exclusive": 0.5,
+    "selected_captures": 2111,
+    "split_assignments_changed": false
+  }
+}

@@ -24,9 +24,12 @@ query samples and 97,557,504 coordinate evaluations per run, including neighbors
 Those samples are drawn from the existing annotated geometry; they do not
 increase the number of independent surfaces.
 
-Training uses 774 UVDoc geometries and four non-black examples from the public
-Doc3D author sample. Validation uses predicted RGB boundaries and separate
-geometry and texture families. Checkpoint selection scores every model on the
+Training uses 774 UVDoc geometries and four examples from the public Doc3D
+author sample. A later [input audit](native-information-audit.md) found that one
+of those Doc3D captures has a recorded black-background fraction of 0.6268.
+The historical training inputs fail the current requirement for a fraction
+below 0.5. Validation uses predicted RGB boundaries and separate geometry and
+texture families. Checkpoint selection scores every model on the
 same 45 × 31 material coordinates in the 320-square input frame. The full
 scanner is then scored at another fixed set of 177 × 121 material coordinates.
 Repeated use of this development split prevents interpreting it as an
