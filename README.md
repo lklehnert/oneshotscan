@@ -8,6 +8,16 @@ at inference.
 
 ## Current experiments
 
+The [image-local meta-adaptation pilot](docs/meta-adaptation-experiment.md)
+trained a model through an unlabeled parameter update. On eight training
+captures, that update lowered its dense mapping error from 4.491 / 17.412 to
+1.065 / 3.377 pixels median / p95 in the prepared 640-pixel analysis frame.
+The joint-trained model without adaptation scored 0.452 / 1.876 pixels. The
+capacity gate and a subsequent known-view comparison both failed. This
+training-only trial adds no native scanner result.
+
+### Training-content retrieval and C4
+
 The [training-content retrieval experiment](docs/content-and-cyclic-experiments.md)
 rejected all 126 native development captures. Its median and p95 mapping errors
 both equal the 2,202.907-pixel rejection penalty. A known-training-page control

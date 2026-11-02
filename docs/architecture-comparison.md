@@ -11,6 +11,20 @@ scanner receives ordinary RGB and estimates its page extent from that image. Sou
 resampling produces the scan. Geometry annotations supply training targets and
 post-inference scores; the scanner cannot use them as capture inputs.
 
+## Image-local meta-adaptation diagnostic
+
+The [meta-adaptation pilot](meta-adaptation-experiment.md) trains through an
+unlabeled parameter update for each photograph. It uses the conventional C1
+architecture in both arms. On eight training captures, dense mapping errors
+after the update were 1.065 pixels median and 3.377 pixels p95 in the prepared
+640-pixel analysis frame. The joint-trained model without adaptation measured
+0.452 and 1.876 pixels. The predefined capacity gate failed.
+
+A follow-up on four new transformed views per training photograph also failed
+its diagnostic comparison. These experiments stopped before full-corpus
+training or scanner integration. They add no native scanner row or gallery;
+the complete scanner comparisons below retain their existing protocols.
+
 ## Training-content retrieval and C4 learning constraints
 
 The [content-retrieval scanner](content-and-cyclic-experiments.md) automatically

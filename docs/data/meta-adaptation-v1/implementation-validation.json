@@ -1,0 +1,37 @@
+{
+  "schema": "oneshotscan-meta-adaptation-validation-v1",
+  "complete": true,
+  "source_sha256": {
+    "src/oneshotscan/geometry/meta_adaptation.py": "dcb2d87bcceae3f8468047f71d5fb1896e414d771d07051ae762cdc64370d982",
+    "src/oneshotscan/evaluation/meta_adaptation_control.py": "eea939bf4e586cf4eb9a26fa110c90ceeca5971c342df3858291d8a3ac965b74",
+    "src/oneshotscan/evaluation/meta_adaptation_probe.py": "97d90c886b697fb206cae36bbb3142cb587394dc1dbe668ace793ec4697701ac",
+    "tests/test_meta_adaptation.py": "667304e6ce2208b7b2db01414d1d75fc6e4ee456da7684af6ecfe673437e7a92",
+    "tests/test_meta_adaptation_control.py": "1c241a99c55039a88ea98a6733aad5c2d6f3b9eafe178f9c72e00821e181db75",
+    "tests/test_meta_adaptation_probe.py": "f3c1ad5de116bf590209d0ef38396a6c927c87d5a57fa1c6c46819fadb41fcda"
+  },
+  "source_unchanged": true,
+  "runs": [
+    {
+      "name": "format",
+      "return_code": 0,
+      "wall_seconds": 0.21295561402803287,
+      "log": "format.log",
+      "log_sha256": "7657c5ec367da2c8d4deead1b5f1f8eca9c1b89120ad13df7f855ca4005696b6"
+    },
+    {
+      "name": "cpu-all",
+      "return_code": 0,
+      "wall_seconds": 195.74781422800152,
+      "log": "cpu-all.log",
+      "log_sha256": "f5e26cb2f5c3cea2a6865dcd1584fd455a3e70bb9a31a3a205f4712ced311c11"
+    },
+    {
+      "name": "cuda-family",
+      "return_code": 0,
+      "wall_seconds": 14.458677485003136,
+      "log": "cuda-family.log",
+      "log_sha256": "a49c204c4bce0c401ca3cca8b5e44204605309de3f7fc37418d104eccd5c7800"
+    }
+  ],
+  "manual_review": "purpose grouping, multiline guards, block spacing, pixel-extent restoration, disposable state and all-query scoring reviewed"
+}
