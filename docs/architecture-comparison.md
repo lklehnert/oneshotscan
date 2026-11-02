@@ -11,6 +11,28 @@ scanner receives ordinary RGB and estimates its page extent from that image. Sou
 resampling produces the scan. Geometry annotations supply training targets and
 post-inference scores; the scanner cannot use them as capture inputs.
 
+## Latest completed connection and symmetry trials
+
+The [mapping-connection experiment](mapping-connection-experiment.md) predicts
+changes in mapping derivatives and three source-position anchors. It measured
+14.272 pixels median and 44.512 pixels p95 on all 126 native captures. Its
+coordinate control measured 10.894 and 26.833 pixels. Both returned all 126
+scans with exact source-pixel replay, and both fail the accuracy target.
+The models share initial image features and a training schedule; their heads,
+objectives and parameter counts differ. The coordinate arm is a control within
+this experiment.
+
+The [native gallery](examples/mapping-connection-native-v1/gallery.md) keeps the
+raw photographs first, with cases in columns and configurations in rows.
+[Diagnostic links](examples/mapping-connection-native-v1/diagnostics.md) expose
+sampling locations, illumination fields and corrected scans. Annotation-assisted
+component replacements identify remaining errors in both the learned field and
+its placement anchors. They do not establish scanner accuracy.
+
+The separate [single-object symmetry screen](symmetry-cue-experiment.md) tests a
+weight-free cue on all 126 captures. Fine-scale aggregate preference is weak;
+the screen supplies no complete geometry or aspect-ratio estimate.
+
 ## Fresh heuristic and learned formulations
 
 The fully heuristic scanner uses RGB contrast, connected curved traces and an
@@ -151,6 +173,8 @@ Where an original trial saved no cue-density image, the gallery omits that link.
 | Hard joint categorical source sites | 126 | 22.109 | 53.820 |
 | Independent categorical sites, same weights | 126 | 22.065 | 54.499 |
 | Independent source-region graph | 126 | 11.273 | 29.623 |
+| RGB mapping connection | 126 | 14.272 | 44.512 |
+| Mapping experiment: coordinate control | 126 | 10.894 | 26.833 |
 | Weight-free image-domain harmonic coordinates | 117 | 7.490 | 2202.907 |
 | Weight-free whitespace geometry | 126 | 13.626 | 88.493 |
 | Whitespace scanner: boundary-only control | 126 | 11.013 | 101.326 |

@@ -1,0 +1,11 @@
+{
+  "source_report": "data/symmetry-cue-report.json",
+  "source_report_sha256": "910acd75740c50d9f5f603e3347cad078828b741ee12c37aaec6eb322255928b",
+  "same_native_cases": [
+    "08_00010_1",
+    "08_00018_1",
+    "10_00041_1"
+  ],
+  "image_integrity": "examples/connection-symmetry-v1/integrity.json",
+  "primary_source": "https://cris.huji.ac.il/en/publications/continuous-symmetry-measures/"
+}

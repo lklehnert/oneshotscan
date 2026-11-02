@@ -8,6 +8,23 @@ at inference.
 
 ## Current experiments
 
+The [mapping-connection experiment](docs/mapping-connection-experiment.md) and
+its coordinate control completed the fixed 126-capture native protocol. Both
+returned 126 scans with exact source-pixel replay. Mapping errors, including
+unsupported-point penalties, were 14.272 pixels median and 44.512 pixels p95
+for the connection model, and 10.894 and 26.833 pixels for the control. Both
+miss the target of below 1 pixel median and 2 pixels p95. The
+[native comparison](docs/examples/mapping-connection-native-v1/gallery.md) shows
+the same three photographs, with raw inputs first. Its
+[diagnostics](docs/examples/mapping-connection-native-v1/diagnostics.md) retain
+sampling locations, illumination fields and corrected scans.
+
+A separate [single-object symmetry screen](docs/symmetry-cue-experiment.md)
+found weak aggregate evidence at fine displacement scales. This annotation-
+assisted cue diagnostic supplies no complete scanner mapping.
+
+### Earlier color and categorical trials
+
 The [color and categorical study](docs/chromatic-and-joint-experiments.md)
 evaluated RGB color reconstruction without learned weights and joint categorical
 geometry with learned neighbor costs on all 126 native development captures.

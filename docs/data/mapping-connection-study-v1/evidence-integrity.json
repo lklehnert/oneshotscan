@@ -1,0 +1,19 @@
+{
+  "native_gallery_sha256": "307e9a39779be87f01a3b8f7e3bcae623b17a1e8667f696f0bd101bbb7e3fa55",
+  "unique_native_images_checked": 45,
+  "image_bytes": 21564206,
+  "raw_archives_checked": [
+    "connection-08_00010_1-raw.npz",
+    "connection-08_00018_1-raw.npz",
+    "connection-10_00041_1-raw.npz",
+    "coordinate_control-08_00010_1-raw.npz",
+    "coordinate_control-08_00018_1-raw.npz",
+    "coordinate_control-10_00041_1-raw.npz"
+  ],
+  "raw_bytes": 44999694,
+  "symmetry_files_checked": 9,
+  "local_document_links_checked": 616,
+  "implementation_validation_sha256": "225313cb965e517cb5bb1af873e318e92d59a59c12043fa543f284566251dfbd",
+  "results_sha256": "30b3720d655a5cb12be578cd55ab702d98ec88f10f0371dd5d44ea7367d0afb1",
+  "cue_images_all_zero": true
+}

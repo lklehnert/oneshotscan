@@ -3122,6 +3122,58 @@
         ],
         "source_metric_frame": "actual input-photo pixels"
       }
+    },
+    "mapping_connection": {
+      "captures": 126,
+      "accepted": 126,
+      "rejected": 0,
+      "all_source_replay_exact": true,
+      "map_error_source_px_all_captures": {
+        "maximum": 133.98776856034536,
+        "median": 14.272074689984297,
+        "p95": 44.512217940307934
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 36.78406569606631,
+        "median": 3.1122965732197656,
+        "p95": 9.91107673292052
+      },
+      "report": {
+        "path": "data/mapping-connection-study-v1/connection-native-report.json",
+        "sha256": "3c8bdb81bfe5e4550920a5430a0446b0eabf5d98e6c6e565ecc6d2a59aaca3e1"
+      },
+      "target": {
+        "achieved": false,
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0,
+        "frame": "native source-photo pixels including failures and unsupported points"
+      }
+    },
+    "mapping_coordinate_control": {
+      "captures": 126,
+      "accepted": 126,
+      "rejected": 0,
+      "all_source_replay_exact": true,
+      "map_error_source_px_all_captures": {
+        "maximum": 93.03578668178939,
+        "median": 10.894152121772166,
+        "p95": 26.83286181160478
+      },
+      "map_error_320eq_px_all_captures": {
+        "maximum": 18.448395343781495,
+        "median": 2.3970486631017214,
+        "p95": 6.153558905937295
+      },
+      "report": {
+        "path": "data/mapping-connection-study-v1/coordinate_control-native-report.json",
+        "sha256": "625040f2a6a3fa14f5efd9cb55eafcfa9c22b143ebe11ddffa192ad0e62e006c"
+      },
+      "target": {
+        "achieved": false,
+        "median_below_px": 1.0,
+        "p95_below_px": 2.0,
+        "frame": "native source-photo pixels including failures and unsupported points"
+      }
     }
   },
   "additional_geometry_archives": {
@@ -36752,5 +36804,16 @@
       "median_below_px": 1.0,
       "p95_below_px": 2.0
     }
+  },
+  "mapping_connection_experiment": {
+    "results": "mapping-connection-results.json",
+    "sha256": "30b3720d655a5cb12be578cd55ab702d98ec88f10f0371dd5d44ea7367d0afb1",
+    "scanner_target_achieved": false,
+    "coordinate_arm_role": "control; feature-initialization and data matched, not parameter-count matched"
+  },
+  "single_object_symmetry_diagnostic": {
+    "results": "symmetry-cue-results.json",
+    "sha256": "947989162d8831a7e2d4f1755a957ee8f4ba90c510c470cfdcbfafe997eb5d4c",
+    "qualifies_scanner_accuracy": false
   }
 }

@@ -1,0 +1,297 @@
+{
+  "diagnostics": {
+    "component-decomposition": {
+      "qualifies_scanner_accuracy": false,
+      "sha256": "11a558687fdf9f7a2bad88d2c82e91f7479872103374e311caeaf2d5a062bde5",
+      "source_report": "data/mapping-connection-study-v1/component-decomposition.json"
+    },
+    "representation-control": {
+      "qualifies_scanner_accuracy": false,
+      "sha256": "ab46bb98a0808cc6835aac13279a3fda8a23be75a4f8a9d09902524a6316f7b4",
+      "source_report": "data/mapping-connection-study-v1/representation-control.json"
+    }
+  },
+  "implementation_validation": {
+    "cpu": {
+      "passed": 2705,
+      "skipped": 92,
+      "warnings": 94
+    },
+    "cuda_family": {
+      "passed": 59
+    },
+    "format_files": 18,
+    "path": "data/mapping-connection-study-v1/implementation-validation.json",
+    "sha256": "225313cb965e517cb5bb1af873e318e92d59a59c12043fa543f284566251dfbd"
+  },
+  "regimes": {
+    "connection": {
+      "320eq_px": {
+        "maximum": 36.78406569606631,
+        "median": 3.1122965732197656,
+        "p95": 9.91107673292052
+      },
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "geometry_total_ms": {
+        "maximum": 973.8452570163645,
+        "median": 325.1957250176929,
+        "p95": 595.8967289770953
+      },
+      "initial_feature_sha256": "e07db788fd13464554d47cad56fe76b7563f5f38a6c960fa5edf8604d68b0a06",
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 36.60075678720359,
+              "median": 4.514237956988743,
+              "p95": 12.728888856051032
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 133.00585822461395,
+              "median": 19.792482286644116,
+              "p95": 55.180343891510155
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 32.25133231666678,
+              "median": 3.0983699490006575,
+              "p95": 9.69445288673352
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 118.559416980625,
+              "median": 14.155708373468464,
+              "p95": 43.259411845983664
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 36.78406569606631,
+              "median": 3.066644606920123,
+              "p95": 9.723642938051729
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 133.98776856034536,
+              "median": 14.083896902445819,
+              "p95": 43.834170225495285
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 36.78406569606631,
+              "median": 3.1608229655813,
+              "p95": 10.998270190918186
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 133.98776856034536,
+              "median": 14.719583284073423,
+              "p95": 50.406355999232716
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 126,
+        "horizontal": {
+          "captures_with_usable_lines": 126,
+          "curvature_rms_median": 2.096871499039999,
+          "curvature_rms_p95": 5.1204032045848145,
+          "mean_point_coverage": 0.9977479310812644
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 0,
+        "vertical": {
+          "captures_with_usable_lines": 126,
+          "curvature_rms_median": 2.174642054838351,
+          "curvature_rms_p95": 5.580366776624953,
+          "mean_point_coverage": 0.9984533984533984
+        }
+      },
+      "model_sha256": "6489bf1fa97ad9a3b2b3dc14e5d38a2c065e0d3b7cfca26069656e7e466d6d75",
+      "parameters": 5250717,
+      "rejected": 0,
+      "relative_aspect_error": {
+        "maximum": 0.4318697990357472,
+        "median": 0.1026399755704484,
+        "p95": 0.297086856669657
+      },
+      "sha256": "3c8bdb81bfe5e4550920a5430a0446b0eabf5d98e6c6e565ecc6d2a59aaca3e1",
+      "source_px": {
+        "maximum": 133.98776856034536,
+        "median": 14.272074689984297,
+        "p95": 44.512217940307934
+      },
+      "source_report": "data/mapping-connection-study-v1/connection-native-report.json",
+      "training_resources": {
+        "device": "NVIDIA GeForce RTX 3070",
+        "peak_cuda_allocated_bytes": 363571200,
+        "peak_process_ram_bytes": 4998348800,
+        "segment_wall_seconds": 402.34056823397987
+      },
+      "training_summary": "data/mapping-connection-study-v1/connection-training.json",
+      "training_summary_sha256": "4592d05b39e964aeabae3d75630056e7d0d6d614fe8c2773879995b26f836f63"
+    },
+    "coordinate_control": {
+      "320eq_px": {
+        "maximum": 18.448395343781495,
+        "median": 2.3970486631017214,
+        "p95": 6.153558905937295
+      },
+      "accepted": 126,
+      "all_source_replay_exact": true,
+      "captures": 126,
+      "geometry_total_ms": {
+        "maximum": 1000.3465110203251,
+        "median": 474.7181384882424,
+        "p95": 826.2317805056227
+      },
+      "initial_feature_sha256": "e07db788fd13464554d47cad56fe76b7563f5f38a6c960fa5edf8604d68b0a06",
+      "mapping_regions": {
+        "aggregation": "pooled material-lattice points, including rejection penalties",
+        "annotation_role": "post-inference region labels only",
+        "fold_threshold_normal_turn_degrees": 10.0,
+        "page_margin_fraction_per_edge": 0.05,
+        "regions": {
+          "fold_normal_turn_ge10deg": {
+            "320eq_px": {
+              "maximum": 18.262267567988392,
+              "median": 3.296270395270312,
+              "p95": 8.896350287916281
+            },
+            "captures_with_region": 126,
+            "points": 118391,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 79.29533133097688,
+              "median": 15.397483316346076,
+              "p95": 38.1757563516485
+            }
+          },
+          "interior": {
+            "320eq_px": {
+              "maximum": 14.653835815838573,
+              "median": 2.3566883360310813,
+              "p95": 6.164302328798938
+            },
+            "captures_with_region": 126,
+            "points": 2163672,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 82.15377260946488,
+              "median": 10.656640672539709,
+              "p95": 26.783445220006783
+            }
+          },
+          "nonfold": {
+            "320eq_px": {
+              "maximum": 18.448395343781495,
+              "median": 2.3654394522561435,
+              "p95": 5.98293411579244
+            },
+            "captures_with_region": 126,
+            "points": 2580151,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 93.03578668178939,
+              "median": 10.747855284079954,
+              "p95": 26.019817205056647
+            }
+          },
+          "page_margin_5percent": {
+            "320eq_px": {
+              "maximum": 18.448395343781495,
+              "median": 2.533833548279576,
+              "p95": 6.101201465982398
+            },
+            "captures_with_region": 126,
+            "points": 534870,
+            "rejected_captures_with_region": 0,
+            "source_px": {
+              "maximum": 93.03578668178939,
+              "median": 11.676841482320953,
+              "p95": 27.028503676762472
+            }
+          }
+        },
+        "scoring_grid_hw": [
+          177,
+          121
+        ]
+      },
+      "material_lines": {
+        "aggregation": "equal capture weights, conditional on usable lines",
+        "captures": 126,
+        "captures_with_line_scores": 126,
+        "horizontal": {
+          "captures_with_usable_lines": 126,
+          "curvature_rms_median": 2.1627950076317077,
+          "curvature_rms_p95": 4.130329808582132,
+          "mean_point_coverage": 0.9999864333197667
+        },
+        "normalization": "1000-pixel output long edge",
+        "rejected_captures": 0,
+        "vertical": {
+          "captures_with_usable_lines": 126,
+          "curvature_rms_median": 2.13559628714677,
+          "curvature_rms_p95": 4.645350833455792,
+          "mean_point_coverage": 1.0
+        }
+      },
+      "model_sha256": "cb73742daccfc42bfa14cac6befa1b0efccfd8bdbb35c90ec330496c36a022fe",
+      "parameters": 3557817,
+      "rejected": 0,
+      "relative_aspect_error": {
+        "maximum": 0.39874087211914366,
+        "median": 0.10882777473367056,
+        "p95": 0.26318868246922283
+      },
+      "sha256": "625040f2a6a3fa14f5efd9cb55eafcfa9c22b143ebe11ddffa192ad0e62e006c",
+      "source_px": {
+        "maximum": 93.03578668178939,
+        "median": 10.894152121772166,
+        "p95": 26.83286181160478
+      },
+      "source_report": "data/mapping-connection-study-v1/coordinate_control-native-report.json",
+      "training_resources": {
+        "device": "NVIDIA GeForce RTX 2080",
+        "peak_cuda_allocated_bytes": 366159872,
+        "peak_process_ram_bytes": 5030273024,
+        "segment_wall_seconds": 855.9193637549761
+      },
+      "training_summary": "data/mapping-connection-study-v1/coordinate_control-training.json",
+      "training_summary_sha256": "dfbfb93ba6418b218fcd3f82c49f64e4c39aea9240a12788677b1da95e4cca81"
+    }
+  },
+  "schema": "oneshotscan-mapping-connection-study-v1",
+  "scoring_frame": "native source-photo pixels including failures and unsupported points",
+  "target_achieved": false,
+  "visual_comparison": {
+    "cue_density_semantics": "all-zero displays; neither network emits source-cue locations",
+    "path": "examples/mapping-connection-native-v1/gallery.json",
+    "sha256": "307e9a39779be87f01a3b8f7e3bcae623b17a1e8667f696f0bd101bbb7e3fa55"
+  }
+}
