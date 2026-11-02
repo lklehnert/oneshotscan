@@ -150,6 +150,7 @@ Where an original trial saved no cue-density image, the gallery omits that link.
 | Zero-height geodesic control (non-ML) | 126 | 9.326 | 43.483 |
 | Hard joint categorical source sites | 126 | 22.109 | 53.820 |
 | Independent categorical sites, same weights | 126 | 22.065 | 54.499 |
+| Independent source-region graph | 126 | 11.273 | 29.623 |
 | Weight-free image-domain harmonic coordinates | 117 | 7.490 | 2202.907 |
 | Weight-free whitespace geometry | 126 | 13.626 | 88.493 |
 | Whitespace scanner: boundary-only control | 126 | 11.013 | 101.326 |
@@ -209,8 +210,8 @@ geometry-only scans, with illumination correction disabled. Select an image to
 open its native-resolution PNG; only its browser display is scaled to fit the
 table.
 
-Across the base and supplemental galleries, 58 measured configurations are
-shown. Of these, 57 have full 126-capture reports; the triangulated-sheet row
+Across the base and supplemental galleries, 59 measured configurations are
+shown. Of these, 58 have full 126-capture reports; the triangulated-sheet row
 remains a three-case probe. The three
 appearance conditions share one architecture and initialization. Rejected
 captures show their failure reason in place of a scan. The derivative-map and
@@ -1207,9 +1208,18 @@ to this comparison.
 
 The [source-region graph trial](source-region-graph-experiment.md) replaces the
 image encoder and paper-coordinate decoder with message passing on RGB-selected
-source nodes. Its full-corpus scanner evaluation is pending. The documented
-annotation-transfer and eight-training-capture controls use different inputs or
-coordinate frames from the native scanner protocol.
+source nodes. After 50,000 from-scratch updates on all 2,111 training captures,
+it scored 11.273 px median and 29.623 px p95 across all 126 native development
+captures. All captures were accepted, and 32 unsupported points received the
+source-diagonal penalty. The linked experiment shows the same three native
+inputs, actual graph nodes, rectification, illumination field and corrected scan.
+Its separate annotation-transfer and eight-training-capture controls use
+different inputs or coordinate frames from the native scanner protocol.
+
+| Architecture | 08_00010_1: curled portrait | 08_00018_1: deep fold | 10_00041_1: landscape |
+| --- | --- | --- | --- |
+| Raw input | [![Curled portrait input](examples/source-region-graph-native-v1/08_00010_1-input.png)](examples/source-region-graph-native-v1/08_00010_1-input.png) | [![Deep-fold input](examples/source-region-graph-native-v1/08_00018_1-input.png)](examples/source-region-graph-native-v1/08_00018_1-input.png) | [![Landscape input](examples/source-region-graph-native-v1/10_00041_1-input.png)](examples/source-region-graph-native-v1/10_00041_1-input.png) |
+| Independent source-region graph | [![Curled portrait graph scan](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-scan.png) | [![Deep-fold graph scan](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-scan.png) | [![Landscape graph scan](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-scan.png) |
 
 The [chromatic-defocus screen](chromatic-defocus-experiment.md) tests spectral
 edge widths as a non-ML depth cue. It processed all 126 native captures, with

@@ -199,7 +199,7 @@ def test_gallery_refuses_missing_or_duplicate_capture_records(specification, tmp
         export_architecture_gallery(specification, tmp_path / "duplicate")
 
 
-def convert_fresh_report(specification, schema):
+def convert_fresh_report(specification, schema, *, schema_less=False):
     path = Path(specification["architectures"][0]["report"])
     report = json.loads(path.read_text())
     report["protocol"] = {
@@ -227,6 +227,10 @@ def convert_fresh_report(specification, schema):
 
         if record["status"] == "ok" and schema == RGB_SCANNER_SCHEMA:
             save_rgb_diagnostics(directory, record)
+
+    if schema_less:
+        report["protocol"].pop("schema")
+        report["protocol"]["input_contract"] = ["ordinary unmarked RGB photograph"]
 
     path.write_text(json.dumps(report))
     return path
@@ -304,10 +308,13 @@ def test_gallery_keeps_strict_photo_only_checks_for_fresh_schemas(
         export_architecture_gallery(specification, tmp_path / "invalid")
 
 
+@pytest.mark.parametrize("schema_less", [False, True])
 def test_rgb_gallery_keeps_native_diagnostics_and_raw_array_references(
-    specification, tmp_path
+    specification, tmp_path, schema_less
 ):
-    report = convert_fresh_report(specification, RGB_SCANNER_SCHEMA)
+    report = convert_fresh_report(
+        specification, RGB_SCANNER_SCHEMA, schema_less=schema_less
+    )
     output = tmp_path / "rgb-gallery"
     receipt = export_architecture_gallery(specification, output)
     row = receipt["architectures"][0]
@@ -387,14 +394,32 @@ def test_rgb_gallery_checks_diagnostics_before_creating_output(
         "illumination_applied_before_geometry_scoring",
     ],
 )
-def test_rgb_gallery_retains_photo_only_protocol_checks(specification, tmp_path, field):
-    convert_fresh_report(specification, RGB_SCANNER_SCHEMA)
+@pytest.mark.parametrize("schema_less", [False, True])
+def test_rgb_gallery_retains_photo_only_protocol_checks(
+    specification, tmp_path, field, schema_less
+):
+    convert_fresh_report(specification, RGB_SCANNER_SCHEMA, schema_less=schema_less)
     change_report(
         specification, 0, lambda report: report["protocol"].update({field: True})
     )
 
     with pytest.raises(ValueError, match="native photo-only geometry reports"):
         export_architecture_gallery(specification, tmp_path / "invalid-protocol")
+
+
+@pytest.mark.parametrize("contract", [None, ["RGB photo"], ["RGB", "boundary"]])
+def test_schema_less_gallery_requires_the_exact_rgb_only_contract(
+    specification, tmp_path, contract
+):
+    convert_fresh_report(specification, RGB_SCANNER_SCHEMA, schema_less=True)
+    change_report(
+        specification,
+        0,
+        lambda report: report["protocol"].update(input_contract=contract),
+    )
+
+    with pytest.raises(ValueError, match="native photo-only geometry reports"):
+        export_architecture_gallery(specification, tmp_path / "invalid-contract")
 
 
 def test_gallery_does_not_overwrite_existing_outputs_or_exceed_storage_cap(

@@ -1,6 +1,8 @@
 # Source-region graph geometry
 
-This experiment tests geometry prediction on an irregular graph whose nodes are selected from the photograph. Each node receives RGB patch samples and exchanges features with nearby nodes. The model predicts page coordinates at the nodes, and a classical triangle-mesh inverse supplies source coordinates for rectification. The model starts from random weights.
+The source-region graph model scored 11.273 px median mapping error and 29.623 px p95 across all 126 fixed native development captures. All captures were accepted. The result fails the <1 px median / <2 px p95 target.
+
+Each RGB-selected graph node receives patch samples and exchanges features with nearby nodes. The model predicts page coordinates at those nodes, and a classical triangle-mesh inverse supplies source coordinates for rectification. Training starts from random weights.
 
 ## Difference from earlier approaches
 
@@ -53,8 +55,40 @@ its p95 changed from 1.747 to 1.482 pixels. The remaining large error persists
 even when annotations select the nearest candidate. The audit changed no scanner
 defaults.
 
-A from-scratch 50,000-step graph trial is running on this corpus, followed by
-complete native evaluation on all 126 development captures. Its scanner result
-remains pending.
+## Complete native scanner result
+
+The 3,066,378-parameter model completed 50,000 updates with batch size four and saw all 2,111 training captures. The run presented 200,000 compositions drawn from the two cached views per capture. It took 3,670.6 seconds on an RTX 2080, with 1,758,874,624 bytes of peak allocated CUDA memory and 4,897,828,864 bytes of peak process RAM.
+
+Evaluation retained all 2,698,542 scoring points from the 177 × 121 lattice across 126 captures. The cached per-point errors reproduced the reported quantiles exactly. Thirty-two points across five captures received the 2,202.907 px unsupported-point penalty.
+
+| Region or coordinate frame | Median mapping error | p95 mapping error |
+| --- | ---: | ---: |
+| All native source-photo points | 11.273 px | 29.623 px |
+| Fold regions: normal turn ≥10° | 14.771 px | 35.593 px |
+| Page margins: outer 5% per edge | 10.187 px | 29.228 px |
+| All points in the 320-equivalent frame | 2.535 px | 6.521 px |
+
+The predicted page-mask recall was 99.03% at the capture median and 97.83% at its minimum. Precision was 98.19% at the median and 96.25% at its minimum. These mask scores leave both omitted page pixels and retained background; they do not establish complete content preservation. Relative aspect error was 0.946% median and 6.492% p95. Material-line curvature, normalized to a 1,000-pixel output long edge, was 2.202 / 4.992 px median / p95 horizontally and 2.273 / 5.045 px vertically.
+
+All accepted scans exactly replayed the saved source-pixel sampling addresses. Geometry processing took 9.908 seconds median and 10.291 seconds p95. Evaluation allocated 114,773,504 bytes of peak CUDA memory and reached 3,510,751,232 bytes of peak process RAM.
+
+The shared curled-portrait, deep-fold and landscape cases scored 24.562 / 62.627 px, 15.057 / 30.201 px and 8.906 / 14.674 px respectively. Inspection shows wavy page borders, curved text and table rows, residual fold distortion and background along the page edges. The images retain the evaluation chart's orientation. No crop, added border or orientation adjustment was applied to improve their appearance.
+
+This development set has been examined repeatedly during model selection. Its scores do not establish accuracy on unseen photographs.
 
 Report paths and hashes are recorded in [the results metadata](source-region-graph-results.json). The separate [chromatic-defocus screen](chromatic-defocus-experiment.md) tests a non-ML optical cue and reports its image-formation limitation.
+
+## Same native examples
+
+The linked PNGs retain their original dimensions. The first row contains the same input pixels as every preceding comparison. The sampling-density heatmap and point overlay show the source nodes actually used for geometry. The illumination images accompany the source-pixel scan and do not alter its geometry score.
+
+| Evidence | 08_00010_1: curled portrait | 08_00018_1: deep fold | 10_00041_1: landscape |
+| --- | --- | --- | --- |
+| Raw input | [![08_00010_1: raw input](examples/source-region-graph-native-v1/08_00010_1-input.png)](examples/source-region-graph-native-v1/08_00010_1-input.png) | [![08_00018_1: raw input](examples/source-region-graph-native-v1/08_00018_1-input.png)](examples/source-region-graph-native-v1/08_00018_1-input.png) | [![10_00041_1: raw input](examples/source-region-graph-native-v1/10_00041_1-input.png)](examples/source-region-graph-native-v1/10_00041_1-input.png) |
+| Source-node sampling density | [![08_00010_1: Source-node sampling density](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-source-sampling-density.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-source-sampling-density.png) | [![08_00018_1: Source-node sampling density](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-source-sampling-density.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-source-sampling-density.png) | [![10_00041_1: Source-node sampling density](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-source-sampling-density.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-source-sampling-density.png) |
+| Actual graph nodes | [![08_00010_1: Actual graph nodes](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-sampled-points.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-sampled-points.png) | [![08_00018_1: Actual graph nodes](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-sampled-points.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-sampled-points.png) | [![10_00041_1: Actual graph nodes](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-sampled-points.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-sampled-points.png) |
+| Source-pixel rectification | [![08_00010_1: Source-pixel rectification](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-scan.png) | [![08_00018_1: Source-pixel rectification](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-scan.png) | [![10_00041_1: Source-pixel rectification](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-scan.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-scan.png) |
+| Illumination field preview | [![08_00010_1: Illumination field preview](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-illumination.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-illumination.png) | [![08_00018_1: Illumination field preview](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-illumination.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-illumination.png) | [![10_00041_1: Illumination field preview](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-illumination.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-illumination.png) |
+| Illumination-corrected scan | [![08_00010_1: Illumination-corrected scan](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-corrected.png)](examples/source-region-graph-native-v1/source_region_graph-08_00010_1-corrected.png) | [![08_00018_1: Illumination-corrected scan](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-corrected.png)](examples/source-region-graph-native-v1/source_region_graph-08_00018_1-corrected.png) | [![10_00041_1: Illumination-corrected scan](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-corrected.png)](examples/source-region-graph-native-v1/source_region_graph-10_00041_1-corrected.png) |
+
+The illumination PNGs are clipped for display. The gallery metadata retains the raw illumination-array references and their SHA-256 hashes. Resized JPEGs used for visual inspection are excluded from this public gallery.

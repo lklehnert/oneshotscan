@@ -1,0 +1,25 @@
+{
+  "schema": "oneshotscan-source-region-graph-native-gallery-v1",
+  "scope": "saved original native images; no inference or image resizing",
+  "cases": [
+    {
+      "description": "Curled portrait page",
+      "id": "08_00010_1"
+    },
+    {
+      "description": "Deep fold",
+      "id": "08_00018_1"
+    },
+    {
+      "description": "Landscape page",
+      "id": "10_00041_1"
+    }
+  ],
+  "architectures": [
+    {
+      "key": "source_region_graph",
+      "label": "Independent source-region graph",
+      "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-source-graph-full512-eval-v1/report.json"
+    }
+  ]
+}

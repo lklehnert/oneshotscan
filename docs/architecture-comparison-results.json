@@ -36730,5 +36730,27 @@
   "masked_page_pretraining_experiment": {
     "path": "/home/cip/2022/at69yvos/flatscan-1shot/docs/masked-page-pretraining-results.json",
     "sha256": "f29de92b52b91b9eb314adabda4486b42e8a181c46f923e2a7361b29370142a0"
+  },
+  "source_region_graph": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-source-graph-full512-eval-v1/report.json",
+    "report_sha256": "b5fd1e9dc9d1aceffa421a6bdaf57d82a37f3a0663ea8104502eec7a11f0456c",
+    "metadata": "source-region-graph-results.json",
+    "gallery": "examples/source-region-graph-native-v1/gallery.json",
+    "gallery_sha256": "b826de95a106ea121a12c227d871c72898250e590ae9bee946eb9db4b3e2ac91",
+    "captures": 126,
+    "accepted": 126,
+    "rejected": 0,
+    "map_error_source_px_all_captures": {
+      "maximum": 2202.9071700822983,
+      "median": 11.273329800140836,
+      "p95": 29.62255655066517
+    },
+    "all_source_replay_exact": true,
+    "target": {
+      "achieved": false,
+      "frame": "native source-photo pixels, including failures and unsupported points",
+      "median_below_px": 1.0,
+      "p95_below_px": 2.0
+    }
   }
 }

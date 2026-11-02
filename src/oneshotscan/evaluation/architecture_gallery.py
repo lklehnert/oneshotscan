@@ -81,10 +81,13 @@ def read_architecture(row, identifiers):
     path = Path(row["report"])
     report = json.loads(path.read_text())
     protocol = report["protocol"]
-    fresh_format = protocol.get("schema") in {
+    rgb_scanner_format = protocol.get("schema") == RGB_SCANNER_SCHEMA or (
+        protocol.get("schema") is None
+        and protocol.get("input_contract") == ["ordinary unmarked RGB photograph"]
+    )
+    fresh_format = rgb_scanner_format or protocol.get("schema") in {
         "oneshotscan-heuristic-ribbon-native-v1",
         "oneshotscan-fresh-method-native-evaluation-v1",
-        RGB_SCANNER_SCHEMA,
     }
     camera_field = (
         "camera_intrinsics_supplied" if fresh_format else "camera_intrinsics_used"
@@ -152,7 +155,7 @@ def read_architecture(row, identifiers):
                 record["output_hw"],
             )
 
-            if protocol.get("schema") == RGB_SCANNER_SCHEMA:
+            if rgb_scanner_format:
                 diagnostics, raw_illumination = rgb_diagnostic_images(
                     directory, key, identifier, record
                 )
