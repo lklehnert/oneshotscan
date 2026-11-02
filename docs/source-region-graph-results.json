@@ -1,0 +1,186 @@
+{
+  "schema": "oneshotscan-source-region-graph-results-v1",
+  "method": "source-region-graph",
+  "inference_input": "ordinary unmarked RGB photograph only",
+  "training_sources": [
+    "Doc3D",
+    "UVDoc"
+  ],
+  "initialization": "from scratch",
+  "target": {
+    "frame": "native source-photo pixels, including failures and unsupported points",
+    "captures": 126,
+    "median_below_px": 1.0,
+    "p95_below_px": 2.0,
+    "achieved": false
+  },
+  "native_scanner_evaluation": null,
+  "annotation_transfer_diagnostic": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-region-native126-floor-v2/report.json",
+    "report_sha256": "eb8619886cb59aa1f06cb1cc82bcfbdac06654b388e8f2d309834bcc588afab3",
+    "qualifies_scanner_accuracy": false,
+    "captures": 126,
+    "scoring_grid_hw": [
+      177,
+      121
+    ],
+    "region_size_analysis_px": 10,
+    "annotation_role": "assign material coordinates to RGB-selected nodes",
+    "source_px_all_sites": {
+      "median": 0.15247902750814646,
+      "p95": 0.7048059371014774,
+      "maximum": 18.172289455254763
+    },
+    "unsupported_policy": "native source-photo diagonal penalty"
+  },
+  "fixed_eight_training_control": {
+    "summary": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-fixed8-512-10000-v1/summary.json",
+    "summary_sha256": "3b3a499fb60fbdbd0ff45279cc25ca5a2915464cb8f9ce529d4c4ad102b8348d",
+    "checkpoint_sha256": "784b0811f81954823a62d4a0224a23921a4a7b4e363c8ab73b66a1a9ac51c376",
+    "data_report_sha256": "128945a676c5c8639dfbeb162ee04f647e2bdc56ed44d8380039c244eea5cb7a",
+    "qualifies_scanner_accuracy": false,
+    "steps": 10000,
+    "captures_per_source": 4,
+    "selection_unit": "distinct capture IDs",
+    "batch": 4,
+    "seed": 27241,
+    "frame": "square640 training-image pixels",
+    "scoring_grid_hw": [
+      89,
+      61
+    ],
+    "mapping_analysis640_px": {
+      "median": 0.7102804324740903,
+      "p95": 1.6203756761831023,
+      "maximum": 13.769197195336245
+    },
+    "all_eight_maps_fully_supported": true,
+    "resources": {
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_cuda_allocated_bytes": 1697284608,
+      "peak_process_ram_bytes": 1566715904,
+      "segment_wall_seconds": 537.2326902200002
+    }
+  },
+  "fixed_eight_error_decomposition": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-fixed8-error-decomposition-v1/report.json",
+    "report_sha256": "de6790ff1faad2d7ef27d81db7fd20bb63f6f4625a1cbb418d0e844f97d95fa9",
+    "qualifies_scanner_accuracy": false,
+    "frame": "square640 training-image pixels",
+    "annotation_uv": {
+      "median": 0.06446235961540597,
+      "p95": 0.4430544036360031,
+      "maximum": 905.0966799187809
+    },
+    "predicted_uv_cpu_replay": {
+      "median": 0.7102871628707164,
+      "p95": 1.620364829049106,
+      "maximum": 13.769193320555367
+    },
+    "annotation_arm_unsupported_sites": 1,
+    "unsupported_point_penalty_analysis640_px": 905.0966799187809
+  },
+  "pending_trials": [
+    {
+      "method": "source-region-graph",
+      "scope": "full-corpus RGB-only scanner",
+      "training_captures": 2111,
+      "steps": 50000,
+      "batch": 4,
+      "seed": 27241,
+      "state": "running",
+      "native_evaluation_captures": 126,
+      "snapshot": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-full512-50000-v1-source",
+      "trial": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-full512-50000-v1",
+      "native_evaluation": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-native-source-graph-full512-eval-v1"
+    }
+  ],
+  "long_budget_fixed_eight_training_control": {
+    "summary": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-fixed8-512-25000-capacity-v1/summary.json",
+    "summary_sha256": "2ae750f60fec43c894f3912f4f95655cf87cd9cb762b7f3434d1a7f78259371c",
+    "checkpoint_sha256": "e079b800300ee39c4f71be3f5b43829371b0a8698ed0cf0cfa2eacbdf22f007f",
+    "qualifies_scanner_accuracy": false,
+    "steps": 25000,
+    "initialization": "from scratch",
+    "captures_per_source": 4,
+    "frame": "square640 training-image pixels",
+    "scoring_grid_hw": [
+      89,
+      61
+    ],
+    "batch": 4,
+    "seed": 27241,
+    "parameters": 3066378,
+    "mapping_analysis640_px": {
+      "median": 0.34967952405286434,
+      "p95": 0.8473053054822843,
+      "maximum": 291.75430539724016
+    },
+    "all_eight_maps_fully_supported": true,
+    "resources": {
+      "device": "NVIDIA GeForce RTX 2080",
+      "peak_cuda_allocated_bytes": 1697284608,
+      "peak_process_ram_bytes": 1602785280,
+      "segment_wall_seconds": 1561.7755241389968
+    }
+  },
+  "full_corpus_preparation": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-training-data512-v2/report.json",
+    "report_sha256": "1d217d65673c295e9cadf375444980ba58aab193cf291c2690b60e493bc1d3b6",
+    "complete": true,
+    "training_captures": 2111,
+    "rows": 4222,
+    "training_captures_by_source": {
+      "doc3d": 1337,
+      "uvdoc-raw": 774
+    },
+    "training_validation_capture_overlap": 0,
+    "reused_rgb_rows_bit_exact": true,
+    "fine_geometry_replayed_from_original_compositions": true,
+    "storage_bytes": 801158766,
+    "rgb_array_copied": false
+  },
+  "training_inverse_ambiguity_diagnostic": {
+    "report": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-fixed8-inverse-conflicts-v1/report.json",
+    "report_sha256": "ce55eab7fcd889844018c0e500ebc66557bd4fc5f75a9d6fea08a0f9d3dc5b41",
+    "qualifies_scanner_accuracy": false,
+    "scope": "eight frozen training captures; square640 image coordinates",
+    "summary_analysis640_px": {
+      "current_inverse": {
+        "median": 0.3496820000923838,
+        "p95": 0.8473036583482162,
+        "maximum": 291.75431267440024
+      },
+      "rgb_foreground_priority": {
+        "median": 0.3495681757418806,
+        "p95": 0.8417338251006985,
+        "maximum": 132.78317692657407
+      },
+      "annotation_nearest_candidate": {
+        "median": 0.3495681757418806,
+        "p95": 0.8417338251006985,
+        "maximum": 132.78317692657407
+      }
+    },
+    "changes_to_scanner_defaults": false
+  },
+  "validation": {
+    "receipt": "/proj/ciptmp/at69yvos/oneshotscan-training/experiments/oneshotscan-source-graph-defocus-validation-v1/receipt.json",
+    "receipt_sha256": "c406ea0f302c1d4cbe31c8cc5b18d1ba1274676a8fd5bb77624335ffa581f467",
+    "scope": "software, exports, source-pixel replay, and completed evidence integrity; no scanner accuracy qualification",
+    "cpu_export": {
+      "passed": 2640,
+      "skipped": 91,
+      "warnings": 94,
+      "seconds": 123.91
+    },
+    "focused_cuda": {
+      "passed": 76,
+      "warnings": 6,
+      "seconds": 16.73
+    },
+    "evidence_reports_verified": 8,
+    "native_image_entries_verified": 6,
+    "documentation_links_verified": 397
+  }
+}

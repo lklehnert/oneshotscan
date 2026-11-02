@@ -1202,3 +1202,19 @@ reports completed annotation diagnostics on target conventions and a proposed
 boundary-load decoder. It includes longer solves and a finer-mesh control. These
 experiments did not run a complete RGB scanner and therefore add no scanner row
 to this comparison.
+
+## Source-region graph and optical-defocus investigations
+
+The [source-region graph trial](source-region-graph-experiment.md) replaces the
+image encoder and paper-coordinate decoder with message passing on RGB-selected
+source nodes. Its full-corpus scanner evaluation is pending. The documented
+annotation-transfer and eight-training-capture controls use different inputs or
+coordinate frames from the native scanner protocol.
+
+The [chromatic-defocus screen](chromatic-defocus-experiment.md) tests spectral
+edge widths as a non-ML depth cue. It processed all 126 native captures, with
+annotation-assisted spatial calibration possible on 72. Both spectral feature
+sets had negative pooled R² against a constant-depth control. A reference audit
+also exposed the limits imposed by digitally composed print. This diagnostic
+produced no rectification map; its shared-case table shows the raw inputs and
+actual RGB-selected measurement locations.
