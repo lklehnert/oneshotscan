@@ -1,0 +1,38 @@
+{
+  "schema": "oneshotscan-content-and-cyclic-evidence-integrity-v1",
+  "completed_evidence_files": 5,
+  "common_native_inputs": [
+    {
+      "id": "08_00010_1",
+      "path": "examples/mapping-connection-native-v1/08_00010_1-input.png",
+      "hw": [
+        1920,
+        1080
+      ],
+      "rgb_pixel_sha256": "eb17435e88a97256657948c552448b865e7b56503a6856d343b0414db103e8ef",
+      "matches_rejected_trial_input": true
+    },
+    {
+      "id": "08_00018_1",
+      "path": "examples/mapping-connection-native-v1/08_00018_1-input.png",
+      "hw": [
+        1920,
+        1080
+      ],
+      "rgb_pixel_sha256": "5057b9b1971eb2f636853f4be9053c5716d37a806c232b70de470157f42133c4",
+      "matches_rejected_trial_input": true
+    },
+    {
+      "id": "10_00041_1",
+      "path": "examples/mapping-connection-native-v1/10_00041_1-input.png",
+      "hw": [
+        1080,
+        1920
+      ],
+      "rgb_pixel_sha256": "bf8c454d1a0d8a2638d69ad328259d076bdc1efa204a310f8124374d5004392b",
+      "matches_rejected_trial_input": true
+    }
+  ],
+  "local_links_checked": 314,
+  "qualifies_scanner_accuracy": false
+}

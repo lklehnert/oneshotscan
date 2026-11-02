@@ -11,7 +11,32 @@ scanner receives ordinary RGB and estimates its page extent from that image. Sou
 resampling produces the scan. Geometry annotations supply training targets and
 post-inference scores; the scanner cannot use them as capture inputs.
 
-## Latest completed connection and symmetry trials
+## Training-content retrieval and C4 learning constraints
+
+The [content-retrieval scanner](content-and-cyclic-experiments.md) automatically
+selects printed-page content from a training-only feature library. It rejected
+all 126 native captures, giving median and p95 mapping errors of 2,202.907 source
+pixels with all rejection penalties retained. It also rejected four of six
+preselected known training photographs. These results expose limitations in the
+current retrieval and registration pipeline; they do not isolate unfamiliar
+content as the cause of its native-development failure.
+
+The paired exact quarter-turn-equivariant C4 network and conventional C1
+control also completed all 126 native captures. Their dense mapping errors were
+11.842 / 26.857 and 12.033 / 27.955 pixels median / p95, respectively. Both
+returned every scan with exact source-pixel replay and failed the target. They
+trained from scratch with nearly equal parameter counts and identical data
+draws on the same GPU. This experiment constrains network weights while retaining
+a dense backward-map output; C1 is its control. The separate eight-capture
+training-fit scores remain outside the qualifying scanner protocol.
+
+The [native comparison](examples/content-cyclic-native-v1/gallery.md) keeps raw
+photographs first, marks retrieval rejections and retains visible geometric and
+reading-orientation errors in both learned rows. Its
+[diagnostics](examples/content-cyclic-native-v1/diagnostics.md) link source
+sampling, illumination fields, corrected scans and bit-exact raw arrays.
+
+## Earlier completed connection and symmetry trials
 
 The [mapping-connection experiment](mapping-connection-experiment.md) predicts
 changes in mapping derivatives and three source-position anchors. It measured

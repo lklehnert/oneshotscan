@@ -1,0 +1,112 @@
+{
+  "accepted": 2,
+  "cached_photo_mapping_px_including_failures": {
+    "maximum": 724.0773439350247,
+    "median": 724.0773439350247,
+    "p95": 724.0773439350247
+  },
+  "captures": 6,
+  "complete": true,
+  "identity": {
+    "cache_report_sha256": "62a06ebd92df6f18d98b668aa13a9e4465109c83847f524bff8c1c704cb0fa40",
+    "geometry_annotations": "post-inference scoring only",
+    "library_sha256": "527959df5feae1089e2f8622d86a8239316b96594b8daf42e64629b9606b6774",
+    "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+    "minimum_features": 150,
+    "per_source": 3,
+    "queries": "original first-view cached training RGB; no supplied query template or ID",
+    "selected_ids": [
+      "doc3d-996_5-vc_Page_001-tMJ0001",
+      "doc3d-998_2-vc_Page_007-gaI0001",
+      "doc3d-9_6-vc_Page_002-YT40001",
+      "00_00000_1",
+      "00_00001_1",
+      "00_00002_1"
+    ],
+    "selection": "first training templates per source with the fixed feature threshold"
+  },
+  "per_sample": [
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 724.0773439350247,
+        "median": 724.0773439350247,
+        "p95": 724.0773439350247
+      },
+      "id": "doc3d-996_5-vc_Page_001-tMJ0001",
+      "reason": "No training-content template passed registration gates",
+      "source_dataset": "doc3d",
+      "status": "rejected"
+    },
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 23.41962613742782,
+        "median": 0.7257436642829274,
+        "p95": 11.11533027575921
+      },
+      "id": "doc3d-998_2-vc_Page_007-gaI0001",
+      "inliers": 120,
+      "material_hull_area": 0.42170914436902596,
+      "post_prediction_annotation_gauge_turns": 0,
+      "retrieved_training_id": "doc3d-998_2-vc_Page_007-gaI0001",
+      "same_capture_id": true,
+      "source_dataset": "doc3d",
+      "status": "accepted",
+      "supported_scoring_sites": 21417
+    },
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 15.877178856430051,
+        "median": 0.8734719714753304,
+        "p95": 8.978290299163254
+      },
+      "id": "doc3d-9_6-vc_Page_002-YT40001",
+      "inliers": 103,
+      "material_hull_area": 0.42360683745601724,
+      "post_prediction_annotation_gauge_turns": 0,
+      "retrieved_training_id": "doc3d-9_6-vc_Page_002-YT40001",
+      "same_capture_id": true,
+      "source_dataset": "doc3d",
+      "status": "accepted",
+      "supported_scoring_sites": 21417
+    },
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 724.0773439350247,
+        "median": 724.0773439350247,
+        "p95": 724.0773439350247
+      },
+      "id": "00_00000_1",
+      "reason": "No training-content template passed registration gates",
+      "source_dataset": "uvdoc-raw",
+      "status": "rejected"
+    },
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 724.0773439350247,
+        "median": 724.0773439350247,
+        "p95": 724.0773439350247
+      },
+      "id": "00_00001_1",
+      "reason": "No training-content template passed registration gates",
+      "source_dataset": "uvdoc-raw",
+      "status": "rejected"
+    },
+    {
+      "cached_photo_mapping_px": {
+        "maximum": 724.0773439350247,
+        "median": 724.0773439350247,
+        "p95": 724.0773439350247
+      },
+      "id": "00_00002_1",
+      "reason": "No training-content template passed registration gates",
+      "source_dataset": "uvdoc-raw",
+      "status": "rejected"
+    }
+  ],
+  "qualifies_scanner_accuracy": false,
+  "rejected": 4,
+  "schema": "oneshotscan-content-retrieval-training-control-v1",
+  "score_frame": "cached training photograph pixels; not native development photographs",
+  "source_sha256": "50121c2d377bb5c07e4c65e1ae8bc84192b68e304e4a1609c3990d00a61d9b52",
+  "wall_seconds": 0.5010463479557075
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "oneshotscan-content-cyclic-implementation-validation-v1",
+  "source_before": {
+    "src/oneshotscan/evaluation/content_library.py": "bb9714ee1bea4d0469dff2ee989cb47c78e6821b118363912d99121a4b6a23ec",
+    "src/oneshotscan/evaluation/content_retrieval_control.py": "50121c2d377bb5c07e4c65e1ae8bc84192b68e304e4a1609c3990d00a61d9b52",
+    "src/oneshotscan/evaluation/cyclic_corpus.py": "168857ed0ffe10d82b05a8400ff3a29ac4d2e23b914afb015bad54a67236c911",
+    "src/oneshotscan/evaluation/cyclic_training_control.py": "23eb926d5137cb2da17cad46c1cb70b5da55ebb5492816bc488aa3d75aeb61d2",
+    "src/oneshotscan/geometry/content_retrieval.py": "f71fda8a4ef6ce2a33b04c3bac0bcf9f80124fa78e32986a40d8dccaa416d6ea",
+    "src/oneshotscan/geometry/cyclic_equivariance.py": "92a8210087def9a4cbfd17172b4aaa5d7eaf109cdcc2ecd4f780db4cad3b539d",
+    "src/oneshotscan/geometry/cyclic_preprocessing.py": "4e19392995b11b749f9f04f4e41b372e872233072826147da068956856f5e4fa",
+    "src/oneshotscan/pipeline/content_retrieval_scanner.py": "cff56a2555216385389170d10a2b23b66fd902e3a7f86f58451d335126c1e9a5",
+    "src/oneshotscan/pipeline/cyclic_scanner.py": "411de29a5fb93473b8d778628c42b94b9d8938abcaacdd443930894fd91e0b50",
+    "tests/test_content_library.py": "782b379e7b81ca5f5134d44e1346aafef5b851aea187aff738cafd47312f9a3e",
+    "tests/test_content_retrieval.py": "9dd03393fa692cc5b4569e786ff3e6fb1d101ca7ff7654a736da18cb8966deed",
+    "tests/test_content_retrieval_control.py": "a959fae3bd92f4a044948b7a94a3d95c00eaaa15e50d91ebb4dde0c8586fb4dd",
+    "tests/test_cyclic_corpus.py": "3ce5f193d1e0363bfcb027162449ffa67ddb90185cd3fbc8f32e001774857b2e",
+    "tests/test_cyclic_equivariance.py": "ca17d25b63363382389f7934e631551dca63bd465e56be4833e0a6af596a2ef1",
+    "tests/test_cyclic_scanner.py": "9771f129c9ebeb3ef3432d16ba2d582500e161f45ca70241cbf340e992919849",
+    "tests/test_cyclic_training_control.py": "9cf295da96ca5ebb48e58e774ec6c70f87457eb28841ee814141baac138feac4"
+  },
+  "source_after": {
+    "src/oneshotscan/evaluation/content_library.py": "bb9714ee1bea4d0469dff2ee989cb47c78e6821b118363912d99121a4b6a23ec",
+    "src/oneshotscan/evaluation/content_retrieval_control.py": "50121c2d377bb5c07e4c65e1ae8bc84192b68e304e4a1609c3990d00a61d9b52",
+    "src/oneshotscan/evaluation/cyclic_corpus.py": "168857ed0ffe10d82b05a8400ff3a29ac4d2e23b914afb015bad54a67236c911",
+    "src/oneshotscan/evaluation/cyclic_training_control.py": "23eb926d5137cb2da17cad46c1cb70b5da55ebb5492816bc488aa3d75aeb61d2",
+    "src/oneshotscan/geometry/content_retrieval.py": "f71fda8a4ef6ce2a33b04c3bac0bcf9f80124fa78e32986a40d8dccaa416d6ea",
+    "src/oneshotscan/geometry/cyclic_equivariance.py": "92a8210087def9a4cbfd17172b4aaa5d7eaf109cdcc2ecd4f780db4cad3b539d",
+    "src/oneshotscan/geometry/cyclic_preprocessing.py": "4e19392995b11b749f9f04f4e41b372e872233072826147da068956856f5e4fa",
+    "src/oneshotscan/pipeline/content_retrieval_scanner.py": "cff56a2555216385389170d10a2b23b66fd902e3a7f86f58451d335126c1e9a5",
+    "src/oneshotscan/pipeline/cyclic_scanner.py": "411de29a5fb93473b8d778628c42b94b9d8938abcaacdd443930894fd91e0b50",
+    "tests/test_content_library.py": "782b379e7b81ca5f5134d44e1346aafef5b851aea187aff738cafd47312f9a3e",
+    "tests/test_content_retrieval.py": "9dd03393fa692cc5b4569e786ff3e6fb1d101ca7ff7654a736da18cb8966deed",
+    "tests/test_content_retrieval_control.py": "a959fae3bd92f4a044948b7a94a3d95c00eaaa15e50d91ebb4dde0c8586fb4dd",
+    "tests/test_cyclic_corpus.py": "3ce5f193d1e0363bfcb027162449ffa67ddb90185cd3fbc8f32e001774857b2e",
+    "tests/test_cyclic_equivariance.py": "ca17d25b63363382389f7934e631551dca63bd465e56be4833e0a6af596a2ef1",
+    "tests/test_cyclic_scanner.py": "9771f129c9ebeb3ef3432d16ba2d582500e161f45ca70241cbf340e992919849",
+    "tests/test_cyclic_training_control.py": "9cf295da96ca5ebb48e58e774ec6c70f87457eb28841ee814141baac138feac4"
+  },
+  "source_unchanged": true,
+  "checks": [
+    {
+      "name": "format",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "black",
+        "--check",
+        "src/oneshotscan/evaluation/content_library.py",
+        "src/oneshotscan/evaluation/content_retrieval_control.py",
+        "src/oneshotscan/evaluation/cyclic_corpus.py",
+        "src/oneshotscan/evaluation/cyclic_training_control.py",
+        "src/oneshotscan/geometry/content_retrieval.py",
+        "src/oneshotscan/geometry/cyclic_equivariance.py",
+        "src/oneshotscan/geometry/cyclic_preprocessing.py",
+        "src/oneshotscan/pipeline/content_retrieval_scanner.py",
+        "src/oneshotscan/pipeline/cyclic_scanner.py",
+        "tests/test_content_library.py",
+        "tests/test_content_retrieval.py",
+        "tests/test_content_retrieval_control.py",
+        "tests/test_cyclic_corpus.py",
+        "tests/test_cyclic_equivariance.py",
+        "tests/test_cyclic_scanner.py",
+        "tests/test_cyclic_training_control.py"
+      ],
+      "return_code": 0,
+      "wall_seconds": 0.2486882489756681,
+      "log_sha256": "5f3a9b81d009ac0ec36633af24ac0ee5b971c95dae40c6d7c18c310ad7ee3eb9",
+      "result_tail": "All done! \u2728 \ud83c\udf70 \u2728\n16 files would be left unchanged.\n"
+    },
+    {
+      "name": "cpu-all",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/validation-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "return_code": 0,
+      "wall_seconds": 188.8578425850137,
+      "log_sha256": "f5a3a45ea7cd963448a9705eac09fc8fa547dc3fa37b4137198f4043c914901a",
+      "result_tail": "PPED [1] tests/test_recurrent_backward.py:159: CUDA runtime required\nSKIPPED [1] tests/test_recurrent_context.py:198: CUDA runtime required\nSKIPPED [1] tests/test_selective_scan.py:103: CUDA runtime required\nSKIPPED [1] tests/test_shadow_optics.py:161: CUDA runtime required\nSKIPPED [1] tests/test_source_graph.py:193: CUDA runtime required\nSKIPPED [1] tests/test_source_graph_training.py:191: CUDA runtime required\nSKIPPED [2] tests/test_spatial_attention_map.py:196: CUDA runtime required\nSKIPPED [1] tests/test_spatial_coordinate_refinement.py:124: CUDA runtime required\nSKIPPED [1] tests/test_spatial_correspondence.py:222: CUDA runtime required\nSKIPPED [1] tests/test_spline_bijection.py:100: CUDA runtime required\nSKIPPED [1] tests/test_state_space_training.py:78: CUDA runtime required\nSKIPPED [1] tests/test_statistical_shape.py:229: CUDA runtime required\nSKIPPED [1] tests/test_training_boundary_control.py:17: CUDA runtime required\n2776 passed, 94 skipped, 94 warnings in 184.94s (0:03:04)\n"
+    },
+    {
+      "name": "cuda-family",
+      "argv": [
+        "/proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_content_library.py",
+        "tests/test_content_retrieval.py",
+        "tests/test_content_retrieval_control.py",
+        "tests/test_cyclic_corpus.py",
+        "tests/test_cyclic_equivariance.py",
+        "tests/test_cyclic_scanner.py",
+        "tests/test_cyclic_training_control.py"
+      ],
+      "return_code": 0,
+      "wall_seconds": 14.27679746603826,
+      "log_sha256": "a943d08361294242ad4f6c517205b5fab3c8b2b953d03733198a615d7f673e21",
+      "result_tail": "........................................................................ [ 98%]\n.                                                                        [100%]\n73 passed in 9.37s\n"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "oneshotscan-content-cyclic-final-evidence-integrity-v2",
+  "evidence_hashes_verified": 12,
+  "native_images_verified": 45,
+  "native_image_bytes": 21475046,
+  "raw_archives_verified": 6,
+  "raw_array_bytes": 71874863,
+  "local_links_verified": 389,
+  "legacy_overview_links_preserved": true,
+  "tested_python_source_unchanged": true,
+  "dense_target_metric_verified": true,
+  "scanner_target_achieved": false
+}

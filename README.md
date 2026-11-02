@@ -8,6 +8,24 @@ at inference.
 
 ## Current experiments
 
+The [training-content retrieval experiment](docs/content-and-cyclic-experiments.md)
+rejected all 126 native development captures. Its median and p95 mapping errors
+both equal the 2,202.907-pixel rejection penalty. A known-training-page control
+also rejected four of six photographs. These tests do not isolate unfamiliar
+page content as the cause of rejection.
+
+The paired learned trial trained an exact quarter-turn-equivariant C4 network
+and a conventional C1 control with nearly equal parameter counts. On all 126
+native captures, dense mapping errors were 11.842 pixels median and 26.857 pixels
+p95 for C4, compared with 12.033 and 27.955 pixels for C1. Both returned every
+scan with exact source-pixel replay and missed the target of below 1 pixel
+median and 2 pixels p95. The [report](docs/content-and-cyclic-experiments.md)
+explains the hypotheses and controls. Its
+[native gallery](docs/examples/content-cyclic-native-v1/gallery.md) shows the
+same three photographs and the retained geometry and reading-orientation errors.
+
+### Earlier mapping-connection and symmetry trials
+
 The [mapping-connection experiment](docs/mapping-connection-experiment.md) and
 its coordinate control completed the fixed 126-capture native protocol. Both
 returned 126 scans with exact source-pixel replay. Mapping errors, including

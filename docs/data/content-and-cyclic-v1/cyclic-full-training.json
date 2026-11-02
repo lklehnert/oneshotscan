@@ -1,0 +1,68 @@
+{
+  "complete": true,
+  "completed_steps": 50000,
+  "draw_schedule_sha256": "94946ef2cb8a3c8ba3efd88b4065eb613d94713dd385cf927f697534ba892384",
+  "final_training_minibatch": {
+    "compositions_presented": 200000,
+    "gradient_norm_before_clip": 14.389069557189941,
+    "learning_rate": 1e-05,
+    "loss": 2.156963348388672,
+    "seen_training_ids_by_source": {
+      "doc3d": 1337,
+      "uvdoc-raw": 774
+    },
+    "segment_wall_seconds": 1740.0513762750197,
+    "step": 50000,
+    "terms": {
+      "absolute_log_aspect": 0.04136062413454056,
+      "mapping_analysis640_px": 2.115602731704712
+    }
+  },
+  "identity": {
+    "batch": 4,
+    "cache_report_sha256": "62a06ebd92df6f18d98b668aa13a9e4465109c83847f524bff8c1c704cb0fa40",
+    "configuration": {
+      "grid_edge": 33,
+      "input_edge": 513,
+      "mode": "cyclic"
+    },
+    "device_type": "cuda",
+    "initialization": "from scratch; no previous checkpoint or shared initial weights",
+    "loss_coordinate_scale": 640,
+    "manifest_sha256": "24d17eb7f91e2f7fc3500551670b21705062931f742eb02315fef44278107286",
+    "normalization": "pixel-extent: p=(x+0.5)/size; x=p*size-0.5",
+    "pairing": "same cache, balanced draws, quarter turns, objective and optimizer",
+    "preprocessing": "bilinear antialiased pixel-extent resize; existing uint8 RGB/255",
+    "schema": "oneshotscan-cyclic-corpus-v1",
+    "seed": 37321,
+    "source_sha256": {
+      "data/joint_potential_data.py": "0d036cf33071ccb960948fe2243c7d811ff4fb6f982d43e88eafc82c74d166fd",
+      "data/rgb_data.py": "9a3876deae433458e1fbc32a86fe7476c5b6c7445ef8a462c904a9c883cccc31",
+      "evaluation/content_library.py": "bb9714ee1bea4d0469dff2ee989cb47c78e6821b118363912d99121a4b6a23ec",
+      "evaluation/cyclic_corpus.py": "168857ed0ffe10d82b05a8400ff3a29ac4d2e23b914afb015bad54a67236c911",
+      "geometry/cyclic_equivariance.py": "92a8210087def9a4cbfd17172b4aaa5d7eaf109cdcc2ecd4f780db4cad3b539d",
+      "geometry/cyclic_preprocessing.py": "4e19392995b11b749f9f04f4e41b372e872233072826147da068956856f5e4fa"
+    },
+    "steps": 50000,
+    "training_validation_capture_overlap": 0
+  },
+  "model_sha256": "042e3352adecdd4dfd3111e8e65f76bdb081a27e37264fa7ecf4056fdaf65c0a",
+  "normalization": "pixel-extent: p=(x+0.5)/size; x=p*size-0.5",
+  "parameters": 1836440,
+  "qualifies_scanner_accuracy": false,
+  "resources": {
+    "device": "NVIDIA GeForce RTX 3070",
+    "peak_cuda_allocated_bytes": 3929178112,
+    "peak_process_ram_bytes": 7601086464,
+    "segment_wall_seconds": 1740.542955479992
+  },
+  "schema": "oneshotscan-cyclic-corpus-v1",
+  "seen_training_ids_by_source": {
+    "doc3d": 1337,
+    "uvdoc-raw": 774
+  },
+  "training_captures_by_source": {
+    "doc3d": 1337,
+    "uvdoc-raw": 774
+  }
+}

@@ -36815,5 +36815,14 @@
     "results": "symmetry-cue-results.json",
     "sha256": "947989162d8831a7e2d4f1755a957ee8f4ba90c510c470cfdcbfafe997eb5d4c",
     "qualifies_scanner_accuracy": false
+  },
+  "content_and_cyclic_experiments": {
+    "results": "content-and-cyclic-results.json",
+    "sha256": "1285b72fe3d2c96b700408374c921a06fa7cbdd506d77f72335d5be72b90d06f",
+    "scanner_target_achieved": false,
+    "content_retrieval_native_captures": 126,
+    "content_retrieval_accepted": 0,
+    "cyclic_capacity_qualifies_scanner_accuracy": false,
+    "cyclic_full_native_status": "completed; both fail the target"
   }
 }
