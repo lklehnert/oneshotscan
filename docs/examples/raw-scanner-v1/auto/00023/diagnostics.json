@@ -1,0 +1,29 @@
+{
+  "analysis_crop_mode": "auto",
+  "analysis_crop_reason": "contrast contour plus 5% context",
+  "analysis_crop_xyxy_in_rotated_frame": [
+    0,
+    377,
+    426,
+    1135
+  ],
+  "analysis_rotation_ccw": 0,
+  "aspect_source": "projected-grid-arcs",
+  "backend": "published-uvdoc-full-frame-raw-v1",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "illumination_correction": false,
+  "minimum_cell_jacobian": 87.23973139494517,
+  "output_hw": [
+    1200,
+    697
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "sampling": "endpoint-aligned bilinear grid; one original-RGB bilinear pass",
+  "seconds": 1.2689331069999525,
+  "source_hw": [
+    1229,
+    946
+  ],
+  "source_sha256": "f0fd704829f2b0333dacfb91027a06c8314a0f1a59a02c7a09ce25329f61bee0"
+}

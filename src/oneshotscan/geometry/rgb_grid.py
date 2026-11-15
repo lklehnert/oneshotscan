@@ -1,6 +1,7 @@
 """Model 3: licensed RGB grid inference, independent of marker channels."""
 
 import hashlib
+from contextlib import nullcontext
 from pathlib import Path
 
 import cv2
@@ -47,6 +48,42 @@ class RGBGridPredictor:
         self.model.to(device).eval()
         self.checkpoint_sha256 = actual_hash
         self.device = torch.device(device)
+
+    def predict_frame(self, photo):
+        """Published full-frame inference, without a learned crop or boundary.
+
+        Return integer-centered coordinates in the *original* image. Only the
+        geometry input is resized; output texture is never taken from it.
+        """
+        photo = as_float_image(photo)
+        if photo.ndim != 3 or photo.shape[-1] != 3 or min(photo.shape[:2]) < 2:
+            raise ValueError("Grid inference needs an RGB image at least 2 x 2")
+        resized = cv2.resize(
+            photo, UPSTREAM_INPUT_HW[::-1], interpolation=cv2.INTER_LINEAR
+        )
+        tensor = torch.from_numpy(resized.transpose(2, 0, 1).copy())[None]
+        # Minimal VM CPUs may not expose the ISA needed by oneDNN/NNPACK.
+        # Scope portable CPU kernels to this forward; do not mutate global flags
+        # permanently or change CUDA selection on a requested GPU run.
+        portable = (
+            torch.backends.mkldnn.flags(enabled=False)
+            if self.device.type == "cpu"
+            else nullcontext()
+        )
+        nnpack = (
+            torch.backends.nnpack.flags(enabled=False)
+            if self.device.type == "cpu"
+            else nullcontext()
+        )
+        with torch.inference_mode(), portable, nnpack:
+            normalized, auxiliary = self.model(tensor.to(self.device))
+        grid = normalized[0].cpu().numpy().transpose(1, 2, 0)
+        shape = auxiliary[0].cpu().numpy().transpose(1, 2, 0)
+        height, width = photo.shape[:2]
+        grid = (grid.astype(np.float64) + 1) * [width - 1, height - 1] / 2
+        if not np.isfinite(grid).all() or not np.isfinite(shape).all():
+            raise ValueError("The RGB grid model returned nonfinite geometry")
+        return {"xy": grid, "shape_normalized": shape}
 
     def predict(self, photo, boundary, aspect_ratio):
         photo = as_float_image(photo)

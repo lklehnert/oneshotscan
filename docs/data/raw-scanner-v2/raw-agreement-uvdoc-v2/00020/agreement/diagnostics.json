@@ -1,0 +1,51 @@
+{
+  "backend": "uvdoc-localization-consensus-v2",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "analysis_mask_box_reason": "predicted sheet/mask bbox IoU >=0.75; retain full frame",
+    "analysis_mask_box_xyxy": [
+      0,
+      0,
+      984,
+      1330
+    ],
+    "conservative_framing": false,
+    "fallback": null,
+    "foreground_fraction": 0.7639304052814965,
+    "localization_gate": true,
+    "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+    "predicted_localization_bbox_iou": 0.9825343185599985,
+    "view_disagreement": {
+      "r0": {
+        "chart_turns": 0,
+        "median_disagreement_px": 0.0
+      },
+      "r0m": {
+        "chart_turns": 0,
+        "median_disagreement_px": 3.3044521857204967
+      },
+      "r2": {
+        "chart_turns": 2,
+        "median_disagreement_px": 4.9850364761231685
+      },
+      "r2m": {
+        "chart_turns": 2,
+        "median_disagreement_px": 3.2629009636595963
+      }
+    },
+    "views": 4
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    835
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1330,
+    984
+  ],
+  "source_sha256": "9f312eb3458fa3327f10722229301957df1a73e4ad401d0341018207c09aba64"
+}

@@ -1,0 +1,47 @@
+{
+  "backend": "uvdoc-framed-consensus-v2",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "analysis_mask_box_reason": "learned foreground plus5% context",
+    "analysis_mask_box_xyxy": [
+      0,
+      0,
+      862,
+      1161
+    ],
+    "foreground_fraction": 0.8854415846807796,
+    "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+    "view_disagreement": {
+      "r0": {
+        "chart_turns": 0,
+        "median_disagreement_px": 0.0
+      },
+      "r0m": {
+        "chart_turns": 0,
+        "median_disagreement_px": 4.607752195931634
+      },
+      "r2": {
+        "chart_turns": 2,
+        "median_disagreement_px": 7.575624456854735
+      },
+      "r2m": {
+        "chart_turns": 2,
+        "median_disagreement_px": 3.0052342719873164
+      }
+    },
+    "views": 4
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    835
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1161,
+    862
+  ],
+  "source_sha256": "04fa9b2e1ad3ff3ae8c611ed1d47d7e471386c78330db06358d5ababaaa34d5f"
+}

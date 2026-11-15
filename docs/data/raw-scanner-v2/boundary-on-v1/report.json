@@ -1,0 +1,4362 @@
+{
+  "capture_median_changes": {
+    "improved": 26,
+    "maximum": 0.6367692592059075,
+    "median": -0.10832270662666921,
+    "p95": 0.20499496678266454,
+    "regressed": 5,
+    "unchanged": 19
+  },
+  "cpu_seconds": {
+    "maximum": 0.9775461079999559,
+    "median": 0.5012378665000483,
+    "p95": 0.8047839918000136
+  },
+  "per_sample": [
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 69,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.458338081030403,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9870979405069916,
+        "minimum_input_cell_jacobian": 475.50715803542505,
+        "minimum_output_cell_jacobian": 475.5147045003761,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.492,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 6,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 16,
+            "local_candidates": 16,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 26,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00000",
+      "input_grid_sha256": "9c3d57d4133ad53ae98c8d98deea4bd80a76bb1df4ca228120a779d9dd02b8b2",
+      "median_change_source_px": -0.4506247984239593,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+      "prediction_sha256": "db9811544cfa909e80133257b3dbd51521427aaa2da9e730938731a7b6158d0e",
+      "reference_geometry": "09_00000_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 18.473751813253333,
+          "median": 7.601185250920977,
+          "p95": 11.717129773203933,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 16.165592977740182,
+          "median": 7.150560452497018,
+          "p95": 11.14645504056741,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5426621499999555
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 122,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 10.357361844077309,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.006523041592283,
+        "minimum_input_cell_jacobian": 441.9171574744132,
+        "minimum_output_cell_jacobian": 469.98588130880563,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.628,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 25,
+            "local_candidates": 25,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 40,
+            "local_candidates": 40,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 30,
+            "local_candidates": 32,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00001",
+      "input_grid_sha256": "a80296f11d4213aaebc96bbe7c5236442e0e712265ba69f208152662e078e2f7",
+      "median_change_source_px": 0.05503068874660055,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+      "prediction_sha256": "ad9d1698be568b9f01eb8af3eb0c8e1b4fb07efecd45a4c736c9bdd2a505de54",
+      "reference_geometry": "09_00004_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.304291376974914,
+          "median": 2.7624872229615924,
+          "p95": 6.5233223938450315,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 9.03282709985521,
+          "median": 2.817517911708193,
+          "p95": 6.063060672434619,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5775324890000775
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 84,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 10.105430140922941,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0006719852748227,
+        "minimum_input_cell_jacobian": 529.8054305205569,
+        "minimum_output_cell_jacobian": 541.3849759527365,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.252,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 21,
+            "local_candidates": 21,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 28,
+            "local_candidates": 28,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 35,
+            "local_candidates": 35,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00002",
+      "input_grid_sha256": "79009c01096d7426c435901660e8854017b0adc1c176ec9c93f1d6035ff99d5c",
+      "median_change_source_px": -0.6749717358906357,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+      "prediction_sha256": "a6b5285a359dd818748d3487bc800a157060120160d8b2b8e3b16c62b3c494e5",
+      "reference_geometry": "09_00005_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 10.326650963123,
+          "median": 5.53723055966027,
+          "p95": 8.131566748816418,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 9.949748537449217,
+          "median": 4.8622588237696345,
+          "p95": 7.815483746953911,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.42164936400001807
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 63,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.475393970201745,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0001917168434247,
+        "minimum_input_cell_jacobian": 382.8496047072696,
+        "minimum_output_cell_jacobian": 383.1086251496604,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.216000000000001,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 9,
+            "local_candidates": 9,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 33,
+            "local_candidates": 38,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 21,
+            "local_candidates": 24,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00003",
+      "input_grid_sha256": "a51c7d2b7d6ddd84ddb9966c598b6c6850b55876d8e0ff056c429dc2dcc6842f",
+      "median_change_source_px": -0.2997263278900153,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+      "prediction_sha256": "471c49d4dba4771c66adcbefbdfdd83e76392776f7b0ede8c7dfd728ee463dcb",
+      "reference_geometry": "09_00006_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 9.790428760455432,
+          "median": 3.917537977494588,
+          "p95": 7.447739794709994,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 8.902998712406653,
+          "median": 3.617811649604573,
+          "p95": 7.13067596774755,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.8739343490000238
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 65,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.493489354469048,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9936083303492295,
+        "minimum_input_cell_jacobian": 391.7886605610792,
+        "minimum_output_cell_jacobian": 403.8961891308081,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.88,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 6,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 14,
+            "local_candidates": 15,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 24,
+            "local_candidates": 29,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00004",
+      "input_grid_sha256": "428ba0a4702fc39a95d277c237bb3900316437a5a3dced9cb675fc8bc37075e0",
+      "median_change_source_px": -0.7537785787607039,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+      "prediction_sha256": "6fcfc0bcdc2faf73ffdbfb9e31211e43715339247721dfafac3db44cec39c0f7",
+      "reference_geometry": "09_00007_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 38.85077502007943,
+          "median": 10.405714537314855,
+          "p95": 26.47465330177996,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 37.161680168468735,
+          "median": 9.651935958554152,
+          "p95": 25.72542164195958,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.46819316800008437
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 88,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.045090080661439,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0007115048563817,
+        "minimum_input_cell_jacobian": 474.068727787909,
+        "minimum_output_cell_jacobian": 505.4608058366562,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.572000000000001,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 22,
+            "local_candidates": 24,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 17,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 39,
+            "local_candidates": 41,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00005",
+      "input_grid_sha256": "3a6eba71621af09e67f1fb43ab94d7154444556ed499dfba72ccce3c21d92ff9",
+      "median_change_source_px": -0.631540603120242,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+      "prediction_sha256": "5d177cdeee914b14e317c21b4128f4f21f6c676a922249ae17ecbf6875f802dd",
+      "reference_geometry": "09_00008_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 19.222315615666773,
+          "median": 5.080282508185017,
+          "p95": 11.805032976436365,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 18.003301724843045,
+          "median": 4.448741905064775,
+          "p95": 10.44620159299853,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.588589254999988
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 55,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.80387444750793,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.000019220190862,
+        "minimum_input_cell_jacobian": 445.44690074793783,
+        "minimum_output_cell_jacobian": 445.45563949490275,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.096,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 24,
+            "local_candidates": 24,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 5,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 31,
+            "local_candidates": 39,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 7,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00006",
+      "input_grid_sha256": "b519645a094c928d92d552d4e73d0b7cf6866bad4cc7699a015cfc029a9cda32",
+      "median_change_source_px": -0.2930927967279109,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+      "prediction_sha256": "14c00feff89bb505bcac0ee16515e13a5401d7dda1db3df4b6ec98e2372d1c2c",
+      "reference_geometry": "09_00009_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 18.403505024246883,
+          "median": 6.1670592413933845,
+          "p95": 14.70575549386222,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 18.316301069569146,
+          "median": 5.873966444665474,
+          "p95": 14.681614332665003,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.47723311799995827
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 64,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.027152896882214,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0000576775883854,
+        "minimum_input_cell_jacobian": 339.48361829199627,
+        "minimum_output_cell_jacobian": 339.52288376111846,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.688,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 14,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 31,
+            "local_candidates": 31,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 19,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00007",
+      "input_grid_sha256": "f783665e60abaa7d80f484986c258cff64b68c7f2a8dc9d8cdaff33922b908e9",
+      "median_change_source_px": -0.26377604738061944,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+      "prediction_sha256": "ab59c5f8b5205fdb57f4c07a736a3dc333e34f4a72075ed018dbd483d04e2f5f",
+      "reference_geometry": "09_00010_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 19.41356339160479,
+          "median": 5.627602738467669,
+          "p95": 11.21082656555053,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 18.924401160063706,
+          "median": 5.363826691087049,
+          "p95": 10.624710327227405,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.8007491390000041
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 24,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 569.1596172968862,
+        "minimum_output_cell_jacobian": 569.1596172968862,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.692,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 3,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 24,
+            "local_candidates": 34,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 1,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00008",
+      "input_grid_sha256": "5148e79c186e86940fa2a8d9fdc9e03e614ab2e38aa79dc8ad7c9b1966a59304",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+      "prediction_sha256": "58b0031b192204138d9d499da6670d51f778d4b3b6bafdab959b383d7e9e4b53",
+      "reference_geometry": "09_00011_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 12.281856416586349,
+          "median": 3.1881517753844615,
+          "p95": 6.64985835152949,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 12.281856416586349,
+          "median": 3.1881517753844615,
+          "p95": 6.64985835152949,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.654379697999957
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 530.0569569011857,
+        "minimum_output_cell_jacobian": 530.0569569011857,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.516,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 19,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 14,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 14,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00009",
+      "input_grid_sha256": "04bc28a350ebe3609220ffea5ebb0d269c084b0e3850e11a3f9b925786a0097b",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+      "prediction_sha256": "70ec6aa281c502d9ae8256fd87644f46343e3c116b77fa1adac2c72ba221b44e",
+      "reference_geometry": "09_00012_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 31.44153782483335,
+          "median": 15.365360941674785,
+          "p95": 24.848246820949104,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 31.44153782483335,
+          "median": 15.365360941674785,
+          "p95": 24.848246820949104,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.6756798940000408
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 65,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.358728493787488,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.998833201856528,
+        "minimum_input_cell_jacobian": 467.87137364205864,
+        "minimum_output_cell_jacobian": 473.3506651184113,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.428,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 22,
+            "local_candidates": 22,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 7,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 30,
+            "local_candidates": 33,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 13,
+            "local_candidates": 19,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00010",
+      "input_grid_sha256": "ae85e635abb61398a1e949379dbed90d5a4261b803e7fc7aa9963aff86f8972c",
+      "median_change_source_px": -0.42418917557826763,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+      "prediction_sha256": "780ec1701bb82a8878602b3216ef395e2d075996cec06d88964250cd40b325e0",
+      "reference_geometry": "09_00013_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 14.688076092741435,
+          "median": 3.291671597880706,
+          "p95": 7.743956719908357,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 14.58506876370063,
+          "median": 2.867482422302438,
+          "p95": 7.560793465669118,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.6599605229999952
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 43,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 5.937756099608947,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9934615831826731,
+        "minimum_input_cell_jacobian": 475.4500994546573,
+        "minimum_output_cell_jacobian": 478.92941994698043,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.796,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 25,
+            "local_candidates": 37,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 11,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 18,
+            "local_candidates": 22,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00011",
+      "input_grid_sha256": "d3590c82f0c5b7739eb8069606033b7e60069529d7a025d322e3f8a41a66528a",
+      "median_change_source_px": -0.1242314736069492,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+      "prediction_sha256": "03fd046fb5a273300bbc706342dd562fcb48c48f0ef9e92c13b7edf6e678f755",
+      "reference_geometry": "09_00014_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 22.345367201618778,
+          "median": 6.046132083601548,
+          "p95": 14.867066977034247,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 22.35121979206985,
+          "median": 5.921900609994599,
+          "p95": 14.874297919902451,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.47801042500009316
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 64,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.461295734116904,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9969661115107348,
+        "minimum_input_cell_jacobian": 458.0720595524006,
+        "minimum_output_cell_jacobian": 458.10114907265586,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.488,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 10,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 27,
+            "local_candidates": 36,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 18,
+            "local_candidates": 24,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 19,
+            "local_candidates": 21,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00012",
+      "input_grid_sha256": "8503f30449df26e249ab35d472dc491a9f77bad400f51417ea22d3835392a945",
+      "median_change_source_px": 0.6367692592059075,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+      "prediction_sha256": "1d72dc3d498a72eca34aa46744789d8bb97f08866769170353de9b6f8b0c725c",
+      "reference_geometry": "09_00015_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 22.844853666033526,
+          "median": 9.756019676506474,
+          "p95": 18.40183867491791,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 22.024254309842238,
+          "median": 10.392788935712382,
+          "p95": 18.533169573469944,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5443480459999819
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 442.7662431662573,
+        "minimum_output_cell_jacobian": 442.7662431662573,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.364,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 6,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 14,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00013",
+      "input_grid_sha256": "22017d3c9c4548d81da27d2614bdcb128e0e26553db00b9696a47e32299c3a96",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+      "prediction_sha256": "c5cf94c16adb5e03c427412032cf36dc6a5d808db5b0577f7ecead155e0bc1c5",
+      "reference_geometry": "09_00016_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 17.60514093063381,
+          "median": 6.8292284920288155,
+          "p95": 13.660471237624922,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 17.60514093063381,
+          "median": 6.8292284920288155,
+          "p95": 13.660471237624922,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.335251191999987
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 12,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 494.6639544997037,
+        "minimum_output_cell_jacobian": 494.6639544997037,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.68,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 22,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 20,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 12,
+            "local_candidates": 20,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00014",
+      "input_grid_sha256": "7dbec46c84a608382e85414778f15164116d5ca6342d0e7faf6d499f0f8c88ae",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+      "prediction_sha256": "a00c13c1097e7f2a152fea85d0c685553edf34868c8dfc0a18ed2f8c0bd516e3",
+      "reference_geometry": "09_00019_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 16.857726091747015,
+          "median": 9.160236582284323,
+          "p95": 14.144182152054464,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 16.857726091747015,
+          "median": 9.160236582284323,
+          "p95": 14.144182152054464,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.6020616270000119
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 47,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.1020547203619735,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0000020538825545,
+        "minimum_input_cell_jacobian": 519.1106991059632,
+        "minimum_output_cell_jacobian": 524.0554365174899,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.176,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 13,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 20,
+            "local_candidates": 20,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00015",
+      "input_grid_sha256": "8b81e096a7387ea1c27c642b41cac279e70e0ce98b6fa44800733247f35a2d87",
+      "median_change_source_px": -0.2659453681948296,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+      "prediction_sha256": "ac76407da827642aa691f8f9af0c441370adb8144a93f3c640012bb4a4c507fb",
+      "reference_geometry": "09_00020_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 12.288268408007992,
+          "median": 7.635101983126694,
+          "p95": 10.64882680553306,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 12.286636971060398,
+          "median": 7.369156614931865,
+          "p95": 10.662744608662493,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.38493370499998036
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 27,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 5.4729110603218265,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.999987452468027,
+        "minimum_input_cell_jacobian": 475.6813608452745,
+        "minimum_output_cell_jacobian": 475.6816678444391,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 9.744,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 11,
+            "local_candidates": 16,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 16,
+            "local_candidates": 26,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 3,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00016",
+      "input_grid_sha256": "85ed6b2d5b6a44df67c74674fd9eb6b6c23dfe1e4442085f50c7d7895a5d0b92",
+      "median_change_source_px": -0.15947961134424116,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+      "prediction_sha256": "5a4110991a4a37630b87c213dd23f44fda96b3068c703779ef5c8b639d562587",
+      "reference_geometry": "09_00021_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 19.75542420296885,
+          "median": 7.261077739757264,
+          "p95": 10.824622299735571,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 19.752646563292256,
+          "median": 7.1015981284130225,
+          "p95": 10.813082683950944,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.4695594549999669
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 17,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 420.90980504392604,
+        "minimum_output_cell_jacobian": 420.90980504392604,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.14,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 17,
+            "local_candidates": 30,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00017",
+      "input_grid_sha256": "dd97f6b5673aef6ea28dd828a70928dce8e151edd3214c4f1a507275a8394a71",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+      "prediction_sha256": "126bd7a06b20a0de254f2c8ffd88718132cd01e191af5f2c266211401fc06ffe",
+      "reference_geometry": "09_00022_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 12.827017507920797,
+          "median": 6.0793064277797,
+          "p95": 9.326184899063026,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 12.827017507920797,
+          "median": 6.0793064277797,
+          "p95": 9.326184899063026,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.3794668709999769
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 19,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 421.82320426497165,
+        "minimum_output_cell_jacobian": 421.82320426497165,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.344,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 1,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 19,
+            "local_candidates": 27,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 26,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00018",
+      "input_grid_sha256": "195c67a102cbd08e791c010e9e334a174881320520e27a3ac423b184a9d675ad",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+      "prediction_sha256": "e28af53997a2b2e73dea90e563bd2e0a5e970d7c62d4bf495ae0a614cd729fe8",
+      "reference_geometry": "09_00023_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 10.519896788475988,
+          "median": 4.550703765645059,
+          "p95": 7.696996685232663,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 10.519896788475988,
+          "median": 4.550703765645059,
+          "p95": 7.696996685232663,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5475579279999465
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 43,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.688154953373814,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9999232314777842,
+        "minimum_input_cell_jacobian": 524.2445057309604,
+        "minimum_output_cell_jacobian": 524.3258230768348,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.44,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 10,
+            "local_candidates": 11,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 24,
+            "local_candidates": 24,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 9,
+            "local_candidates": 20,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00019",
+      "input_grid_sha256": "dda83f1e050c8d35eb60fb6bbfc210e8a1a074a6f0e2ce39fe00f1decbaae448",
+      "median_change_source_px": -0.5425189799421397,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+      "prediction_sha256": "d2b1c7ed727e2b577a02391fa38e7d42a1ab8f5b70af9b396a0baca0689fda74",
+      "reference_geometry": "09_00024_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.264233844576578,
+          "median": 3.0659670503512295,
+          "p95": 6.610221939490193,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.238137424298156,
+          "median": 2.52344807040909,
+          "p95": 5.883089061900075,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.6021779610000522
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 123,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.185056730425016,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0031688052351628,
+        "minimum_input_cell_jacobian": 504.03705754731374,
+        "minimum_output_cell_jacobian": 522.6375217253785,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.808,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 21,
+            "local_candidates": 21,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 41,
+            "local_candidates": 41,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 40,
+            "local_candidates": 40,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 21,
+            "local_candidates": 22,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00020",
+      "input_grid_sha256": "eb935710291233a249f8cdbd85fde5c46c4a244fd6e75615bbb638b70487e9ac",
+      "median_change_source_px": -0.2619004839069161,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+      "prediction_sha256": "0ba6223f40d102ea9f349a28bf16ca4425388e0f31433de3208f1f5878534b7e",
+      "reference_geometry": "09_00025_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 10.22080104681343,
+          "median": 2.95957759215417,
+          "p95": 7.631460438254569,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 8.907053652412186,
+          "median": 2.697677108247254,
+          "p95": 6.427546879256896,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.7316392870000072
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 98,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.721848198007545,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0004906506777917,
+        "minimum_input_cell_jacobian": 547.5763107254777,
+        "minimum_output_cell_jacobian": 571.1551984064956,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.728,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 16,
+            "local_candidates": 18,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 29,
+            "local_candidates": 29,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 38,
+            "local_candidates": 38,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 15,
+            "local_candidates": 17,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00021",
+      "input_grid_sha256": "8c43dc467d095a93dfc9c97c9312f3b46763744dacdc798ee81972bf727d5ca8",
+      "median_change_source_px": -0.41594423760136134,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+      "prediction_sha256": "726398dc34fadbcf39af1852690f9d8bfc8983b0a6e673be362d21e42b0cc3d9",
+      "reference_geometry": "09_00026_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 15.64498332711164,
+          "median": 3.824065204393535,
+          "p95": 7.424174629933289,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 15.3663201246744,
+          "median": 3.4081209667921737,
+          "p95": 6.191933140288425,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.6549055859999271
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 11,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 426.82195213687555,
+        "minimum_output_cell_jacobian": 426.82195213687555,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.412,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 11,
+            "local_candidates": 18,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 5,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00022",
+      "input_grid_sha256": "f85425c3864567b6fcb70cef4580335b5d4dc98e83524b0e4d8c524d13f6aead",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+      "prediction_sha256": "0f990ae10f2f325ceefbf478d32657f87d7646ae98390af5d19665b04f44d330",
+      "reference_geometry": "09_00027_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 15.383299721179947,
+          "median": 4.906277182149187,
+          "p95": 10.05089924947723,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 15.383299721179947,
+          "median": 4.906277182149187,
+          "p95": 10.05089924947723,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.9775461079999559
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 355.58742066694225,
+        "minimum_output_cell_jacobian": 355.58742066694225,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.352,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 7,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00023",
+      "input_grid_sha256": "29a326a6298bfb97d43cbed6d6018a5f2ac5e1da5cecb66410000a96ca9b06b8",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+      "prediction_sha256": "94ac7aaf585d4d6630c4c29017ef433808166a7f0cad13a3354eab1510a826b2",
+      "reference_geometry": "09_00028_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.975561370525694,
+          "median": 4.590205986272811,
+          "p95": 9.050259194642113,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.975561370525694,
+          "median": 4.590205986272811,
+          "p95": 9.050259194642113,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5244653080000035
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 362.57009201003143,
+        "minimum_output_cell_jacobian": 362.57009201003143,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.616,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 11,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 7,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 5,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00024",
+      "input_grid_sha256": "9f056e9a3cf0a3687cdc3fdaf612c81a80313a9dca2f534c20ee6f9e41832cca",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+      "prediction_sha256": "430cc1ffc3cb3fa9752e8a093cf225016aeb784e80d2db66d77ba8eb17972941",
+      "reference_geometry": "09_00029_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.232853604788707,
+          "median": 2.558857657633442,
+          "p95": 6.291223644179253,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.232853604788707,
+          "median": 2.558857657633442,
+          "p95": 6.291223644179253,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.8080852350000214
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 86,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.0641619555977595,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.001539888198875,
+        "minimum_input_cell_jacobian": 376.3488708017377,
+        "minimum_output_cell_jacobian": 377.8848179627983,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.712,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 29,
+            "local_candidates": 30,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 18,
+            "local_candidates": 22,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 12,
+            "local_candidates": 14,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00025",
+      "input_grid_sha256": "5d49a29c3f6fcd0216cd82913398402f8065084e9c076b46e0cac0fc91f6f062",
+      "median_change_source_px": -0.42337751673384805,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+      "prediction_sha256": "d94b159cb0c9c557a47385b01a5433f63908ab6cd70f9fd8aee90a6e344af390",
+      "reference_geometry": "09_00030_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 13.83826685477476,
+          "median": 3.984861148337275,
+          "p95": 8.106171782639306,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.016812025792072,
+          "median": 3.561483631603427,
+          "p95": 7.990940355598471,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.4505944920000502
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 457.95967952569646,
+        "minimum_output_cell_jacobian": 457.95967952569646,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.788,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00026",
+      "input_grid_sha256": "e393b785ae6ad396fde305abcce7f181064d312818b4be1e82bcb4f8f5c2c0c6",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+      "prediction_sha256": "225081919e42b14a12cefadd7b6982c4c676aea8c9a34864dbf2d1b08425ef5f",
+      "reference_geometry": "09_00031_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 19.902714915960225,
+          "median": 9.94065239900823,
+          "p95": 16.355472964715847,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 19.902714915960225,
+          "median": 9.94065239900823,
+          "p95": 16.355472964715847,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.13056311200000437
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 349.45395797771346,
+        "minimum_output_cell_jacobian": 349.45395797771346,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.344,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00027",
+      "input_grid_sha256": "35177cfa2706edd4dbda5d2c273fdf5911bb8d66bb3bcf6d64274d3a6a7a6394",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+      "prediction_sha256": "756f5cb687f21c8e994aac46d5be8b8350764c57beb2847ed908abb95df0a405",
+      "reference_geometry": "09_00032_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.794746986552727,
+          "median": 4.323114743573331,
+          "p95": 9.027014398150374,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.794746986552727,
+          "median": 4.323114743573331,
+          "p95": 9.027014398150374,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.3845572429999038
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 80,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.193140454461178,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0006827537574676,
+        "minimum_input_cell_jacobian": 307.60808606463894,
+        "minimum_output_cell_jacobian": 310.8258908075492,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.356,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 24,
+            "local_candidates": 24,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 35,
+            "local_candidates": 36,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 16,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 21,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00028",
+      "input_grid_sha256": "4435f8795f2accd70b6f0e67f0cfb52f32bd49c7effcb1b3307f947d353f339b",
+      "median_change_source_px": -0.1138270692087806,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+      "prediction_sha256": "cd75416d588af0d23df18fa6df86403cb73bf2befd1ebd72611ae2e3a51dca20",
+      "reference_geometry": "09_00033_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 14.286271938138489,
+          "median": 6.334231807921274,
+          "p95": 11.499425388632467,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 14.15177771011427,
+          "median": 6.220404738712493,
+          "p95": 11.659097417898142,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.4632852050000338
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 518.5079136900584,
+        "minimum_output_cell_jacobian": 518.5079136900584,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 9.756,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 14,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 1,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00029",
+      "input_grid_sha256": "bbd946f30df45321eee8b192d406a08e2d93c6cb68a391521a57830ff6611555",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+      "prediction_sha256": "fdcf002be0f414f190e4c4df720f2dcde5662077610db4bc302d043af62a76ab",
+      "reference_geometry": "11_00000_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 10.57585272363387,
+          "median": 2.6450356907558072,
+          "p95": 6.410128491822833,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 10.57585272363387,
+          "median": 2.6450356907558072,
+          "p95": 6.410128491822833,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.27783079400001043
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 96,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 9.02898665304189,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0007935138378443,
+        "minimum_input_cell_jacobian": 498.3846430405392,
+        "minimum_output_cell_jacobian": 511.4389771392425,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.688,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 22,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 14,
+            "local_candidates": 14,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 41,
+            "local_candidates": 41,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 19,
+            "local_candidates": 19,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00030",
+      "input_grid_sha256": "5894bd2ca9356dc4eff197a99147e25e22d6595619f274bde8f420542c3ff479",
+      "median_change_source_px": -0.9289243940348566,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+      "prediction_sha256": "933a4be7cab67264a18e19b698e67dbf536067bbe60f1f37bd8b4b8e650a7dc3",
+      "reference_geometry": "11_00004_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 14.01232645312677,
+          "median": 4.009391792146616,
+          "p95": 8.141717433900693,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 10.395222404042096,
+          "median": 3.080467398111759,
+          "p95": 6.020884927680439,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5933594800000037
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 40,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.113807498091685,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0000020154995108,
+        "minimum_input_cell_jacobian": 481.4083906774588,
+        "minimum_output_cell_jacobian": 481.40936403900463,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.136000000000001,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 23,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 17,
+            "local_candidates": 19,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00031",
+      "input_grid_sha256": "3d98bf209594c68b1324690f66d2a5a7d707428379990ef13709d3eed7507d84",
+      "median_change_source_px": -0.9702241195556192,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+      "prediction_sha256": "98e60e855325216af4eeccce25344e621cdd9f56e0b562273454674e128aa8bc",
+      "reference_geometry": "11_00006_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 17.503133457912426,
+          "median": 4.8927150746690495,
+          "p95": 10.77770522197343,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 16.888381827213607,
+          "median": 3.9224909551134304,
+          "p95": 10.165258456899448,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.3357620989999077
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 72,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.295043948728,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0002478007724647,
+        "minimum_input_cell_jacobian": 541.114312760922,
+        "minimum_output_cell_jacobian": 541.2921237975427,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 9.984,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 12,
+            "local_candidates": 15,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 27,
+            "local_candidates": 27,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 18,
+            "local_candidates": 18,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 15,
+            "local_candidates": 15,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00032",
+      "input_grid_sha256": "cf1bea7ea6d5f3bf127798d6284744d07e6d0e2d71b43472284fbd4d7788532a",
+      "median_change_source_px": -0.8736570450316088,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+      "prediction_sha256": "dfff6f5b9dd31e4c92a555a0c04a70ec1bbea2ff962f69d2c24d960bcd002a95",
+      "reference_geometry": "11_00011_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 9.161597047269652,
+          "median": 3.638576263053191,
+          "p95": 7.043187989956215,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 8.081488806316294,
+          "median": 2.764919218021582,
+          "p95": 6.274974761992601,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.47533746100009466
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 13,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 528.1496542823768,
+        "minimum_output_cell_jacobian": 528.1496542823768,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.572000000000001,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 13,
+            "local_candidates": 13,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 20,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00033",
+      "input_grid_sha256": "2bf8be06e149e44eecff0fa3e7d8db4cfbe283d6e80ba400851086e6a325414c",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+      "prediction_sha256": "c561be318a5ef7fcd0112d74f8461b0b5fb1bff6f862d7bcecea8b9b72b9835e",
+      "reference_geometry": "11_00013_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 17.356649946659687,
+          "median": 5.413707170530752,
+          "p95": 9.952177132680587,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 17.356649946659687,
+          "median": 5.413707170530752,
+          "p95": 9.952177132680587,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.42909851999991133
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 44,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.001550605985377,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9971181162925973,
+        "minimum_input_cell_jacobian": 467.84572329051855,
+        "minimum_output_cell_jacobian": 467.879447463297,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 9.42,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 21,
+            "local_candidates": 24,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 23,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 3,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00034",
+      "input_grid_sha256": "38433f7997476b1c474df599fb70b89fce50a60b0b890474ad651756486bff8b",
+      "median_change_source_px": -0.7153672721336193,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+      "prediction_sha256": "ad72064fd5ce2587e6323e027b15ddac06dabe2e4d7fe6df262b765f9de84329",
+      "reference_geometry": "11_00018_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 14.481647312625993,
+          "median": 6.9708289451495355,
+          "p95": 11.89832894797841,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 14.45290728381012,
+          "median": 6.255461673015916,
+          "p95": 11.69801476717992,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.3220767510000542
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 23,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 482.456431559352,
+        "minimum_output_cell_jacobian": 482.456431559352,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.116,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 23,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00035",
+      "input_grid_sha256": "256b3aed4d0d16d7ae44b8c37f80fca75897915c54d7c10175a6d0518065beb6",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+      "prediction_sha256": "b1458dded70184bd73e44b4ebb93104a239fe58aa5055cd857b0a89d758c9a23",
+      "reference_geometry": "11_00020_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 29.057712131145635,
+          "median": 6.486096660086422,
+          "p95": 17.698169658006265,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 29.057712131145635,
+          "median": 6.486096660086422,
+          "p95": 17.698169658006265,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.24575338199997532
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 76,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.153301408545068,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9999193805915534,
+        "minimum_input_cell_jacobian": 368.8012129109939,
+        "minimum_output_cell_jacobian": 376.0673952870686,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.1,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 17,
+            "local_candidates": 19,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 17,
+            "local_candidates": 17,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 18,
+            "local_candidates": 18,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 24,
+            "local_candidates": 24,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00036",
+      "input_grid_sha256": "a1aff985acec6b05b6a752807b8786f09690cb18ee62cb271973df79f699c53f",
+      "median_change_source_px": -0.4019816926184978,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+      "prediction_sha256": "ed0b71430882975b6b7d995a23c3bfe2a32e67825aa740fe013f73e1d04ed57b",
+      "reference_geometry": "11_00038_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 12.302575036851772,
+          "median": 4.717732940448883,
+          "p95": 8.357651345717988,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.45961174725909,
+          "median": 4.315751247830385,
+          "p95": 9.04159881599672,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.47681274799992934
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 74,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.6678508501211455,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0011269990664693,
+        "minimum_input_cell_jacobian": 444.65614942103457,
+        "minimum_output_cell_jacobian": 445.1572764863319,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.404,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 17,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 20,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 23,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 14,
+            "local_candidates": 15,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00037",
+      "input_grid_sha256": "50917866eb63486897e87b7313bed73b29c288f562b51753c4168a05a5a6e17f",
+      "median_change_source_px": -0.31646832539787395,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+      "prediction_sha256": "109c0d1ea8fbdb69ec1ee97964c51f0ec694a8d7fc54b758bc9c5786f9d9b880",
+      "reference_geometry": "11_00041_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.728093339858402,
+          "median": 4.1738868417636406,
+          "p95": 6.864035183336913,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.062954011992453,
+          "median": 3.8574185163657666,
+          "p95": 6.331693132446003,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.7452607170000647
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 22,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 463.4514021234335,
+        "minimum_output_cell_jacobian": 463.4514021234335,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.208,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 22,
+            "local_candidates": 22,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 11,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00038",
+      "input_grid_sha256": "3574b088ad70491c5f29e23d30c649e826bb3230b324e5ababb11fa3b572c24b",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+      "prediction_sha256": "0cd4b2080f07b08da71353d2ddf1b784a150f8dd3e706760105606a9f8083bf0",
+      "reference_geometry": "11_00046_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 13.491683779436672,
+          "median": 8.105609263305379,
+          "p95": 11.126657505768371,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 13.491683779436672,
+          "median": 8.105609263305379,
+          "p95": 11.126657505768371,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.362874159999933
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 79,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.893944761560212,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9990071414729956,
+        "minimum_input_cell_jacobian": 458.471371998369,
+        "minimum_output_cell_jacobian": 463.91555686908714,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.472,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 8,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 32,
+            "local_candidates": 36,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 35,
+            "local_candidates": 38,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 12,
+            "local_candidates": 21,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00039",
+      "input_grid_sha256": "dcdb0e0446275bfd7f83f21ba06153b7fb0e37afbeaa641f9a29272d314c69c4",
+      "median_change_source_px": -0.10281834404455781,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+      "prediction_sha256": "e03dc3ad0c4658d6a112f2d5e6c4aa1acb2c232f5f8164330671a27cff7397d5",
+      "reference_geometry": "11_00053_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.671575013659076,
+          "median": 3.648909287436471,
+          "p95": 7.891409747871474,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 11.030652271577708,
+          "median": 3.546090943391913,
+          "p95": 7.052847955322664,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.7533511080000608
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 30,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.272503716920503,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9976887327834691,
+        "minimum_input_cell_jacobian": 477.46058082932734,
+        "minimum_output_cell_jacobian": 478.73686018212135,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.136000000000001,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 4,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 17,
+            "local_candidates": 17,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 13,
+            "local_candidates": 14,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00040",
+      "input_grid_sha256": "76a22f37e39903f416e9c44a70011eb5b06520e72e4775a7ad52808aba6caeb5",
+      "median_change_source_px": -0.411103494744518,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+      "prediction_sha256": "7281a1de8fec33cea5c5e5e4d84d9132c3a17a8b00522c60e2112dbd95a90978",
+      "reference_geometry": "11_00056_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 14.34399452309645,
+          "median": 6.439941461396557,
+          "p95": 11.529730580442996,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 14.68587602923685,
+          "median": 6.028837966652039,
+          "p95": 11.913129119476917,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5982877169999483
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 60,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.8855784908626285,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9788246946776992,
+        "minimum_input_cell_jacobian": 499.805592055945,
+        "minimum_output_cell_jacobian": 499.8968631274749,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 12.36,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 25,
+            "local_candidates": 27,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 21,
+            "local_candidates": 21,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 14,
+            "local_candidates": 19,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00041",
+      "input_grid_sha256": "29b3a3dad06351392be58b37f43aa2cdcdad494a8b0aba82422e7b925dfb5aea",
+      "median_change_source_px": -0.2619928271472114,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+      "prediction_sha256": "ee37eb96c890b89745dd77365ca1ca0a0430974c0760cca7929e70621f857fbe",
+      "reference_geometry": "11_00060_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 20.726390335511766,
+          "median": 5.238604195525764,
+          "p95": 9.674116053068763,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 20.706241156588927,
+          "median": 4.976611368378553,
+          "p95": 9.30393358717476,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.4658358919999728
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 81,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 6.943064637777245,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.0005976655856752,
+        "minimum_input_cell_jacobian": 376.4029049507065,
+        "minimum_output_cell_jacobian": 376.81736482843513,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.416,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 19,
+            "local_candidates": 20,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 40,
+            "local_candidates": 41,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 17,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 22,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00042",
+      "input_grid_sha256": "d5fc4d8a39c806dd0505c2410290313dab7c361d785af23caf42358a504903fa",
+      "median_change_source_px": 0.28699967603637067,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+      "prediction_sha256": "c08ec68eeee791f766153995a547e55bde5cbb30fd211f9a00b64fb2250d5ecc",
+      "reference_geometry": "11_00068_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 8.12740637246004,
+          "median": 2.2080723759441967,
+          "p95": 4.593772680992497,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 8.128837126491057,
+          "median": 2.4950720519805674,
+          "p95": 4.640365319174204,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5585662680000496
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 454.4169944073516,
+        "minimum_output_cell_jacobian": 454.4169944073516,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.004,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 6,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 15,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00043",
+      "input_grid_sha256": "8fa46fda97724508e9557256be1c916ecd841243fbf21d73c57a882840bb9c21",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+      "prediction_sha256": "09f0f1f6af1f92914e930363904ace26b76d3467c4a9890abbda29f48c09b4c8",
+      "reference_geometry": "11_00076_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 15.81267176621425,
+          "median": 7.139304597875696,
+          "p95": 12.738796592783997,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 15.81267176621425,
+          "median": 7.139304597875696,
+          "p95": 12.738796592783997,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.3900975889999927
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 39,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 7.331107367825839,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9885959881239628,
+        "minimum_input_cell_jacobian": 462.76160617669643,
+        "minimum_output_cell_jacobian": 474.5892224448129,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.172,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 26,
+            "local_candidates": 26,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 13,
+            "local_candidates": 15,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 0,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 2
+      },
+      "id": "00044",
+      "input_grid_sha256": "e381a2a1d61214af0a0e884a856eb92db8a3d880194423bd70798710a2664aa9",
+      "median_change_source_px": 0.11845850724555262,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+      "prediction_sha256": "b4c4fe0602dfae0ce9192228d0fbcaf8d2c4bcca99fefe7bdaa1b43266733d17",
+      "reference_geometry": "11_00079_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 11.035840960141655,
+          "median": 4.174622919461611,
+          "p95": 8.098625502834883,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 10.252090600335405,
+          "median": 4.293081426707164,
+          "p95": 8.263394624747608,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.31583200900001884
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 458.4055074813805,
+        "minimum_output_cell_jacobian": 458.4055074813805,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 11.124,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 15,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 11,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 5,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00045",
+      "input_grid_sha256": "c2332addf944410d945cbfe83732337cfdc403cee59d1c61efcb811c994b9a9b",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+      "prediction_sha256": "5471c5c891d9444940f0c28c7fc43aa631e423cc429bf5349ff7a62dee63d511",
+      "reference_geometry": "11_00081_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 41.43234659904631,
+          "median": 11.258843769960158,
+          "p95": 23.504521363187596,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 41.43234659904631,
+          "median": 11.258843769960158,
+          "p95": 23.504521363187596,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5511336320000737
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 0,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 327.03013224616086,
+        "minimum_output_cell_jacobian": 327.03013224616086,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.176,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 12,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 10,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 0
+      },
+      "id": "00046",
+      "input_grid_sha256": "c39fb080fc7fbf3a477e279e1fcbed1695e85d61978e9f3eb9d1b607f07fe313",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+      "prediction_sha256": "8ec33863303a95b7b62fa65770c022e84607472d956e500c6bec132846d6b4bb",
+      "reference_geometry": "11_00087_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 20.379587997899375,
+          "median": 6.076135920787855,
+          "p95": 13.249822141528814,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 20.379587997899375,
+          "median": 6.076135920787855,
+          "p95": 13.249822141528814,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.4450459720000026
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 84,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.35724716992034,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 1.000091015446569,
+        "minimum_input_cell_jacobian": 542.9598767429211,
+        "minimum_output_cell_jacobian": 556.4038684819047,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.332,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 25,
+            "local_candidates": 25,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 19,
+            "local_candidates": 23,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 24,
+            "local_candidates": 31,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 16,
+            "local_candidates": 23,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 4
+      },
+      "id": "00047",
+      "input_grid_sha256": "41d77e2b30166fe9d5b80b82cd1642e0795d2af5f333a201b4152db96c3aede1",
+      "median_change_source_px": -0.2172875454648011,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+      "prediction_sha256": "76b9f08f3286dd505556fbb2fd1e70e09ced053c324a50d522578c286e7807df",
+      "reference_geometry": "11_00093_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 16.42056811844971,
+          "median": 6.66375761224752,
+          "p95": 12.538289289158904,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 16.31364245920254,
+          "median": 6.446470066782719,
+          "p95": 12.521031201041964,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.5388070080000489
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 17,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 0.0,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_input_cell_jacobian": 356.7511721825646,
+        "minimum_output_cell_jacobian": 356.7511721825646,
+        "reason": "insufficient persistent, coherent multi-side RGB edges",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.5,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 0,
+            "local_candidates": 9,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 17,
+            "local_candidates": 22,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 0,
+            "local_candidates": 2,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 5,
+            "searched_nodes": 27
+          }
+        },
+        "status": "unchanged",
+        "supporting_sides": 1
+      },
+      "id": "00048",
+      "input_grid_sha256": "7087ac1bf5c15860bce04051a8db38e9e169312bd745c889b0b76dc305ddbbd1",
+      "median_change_source_px": 0.0,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+      "prediction_sha256": "708608fb198e30d7d639a525d16e3864f15163f4d965dc98c4ca0ae3a7f16123",
+      "reference_geometry": "11_00096_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 17.892585478186426,
+          "median": 6.3220360053202596,
+          "p95": 12.036605139290769,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 17.892585478186426,
+          "median": 6.3220360053202596,
+          "p95": 12.036605139290769,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.39590055100006794
+    },
+    {
+      "diagnostics": {
+        "annotation_inputs": false,
+        "config": {
+          "biharmonic_weight": 4.0,
+          "competing_peak_ratio": 0.75,
+          "laplacian_weight": 1.0,
+          "maximum_band_variation": 0.15,
+          "maximum_neighbor_difference_px": 2.0,
+          "maximum_search_px": 24.0,
+          "minimum_contrast": 0.08,
+          "minimum_gradient": 0.025,
+          "minimum_jacobian_ratio": 0.25,
+          "minimum_paper_luma": 0.55,
+          "minimum_run": 5,
+          "minimum_search_px": 4.0,
+          "minimum_side_fraction": 0.3,
+          "minimum_sides": 2,
+          "minimum_tangent_agreement": 0.8,
+          "observation_weight": 12.0,
+          "sample_step_px": 0.5,
+          "search_fraction": 0.012,
+          "zero_displacement_weight": 0.05
+        },
+        "constraint_count": 82,
+        "input_contract": [
+          "ordinary RGB",
+          "existing positive-Jacobian backward grid"
+        ],
+        "maximum_displacement_source_px": 8.704553799411357,
+        "method": "experimental-rgb-boundary-biharmonic-v2",
+        "minimum_cell_jacobian_ratio": 0.9842607830475116,
+        "minimum_input_cell_jacobian": 457.9432883025587,
+        "minimum_output_cell_jacobian": 458.02789429536875,
+        "reason": "coherent RGB edges and regularized map passed guards",
+        "rgb_modified": false,
+        "search_radius_source_px": 10.536,
+        "side_evidence": {
+          "bottom": {
+            "coherent_observations": 17,
+            "local_candidates": 25,
+            "searched_nodes": 27
+          },
+          "left": {
+            "coherent_observations": 38,
+            "local_candidates": 38,
+            "searched_nodes": 41
+          },
+          "right": {
+            "coherent_observations": 27,
+            "local_candidates": 30,
+            "searched_nodes": 41
+          },
+          "top": {
+            "coherent_observations": 0,
+            "local_candidates": 13,
+            "searched_nodes": 27
+          }
+        },
+        "status": "refined",
+        "supporting_sides": 3
+      },
+      "id": "00049",
+      "input_grid_sha256": "bad571e7d4139bc8a9a47427b24e08dbec64bfc80e1aaf554dc788565f9079c8",
+      "median_change_source_px": 0.2757975245857569,
+      "metric_only_quarter_turns": 0,
+      "photo_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+      "prediction_sha256": "5b5dff8bf02cb7139a93ef2fcd8ac6865a65db0eeff4f50ab095c8150ae808f7",
+      "reference_geometry": "11_00099_1_0_0",
+      "scores": {
+        "baseline": {
+          "maximum": 10.927391396215713,
+          "median": 5.168918765623745,
+          "p95": 8.398488802707611,
+          "unsupported_points": 0
+        },
+        "refined": {
+          "maximum": 13.080841741927017,
+          "median": 5.444716290209502,
+          "p95": 8.635171067790083,
+          "unsupported_points": 0
+        }
+      },
+      "seconds": 0.749271606000093
+    }
+  ],
+  "protocol": {
+    "all_predictions_frozen_before_any_label_access": true,
+    "archived_aligned_grids_used": false,
+    "config": {
+      "biharmonic_weight": 4.0,
+      "competing_peak_ratio": 0.75,
+      "laplacian_weight": 1.0,
+      "maximum_band_variation": 0.15,
+      "maximum_neighbor_difference_px": 2.0,
+      "maximum_search_px": 24.0,
+      "minimum_contrast": 0.08,
+      "minimum_gradient": 0.025,
+      "minimum_jacobian_ratio": 0.25,
+      "minimum_paper_luma": 0.55,
+      "minimum_run": 5,
+      "minimum_search_px": 4.0,
+      "minimum_side_fraction": 0.3,
+      "minimum_sides": 2,
+      "minimum_tangent_agreement": 0.8,
+      "observation_weight": 12.0,
+      "sample_step_px": 0.5,
+      "search_fraction": 0.012,
+      "zero_displacement_weight": 0.05
+    },
+    "device": "CPU; no learned inference or optimization",
+    "geometry_only": true,
+    "ground_truth_in_inference": false,
+    "role": "fixed-configuration exploratory development ablation, not unseen test",
+    "schema": "oneshotscan-boundary-refinement-frozen-v2",
+    "selected_ids": [
+      "00000",
+      "00001",
+      "00002",
+      "00003",
+      "00004",
+      "00005",
+      "00006",
+      "00007",
+      "00008",
+      "00009",
+      "00010",
+      "00011",
+      "00012",
+      "00013",
+      "00014",
+      "00015",
+      "00016",
+      "00017",
+      "00018",
+      "00019",
+      "00020",
+      "00021",
+      "00022",
+      "00023",
+      "00024",
+      "00025",
+      "00026",
+      "00027",
+      "00028",
+      "00029",
+      "00030",
+      "00031",
+      "00032",
+      "00033",
+      "00034",
+      "00035",
+      "00036",
+      "00037",
+      "00038",
+      "00039",
+      "00040",
+      "00041",
+      "00042",
+      "00043",
+      "00044",
+      "00045",
+      "00046",
+      "00047",
+      "00048",
+      "00049"
+    ],
+    "source_sha256": {
+      "scripts/probe_boundary_refinement.py": "122f92718a3c62a64de98206a39c3d78755abe870e0b7406ec8f48719aa7dbed",
+      "src/oneshotscan/geometry/boundary_refinement.py": "dd396600785ceaecf50ed5b93519ca0d23f74d4c7580928a6c928064a6f333d1",
+      "src/oneshotscan/geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000"
+    }
+  },
+  "scoring": {
+    "captures": 50,
+    "failures_and_unsupported_points": "input-photo diagonal; no case exclusions",
+    "frame": "native source-photo pixels",
+    "material_gauge": "shared C4 gauge selected from baseline in scorer only",
+    "previously_used_development_data": true,
+    "reference_grid_hw": [
+      45,
+      31
+    ]
+  },
+  "status_counts": {
+    "refined": 31,
+    "unchanged": 19
+  },
+  "summary": {
+    "baseline": {
+      "maximum": 41.43234659904631,
+      "median": 5.266348665391823,
+      "p95": 13.511919784464256
+    },
+    "refined": {
+      "maximum": 41.43234659904631,
+      "median": 4.973205892139569,
+      "p95": 13.464042547581084
+    }
+  }
+}

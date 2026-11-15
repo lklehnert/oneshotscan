@@ -1,5 +1,7 @@
 import io
 import zipfile
+from types import SimpleNamespace
+from urllib.request import Request
 
 import pytest
 
@@ -8,7 +10,22 @@ from oneshotscan.data.remote_zip import (
     UVDOC_BENCHMARK_URL,
     UVDOC_RAW_URL,
     read_member,
+    WARPDOC_URL,
+    _HTTPSRangeOpener,
 )
+
+
+def test_https_range_transport_preserves_the_allowlisted_archive_query():
+    calls = []
+    opener = _HTTPSRangeOpener(WARPDOC_URL)
+    response = SimpleNamespace()
+    opener.connection = SimpleNamespace(
+        request=lambda method, target, headers: calls.append((method, target, headers)),
+        getresponse=lambda: response,
+    )
+    assert opener(Request(WARPDOC_URL, method="HEAD"), timeout=5) is response
+    assert calls[0][1] == "/download?" + WARPDOC_URL.split("?", 1)[1]
+    assert calls[0][2]["Accept-Encoding"] == "identity"
 
 
 class Response(io.BytesIO):

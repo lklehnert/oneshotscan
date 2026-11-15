@@ -1,0 +1,30 @@
+{
+  "backend": "uvdoc-framed-consensus-v2",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "analysis_mask_box_reason": "learned foreground plus5% context",
+    "analysis_mask_box_xyxy": [
+      0,
+      0,
+      946,
+      1229
+    ],
+    "foreground_fraction": 0.8517710646686748,
+    "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+    "view_disagreement": {},
+    "views": 1
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    940
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1229,
+    946
+  ],
+  "source_sha256": "f0fd704829f2b0333dacfb91027a06c8314a0f1a59a02c7a09ce25329f61bee0"
+}

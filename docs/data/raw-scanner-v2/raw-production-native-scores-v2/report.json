@@ -1,0 +1,58 @@
+{
+  "metric": "Same 89x61 composed-source nodes, best C4 scoring gauge; rejected/outside nodes get source-diagonal penalties",
+  "per_sample": [
+    {
+      "id": "08_00010_1",
+      "scores_source_px": {
+        "balanced": {
+          "failure": null,
+          "median": 235.0891140097432,
+          "metric_only_chart_turns": 2,
+          "p95": 476.6363919774493
+        },
+        "framed": {
+          "failure": null,
+          "median": 8.759227836213004,
+          "metric_only_chart_turns": 2,
+          "p95": 15.013822389418264
+        }
+      }
+    },
+    {
+      "id": "08_00018_1",
+      "scores_source_px": {
+        "balanced": {
+          "failure": null,
+          "median": 153.55343596195215,
+          "metric_only_chart_turns": 2,
+          "p95": 358.983740022161
+        },
+        "framed": {
+          "failure": null,
+          "median": 7.906237196306452,
+          "metric_only_chart_turns": 2,
+          "p95": 19.075312969757213
+        }
+      }
+    },
+    {
+      "id": "10_00041_1",
+      "scores_source_px": {
+        "balanced": {
+          "failure": null,
+          "median": 177.87418627919354,
+          "metric_only_chart_turns": 1,
+          "p95": 435.24616635472444
+        },
+        "framed": {
+          "failure": null,
+          "median": 7.501767701639148,
+          "metric_only_chart_turns": 1,
+          "p95": 12.123149582851756
+        }
+      }
+    }
+  ],
+  "predictions": "artifacts/raw-production-native-v2",
+  "scope": "Three previously consumed development compositions; NOT a fresh holdout"
+}

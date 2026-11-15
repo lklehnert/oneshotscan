@@ -1,0 +1,4352 @@
+[
+  {
+    "file_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+    "id": "00000",
+    "image": "data/raw-scan-benchmark/img/00000.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1041,
+            1330
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.7244606750171396
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.245518570379721
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.355330052527699
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.9611887420000045
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1041,
+            1330
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.6491726434241223,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.7244606750171396
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.245518570379721
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.355330052527699
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7636833050000007
+      }
+    },
+    "source_hw": [
+      1330,
+      1041
+    ]
+  },
+  {
+    "file_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+    "id": "00001",
+    "image": "data/raw-scan-benchmark/img/00001.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            969,
+            1252
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.1981418231124246
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.8942647026816313
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.3228610780726737
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6906930760000023
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            969,
+            1252
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7212558976844479,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.1981418231124246
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.8942647026816313
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.3228610780726737
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.734001972999998
+      }
+    },
+    "source_hw": [
+      1252,
+      969
+    ]
+  },
+  {
+    "file_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+    "id": "00002",
+    "image": "data/raw-scan-benchmark/img/00002.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1021,
+            1286
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.8604041472846293
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.784020542657623
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.284606960950045
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6781723779999993
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1021,
+            1286
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7287948417600529,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.8604041472846293
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.784020542657623
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.284606960950045
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7131408309999969
+      }
+    },
+    "source_hw": [
+      1286,
+      1021
+    ]
+  },
+  {
+    "file_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+    "id": "00003",
+    "image": "data/raw-scan-benchmark/img/00003.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1018,
+            1221
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.493052332768547
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.7977401151379238
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.311120958166656
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6821031500000032
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1018,
+            1221
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7297699557031581,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.493052332768547
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.7977401151379238
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.311120958166656
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7363697929999944
+      }
+    },
+    "source_hw": [
+      1221,
+      1018
+    ]
+  },
+  {
+    "file_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+    "id": "00004",
+    "image": "data/raw-scan-benchmark/img/00004.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            990,
+            1262
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.529605710688978
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.769163886265285
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.5619764869770805
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6974526169999962
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            990,
+            1262
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7021586707006675,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.529605710688978
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.769163886265285
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.5619764869770805
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7440496979999978
+      }
+    },
+    "source_hw": [
+      1262,
+      990
+    ]
+  },
+  {
+    "file_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+    "id": "00005",
+    "image": "data/raw-scan-benchmark/img/00005.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            881,
+            1206
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.177561877780922
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.700968780049945
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.189106527452526
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6534909810000045
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            881,
+            1206
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8614024090670371,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.177561877780922
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.700968780049945
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.189106527452526
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6931209680000023
+      }
+    },
+    "source_hw": [
+      1206,
+      881
+    ]
+  },
+  {
+    "file_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+    "id": "00006",
+    "image": "data/raw-scan-benchmark/img/00006.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1008,
+            1148
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.595739157731106
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.675361118644129
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2490112369561133
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6852157500000118
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1008,
+            1148
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8090744427852442,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.595739157731106
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.675361118644129
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2490112369561133
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7376298519999978
+      }
+    },
+    "source_hw": [
+      1148,
+      1008
+    ]
+  },
+  {
+    "file_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+    "id": "00007",
+    "image": "data/raw-scan-benchmark/img/00007.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            974,
+            1205
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.033130150225738
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.666794532921548
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.263186752524183
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7260139479999879
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            974,
+            1205
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7368246611057623,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.033130150225738
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.666794532921548
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.263186752524183
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7632656969999942
+      }
+    },
+    "source_hw": [
+      1205,
+      974
+    ]
+  },
+  {
+    "file_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+    "id": "00008",
+    "image": "data/raw-scan-benchmark/img/00008.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            891,
+            1196
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.4666304799412915
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.770509588230635
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.6630572924001434
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7080049000000059
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            891,
+            1196
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8880189858450728,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.4666304799412915
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.770509588230635
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.6630572924001434
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7692187760000024
+      }
+    },
+    "source_hw": [
+      1196,
+      891
+    ]
+  },
+  {
+    "file_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+    "id": "00009",
+    "image": "data/raw-scan-benchmark/img/00009.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1043,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.29196214645653
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.917335984668493
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.176302289142119
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6694192629999947
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1043,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7312867959578707,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.29196214645653
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.917335984668493
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.176302289142119
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7172669599999892
+      }
+    },
+    "source_hw": [
+      1217,
+      1043
+    ]
+  },
+  {
+    "file_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+    "id": "00010",
+    "image": "data/raw-scan-benchmark/img/00010.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            869,
+            1180
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.0846987169487354
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.128095897842123
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.8652706022039793
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6276332989999958
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            869,
+            1180
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8989019133623296,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.0846987169487354
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.128095897842123
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.8652706022039793
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.675978029999996
+      }
+    },
+    "source_hw": [
+      1180,
+      869
+    ]
+  },
+  {
+    "file_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+    "id": "00011",
+    "image": "data/raw-scan-benchmark/img/00011.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            983,
+            1275
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.1216770371362994
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.177178764144185
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.125802022444871
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.705865639999999
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            983,
+            1275
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.6811720822611852,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.1216770371362994
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.177178764144185
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.125802022444871
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.746389760999989
+      }
+    },
+    "source_hw": [
+      1275,
+      983
+    ]
+  },
+  {
+    "file_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+    "id": "00012",
+    "image": "data/raw-scan-benchmark/img/00012.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            874,
+            1206
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.093796270911317
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.12198574100027
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.291317044140057
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6380652830000031
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            874,
+            1206
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8257643893423804,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.093796270911317
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.12198574100027
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.291317044140057
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6870578200000068
+      }
+    },
+    "source_hw": [
+      1206,
+      874
+    ]
+  },
+  {
+    "file_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+    "id": "00013",
+    "image": "data/raw-scan-benchmark/img/00013.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            947,
+            1300
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.66435412552247
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4742179293011994
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.8768237058461805
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7223426959999983
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            947,
+            1300
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7493274307529851,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.66435412552247
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4742179293011994
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.8768237058461805
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7471275689999999
+      }
+    },
+    "source_hw": [
+      1300,
+      947
+    ]
+  },
+  {
+    "file_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+    "id": "00014",
+    "image": "data/raw-scan-benchmark/img/00014.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            890,
+            1185
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.5400836656766135
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.639134385083468
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7813136144767907
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6757729359999871
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            890,
+            1185
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8526402123927369,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.5400836656766135
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.639134385083468
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7813136144767907
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7090789259999895
+      }
+    },
+    "source_hw": [
+      1185,
+      890
+    ]
+  },
+  {
+    "file_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+    "id": "00015",
+    "image": "data/raw-scan-benchmark/img/00015.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            848,
+            1184
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.3233395779974564
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.164317490908216
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.771530641594738
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6520534379999958
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            848,
+            1184
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8851530628505865,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.3233395779974564
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.164317490908216
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.771530641594738
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6936542499999945
+      }
+    },
+    "source_hw": [
+      1184,
+      848
+    ]
+  },
+  {
+    "file_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+    "id": "00016",
+    "image": "data/raw-scan-benchmark/img/00016.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            812,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.993855318454926
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9352591555303262
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.308877095785267
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6695070850000064
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            812,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8980166155386685,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.993855318454926
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9352591555303262
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.308877095785267
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7232730909999958
+      }
+    },
+    "source_hw": [
+      1161,
+      812
+    ]
+  },
+  {
+    "file_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+    "id": "00017",
+    "image": "data/raw-scan-benchmark/img/00017.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            845,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.324835977223665
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.930543629381602
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.532203554792693
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6708252880000032
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            845,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.9039473214786273,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.324835977223665
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.930543629381602
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.532203554792693
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7506177190000045
+      }
+    },
+    "source_hw": [
+      1161,
+      845
+    ]
+  },
+  {
+    "file_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+    "id": "00018",
+    "image": "data/raw-scan-benchmark/img/00018.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            862,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.607752195931634
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.575624456854735
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0052342719873164
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6698318659999956
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            862,
+            1161
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8854415846807796,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.607752195931634
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.575624456854735
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0052342719873164
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7335617319999983
+      }
+    },
+    "source_hw": [
+      1161,
+      862
+    ]
+  },
+  {
+    "file_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+    "id": "00019",
+    "image": "data/raw-scan-benchmark/img/00019.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            870,
+            1307
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.2245305129994266
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.750073295336709
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.5035641437619227
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6993278249999975
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            870,
+            1307
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8709205076115347,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.2245305129994266
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.750073295336709
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.5035641437619227
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7185041310000031
+      }
+    },
+    "source_hw": [
+      1307,
+      870
+    ]
+  },
+  {
+    "file_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+    "id": "00020",
+    "image": "data/raw-scan-benchmark/img/00020.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            984,
+            1330
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.3044521857204967
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.9850364761231685
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2629009636595963
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6686148469999864
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            984,
+            1330
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7639304052814965,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.3044521857204967
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.9850364761231685
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2629009636595963
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7228177199999948
+      }
+    },
+    "source_hw": [
+      1330,
+      984
+    ]
+  },
+  {
+    "file_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+    "id": "00021",
+    "image": "data/raw-scan-benchmark/img/00021.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            894,
+            1270
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.5707353737630014
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4660497077806225
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9033642200082332
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6568743039999987
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            894,
+            1270
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8929019359157286,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.5707353737630014
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4660497077806225
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9033642200082332
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6941242129999949
+      }
+    },
+    "source_hw": [
+      1270,
+      894
+    ]
+  },
+  {
+    "file_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+    "id": "00022",
+    "image": "data/raw-scan-benchmark/img/00022.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            951,
+            1420
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.359319733906126
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.716409496533508
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7441038199163414
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.633269882999997
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            951,
+            1420
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8053383391833652,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.359319733906126
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.716409496533508
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7441038199163414
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.778780728000001
+      }
+    },
+    "source_hw": [
+      1420,
+      951
+    ]
+  },
+  {
+    "file_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+    "id": "00023",
+    "image": "data/raw-scan-benchmark/img/00023.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            946,
+            1229
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.896766093071811
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.312859243858471
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.9126943481300485
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6740694150000053
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            946,
+            1229
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8517710646686748,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.896766093071811
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.312859243858471
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.9126943481300485
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7219398550000022
+      }
+    },
+    "source_hw": [
+      1229,
+      946
+    ]
+  },
+  {
+    "file_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+    "id": "00024",
+    "image": "data/raw-scan-benchmark/img/00024.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            968,
+            1239
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.6337433679141222
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4269609401090144
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5600791842366832
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7023425919999937
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            968,
+            1239
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8349683829267804,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.6337433679141222
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.4269609401090144
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5600791842366832
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7600603279999945
+      }
+    },
+    "source_hw": [
+      1239,
+      968
+    ]
+  },
+  {
+    "file_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+    "id": "00025",
+    "image": "data/raw-scan-benchmark/img/00025.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            976,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.58954024723557
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.954827563633635
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.280770869727414
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7336905509999951
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            976,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8628648786993008,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.58954024723557
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.954827563633635
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.280770869727414
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7826274739999945
+      }
+    },
+    "source_hw": [
+      1217,
+      976
+    ]
+  },
+  {
+    "file_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+    "id": "00026",
+    "image": "data/raw-scan-benchmark/img/00026.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            899,
+            1262
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.9341084126388552
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.702575939630533
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 11.19841970348265
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6466942880000062
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            899,
+            1262
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.25909577290491814,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.9341084126388552
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.702575939630533
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 11.19841970348265
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6915599430000015
+      }
+    },
+    "source_hw": [
+      1262,
+      899
+    ]
+  },
+  {
+    "file_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+    "id": "00027",
+    "image": "data/raw-scan-benchmark/img/00027.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            862,
+            1173
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.7349108696593785
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.783756992188883
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.305027823710437
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7021810860000102
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            862,
+            1173
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8579781352670192,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.7349108696593785
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.783756992188883
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.305027823710437
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7404491209999975
+      }
+    },
+    "source_hw": [
+      1173,
+      862
+    ]
+  },
+  {
+    "file_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+    "id": "00028",
+    "image": "data/raw-scan-benchmark/img/00028.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            863,
+            1179
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.9837840786882235
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.608232154974605
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.064670686638275
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6439981480000085
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            863,
+            1179
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8723745106768999,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.9837840786882235
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.608232154974605
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.064670686638275
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6943748270000043
+      }
+    },
+    "source_hw": [
+      1179,
+      863
+    ]
+  },
+  {
+    "file_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+    "id": "00029",
+    "image": "data/raw-scan-benchmark/img/00029.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            813,
+            1184
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 1.7693378077925137
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.383880959373523
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.0489410306510045
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6249338969999911
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            813,
+            1184
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.9284193095309331,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 1.7693378077925137
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.383880959373523
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.0489410306510045
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6735809039999907
+      }
+    },
+    "source_hw": [
+      1184,
+      813
+    ]
+  },
+  {
+    "file_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+    "id": "00030",
+    "image": "data/raw-scan-benchmark/img/00030.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            974,
+            1251
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.5201609921246897
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.560789737273268
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.43528133438651
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6566402830000015
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            974,
+            1251
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8509726100023473,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.5201609921246897
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.560789737273268
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.43528133438651
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.701571113
+      }
+    },
+    "source_hw": [
+      1251,
+      974
+    ]
+  },
+  {
+    "file_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+    "id": "00031",
+    "image": "data/raw-scan-benchmark/img/00031.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            928,
+            1303
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.631937630920667
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.890235106100834
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.345950756927924
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6569798900000023
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            928,
+            1303
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.5092359806282584,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.631937630920667
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.890235106100834
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.345950756927924
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7009667529999888
+      }
+    },
+    "source_hw": [
+      1303,
+      928
+    ]
+  },
+  {
+    "file_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+    "id": "00032",
+    "image": "data/raw-scan-benchmark/img/00032.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            832,
+            1216
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.072367096902744
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.6059792354686517
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 1.9707459577637865
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6161458850000088
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            832,
+            1216
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.9013493958755061,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.072367096902744
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.6059792354686517
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 1.9707459577637865
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6569026499999921
+      }
+    },
+    "source_hw": [
+      1216,
+      832
+    ]
+  },
+  {
+    "file_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+    "id": "00033",
+    "image": "data/raw-scan-benchmark/img/00033.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            881,
+            1309
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.00328186315679
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2435713861084365
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.063795865079745
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.63179485900001
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            881,
+            1309
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8700379543004901,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.00328186315679
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2435713861084365
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.063795865079745
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6853657190000035
+      }
+    },
+    "source_hw": [
+      1309,
+      881
+    ]
+  },
+  {
+    "file_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+    "id": "00034",
+    "image": "data/raw-scan-benchmark/img/00034.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            785,
+            1347
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.621743786572507
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.671000690318945
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.466729612665983
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6124665579999942
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            785,
+            1347
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8202081530553861,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.621743786572507
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.671000690318945
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.466729612665983
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6623827669999969
+      }
+    },
+    "source_hw": [
+      1347,
+      785
+    ]
+  },
+  {
+    "file_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+    "id": "00035",
+    "image": "data/raw-scan-benchmark/img/00035.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            843,
+            1309
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.882425790806429
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.9956397812652815
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.268545583371164
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6270833620000076
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            205,
+            0,
+            843,
+            885
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.16798566725298983,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.9797627874144395
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.644402914746496
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 8.109345915744612
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6730814410000079
+      }
+    },
+    "source_hw": [
+      1309,
+      843
+    ]
+  },
+  {
+    "file_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+    "id": "00036",
+    "image": "data/raw-scan-benchmark/img/00036.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            925,
+            1091
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.072133243263487
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.734116004268312
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 8.166057782673336
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7267886350000055
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            925,
+            1091
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.845989050462011,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.072133243263487
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.734116004268312
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 8.166057782673336
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.789764507000001
+      }
+    },
+    "source_hw": [
+      1091,
+      925
+    ]
+  },
+  {
+    "file_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+    "id": "00037",
+    "image": "data/raw-scan-benchmark/img/00037.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            867,
+            1166
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.754264928099238
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0810030721425203
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9721126793015276
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6404507780000017
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            867,
+            1166
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8872286882667505,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.754264928099238
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0810030721425203
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9721126793015276
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6910582839999933
+      }
+    },
+    "source_hw": [
+      1166,
+      867
+    ]
+  },
+  {
+    "file_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+    "id": "00038",
+    "image": "data/raw-scan-benchmark/img/00038.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            934,
+            1186
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.859892459843216
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9793441619215995
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2435609592329264
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6568618029999982
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            934,
+            1186
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.856304458511326,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.859892459843216
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.9793441619215995
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.2435609592329264
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7028212229999866
+      }
+    },
+    "source_hw": [
+      1186,
+      934
+    ]
+  },
+  {
+    "file_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+    "id": "00039",
+    "image": "data/raw-scan-benchmark/img/00039.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            956,
+            1198
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.789986293900456
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.282027929940676
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5053388050851364
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6591322300000115
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            956,
+            1198
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8075235224677112,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.789986293900456
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.282027929940676
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5053388050851364
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.70421059600001
+      }
+    },
+    "source_hw": [
+      1198,
+      956
+    ]
+  },
+  {
+    "file_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+    "id": "00040",
+    "image": "data/raw-scan-benchmark/img/00040.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            928,
+            1225
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.5436793323254516
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.221054171380077
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.234890148875449
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6651931970000078
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            928,
+            1225
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8453536242083041,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.5436793323254516
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.221054171380077
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.234890148875449
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7143738190000022
+      }
+    },
+    "source_hw": [
+      1225,
+      928
+    ]
+  },
+  {
+    "file_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+    "id": "00041",
+    "image": "data/raw-scan-benchmark/img/00041.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1030,
+            1275
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.6555298153350306
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.807383544396489
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.46033302729625
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6563706689999975
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1030,
+            1275
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7754380354083381,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.6555298153350306
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.807383544396489
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.46033302729625
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7057849010000012
+      }
+    },
+    "source_hw": [
+      1275,
+      1030
+    ]
+  },
+  {
+    "file_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+    "id": "00042",
+    "image": "data/raw-scan-benchmark/img/00042.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            868,
+            1144
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.667584830287017
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5952407668135535
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5421159543431653
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7261390749999919
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            868,
+            1144
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8647844091392478,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.667584830287017
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5952407668135535
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.5421159543431653
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7846322489999977
+      }
+    },
+    "source_hw": [
+      1144,
+      868
+    ]
+  },
+  {
+    "file_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+    "id": "00043",
+    "image": "data/raw-scan-benchmark/img/00043.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            917,
+            1190
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.8675328383734717
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.973168498187642
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.1187091043448016
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6366882860000089
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            917,
+            1190
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.7444690853440613,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.8675328383734717
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.973168498187642
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.1187091043448016
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6733006030000013
+      }
+    },
+    "source_hw": [
+      1190,
+      917
+    ]
+  },
+  {
+    "file_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+    "id": "00044",
+    "image": "data/raw-scan-benchmark/img/00044.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            931,
+            1237
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.2705217449232027
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.5595718573591615
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0210647784077973
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6603070339999988
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            931,
+            1237
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.86754795523281,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 2.2705217449232027
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.5595718573591615
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.0210647784077973
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7031827520000036
+      }
+    },
+    "source_hw": [
+      1237,
+      931
+    ]
+  },
+  {
+    "file_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+    "id": "00045",
+    "image": "data/raw-scan-benchmark/img/00045.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            927,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.2586444085039705
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.9857830002960055
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.040094899175852
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7080715820000023
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            927,
+            1217
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8213567413813124,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.2586444085039705
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.9857830002960055
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.040094899175852
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.762241720999981
+      }
+    },
+    "source_hw": [
+      1217,
+      927
+    ]
+  },
+  {
+    "file_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+    "id": "00046",
+    "image": "data/raw-scan-benchmark/img/00046.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            848,
+            1179
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.6287296868348315
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 10.283409069027918
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 12.19396867245465
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6895345719999852
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            848,
+            1179
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.886145318226191,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.6287296868348315
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 10.283409069027918
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 12.19396867245465
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7313375359999839
+      }
+    },
+    "source_hw": [
+      1179,
+      848
+    ]
+  },
+  {
+    "file_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+    "id": "00047",
+    "image": "data/raw-scan-benchmark/img/00047.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            861,
+            1222
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 8.710970472285899
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7676760250057093
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.496847752027037
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6658074980000208
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            861,
+            1222
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.875652716078248,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 8.710970472285899
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 3.7676760250057093
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.496847752027037
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7102644660000124
+      }
+    },
+    "source_hw": [
+      1222,
+      861
+    ]
+  },
+  {
+    "file_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+    "id": "00048",
+    "image": "data/raw-scan-benchmark/img/00048.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            875,
+            1194
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.094780390765036
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 8.389783096986633
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.760052959384605
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7362590979999766
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            875,
+            1194
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.8511825795644891,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 4.094780390765036
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 8.389783096986633
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 6.760052959384605
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7572113029999912
+      }
+    },
+    "source_hw": [
+      1194,
+      875
+    ]
+  },
+  {
+    "file_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+    "id": "00049",
+    "image": "data/raw-scan-benchmark/img/00049.png",
+    "methods": {
+      "balanced": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            878,
+            1223
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": null,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": null,
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.404607438516561
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.033846085511795
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.665316853588073
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6729002540000124
+      },
+      "framed": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            878,
+            1223
+          ],
+          "conservative_framing": false,
+          "fallback": null,
+          "foreground_fraction": 0.854832491148209,
+          "localization_gate": false,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "predicted_localization_bbox_iou": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 6.404607438516561
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.033846085511795
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 2.665316853588073
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7109371720000013
+      }
+    },
+    "source_hw": [
+      1223,
+      878
+    ]
+  }
+]

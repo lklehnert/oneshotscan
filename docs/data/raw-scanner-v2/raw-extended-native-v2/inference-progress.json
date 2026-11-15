@@ -1,0 +1,215 @@
+[
+  {
+    "file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+    "id": "08_00010_1",
+    "image": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "methods": {
+      "conservative": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            253,
+            531,
+            876,
+            1489
+          ],
+          "conservative_framing": true,
+          "fallback": null,
+          "foreground_fraction": 0.20429735725308643,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.192204921768503
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.900216454788428
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.248273650017789
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.0009902119999765
+      },
+      "docscanner": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.1561772489999953
+      },
+      "docscanner_coarse": {
+        "failure": null,
+        "geometry": {
+          "fixed_endpoint_projection_hw": [
+            45,
+            31
+          ],
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.5304689179999968
+      }
+    },
+    "source_hw": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+    "id": "08_00018_1",
+    "image": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "methods": {
+      "conservative": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            138,
+            406,
+            977,
+            1566
+          ],
+          "conservative_framing": true,
+          "fallback": null,
+          "foreground_fraction": 0.2961911651234568,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 14.115616468119688
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.643032249010585
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.610712517532196
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7463224569999625
+      },
+      "docscanner": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.06769267999999329
+      },
+      "docscanner_coarse": {
+        "failure": null,
+        "geometry": {
+          "fixed_endpoint_projection_hw": [
+            45,
+            31
+          ],
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.5760495920000039
+      }
+    },
+    "source_hw": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+    "id": "10_00041_1",
+    "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "methods": {
+      "conservative": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            309,
+            134,
+            1337,
+            889
+          ],
+          "conservative_framing": true,
+          "fallback": null,
+          "foreground_fraction": 0.2793084490740741,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 3.9185096722597894
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 4.682713053556048
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.485406896726967
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7511668690000306
+      },
+      "docscanner": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.06416302200000246
+      },
+      "docscanner_coarse": {
+        "failure": null,
+        "geometry": {
+          "fixed_endpoint_projection_hw": [
+            45,
+            31
+          ],
+          "iterations": 12,
+          "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+          "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+          "native_output_coordinate_blur": false
+        },
+        "seconds_including_encoding": 0.5957934350000187
+      }
+    },
+    "source_hw": [
+      1080,
+      1920
+    ]
+  }
+]

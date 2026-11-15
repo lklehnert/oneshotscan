@@ -1,0 +1,1140 @@
+{
+  "analysis_crop": "auto",
+  "annotation_convention": "zero-based xy; MATLAB dimension order decoded by data.io.load_mat_array",
+  "baselines": "same predicted corners isolates nonplanarity; oracle corners is annotation-assisted and NOT deployable",
+  "captures": 50,
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "data_note": "UVDoc benchmark combines real measured paper geometry with composited texture/background; not 50 uncontrolled phone photos",
+  "device": "cpu",
+  "failures": "all captures retained; rejected maps or out-of-photo UVDoc nodes receive image-diagonal penalty",
+  "geometry_metric": "Euclidean source-photo pixels at the 45x31 official grid nodes",
+  "inputs": "RGB only, no camera/labels/page size; default rotation and arc-length aspect",
+  "orientation": "best C4 material-chart gauge in scoring only; reading orientation not measured",
+  "per_sample": [
+    {
+      "failure": null,
+      "id": "00000",
+      "image_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 20.630577726680368,
+        "p95": 54.549911608053385
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00000_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 19.41109611362462,
+        "p95": 50.36685312165796
+      },
+      "seconds": 1.3830170379999345,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 7.352782917906385,
+        "p95": 26.17919359394112
+      }
+    },
+    {
+      "failure": null,
+      "float_replay_max_abs": 0.0,
+      "id": "00001",
+      "image_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 2.8901878841553783,
+        "p95": 6.864723495093123
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00004_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 81.73419239496609,
+        "p95": 166.40344286128902
+      },
+      "seconds": 1.488638974999958,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 81.89706110626996,
+        "p95": 159.9520548495443
+      },
+      "valid_replay_exact": true
+    },
+    {
+      "failure": null,
+      "id": "00002",
+      "image_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 22.08858328167803,
+        "p95": 33.330470908804514
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00005_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 17.716575560494476,
+        "p95": 27.528749795911114
+      },
+      "seconds": 1.2354042650000565,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 5.585444285229923,
+        "p95": 8.19798040234415
+      }
+    },
+    {
+      "failure": null,
+      "id": "00003",
+      "image_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 11.179568718278281,
+        "p95": 28.343348417911326
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00006_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 10.458283249932862,
+        "p95": 30.627921292122736
+      },
+      "seconds": 1.219209454999941,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.917537977494588,
+        "p95": 7.447739794709994
+      }
+    },
+    {
+      "failure": null,
+      "id": "00004",
+      "image_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 11.332618386151008,
+        "p95": 25.672478957540097
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00007_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 15.053839595808482,
+        "p95": 33.56369569239003
+      },
+      "seconds": 1.2222775329998967,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 10.405714537314855,
+        "p95": 26.47465330177996
+      }
+    },
+    {
+      "failure": null,
+      "id": "00005",
+      "image_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 10.286021522487294,
+        "p95": 17.861487576110232
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00008_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 9.573386592370715,
+        "p95": 15.247192832703696
+      },
+      "seconds": 1.2026524729999437,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 5.080282508185017,
+        "p95": 11.805032976436365
+      }
+    },
+    {
+      "failure": null,
+      "id": "00006",
+      "image_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 23.607550948011188,
+        "p95": 66.22251941826146
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00009_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 18.450289544036814,
+        "p95": 62.11049808552401
+      },
+      "seconds": 1.2235073389999798,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.1670592413933845,
+        "p95": 14.70575549386222
+      }
+    },
+    {
+      "failure": null,
+      "id": "00007",
+      "image_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 28.34686149499205,
+        "p95": 50.71976570820143
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00010_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 54.14908221461354,
+        "p95": 105.49476940809215
+      },
+      "seconds": 1.2481141119999393,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 13.333883901445049,
+        "p95": 74.07467394472997
+      }
+    },
+    {
+      "failure": null,
+      "id": "00008",
+      "image_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 15.017938818912384,
+        "p95": 28.544587456894064
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00011_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 10.678464955431913,
+        "p95": 23.65846630257215
+      },
+      "seconds": 1.1762045069999658,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.1881517753844615,
+        "p95": 6.64985835152949
+      }
+    },
+    {
+      "failure": null,
+      "id": "00009",
+      "image_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 72.27649291299933,
+        "p95": 107.40090725708757
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00012_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 154.2298092051264,
+        "p95": 256.93147473308744
+      },
+      "seconds": 1.3123594339999727,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 145.64150899596152,
+        "p95": 257.4985903392654
+      }
+    },
+    {
+      "failure": null,
+      "id": "00010",
+      "image_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 9.711998328577982,
+        "p95": 17.898327207130585
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00013_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 7.56532553546612,
+        "p95": 18.11792665562675
+      },
+      "seconds": 1.1928221629999598,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.291671597880706,
+        "p95": 7.743956719908357
+      }
+    },
+    {
+      "failure": null,
+      "id": "00011",
+      "image_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 9.549936531106766,
+        "p95": 17.793002088478328
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00014_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 336.3282832343093,
+        "p95": 657.2074068090947
+      },
+      "seconds": 1.1695849440000075,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 342.69777823927507,
+        "p95": 666.4136342427065
+      }
+    },
+    {
+      "failure": null,
+      "id": "00012",
+      "image_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 17.22786684639432,
+        "p95": 30.366754364373975
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00015_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 285.0461747568315,
+        "p95": 435.2027620773554
+      },
+      "seconds": 1.421320713,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 282.0807627935401,
+        "p95": 422.72948646144425
+      }
+    },
+    {
+      "failure": null,
+      "id": "00013",
+      "image_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 18.216173848992256,
+        "p95": 29.46707165375802
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00016_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 16.02961234456576,
+        "p95": 28.053680271135853
+      },
+      "seconds": 1.2527181069999642,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.8292284920288155,
+        "p95": 13.660471237624922
+      }
+    },
+    {
+      "failure": null,
+      "id": "00014",
+      "image_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 18.627574374445135,
+        "p95": 24.834746474197285
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00019_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 11.141628439341549,
+        "p95": 20.078768015768294
+      },
+      "seconds": 1.2128075169999875,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 9.160236582284323,
+        "p95": 14.144182152054464
+      }
+    },
+    {
+      "failure": null,
+      "id": "00015",
+      "image_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 7.1215915878389815,
+        "p95": 15.815475420004487
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00020_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 243.12132993110797,
+        "p95": 484.81248176004965
+      },
+      "seconds": 1.219742396000015,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 241.37164845994272,
+        "p95": 484.8707641907617
+      }
+    },
+    {
+      "failure": null,
+      "float_replay_max_abs": 0.0,
+      "id": "00016",
+      "image_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 10.255460447700411,
+        "p95": 17.724669782212757
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00021_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 132.04891736943105,
+        "p95": 214.82755924071708
+      },
+      "seconds": 1.1826167080000687,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 121.40057390474561,
+        "p95": 213.52633618859934
+      },
+      "valid_replay_exact": true
+    },
+    {
+      "failure": null,
+      "id": "00017",
+      "image_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 9.534253544190987,
+        "p95": 20.82068686371705
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00022_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 10.401777417310589,
+        "p95": 24.590272079181496
+      },
+      "seconds": 1.1923995139999306,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.0793064277797,
+        "p95": 9.326184899063026
+      }
+    },
+    {
+      "failure": null,
+      "id": "00018",
+      "image_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 9.728205948248748,
+        "p95": 21.32760700455084
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00023_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 125.7206516666866,
+        "p95": 271.6163241767296
+      },
+      "seconds": 1.2304115910000064,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 127.14947654622043,
+        "p95": 268.5250906346965
+      }
+    },
+    {
+      "failure": null,
+      "id": "00019",
+      "image_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 6.667257025605188,
+        "p95": 25.74489693938859
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00024_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 192.936799755277,
+        "p95": 349.2139207631314
+      },
+      "seconds": 1.1139306620000298,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 197.8542206138582,
+        "p95": 351.14953060910227
+      }
+    },
+    {
+      "failure": null,
+      "id": "00020",
+      "image_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 6.099926072111772,
+        "p95": 26.432628032448928
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00025_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 8.103174482094103,
+        "p95": 20.272810407752303
+      },
+      "seconds": 1.216933124000093,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 2.95957759215417,
+        "p95": 7.631460438254569
+      }
+    },
+    {
+      "failure": null,
+      "id": "00021",
+      "image_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 10.55609917593782,
+        "p95": 23.612613147528524
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00026_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 12.22082367740964,
+        "p95": 24.927117665852236
+      },
+      "seconds": 1.1852674089999482,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.824065204393535,
+        "p95": 7.424174629933289
+      }
+    },
+    {
+      "failure": null,
+      "id": "00022",
+      "image_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 9.417075650960019,
+        "p95": 19.653934073158283
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00027_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 38.01912866004421,
+        "p95": 72.25894878684228
+      },
+      "seconds": 1.2013431220000257,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 28.218178821200894,
+        "p95": 64.5081548924594
+      }
+    },
+    {
+      "failure": null,
+      "float_replay_max_abs": 0.0,
+      "id": "00023",
+      "image_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 13.050245859121283,
+        "p95": 30.765900537887898
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00028_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 358.14092577660114,
+        "p95": 526.552202755482
+      },
+      "seconds": 1.2689331069999525,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 354.7040710986681,
+        "p95": 517.3868334943287
+      },
+      "valid_replay_exact": true
+    },
+    {
+      "failure": null,
+      "id": "00024",
+      "image_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 13.045008849354817,
+        "p95": 29.081816624148583
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00029_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 11.689272858439933,
+        "p95": 32.51134718466718
+      },
+      "seconds": 2.0812797120000823,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 2.558857657633442,
+        "p95": 6.291223644179253
+      }
+    },
+    {
+      "failure": null,
+      "id": "00025",
+      "image_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 17.00505776518357,
+        "p95": 43.78764411902793
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00030_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 18.43022527986078,
+        "p95": 47.35992224474721
+      },
+      "seconds": 1.244135531999973,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.984861148337275,
+        "p95": 8.106171782639306
+      }
+    },
+    {
+      "failure": null,
+      "id": "00026",
+      "image_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 21.467216140702618,
+        "p95": 42.36917779692317
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00031_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 23.02947485214239,
+        "p95": 46.73305110613211
+      },
+      "seconds": 1.1602748730000485,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 9.94065239900823,
+        "p95": 16.355472964715847
+      }
+    },
+    {
+      "failure": null,
+      "id": "00027",
+      "image_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 27.02668784260197,
+        "p95": 39.564973465232804
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00032_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 29.909522166239103,
+        "p95": 42.988918237486786
+      },
+      "seconds": 1.1982531659999722,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 4.323114743573331,
+        "p95": 9.027014398150374
+      }
+    },
+    {
+      "failure": null,
+      "id": "00028",
+      "image_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 16.433458009806373,
+        "p95": 42.16448426368121
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "09_00033_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 19.842288128852175,
+        "p95": 47.16270393114029
+      },
+      "seconds": 1.2130273239999951,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.334231807921274,
+        "p95": 11.499425388632467
+      }
+    },
+    {
+      "failure": null,
+      "id": "00029",
+      "image_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 6.044522235632409,
+        "p95": 12.065534549265791
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00000_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 161.5440344471994,
+        "p95": 294.1004995169382
+      },
+      "seconds": 1.214468944000032,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 158.19636730533142,
+        "p95": 292.60640420384084
+      }
+    },
+    {
+      "failure": null,
+      "id": "00030",
+      "image_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 4.712953852315915,
+        "p95": 16.087724108358657
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00004_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 6.141719681547625,
+        "p95": 12.394538495793924
+      },
+      "seconds": 1.2489094430000023,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.7742548091224424,
+        "p95": 8.360065391597738
+      }
+    },
+    {
+      "failure": null,
+      "id": "00031",
+      "image_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 7.408861444095375,
+        "p95": 18.846014184423197
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00006_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 77.78868420225972,
+        "p95": 117.06126180048307
+      },
+      "seconds": 1.3235879059999434,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 89.54779173633943,
+        "p95": 123.41253367280179
+      }
+    },
+    {
+      "failure": null,
+      "id": "00032",
+      "image_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 7.02306777422915,
+        "p95": 22.174826035058175
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00011_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 8.923315525429938,
+        "p95": 27.16434254399081
+      },
+      "seconds": 1.267474352000022,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.638576263053191,
+        "p95": 7.043187989956215
+      }
+    },
+    {
+      "failure": null,
+      "id": "00033",
+      "image_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 13.188899760083071,
+        "p95": 32.233014537965055
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00013_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 14.619673698641664,
+        "p95": 39.14913844805092
+      },
+      "seconds": 1.2652868169999465,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 5.413707170530752,
+        "p95": 9.952177132680587
+      }
+    },
+    {
+      "failure": null,
+      "id": "00034",
+      "image_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 32.57803921205158,
+        "p95": 84.05233839484802
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00018_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 66.2663588840912,
+        "p95": 131.93558914524274
+      },
+      "seconds": 1.155639242999996,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 82.63296599014674,
+        "p95": 144.17592142943977
+      }
+    },
+    {
+      "failure": null,
+      "id": "00035",
+      "image_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 25.987538549432564,
+        "p95": 58.335033878623186
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00020_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 29.612879828435272,
+        "p95": 84.20830036376135
+      },
+      "seconds": 1.1513525859999163,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 20.669261668403035,
+        "p95": 77.86918782109318
+      }
+    },
+    {
+      "failure": null,
+      "id": "00036",
+      "image_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 20.906133305565515,
+        "p95": 58.49668841491335
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00038_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 183.615579698927,
+        "p95": 313.69572869375617
+      },
+      "seconds": 1.224033673000008,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 179.26634190102362,
+        "p95": 307.6059538927312
+      }
+    },
+    {
+      "failure": null,
+      "id": "00037",
+      "image_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 12.117853480129066,
+        "p95": 24.32244238893953
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00041_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 233.76032478764762,
+        "p95": 435.3850785080898
+      },
+      "seconds": 1.2311881990000302,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 224.82001247938527,
+        "p95": 433.69405367985064
+      }
+    },
+    {
+      "failure": null,
+      "id": "00038",
+      "image_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 19.64740735652232,
+        "p95": 46.856813470081356
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00046_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 296.99711963357964,
+        "p95": 597.5833939653858
+      },
+      "seconds": 1.1681274659999872,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 299.9292841266167,
+        "p95": 598.6957460610121
+      }
+    },
+    {
+      "failure": null,
+      "id": "00039",
+      "image_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 21.602050003673064,
+        "p95": 52.51545630672714
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00053_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 21.81231773930462,
+        "p95": 51.76060345612595
+      },
+      "seconds": 1.2106154640000568,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 3.648909287436471,
+        "p95": 7.891409747871474
+      }
+    },
+    {
+      "failure": null,
+      "id": "00040",
+      "image_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 12.204301509278947,
+        "p95": 28.05890926171199
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00056_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 13.498533949851785,
+        "p95": 27.1782598799951
+      },
+      "seconds": 1.2059456090000822,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.439941461396557,
+        "p95": 11.529730580442996
+      }
+    },
+    {
+      "failure": null,
+      "float_replay_max_abs": 0.0,
+      "id": "00041",
+      "image_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 35.239457612260836,
+        "p95": 63.73683503207694
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00060_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 280.0201472370899,
+        "p95": 591.7481720263777
+      },
+      "seconds": 1.1934152029999723,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 270.87691180352834,
+        "p95": 580.1971038461405
+      },
+      "valid_replay_exact": true
+    },
+    {
+      "failure": null,
+      "id": "00042",
+      "image_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 8.551330570818497,
+        "p95": 23.089462477927132
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00068_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 10.110724750299307,
+        "p95": 24.3834008851122
+      },
+      "seconds": 1.2152203979999285,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 2.2080723759441967,
+        "p95": 4.593772680992497
+      }
+    },
+    {
+      "failure": null,
+      "id": "00043",
+      "image_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 22.4120325192988,
+        "p95": 34.89976060317177
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00076_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 339.29318896645253,
+        "p95": 653.6714659783693
+      },
+      "seconds": 1.2870462959999713,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 337.6172406326004,
+        "p95": 648.277570137235
+      }
+    },
+    {
+      "failure": null,
+      "id": "00044",
+      "image_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 28.316797395879576,
+        "p95": 55.47919156745377
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00079_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 184.05124107306347,
+        "p95": 380.05227574962726
+      },
+      "seconds": 1.2458675340000127,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 170.11370805465776,
+        "p95": 379.7490841426253
+      }
+    },
+    {
+      "failure": null,
+      "id": "00045",
+      "image_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 28.604212948936734,
+        "p95": 48.51790576753039
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00081_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 162.00018074247768,
+        "p95": 312.60489727849574
+      },
+      "seconds": 1.2505551980000291,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 140.93330314780926,
+        "p95": 306.03051329543706
+      }
+    },
+    {
+      "failure": null,
+      "id": "00046",
+      "image_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 21.54640861755934,
+        "p95": 36.36727057299897
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00087_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 23.167547805428846,
+        "p95": 35.85862104784966
+      },
+      "seconds": 1.1837660029999597,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.076135920787855,
+        "p95": 13.249822141528814
+      }
+    },
+    {
+      "failure": null,
+      "id": "00047",
+      "image_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 18.173868703063405,
+        "p95": 35.28020353651867
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00093_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 19.88606769348236,
+        "p95": 34.936587519692
+      },
+      "seconds": 1.1799906699999383,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 6.66375761224752,
+        "p95": 12.538289289158904
+      }
+    },
+    {
+      "failure": null,
+      "id": "00048",
+      "image_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 16.45102954392011,
+        "p95": 32.57543995367499
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00096_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 328.02897139972464,
+        "p95": 543.9730369535748
+      },
+      "seconds": 1.1006881079999857,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 326.7107315511177,
+        "p95": 538.1195679580117
+      }
+    },
+    {
+      "failure": null,
+      "id": "00049",
+      "image_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+      "metric_only_quarter_turns": 0,
+      "oracle_corners_homography": {
+        "median": 15.173840197807733,
+        "p95": 26.24626864279282
+      },
+      "photo_bounds_valid_fraction": 1.0,
+      "reference_geometry": "11_00099_1_0_0",
+      "same_predicted_corners_homography": {
+        "median": 15.087486364029495,
+        "p95": 29.220680165153844
+      },
+      "seconds": 1.197948571999973,
+      "unsupported_grid_points": 0,
+      "uvdoc_raw": {
+        "median": 5.168918765623745,
+        "p95": 8.398488802707611
+      }
+    }
+  ],
+  "rejected": 0,
+  "schema": "oneshotscan-raw-uvdoc-benchmark-v1",
+  "summary": {
+    "oracle_corners_homography": {
+      "median": 13.66086400148615,
+      "p95": 46.07940279785756
+    },
+    "same_predicted_corners_homography": {
+      "median": 27.10358388490568,
+      "p95": 406.1600770918939
+    },
+    "uvdoc_raw": {
+      "median": 9.866023746403547,
+      "p95": 402.92154999399935
+    }
+  },
+  "training_note": "Published UVDoc weights trained on Doc3D+UVDoc. No new training/selection here; not new SOTA or subpixel evidence."
+}

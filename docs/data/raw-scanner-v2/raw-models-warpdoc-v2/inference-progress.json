@@ -1,0 +1,1293 @@
+[
+  {
+    "file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1",
+    "id": "curved-0000",
+    "image": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.3418861902399849,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 3.379845753999973
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 33.669720510380536
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 114.74629763439998
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 98.85115527189099
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.7796737840000105
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            399,
+            583,
+            2754,
+            3404
+          ],
+          "foreground_fraction": 0.3418861902399849,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.460805745000016
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            399,
+            583,
+            2754,
+            3404
+          ],
+          "foreground_fraction": 0.3418861902399849,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 11.940239366522528
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.239365537243387
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.538920886440284
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.7126093399999718
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.3763397499999996
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4",
+    "id": "curved-0001",
+    "image": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.4165544690098262,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.6622268710000299
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 57.133711022208765
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 102.58862665171735
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 41.868072407111754
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.4606043980000436
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            465,
+            381,
+            2668,
+            3687
+          ],
+          "foreground_fraction": 0.4165544690098262,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.3456648959999598
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            465,
+            381,
+            2668,
+            3687
+          ],
+          "foreground_fraction": 0.4165544690098262,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 12.559218439659436
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 15.606486611533128
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 14.388086423520566
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.5629490989999795
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.1077770119999855
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6",
+    "id": "fold-0000",
+    "image": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.3364054823318216,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.7094910719999916
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 82.44101524353292
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 64.03390735452967
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 64.49695467328178
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.462782309999966
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            441,
+            765,
+            2664,
+            3528
+          ],
+          "foreground_fraction": 0.3364054823318216,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.3599746599999776
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            441,
+            765,
+            2664,
+            3528
+          ],
+          "foreground_fraction": 0.3364054823318216,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 12.472865653676507
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 10.925277880116267
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.962430686402096
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.5804211230000078
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.1261201850000475
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+    "id": "fold-0001",
+    "image": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.4486614524281935,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.8212758230000077
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 59.86867433974818
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 87.95688791206314
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 161.49243300491702
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.5477713259999746
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            277,
+            630,
+            2822,
+            3600
+          ],
+          "foreground_fraction": 0.4486614524281935,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.434273769000015
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            277,
+            630,
+            2822,
+            3600
+          ],
+          "foreground_fraction": 0.4486614524281935,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 9.285853592248246
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 15.17662259910823
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.74229119032051
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.740464817999964
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.1727760559999751
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788",
+    "id": "incomplete-0000",
+    "image": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.31664594014485675,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 0.2400296659999981
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1536,
+            2048
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 29.926627201531012
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 93.26462526262104
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 126.11975664317414
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.8149760620000279
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            275,
+            365,
+            1285,
+            1712
+          ],
+          "foreground_fraction": 0.31664594014485675,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 0.8320601280000233
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            275,
+            365,
+            1285,
+            1712
+          ],
+          "foreground_fraction": 0.31664594014485675,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 7.7651445701020485
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 11.004598947619062
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 22.85261926478141
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.8466090339999823
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 0.6265732150000076
+      }
+    },
+    "source_hw": [
+      2048,
+      1536
+    ]
+  },
+  {
+    "file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261",
+    "id": "incomplete-0001",
+    "image": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.45511440663553626,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 0.8774814049999691
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1179,
+            1571
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 27.884224124184584
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 57.944108781345186
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 38.875956169789404
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.6854184759999953
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            114,
+            77,
+            1076,
+            1397
+          ],
+          "foreground_fraction": 0.45511440663553626,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 0.6828798710000115
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            114,
+            77,
+            1076,
+            1397
+          ],
+          "foreground_fraction": 0.45511440663553626,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 13.666569065348698
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 12.519006036179674
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 9.249067857595174
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7629777870000112
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 0.5801924009999766
+      }
+    },
+    "source_hw": [
+      1571,
+      1179
+    ]
+  },
+  {
+    "file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf",
+    "id": "perspective-0000",
+    "image": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.24036502621882086,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.7251863909999656
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 95.87857291153908
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 93.12696543589033
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 76.37478061550108
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.7416996140000265
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            617,
+            956,
+            2300,
+            3292
+          ],
+          "foreground_fraction": 0.24036502621882086,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.324435474999973
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            617,
+            956,
+            2300,
+            3292
+          ],
+          "foreground_fraction": 0.24036502621882086,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 5.252863046320253
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.70958999364073
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 7.445365849414277
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.4058387869999933
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.2958648800000105
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806",
+    "id": "perspective-0001",
+    "image": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.316937712585034,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.9069504960000359
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 115.50623520129282
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 110.66671986526242
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 59.76458189369907
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.756178368999997
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            391,
+            467,
+            2823,
+            3457
+          ],
+          "foreground_fraction": 0.316937712585034,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.556748636000009
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            391,
+            467,
+            2823,
+            3457
+          ],
+          "foreground_fraction": 0.316937712585034,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 9.879467154745605
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 5.927808720932141
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 11.20081567768869
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.5773821800000292
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.2535794409999994
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7",
+    "id": "random-0000",
+    "image": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.5218999492157974,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.74000918400003
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 28.22252060041557
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 25.090522983609414
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 42.363489640898045
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.5458040550000192
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            11,
+            150,
+            2845,
+            3783
+          ],
+          "foreground_fraction": 0.5218999492157974,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.4456913539999618
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            11,
+            150,
+            2845,
+            3783
+          ],
+          "foreground_fraction": 0.5218999492157974,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 20.678742259831722
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 15.790986120813995
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 18.559322240829093
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.8024486340000294
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.1786389970000073
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21",
+    "id": "random-0001",
+    "image": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": null,
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.35531226379440667,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 1.7736023410000143
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            3024,
+            4032
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 46.03214976193267
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 63.050784811209255
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 89.41097963162919
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.4581535770000187
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            477,
+            357,
+            2636,
+            3387
+          ],
+          "foreground_fraction": 0.35531226379440667,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 1.38350764300003
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            477,
+            357,
+            2636,
+            3387
+          ],
+          "foreground_fraction": 0.35531226379440667,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 15.267450255889768
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 21.341164198432047
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 14.50236889082498
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 1.6541617229999588
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 1.1009698979999598
+      }
+    },
+    "source_hw": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+    "id": "rotate-0000",
+    "image": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+    "methods": {
+      "docres": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.30058860778808594,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 0.23784203999997544
+      },
+      "flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "no learned framing",
+          "analysis_mask_box_xyxy": [
+            0,
+            0,
+            1536,
+            2048
+          ],
+          "foreground_fraction": null,
+          "mask_checkpoint_sha256": null,
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 65.78726570930658
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 163.6952791787338
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 141.24464448687206
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.7963314099999934
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            17,
+            160,
+            1536,
+            1642
+          ],
+          "foreground_fraction": 0.30058860778808594,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 0.8317760780000185
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            17,
+            160,
+            1536,
+            1642
+          ],
+          "foreground_fraction": 0.30058860778808594,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 92.19654734154682
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 47.36128491188347
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 67.56392881089603
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.9657200240000066
+      },
+      "v1": {
+        "failure": null,
+        "geometry": {},
+        "seconds_including_encoding": 0.6713179230000037
+      }
+    },
+    "source_hw": [
+      2048,
+      1536
+    ]
+  },
+  {
+    "file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02",
+    "id": "rotate-0001",
+    "image": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+    "methods": {
+      "docres": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {
+          "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+          "foreground_fraction": 0.2728738784790039,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+        },
+        "seconds_including_encoding": 0.25572965899999645
+      },
+      "flip4": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {},
+        "seconds_including_encoding": 0.024905418999992435
+      },
+      "mask_crop": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            54,
+            291,
+            1472,
+            1735
+          ],
+          "foreground_fraction": 0.2728738784790039,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {},
+          "views": 1
+        },
+        "seconds_including_encoding": 0.8265903349999917
+      },
+      "mask_flip4": {
+        "failure": null,
+        "geometry": {
+          "analysis_mask_box_reason": "learned foreground plus5% context",
+          "analysis_mask_box_xyxy": [
+            54,
+            291,
+            1472,
+            1735
+          ],
+          "foreground_fraction": 0.2728738784790039,
+          "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+          "view_disagreement": {
+            "r0": {
+              "chart_turns": 0,
+              "median_disagreement_px": 0.0
+            },
+            "r0m": {
+              "chart_turns": 0,
+              "median_disagreement_px": 49.83687529645955
+            },
+            "r2": {
+              "chart_turns": 2,
+              "median_disagreement_px": 91.60774150399783
+            },
+            "r2m": {
+              "chart_turns": 2,
+              "median_disagreement_px": 42.36711652629493
+            }
+          },
+          "views": 4
+        },
+        "seconds_including_encoding": 0.8976890319999598
+      },
+      "v1": {
+        "failure": "Predicted grid has folded, mirrored or degenerate cells",
+        "geometry": {},
+        "seconds_including_encoding": 0.026439559000039026
+      }
+    },
+    "source_hw": [
+      2048,
+      1536
+    ]
+  }
+]

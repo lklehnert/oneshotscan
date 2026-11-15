@@ -1,0 +1,51 @@
+{
+  "backend": "uvdoc-consensus-v2",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "analysis_mask_box_reason": "no learned framing",
+    "analysis_mask_box_xyxy": [
+      0,
+      0,
+      1018,
+      1221
+    ],
+    "conservative_framing": false,
+    "fallback": null,
+    "foreground_fraction": null,
+    "localization_gate": false,
+    "mask_checkpoint_sha256": null,
+    "predicted_localization_bbox_iou": null,
+    "view_disagreement": {
+      "r0": {
+        "chart_turns": 0,
+        "median_disagreement_px": 0.0
+      },
+      "r0m": {
+        "chart_turns": 0,
+        "median_disagreement_px": 3.493052332768547
+      },
+      "r2": {
+        "chart_turns": 2,
+        "median_disagreement_px": 2.7977401151379238
+      },
+      "r2m": {
+        "chart_turns": 2,
+        "median_disagreement_px": 5.311120958166656
+      }
+    },
+    "views": 4
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    891
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1221,
+    1018
+  ],
+  "source_sha256": "f581e3b02974af7b2205209afee06d3366f0a64d2471bae4ffdd32a520c9a219"
+}

@@ -12,18 +12,54 @@ def _scan(arguments):
     import os
     import torch
 
-    from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
-
     output = Path(arguments.output)
 
     if output.exists() or output.is_symlink():
         raise FileExistsError("Scan output requires a fresh directory")
 
+    device = arguments.device
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    if arguments.backend == "raw":
+        from oneshotscan.pipeline.raw_scan import RawScanner, save_raw_scan
+
+        if arguments.threads < 1:
+            raise ValueError("Threads must be positive")
+        torch.set_num_threads(arguments.threads)
+        if not Path(arguments.checkpoint).is_file():
+            raise FileNotFoundError(
+                "Missing UVDoc weights. Run: python scripts/download_raw_model.py "
+                "(or supply --checkpoint PATH). See docs/raw-scanner.md."
+            )
+        mask_checkpoint = Path(arguments.mask_checkpoint)
+        if arguments.quality == "framed" and not mask_checkpoint.is_file():
+            raise FileNotFoundError(
+                "Missing foreground weights. Run: python scripts/download_docres_models.py --only mask "
+                "(713 MB; inference never downloads). Or use --quality balanced."
+            )
+        scanner = RawScanner(
+            arguments.checkpoint,
+            device=device,
+            quality=arguments.quality,
+            mask_checkpoint=mask_checkpoint if arguments.quality == "framed" else None,
+            refine_boundary=arguments.refine_boundary,
+        )
+        result = scanner.scan(
+            read_rgb(arguments.image),
+            long_edge=arguments.long_edge,
+            aspect_ratio=arguments.aspect_ratio,
+            rotate=arguments.rotate,
+            crop=arguments.crop,
+        )
+        save_raw_scan(output, result)
+        return result["diagnostics"]
+
+    from oneshotscan.pipeline.scanner import PhotoScanner, ScanModelAssets, save_scan
+
     directory = os.environ.get("ONESHOTSCAN_MODELS")
     assets = (
         ScanModelAssets.from_directory(directory) if directory else ScanModelAssets()
     )
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     scanner = PhotoScanner(assets, device=device)
     result = scanner.scan(read_rgb(arguments.image))
     save_scan(output, result)
@@ -88,6 +124,37 @@ def parser() -> argparse.ArgumentParser:
     scan = commands.add_parser("scan", help="Scan one unmarked RGB photograph")
     scan.add_argument("--image", required=True)
     scan.add_argument("--output", required=True, help="New output directory")
+    scan.add_argument("--backend", choices=["raw", "research"], default="raw")
+    scan.add_argument("--checkpoint", default="artifacts/models/uvdoc.pkl")
+    scan.add_argument(
+        "--quality",
+        choices=["fast", "balanced", "framed"],
+        default="balanced",
+        help="fast: v1 single view; balanced: four-view consensus; framed: learned page framing (extra mask weights; can regress)",
+    )
+    scan.add_argument("--mask-checkpoint", default="artifacts/models/mbd.pkl")
+    scan.add_argument(
+        "--refine-boundary",
+        action="store_true",
+        help="Experimental conservative RGB-edge coordinate refinement; can regress",
+    )
+    scan.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    scan.add_argument("--long-edge", type=int, default=2400)
+    scan.add_argument(
+        "--crop",
+        choices=["auto", "none"],
+        default="none",
+        help="Full frame by default; auto is experimental contrast-based framing",
+    )
+    scan.add_argument("--threads", type=int, default=2)
+    scan.add_argument("--aspect-ratio", type=float, help="Output width / height")
+    scan.add_argument(
+        "--rotate",
+        type=int,
+        choices=[0, 90, 180, 270],
+        default=0,
+        help="Rotate analysis frame CCW; output follows this orientation",
+    )
     scan.set_defaults(handler=_scan)
 
     lighting = commands.add_parser(
@@ -138,7 +205,13 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         report = arguments.handler(arguments)
-    except (ValueError, FileNotFoundError, FileExistsError) as error:
+    except (
+        ValueError,
+        FileNotFoundError,
+        FileExistsError,
+        RuntimeError,
+        ImportError,
+    ) as error:
         parser().error(str(error))
 
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))

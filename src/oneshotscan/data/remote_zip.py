@@ -12,7 +12,11 @@ import zipfile
 
 UVDOC_RAW_URL = "https://igl.ethz.ch/projects/uvdoc/UVDoc_raw.zip"
 UVDOC_BENCHMARK_URL = "https://igl.ethz.ch/projects/uvdoc/UVDoc_benchmark.zip"
-_ALLOWED_ARCHIVES = frozenset({UVDOC_RAW_URL, UVDOC_BENCHMARK_URL})
+WARPDOC_URL = (
+    "https://drive.usercontent.google.com/download?"
+    "id=1UHzgERrRR6E08bpL1AyCzD01bFczlAVP&export=download&confirm=t"
+)
+_ALLOWED_ARCHIVES = frozenset({UVDOC_RAW_URL, UVDOC_BENCHMARK_URL, WARPDOC_URL})
 
 
 class _HTTPSRangeOpener:
@@ -34,7 +38,10 @@ class _HTTPSRangeOpener:
         headers = dict(request.header_items())
         headers["Accept-Encoding"] = "identity"
         headers["User-Agent"] = "Python-urllib/3.13"
-        self.connection.request(request.get_method(), destination.path, headers=headers)
+        target = destination.path
+        if destination.query:
+            target += "?" + destination.query
+        self.connection.request(request.get_method(), target, headers=headers)
         response = self.connection.getresponse()
         response.url = self.url
         return response

@@ -6,7 +6,54 @@ sample the original pixels; illumination correction applies multiplicative gains
 Camera intrinsics, page dimensions, markers and annotation files are unnecessary
 at inference.
 
-## Current experiments
+## Start here: geometry-only raw scan
+
+The default `scan` command now uses a small, reproducible **UVDoc + original-pixel
+sampling** path instead of the experimental multi-model chain. It predicts a
+non-planar backward grid from a page-filling photo/crop with the
+published MIT-licensed UVDoc weights, and samples the high-resolution original
+RGB exactly once. It does **not** whiten the paper, remove shadows, synthesize
+text, or reconstruct hidden texture. A PNG, a validity mask and the replayable
+grid are saved together.
+
+```sh
+# Tested stack: Python 3.12. Choose the PyTorch build appropriate to your machine.
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e . -c requirements-raw.txt
+python scripts/download_raw_model.py
+oneshotscan scan --image photo.jpg --output result --device cpu
+# result/scan.png, valid.png, backward-map.npz, diagnostics.json
+```
+
+The default is now **four-view coordinate consensus** (`--quality balanced`).
+For substantial backgrounds, the improved optional learned-framing path is:
+
+```sh
+python scripts/download_docres_models.py --only mask  # extra713 MB; explicit download
+oneshotscan scan --image photo.jpg --output framed-result --quality framed --device cuda
+```
+
+Use a working CUDA PyTorch build for `cuda`; CPU also works but learned framing
+is much slower. `--quality fast` retains the v1 single-view algorithm.
+`--refine-boundary` adds an experimental RGB-edge coordinate correction; it can
+regress individual cases and is not default. See the
+**[v2 results, alternatives, instructions and limitations](docs/raw-scanner-v2.md)**
+and **[all-case v2 gallery](docs/examples/raw-scanner-v2/gallery.md)**.
+
+For full-frame modes, photograph/crop the page closely. The old optional
+`--crop auto` helps some large-background inputs but is **experimental and can fail
+badly**. Use `--rotate 90` for a sideways page (CCW), and
+`--aspect-ratio 0.70710678` **only if** the desired portrait A-series
+paper ratio is known. Otherwise the aspect is explicitly an approximate
+projected-arc estimate, not a metric size measurement. `--device cuda` requires
+working CUDA; it never silently falls back. Inference never downloads weights.
+The old chain remains available as `--backend research` with its own model assets.
+
+The [v1 measurements](docs/raw-scanner.md) and
+[v1 gallery](docs/examples/raw-scanner-v1/gallery.md) remain archived. This is a useful
+baseline, not a claim that arbitrary severe folds or subpixel accuracy are solved.
+
+## Archived research experiments
 
 The [image-local meta-adaptation pilot](docs/meta-adaptation-experiment.md)
 trained a model through an unlabeled parameter update. On eight training

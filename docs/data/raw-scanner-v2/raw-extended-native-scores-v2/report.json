@@ -1,0 +1,76 @@
+{
+  "metric": "Same 89x61 composed-source nodes, best C4 scoring gauge; rejected/outside nodes get source-diagonal penalties",
+  "per_sample": [
+    {
+      "id": "08_00010_1",
+      "scores_source_px": {
+        "conservative": {
+          "failure": null,
+          "median": 8.759227836213004,
+          "metric_only_chart_turns": 2,
+          "p95": 15.013822389418264
+        },
+        "docscanner": {
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "median": 2202.9071700822983,
+          "metric_only_chart_turns": null,
+          "p95": 2202.9071700822983
+        },
+        "docscanner_coarse": {
+          "failure": null,
+          "median": 203.06716404434897,
+          "metric_only_chart_turns": 2,
+          "p95": 387.227242172598
+        }
+      }
+    },
+    {
+      "id": "08_00018_1",
+      "scores_source_px": {
+        "conservative": {
+          "failure": null,
+          "median": 7.906237196306452,
+          "metric_only_chart_turns": 2,
+          "p95": 19.075312969757213
+        },
+        "docscanner": {
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "median": 2202.9071700822983,
+          "metric_only_chart_turns": null,
+          "p95": 2202.9071700822983
+        },
+        "docscanner_coarse": {
+          "failure": null,
+          "median": 125.08542084769667,
+          "metric_only_chart_turns": 2,
+          "p95": 305.4817388964704
+        }
+      }
+    },
+    {
+      "id": "10_00041_1",
+      "scores_source_px": {
+        "conservative": {
+          "failure": null,
+          "median": 7.501767701639148,
+          "metric_only_chart_turns": 1,
+          "p95": 12.123149582851756
+        },
+        "docscanner": {
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "median": 2202.9071700822983,
+          "metric_only_chart_turns": null,
+          "p95": 2202.9071700822983
+        },
+        "docscanner_coarse": {
+          "failure": null,
+          "median": 170.19547336084113,
+          "metric_only_chart_turns": 1,
+          "p95": 420.1610302402405
+        }
+      }
+    }
+  ],
+  "predictions": "artifacts/raw-extended-native-v2",
+  "scope": "Three previously consumed development compositions; NOT a fresh holdout"
+}

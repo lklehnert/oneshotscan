@@ -1,0 +1,19 @@
+{
+  "charged_bytes": 4719994,
+  "etag": "\"5b7a6bdc4-60872db1bc662\"",
+  "members": [
+    {
+      "member": "UVDoc_raw/samples/grid2d/08_00010_1.mat",
+      "sha256": "e28e85dd9a0d5a6c3853b80c470bb54399cdf3593c6fb0b4f3a48b1fbe9673cb"
+    },
+    {
+      "member": "UVDoc_raw/samples/grid2d/08_00018_1.mat",
+      "sha256": "0f9f11b4e42feebd5cd510fb0861248b544fff9d3b82f2b83b9b89f9a969f87a"
+    },
+    {
+      "member": "UVDoc_raw/samples/grid2d/10_00041_1.mat",
+      "sha256": "1ba6b1638604e3c69ce208f35a936e21825f0b7a44ba8edc675c2c2dc2039e96"
+    }
+  ],
+  "url": "https://igl.ethz.ch/projects/uvdoc/UVDoc_raw.zip"
+}

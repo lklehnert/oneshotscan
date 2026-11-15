@@ -1,0 +1,22 @@
+{
+  "backend": "published-docres-geometry-raw-v2",
+  "checkpoint_sha256": "1d6a89d754fe1e58ffd1865eab0ef3f03344798d39197b2d9a77ce4fbc8c02fd",
+  "generated_texture": false,
+  "geometry": {
+    "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+    "foreground_fraction": 0.6491726434241223,
+    "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+  },
+  "grid_alignment": "opencv",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    844
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1330,
+    1041
+  ],
+  "source_sha256": "b398b30dcde1627142ad11e9d69583aa08f4f555b87a4fdc8b6c51ca98e4d573"
+}

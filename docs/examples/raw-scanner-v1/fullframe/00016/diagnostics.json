@@ -1,0 +1,29 @@
+{
+  "analysis_crop_mode": "none",
+  "analysis_crop_reason": "disabled or small image",
+  "analysis_crop_xyxy_in_rotated_frame": [
+    0,
+    0,
+    812,
+    1161
+  ],
+  "analysis_rotation_ccw": 0,
+  "aspect_source": "projected-grid-arcs",
+  "backend": "published-uvdoc-full-frame-raw-v1",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "illumination_correction": false,
+  "minimum_cell_jacobian": 475.6813608452745,
+  "output_hw": [
+    1200,
+    842
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "sampling": "endpoint-aligned bilinear grid; one original-RGB bilinear pass",
+  "seconds": 1.1849383200000148,
+  "source_hw": [
+    1161,
+    812
+  ],
+  "source_sha256": "204c322ff58dd8318d6d6d2359e201e464cd72b9275abf5832692ed29b70dae7"
+}

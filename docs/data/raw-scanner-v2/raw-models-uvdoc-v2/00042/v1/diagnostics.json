@@ -1,0 +1,18 @@
+{
+  "backend": "published-uvdoc-raw-v1",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {},
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    873
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1144,
+    868
+  ],
+  "source_sha256": "4d5c5eb9a15cebe05f9d7fa449506ce958dd58a8d20c279bc632341a0ccef8a1"
+}

@@ -1,0 +1,738 @@
+[
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/08_00010_1/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-native-v2/08_00010_1/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-native-v2/08_00010_1/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/08_00010_1/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-extended-native-v2/08_00010_1/docscanner_coarse",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/08_00018_1/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-native-v2/08_00018_1/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-native-v2/08_00018_1/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/08_00018_1/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-extended-native-v2/08_00018_1/docscanner_coarse",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/10_00041_1/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-native-v2/10_00041_1/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-native-v2/10_00041_1/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-native-v2/10_00041_1/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-extended-native-v2/10_00041_1/docscanner_coarse",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-uvdoc-v2/00001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-flip4-v2/00001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-uvdoc-v2/00016/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00016.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00016/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00016.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-flip4-v2/00016/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00016.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00016/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00016.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-uvdoc-v2/00023/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00023.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00023/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00023.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-flip4-v2/00023/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00023.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00023/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00023.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-uvdoc-v2/00041/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00041.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00041/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00041.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-flip4-v2/00041/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00041.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-uvdoc-v2/00041/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00041.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/curved-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/curved-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/curved-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/curved-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/curved-0000/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/curved-0001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/curved-0001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/curved-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/curved-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/curved-0001/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/curved/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/fold-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/fold-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/fold-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/fold-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/fold-0000/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/fold-0001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/fold-0001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/fold-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/fold-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/fold-0001/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/fold/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/incomplete-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/incomplete-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/incomplete-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/incomplete-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/incomplete-0001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/incomplete-0001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/incomplete-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/incomplete-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/incomplete-0001/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/perspective-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/perspective-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/perspective-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/perspective-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/perspective-0000/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/perspective-0001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/perspective-0001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/perspective-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/perspective-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/perspective-0001/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/random-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/random-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/random-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/random-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/random-0000/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/random-0001/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/random-0001/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/random-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/random-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/random-0001/docres",
+    "grid_alignment": "opencv",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/random/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-models-warpdoc-v2/rotate-0000/v1",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/rotate-0000/balanced",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/rotate-0000/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/rotate-0000/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-production-warpdoc-v2/rotate-0001/framed",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-boundary-warpdoc-v2/rotate-0001/boundary",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-balanced-cpu",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-balanced-cuda",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-boundary-cpu",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-boundary-cuda",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "data/raw-scan-benchmark/img/00001.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-framed-cpu",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  },
+  {
+    "directory": "docs/data/raw-scanner-v2/raw-v2-cli-framed-cuda",
+    "grid_alignment": "endpoints",
+    "photo_bounds_mask_replay_exact": true,
+    "png_replay_exact": true,
+    "source": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+    "source_digest_exact": true
+  }
+]

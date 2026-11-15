@@ -1,0 +1,114 @@
+{
+  "backend": "fixed-rgb-boundary-on-framed",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "base": {
+      "analysis_mask_box_reason": "learned foreground plus5% context",
+      "analysis_mask_box_xyxy": [
+        399,
+        583,
+        2754,
+        3404
+      ],
+      "conservative_framing": false,
+      "fallback": null,
+      "foreground_fraction": 0.3418861902399849,
+      "localization_gate": false,
+      "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+      "predicted_localization_bbox_iou": null,
+      "view_disagreement": {
+        "r0": {
+          "chart_turns": 0,
+          "median_disagreement_px": 0.0
+        },
+        "r0m": {
+          "chart_turns": 0,
+          "median_disagreement_px": 11.940239366522528
+        },
+        "r2": {
+          "chart_turns": 2,
+          "median_disagreement_px": 9.239365537243387
+        },
+        "r2m": {
+          "chart_turns": 2,
+          "median_disagreement_px": 9.538920886440284
+        }
+      },
+      "views": 4
+    },
+    "boundary": {
+      "annotation_inputs": false,
+      "config": {
+        "biharmonic_weight": 4.0,
+        "competing_peak_ratio": 0.75,
+        "laplacian_weight": 1.0,
+        "maximum_band_variation": 0.15,
+        "maximum_neighbor_difference_px": 2.0,
+        "maximum_search_px": 24.0,
+        "minimum_contrast": 0.08,
+        "minimum_gradient": 0.025,
+        "minimum_jacobian_ratio": 0.25,
+        "minimum_paper_luma": 0.55,
+        "minimum_run": 5,
+        "minimum_search_px": 4.0,
+        "minimum_side_fraction": 0.3,
+        "minimum_sides": 2,
+        "minimum_tangent_agreement": 0.8,
+        "observation_weight": 12.0,
+        "sample_step_px": 0.5,
+        "search_fraction": 0.012,
+        "zero_displacement_weight": 0.05
+      },
+      "constraint_count": 33,
+      "input_contract": [
+        "ordinary RGB",
+        "existing positive-Jacobian backward grid"
+      ],
+      "maximum_displacement_source_px": 17.006816395250993,
+      "method": "experimental-rgb-boundary-biharmonic-v2",
+      "minimum_cell_jacobian_ratio": 1.0000048485799335,
+      "minimum_input_cell_jacobian": 1659.7233370682509,
+      "minimum_output_cell_jacobian": 1659.7519008410225,
+      "reason": "coherent RGB edges and regularized map passed guards",
+      "rgb_modified": false,
+      "search_radius_source_px": 24.0,
+      "side_evidence": {
+        "bottom": {
+          "coherent_observations": 13,
+          "local_candidates": 23,
+          "searched_nodes": 27
+        },
+        "left": {
+          "coherent_observations": 0,
+          "local_candidates": 34,
+          "searched_nodes": 41
+        },
+        "right": {
+          "coherent_observations": 20,
+          "local_candidates": 36,
+          "searched_nodes": 41
+        },
+        "top": {
+          "coherent_observations": 0,
+          "local_candidates": 21,
+          "searched_nodes": 27
+        }
+      },
+      "status": "refined",
+      "supporting_sides": 2
+    }
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    878
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    4032,
+    3024
+  ],
+  "source_sha256": "45c2aa5c44f4351497baaa910768a9d37032cb2e92567c66f80d71c55ea248e4"
+}

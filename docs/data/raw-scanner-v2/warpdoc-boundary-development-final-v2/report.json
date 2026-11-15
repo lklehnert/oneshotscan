@@ -1,0 +1,93 @@
+{
+  "captures": 6,
+  "captures_with_at_least_12_common_matches": 3,
+  "limitations": "No per-method matching/outlier filtering. False/repeated-text SIFT matches remain. Unsupported/rejected points receive one-diagonal penalty. Public pretrained-model benchmark; not new captures. Six cases per split, not statistical universality.",
+  "metric": "Euclidean reference transfer residual / reference diagonal, held-out common SIFT matches after calibration-only affine gauge. A PROXY, NOT measured dense geometry.",
+  "per_sample": [
+    {
+      "common_mutual_matches": 11,
+      "id": "curved-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": 0.09880049495547004,
+          "p95_diagonal": 0.4363635815009753,
+          "source_match_coverage": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 6,
+      "id": "fold-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": 1.0,
+          "p95_diagonal": 1.0,
+          "source_match_coverage": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 16,
+      "id": "incomplete-0000",
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": 0.00025682501625836295,
+          "p95_diagonal": 0.650114430260362,
+          "source_match_coverage": 0.9375
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "id": "perspective-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": null,
+          "p95_diagonal": null,
+          "source_match_coverage": 0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 484,
+      "id": "random-0000",
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": 0.005899467640782703,
+          "p95_diagonal": 0.011595299366268375,
+          "source_match_coverage": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 90,
+      "id": "rotate-0000",
+      "methods": {
+        "boundary": {
+          "inference_failure": null,
+          "median_diagonal": 0.005296701867963401,
+          "p95_diagonal": 0.08089710557861746,
+          "source_match_coverage": 1.0
+        }
+      }
+    }
+  ],
+  "schema": "warpdoc-sparse-common-matches-v2",
+  "split": "development",
+  "summary": {
+    "boundary": {
+      "captures_with_nonempty_evaluation": 5,
+      "macro_mean_capture_median_nonempty": 0.2220506978960949,
+      "median_diagonal": 0.0057234976545219385,
+      "p95_diagonal": 0.01333145750792207
+    }
+  }
+}

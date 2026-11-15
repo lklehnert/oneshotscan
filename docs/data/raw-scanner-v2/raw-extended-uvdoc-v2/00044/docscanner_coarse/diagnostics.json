@@ -1,0 +1,27 @@
+{
+  "backend": "docscanner-L-noncommercial-fixed-lattice-research",
+  "checkpoint_sha256": "1d907965aa5d8e99ea8d0891fb66d13bc4f23838547bac6f568d01d480ff8c8a",
+  "generated_texture": false,
+  "geometry": {
+    "fixed_endpoint_projection_hw": [
+      45,
+      31
+    ],
+    "iterations": 12,
+    "license": "NON-COMMERCIAL; research/docscanner/LICENSE.md",
+    "mask_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+    "native_output_coordinate_blur": false
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    896
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1237,
+    931
+  ],
+  "source_sha256": "a76043c17f9d7eea865eeaf2e740f24e53ab873e6d61f38445034f3fb103c924"
+}

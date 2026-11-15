@@ -1,0 +1,346 @@
+{
+  "data_note": "Inference only; no dense ground-truth mapping claims. Reference scoring is a separate action.",
+  "dataset": "native",
+  "device": "cuda",
+  "input_contract": "RGB only; no references, aspect or camera in inference",
+  "per_sample": [
+    {
+      "file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "id": "08_00010_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+      "methods": {
+        "docres": {
+          "failure": null,
+          "geometry": {
+            "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+            "foreground_fraction": 0.20429735725308643,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+          },
+          "seconds_including_encoding": 2.488793252999983
+        },
+        "flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "no learned framing",
+            "analysis_mask_box_xyxy": [
+              0,
+              0,
+              1080,
+              1920
+            ],
+            "foreground_fraction": null,
+            "mask_checkpoint_sha256": null,
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 39.66226010006839
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 41.97453438626557
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 27.080103748900516
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.5867647029999716
+        },
+        "mask_crop": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              253,
+              531,
+              876,
+              1489
+            ],
+            "foreground_fraction": 0.20429735725308643,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {},
+            "views": 1
+          },
+          "seconds_including_encoding": 0.6714913829999887
+        },
+        "mask_flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              253,
+              531,
+              876,
+              1489
+            ],
+            "foreground_fraction": 0.20429735725308643,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 3.192204921768503
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 4.900216454788428
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 7.248273650017789
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.7143380969999953
+        },
+        "v1": {
+          "failure": null,
+          "geometry": {},
+          "seconds_including_encoding": 0.7515292670000235
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "id": "08_00018_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+      "methods": {
+        "docres": {
+          "failure": null,
+          "geometry": {
+            "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+            "foreground_fraction": 0.2961911651234568,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+          },
+          "seconds_including_encoding": 0.8795857929999897
+        },
+        "flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "no learned framing",
+            "analysis_mask_box_xyxy": [
+              0,
+              0,
+              1080,
+              1920
+            ],
+            "foreground_fraction": null,
+            "mask_checkpoint_sha256": null,
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 20.059357667023466
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 50.789183151527084
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 34.479507156616194
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.6217359890000012
+        },
+        "mask_crop": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              138,
+              406,
+              977,
+              1566
+            ],
+            "foreground_fraction": 0.2961911651234568,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {},
+            "views": 1
+          },
+          "seconds_including_encoding": 0.6908075869999948
+        },
+        "mask_flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              138,
+              406,
+              977,
+              1566
+            ],
+            "foreground_fraction": 0.2961911651234568,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 14.115616468119688
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 7.643032249010585
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 4.610712517532196
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.7432514280000078
+        },
+        "v1": {
+          "failure": null,
+          "geometry": {},
+          "seconds_including_encoding": 0.5677870619999794
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "id": "10_00041_1",
+      "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+      "methods": {
+        "docres": {
+          "failure": null,
+          "geometry": {
+            "coordinate_convention": "official index/256 + displacement; x*W,y*H;15 geometry blurs",
+            "foreground_fraction": 0.2793084490740741,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+          },
+          "seconds_including_encoding": 0.9221720799999957
+        },
+        "flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "no learned framing",
+            "analysis_mask_box_xyxy": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "foreground_fraction": null,
+            "mask_checkpoint_sha256": null,
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 20.072208052627765
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 13.676937044539152
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 15.232543236822606
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.6345548770000278
+        },
+        "mask_crop": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              309,
+              134,
+              1337,
+              889
+            ],
+            "foreground_fraction": 0.2793084490740741,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {},
+            "views": 1
+          },
+          "seconds_including_encoding": 0.7011510829999565
+        },
+        "mask_flip4": {
+          "failure": null,
+          "geometry": {
+            "analysis_mask_box_reason": "learned foreground plus5% context",
+            "analysis_mask_box_xyxy": [
+              309,
+              134,
+              1337,
+              889
+            ],
+            "foreground_fraction": 0.2793084490740741,
+            "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+            "view_disagreement": {
+              "r0": {
+                "chart_turns": 0,
+                "median_disagreement_px": 0.0
+              },
+              "r0m": {
+                "chart_turns": 0,
+                "median_disagreement_px": 3.9185096722597894
+              },
+              "r2": {
+                "chart_turns": 2,
+                "median_disagreement_px": 4.682713053556048
+              },
+              "r2m": {
+                "chart_turns": 2,
+                "median_disagreement_px": 5.485406896726967
+              }
+            },
+            "views": 4
+          },
+          "seconds_including_encoding": 0.7677299460000313
+        },
+        "v1": {
+          "failure": null,
+          "geometry": {},
+          "seconds_including_encoding": 0.561968730999979
+        }
+      },
+      "source_hw": [
+        1080,
+        1920
+      ]
+    }
+  ],
+  "rejected": {
+    "docres": 0,
+    "flip4": 0,
+    "mask_crop": 0,
+    "mask_flip4": 0,
+    "v1": 0
+  },
+  "schema": "raw-geometry-model-comparison-v2"
+}

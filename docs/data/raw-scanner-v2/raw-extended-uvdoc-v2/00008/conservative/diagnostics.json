@@ -1,0 +1,49 @@
+{
+  "backend": "uvdoc-framed-consensus-v2",
+  "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "generated_texture": false,
+  "geometry": {
+    "analysis_mask_box_reason": "mask box retains >=80% on both axes; full-frame policy",
+    "analysis_mask_box_xyxy": [
+      0,
+      0,
+      891,
+      1196
+    ],
+    "conservative_framing": true,
+    "fallback": null,
+    "foreground_fraction": 0.8880189858450728,
+    "mask_checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085",
+    "view_disagreement": {
+      "r0": {
+        "chart_turns": 0,
+        "median_disagreement_px": 0.0
+      },
+      "r0m": {
+        "chart_turns": 0,
+        "median_disagreement_px": 2.4666304799412915
+      },
+      "r2": {
+        "chart_turns": 2,
+        "median_disagreement_px": 2.770509588230635
+      },
+      "r2m": {
+        "chart_turns": 2,
+        "median_disagreement_px": 2.6630572924001434
+      }
+    },
+    "views": 4
+  },
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    828
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    1196,
+    891
+  ],
+  "source_sha256": "00871e99a2e5f28dcf90a496bd888aa7ef909b3c00fe086949d5b838477da7d5"
+}

@@ -1,0 +1,239 @@
+{
+  "dataset": "native",
+  "parent_method": "mask_flip4",
+  "parent_predictions": "artifacts/raw-models-native-v2",
+  "per_sample": [
+    {
+      "file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "id": "08_00010_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+      "methods": {
+        "boundary": {
+          "failure": null,
+          "geometry": {
+            "annotation_inputs": false,
+            "config": {
+              "biharmonic_weight": 4.0,
+              "competing_peak_ratio": 0.75,
+              "laplacian_weight": 1.0,
+              "maximum_band_variation": 0.15,
+              "maximum_neighbor_difference_px": 2.0,
+              "maximum_search_px": 24.0,
+              "minimum_contrast": 0.08,
+              "minimum_gradient": 0.025,
+              "minimum_jacobian_ratio": 0.25,
+              "minimum_paper_luma": 0.55,
+              "minimum_run": 5,
+              "minimum_search_px": 4.0,
+              "minimum_side_fraction": 0.3,
+              "minimum_sides": 2,
+              "minimum_tangent_agreement": 0.8,
+              "observation_weight": 12.0,
+              "sample_step_px": 0.5,
+              "search_fraction": 0.012,
+              "zero_displacement_weight": 0.05
+            },
+            "constraint_count": 91,
+            "input_contract": [
+              "ordinary RGB",
+              "existing positive-Jacobian backward grid"
+            ],
+            "maximum_displacement_source_px": 4.812159325797619,
+            "method": "experimental-rgb-boundary-biharmonic-v2",
+            "minimum_cell_jacobian_ratio": 1.0004960597826307,
+            "minimum_input_cell_jacobian": 183.23603346973917,
+            "minimum_output_cell_jacobian": 194.42456822982584,
+            "reason": "coherent RGB edges and regularized map passed guards",
+            "rgb_modified": false,
+            "search_radius_source_px": 12.96,
+            "side_evidence": {
+              "bottom": {
+                "coherent_observations": 23,
+                "local_candidates": 23,
+                "searched_nodes": 27
+              },
+              "left": {
+                "coherent_observations": 41,
+                "local_candidates": 41,
+                "searched_nodes": 41
+              },
+              "right": {
+                "coherent_observations": 0,
+                "local_candidates": 3,
+                "searched_nodes": 41
+              },
+              "top": {
+                "coherent_observations": 27,
+                "local_candidates": 27,
+                "searched_nodes": 27
+              }
+            },
+            "status": "refined",
+            "supporting_sides": 3
+          },
+          "seconds_including_encoding": 1.3024808169999744
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "id": "08_00018_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+      "methods": {
+        "boundary": {
+          "failure": null,
+          "geometry": {
+            "annotation_inputs": false,
+            "config": {
+              "biharmonic_weight": 4.0,
+              "competing_peak_ratio": 0.75,
+              "laplacian_weight": 1.0,
+              "maximum_band_variation": 0.15,
+              "maximum_neighbor_difference_px": 2.0,
+              "maximum_search_px": 24.0,
+              "minimum_contrast": 0.08,
+              "minimum_gradient": 0.025,
+              "minimum_jacobian_ratio": 0.25,
+              "minimum_paper_luma": 0.55,
+              "minimum_run": 5,
+              "minimum_search_px": 4.0,
+              "minimum_side_fraction": 0.3,
+              "minimum_sides": 2,
+              "minimum_tangent_agreement": 0.8,
+              "observation_weight": 12.0,
+              "sample_step_px": 0.5,
+              "search_fraction": 0.012,
+              "zero_displacement_weight": 0.05
+            },
+            "constraint_count": 57,
+            "input_contract": [
+              "ordinary RGB",
+              "existing positive-Jacobian backward grid"
+            ],
+            "maximum_displacement_source_px": 6.172316118086621,
+            "method": "experimental-rgb-boundary-biharmonic-v2",
+            "minimum_cell_jacobian_ratio": 0.9991821600819402,
+            "minimum_input_cell_jacobian": 254.81378266738798,
+            "minimum_output_cell_jacobian": 255.3875671433481,
+            "reason": "coherent RGB edges and regularized map passed guards",
+            "rgb_modified": false,
+            "search_radius_source_px": 12.96,
+            "side_evidence": {
+              "bottom": {
+                "coherent_observations": 27,
+                "local_candidates": 27,
+                "searched_nodes": 27
+              },
+              "left": {
+                "coherent_observations": 30,
+                "local_candidates": 30,
+                "searched_nodes": 41
+              },
+              "right": {
+                "coherent_observations": 0,
+                "local_candidates": 3,
+                "searched_nodes": 41
+              },
+              "top": {
+                "coherent_observations": 0,
+                "local_candidates": 5,
+                "searched_nodes": 27
+              }
+            },
+            "status": "refined",
+            "supporting_sides": 2
+          },
+          "seconds_including_encoding": 1.2231879020000065
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "id": "10_00041_1",
+      "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+      "methods": {
+        "boundary": {
+          "failure": null,
+          "geometry": {
+            "annotation_inputs": false,
+            "config": {
+              "biharmonic_weight": 4.0,
+              "competing_peak_ratio": 0.75,
+              "laplacian_weight": 1.0,
+              "maximum_band_variation": 0.15,
+              "maximum_neighbor_difference_px": 2.0,
+              "maximum_search_px": 24.0,
+              "minimum_contrast": 0.08,
+              "minimum_gradient": 0.025,
+              "minimum_jacobian_ratio": 0.25,
+              "minimum_paper_luma": 0.55,
+              "minimum_run": 5,
+              "minimum_search_px": 4.0,
+              "minimum_side_fraction": 0.3,
+              "minimum_sides": 2,
+              "minimum_tangent_agreement": 0.8,
+              "observation_weight": 12.0,
+              "sample_step_px": 0.5,
+              "search_fraction": 0.012,
+              "zero_displacement_weight": 0.05
+            },
+            "constraint_count": 52,
+            "input_contract": [
+              "ordinary RGB",
+              "existing positive-Jacobian backward grid"
+            ],
+            "maximum_displacement_source_px": 5.290117237196766,
+            "method": "experimental-rgb-boundary-biharmonic-v2",
+            "minimum_cell_jacobian_ratio": 0.9921363250111783,
+            "minimum_input_cell_jacobian": 275.9272940570417,
+            "minimum_output_cell_jacobian": 277.1702757217781,
+            "reason": "coherent RGB edges and regularized map passed guards",
+            "rgb_modified": false,
+            "search_radius_source_px": 12.96,
+            "side_evidence": {
+              "bottom": {
+                "coherent_observations": 14,
+                "local_candidates": 18,
+                "searched_nodes": 27
+              },
+              "left": {
+                "coherent_observations": 38,
+                "local_candidates": 38,
+                "searched_nodes": 41
+              },
+              "right": {
+                "coherent_observations": 0,
+                "local_candidates": 0,
+                "searched_nodes": 41
+              },
+              "top": {
+                "coherent_observations": 0,
+                "local_candidates": 6,
+                "searched_nodes": 27
+              }
+            },
+            "status": "refined",
+            "supporting_sides": 2
+          },
+          "seconds_including_encoding": 1.319645305999984
+        }
+      },
+      "source_hw": [
+        1080,
+        1920
+      ]
+    }
+  ],
+  "rejected": {
+    "boundary": 0
+  },
+  "schema": "fixed-boundary-on-frozen-maps-v2"
+}

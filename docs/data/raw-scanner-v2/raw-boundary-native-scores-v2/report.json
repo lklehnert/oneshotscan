@@ -1,0 +1,40 @@
+{
+  "metric": "Same 89x61 composed-source nodes, best C4 scoring gauge; rejected/outside nodes get source-diagonal penalties",
+  "per_sample": [
+    {
+      "id": "08_00010_1",
+      "scores_source_px": {
+        "boundary": {
+          "failure": null,
+          "median": 9.043941180528007,
+          "metric_only_chart_turns": 2,
+          "p95": 15.268444236732222
+        }
+      }
+    },
+    {
+      "id": "08_00018_1",
+      "scores_source_px": {
+        "boundary": {
+          "failure": null,
+          "median": 7.641433239578693,
+          "metric_only_chart_turns": 2,
+          "p95": 19.120645995589534
+        }
+      }
+    },
+    {
+      "id": "10_00041_1",
+      "scores_source_px": {
+        "boundary": {
+          "failure": null,
+          "median": 7.951642502346779,
+          "metric_only_chart_turns": 1,
+          "p95": 13.024268258289236
+        }
+      }
+    }
+  ],
+  "predictions": "artifacts/raw-boundary-native-v2",
+  "scope": "Three previously consumed development compositions; NOT a fresh holdout"
+}
