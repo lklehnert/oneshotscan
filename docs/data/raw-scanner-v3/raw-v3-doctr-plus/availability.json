@@ -1,0 +1,387 @@
+{
+  "checked_at_utc": "2026-11-15T14:53:56.076937+00:00",
+  "repository": "https://github.com/fh2019ustc/DocTr-Plus",
+  "commit": "2b12e48d5ba24580eaa7e17e12db4057c8ac6058",
+  "tree": "d1954e9e0881c975e0d0e2a61486db649d3b85b7",
+  "outcome": "Official downloadable checkpoint not established; no runnable adapter or learned inference produced",
+  "license": {
+    "path": "LICENSE.md",
+    "kind": "Custom non-commercial, attribution and same-license share-alike; prior written commercial permission required",
+    "github_spdx": "NOASSERTION",
+    "permissive_or_commercial_clearance": false
+  },
+  "weights": {
+    "required_by_official_cli": "model_pretrained/DocTrP.pth",
+    "checkpoint_in_pinned_tree": false,
+    "github_releases": 0,
+    "owner_statements": [
+      {
+        "html_url": "https://github.com/fh2019ustc/DocTr-Plus/issues/25#issuecomment-3550580101",
+        "created_at": "2025-11-19T03:47:31Z",
+        "updated_at": "2025-11-19T03:47:31Z",
+        "author_association": "OWNER",
+        "body": "@jjhanka 无边界矫正商业价值比较大，不会直接开源的。你可以复现一个出来，方法都写的很清楚在论文里，模型py文件也有，写个dataloader和loss不就好了~"
+      },
+      {
+        "html_url": "https://github.com/fh2019ustc/DocTr-Plus/issues/26#issuecomment-3393045504",
+        "created_at": "2025-10-11T08:04:16Z",
+        "updated_at": "2025-10-11T08:04:16Z",
+        "author_association": "OWNER",
+        "body": "@TongMeng-AI 无边界矫正商业价值比较大，不会直接开源的。你可以复现一个出来，方法都写的很清楚在论文里，模型py文件也有，写个dataloader和loss不就好了~"
+      }
+    ],
+    "downloaded_or_loaded": false,
+    "unsafe_globals_scan": "Not applicable: no checkpoint"
+  },
+  "static_review": {
+    "syntax": {
+      "inference.py": {
+        "ast_parse_passed": true,
+        "imports": [
+          "from GeoTr import GeoTr",
+          "import torch",
+          "import torch.nn as nn",
+          "import torch.nn.functional as F",
+          "import skimage.io as io",
+          "import numpy as np",
+          "import cv2",
+          "import glob",
+          "import os",
+          "from PIL import Image",
+          "import argparse",
+          "import warnings"
+        ],
+        "source_executed": false
+      },
+      "GeoTr.py": {
+        "ast_parse_passed": true,
+        "imports": [
+          "from extractor import BasicEncoder",
+          "from position_encoding import build_position_encoding",
+          "import argparse",
+          "import numpy as np",
+          "import torch",
+          "from torch import nn, Tensor",
+          "import torch.nn.functional as F",
+          "import copy",
+          "from typing import Optional"
+        ],
+        "source_executed": false
+      },
+      "extractor.py": {
+        "ast_parse_passed": true,
+        "imports": [
+          "import torch",
+          "import torch.nn as nn",
+          "import torch.nn.functional as F"
+        ],
+        "source_executed": false
+      },
+      "position_encoding.py": {
+        "ast_parse_passed": true,
+        "imports": [
+          "import math",
+          "import torch",
+          "from torch import nn",
+          "from typing import List",
+          "from typing import Optional",
+          "from torch import Tensor"
+        ],
+        "source_executed": false
+      }
+    },
+    "official_loader_explicit_weights_only": false,
+    "official_loader_merges_filtered_keys_into_initial_state": true,
+    "official_rec_shadows_GeoTrP_class_with_local_assignment": true,
+    "downloaded_source_executed": false
+  },
+  "public_endpoints": {
+    "project_page": "DNS resolution failed",
+    "readme_current_demo": "DNS resolution failed",
+    "readme_older_demo": "HTTP200 Gradio app titled TextFlow; no checkpoint offer established; no inference requested"
+  },
+  "transfers": [
+    {
+      "name": "GeoTr.py",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/GeoTr.py",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/GeoTr.py",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 12363,
+      "body_sha256": "84f945c4d9f943b1f2e25e0e06a523887bb815c5361ca525290662b24955aed6",
+      "error": ""
+    },
+    {
+      "name": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/LICENSE.md",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/LICENSE.md",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 3405,
+      "body_sha256": "2f30e1f8ad86112a0c9880f928f1131915cdbb9baa0759ba4d43ef3378b16cb9",
+      "error": ""
+    },
+    {
+      "name": "current-demo-page",
+      "url": "https://doctrp.docscanner.top/",
+      "effective_url": "https://doctrp.docscanner.top/",
+      "http_status": 0,
+      "curl_exit": 6,
+      "downloaded_body_bytes": 0,
+      "body_sha256": null,
+      "error": "curl: (6) Could not resolve host: doctrp.docscanner.top"
+    },
+    {
+      "name": "demo-page",
+      "url": "https://demo.doctrp.top/",
+      "effective_url": "https://demo.doctrp.top/",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 22398,
+      "body_sha256": "51968e88df13c49c1414481627a8933a07b874cdac136b3d9587dbeff93904d3",
+      "error": ""
+    },
+    {
+      "name": "extractor.py",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/extractor.py",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/extractor.py",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 3732,
+      "body_sha256": "f3091caedb1d488543b4720410ad2911228d2706cbf33ec70c634d68074ba2cb",
+      "error": ""
+    },
+    {
+      "name": "inference.py",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/inference.py",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/inference.py",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 2944,
+      "body_sha256": "483ae6636c01557c183cc5595c23394ff5ef958ea5d1d30da75e69507680c412",
+      "error": ""
+    },
+    {
+      "name": "issue-1-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/1/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/1/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 41602,
+      "body_sha256": "3ec7ef863641ff880a7893f5d4316732f036be469cfa7bbc886799e640d99822",
+      "error": ""
+    },
+    {
+      "name": "issue-16-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/16/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/16/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 1985,
+      "body_sha256": "93abf52692f5f83f73ea282b6bdafe7ad4c831151c4a2878bda32b9bb1b21705",
+      "error": ""
+    },
+    {
+      "name": "issue-22-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/22/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/22/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 2123,
+      "body_sha256": "d6ccf078e9fe8dc63cd016a4bc82bfb95e55769425c9124accf7870d90816575",
+      "error": ""
+    },
+    {
+      "name": "issue-25-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/25/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/25/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 4119,
+      "body_sha256": "5bc84ef1ed7a4c3d3be432241d6b90cfa6bf56770d2ee7d956d13736173cb0a5",
+      "error": ""
+    },
+    {
+      "name": "issue-26-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/26/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/26/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 4298,
+      "body_sha256": "89666cd05fd40b33f1d5670a370b2a62f37b94b77e0467c7c9930ed6470ec72e",
+      "error": ""
+    },
+    {
+      "name": "issue-29-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/29/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/29/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 2129,
+      "body_sha256": "1f4aa3a77d4aba2cee85090c904f3940e653ebcc560ba6760ad6a26f03b42cba",
+      "error": ""
+    },
+    {
+      "name": "issue-5-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/5/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/5/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 22746,
+      "body_sha256": "8850784f1a65b36e9e9f2e25df7149a50c3eef40d338bd51d3e8796db5413606",
+      "error": ""
+    },
+    {
+      "name": "issue-8-comments",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/8/comments?per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues/8/comments?per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 12839,
+      "body_sha256": "cf58cdf37547e83165b655c76b94aa224124985995ed28f9e7ce7260adb65cf9",
+      "error": ""
+    },
+    {
+      "name": "issues",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues?state=all&per_page=100",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/issues?state=all&per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 85477,
+      "body_sha256": "814080229d3d7837e4521e1d2b03a75fbcbb9029347cee44cb132f1f6d0f5b71",
+      "error": ""
+    },
+    {
+      "name": "model_pretrained_readme.txt",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/model_pretrained/readme.txt",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/model_pretrained/readme.txt",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 43,
+      "body_sha256": "19b6047783308d38a7cce0815e57fe1f65647b154134baba4fc931d18bfba403",
+      "error": ""
+    },
+    {
+      "name": "position_encoding.py",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/position_encoding.py",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/position_encoding.py",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 3843,
+      "body_sha256": "ce4faeb91d360ea38c12bf90c3be4db190ce4558a8970b8620a74152f2e0e855",
+      "error": ""
+    },
+    {
+      "name": "project-page",
+      "url": "https://project.doctrp.top/",
+      "effective_url": "https://project.doctrp.top/",
+      "http_status": 0,
+      "curl_exit": 6,
+      "downloaded_body_bytes": 0,
+      "body_sha256": null,
+      "error": "curl: (6) Could not resolve host: project.doctrp.top"
+    },
+    {
+      "name": "releases",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/releases?per_page=20",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/releases?per_page=20",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 5,
+      "body_sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "error": ""
+    },
+    {
+      "name": "repository",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 5876,
+      "body_sha256": "844f866ea5178807f97d2929dc03b06f1d5e387a5251611957395b5217c837df",
+      "error": ""
+    },
+    {
+      "name": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/requirements.txt",
+      "effective_url": "https://raw.githubusercontent.com/fh2019ustc/DocTr-Plus/2b12e48d5ba24580eaa7e17e12db4057c8ac6058/requirements.txt",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 132,
+      "body_sha256": "6b9ff7e0267007c0b4ebc07badbeb8498af94e41508b48545d2827d4ed03dd4a",
+      "error": ""
+    },
+    {
+      "name": "tree-object",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/git/trees/d1954e9e0881c975e0d0e2a61486db649d3b85b7?recursive=1",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/git/trees/d1954e9e0881c975e0d0e2a61486db649d3b85b7?recursive=1",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 6757,
+      "body_sha256": "3300932bcaf108b5666e6c04984be17d6c985fe8b61ba87fd32f759d4b5e4b06",
+      "error": ""
+    },
+    {
+      "name": "tree",
+      "url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/git/trees/2b12e48d5ba24580eaa7e17e12db4057c8ac6058?recursive=1",
+      "effective_url": "https://api.github.com/repos/fh2019ustc/DocTr-Plus/git/trees/2b12e48d5ba24580eaa7e17e12db4057c8ac6058?recursive=1",
+      "http_status": 200,
+      "curl_exit": 0,
+      "downloaded_body_bytes": 6757,
+      "body_sha256": "d76a2f5eb12da8a65563462584e66e0081f77b54fa6999cad2df4ed4c4a3cae1",
+      "error": ""
+    }
+  ],
+  "cumulative_downloaded_body_bytes": 245573,
+  "transfer_budget_bytes": 734003200,
+  "large_checkpoint_transfer_attempted": false,
+  "source_blob_verifications": [
+    {
+      "path": "LICENSE.md",
+      "bytes": 3405,
+      "git_blob_sha1": "7ef5a1c8d9c83fba4c5ebcf47693326881ed8626",
+      "sha256": "2f30e1f8ad86112a0c9880f928f1131915cdbb9baa0759ba4d43ef3378b16cb9"
+    },
+    {
+      "path": "model_pretrained/readme.txt",
+      "bytes": 43,
+      "git_blob_sha1": "7ee5d98d881f1f5a1ddfb11418dd4cd41ed424b8",
+      "sha256": "19b6047783308d38a7cce0815e57fe1f65647b154134baba4fc931d18bfba403"
+    },
+    {
+      "path": "inference.py",
+      "bytes": 2944,
+      "git_blob_sha1": "6b46100cc19c341e7b2bfe10e4ed6cac206f813a",
+      "sha256": "483ae6636c01557c183cc5595c23394ff5ef958ea5d1d30da75e69507680c412"
+    },
+    {
+      "path": "GeoTr.py",
+      "bytes": 12363,
+      "git_blob_sha1": "789c16826d04c0ed251a4b4eaa6ce20aca45542c",
+      "sha256": "84f945c4d9f943b1f2e25e0e06a523887bb815c5361ca525290662b24955aed6"
+    },
+    {
+      "path": "extractor.py",
+      "bytes": 3732,
+      "git_blob_sha1": "f9d4f9174d253af3f743331aaedd6919923e1276",
+      "sha256": "f3091caedb1d488543b4720410ad2911228d2706cbf33ec70c634d68074ba2cb"
+    },
+    {
+      "path": "position_encoding.py",
+      "bytes": 3843,
+      "git_blob_sha1": "8cb50909b517e3c9f5540df92dd3ad641e787c13",
+      "sha256": "ce4faeb91d360ea38c12bf90c3be4db190ce4558a8970b8620a74152f2e0e855"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 132,
+      "git_blob_sha1": "627084a1a7d24706f6c97dbd0de153308b62bfc0",
+      "sha256": "6b9ff7e0267007c0b4ebc07badbeb8498af94e41508b48545d2827d4ed03dd4a"
+    }
+  ],
+  "parent_read_only_inputs_verified": true,
+  "gpu_jobs": 0,
+  "photo_uploads_or_remote_inference_requests": 0,
+  "labels_or_regression_data_opened": 0,
+  "limits": "Bounded official availability review, not proof of absence everywhere or a model-quality result. No mirror/gate bypass, packages, production/Git or previous-experiment edits."
+}

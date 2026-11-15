@@ -1,0 +1,10 @@
+{
+  "step": 2000,
+  "best": {
+    "step": 1000,
+    "score": 15.243951062416428
+  },
+  "selected_checkpoint": "step-01000.pt",
+  "selected_sha256": "f97d3f25e227c9953e862c55601192f6f519e33f4b799f434fac3ad9d31f93fc",
+  "sources_unchanged": true
+}

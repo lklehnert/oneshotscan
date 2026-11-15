@@ -1,0 +1,11 @@
+{
+  "checkpoint": "artifacts/raw-v3-residual/run-2000/step-01000.pt",
+  "checkpoint_sha256": "f97d3f25e227c9953e862c55601192f6f519e33f4b799f434fac3ad9d31f93fc",
+  "config_sha256": "77e93877cbd5e7e0d3198670af92de9d4c7f63161faae607ade85ef47890e5ae",
+  "selection": {
+    "step": 1000,
+    "score": 15.243951062416428
+  },
+  "unsafe_globals": [],
+  "weights_only": true
+}

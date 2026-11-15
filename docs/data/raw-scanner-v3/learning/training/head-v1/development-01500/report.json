@@ -1,0 +1,331 @@
+{
+  "step": 1500,
+  "median_px": 5.559356573765079,
+  "p95_px": 69.29039389462596,
+  "selection_mean_capture_median_px": 15.73967315354657,
+  "rejected": 0,
+  "per_sample": [
+    {
+      "id": "07529",
+      "median_px": 41.75030656781538,
+      "failure": null
+    },
+    {
+      "id": "11413",
+      "median_px": 4.7278083962490305,
+      "failure": null
+    },
+    {
+      "id": "19519",
+      "median_px": 2.0078399060390777,
+      "failure": null
+    },
+    {
+      "id": "15637",
+      "median_px": 47.04531028908374,
+      "failure": null
+    },
+    {
+      "id": "07170",
+      "median_px": 6.187399869144933,
+      "failure": null
+    },
+    {
+      "id": "03308",
+      "median_px": 4.442745920719082,
+      "failure": null
+    },
+    {
+      "id": "07346",
+      "median_px": 3.04584967760582,
+      "failure": null
+    },
+    {
+      "id": "15683",
+      "median_px": 44.375965578278176,
+      "failure": null
+    },
+    {
+      "id": "07462",
+      "median_px": 10.82283540727492,
+      "failure": null
+    },
+    {
+      "id": "03276",
+      "median_px": 2.2511244167712436,
+      "failure": null
+    },
+    {
+      "id": "19569",
+      "median_px": 4.151687927001411,
+      "failure": null
+    },
+    {
+      "id": "15284",
+      "median_px": 2.8421578360440214,
+      "failure": null
+    },
+    {
+      "id": "03149",
+      "median_px": 4.455544515539732,
+      "failure": null
+    },
+    {
+      "id": "07266",
+      "median_px": 2.7632540473086338,
+      "failure": null
+    },
+    {
+      "id": "03194",
+      "median_px": 4.145813918840477,
+      "failure": null
+    },
+    {
+      "id": "03448",
+      "median_px": 6.8478890731947475,
+      "failure": null
+    },
+    {
+      "id": "03493",
+      "median_px": 12.480151759113424,
+      "failure": null
+    },
+    {
+      "id": "11204",
+      "median_px": 3.400277558400949,
+      "failure": null
+    },
+    {
+      "id": "19726",
+      "median_px": 38.18865584686564,
+      "failure": null
+    },
+    {
+      "id": "19561",
+      "median_px": 6.23191395688781,
+      "failure": null
+    },
+    {
+      "id": "07449",
+      "median_px": 58.409268514538155,
+      "failure": null
+    },
+    {
+      "id": "11583",
+      "median_px": 42.3279223391368,
+      "failure": null
+    },
+    {
+      "id": "07491",
+      "median_px": 3.092415458526682,
+      "failure": null
+    },
+    {
+      "id": "19303",
+      "median_px": 4.518425511327743,
+      "failure": null
+    },
+    {
+      "id": "19690",
+      "median_px": 23.181634850777844,
+      "failure": null
+    },
+    {
+      "id": "07623",
+      "median_px": 48.103228678554295,
+      "failure": null
+    },
+    {
+      "id": "11609",
+      "median_px": 57.143247136436834,
+      "failure": null
+    },
+    {
+      "id": "03228",
+      "median_px": 3.6729909498516267,
+      "failure": null
+    },
+    {
+      "id": "15427",
+      "median_px": 2.270444408154049,
+      "failure": null
+    },
+    {
+      "id": "07199",
+      "median_px": 51.877756063726665,
+      "failure": null
+    },
+    {
+      "id": "11193",
+      "median_px": 17.231907938921886,
+      "failure": null
+    },
+    {
+      "id": "07396",
+      "median_px": 4.741389461733945,
+      "failure": null
+    },
+    {
+      "id": "03569",
+      "median_px": 35.29112128331029,
+      "failure": null
+    },
+    {
+      "id": "15308",
+      "median_px": 5.71140925702389,
+      "failure": null
+    },
+    {
+      "id": "03106",
+      "median_px": 2.31197029015146,
+      "failure": null
+    },
+    {
+      "id": "19504",
+      "median_px": 21.114530474335492,
+      "failure": null
+    },
+    {
+      "id": "03405",
+      "median_px": 2.413906707186432,
+      "failure": null
+    },
+    {
+      "id": "19617",
+      "median_px": 18.866271766263072,
+      "failure": null
+    },
+    {
+      "id": "19313",
+      "median_px": 3.810136768363029,
+      "failure": null
+    },
+    {
+      "id": "03161",
+      "median_px": 3.077190404620033,
+      "failure": null
+    },
+    {
+      "id": "03509",
+      "median_px": 9.823039393766974,
+      "failure": null
+    },
+    {
+      "id": "11305",
+      "median_px": 3.680317458117815,
+      "failure": null
+    },
+    {
+      "id": "03260",
+      "median_px": 19.743127993797135,
+      "failure": null
+    },
+    {
+      "id": "03576",
+      "median_px": 19.777849870767636,
+      "failure": null
+    },
+    {
+      "id": "15207",
+      "median_px": 4.854694728182493,
+      "failure": null
+    },
+    {
+      "id": "03520",
+      "median_px": 2.2568918150022403,
+      "failure": null
+    },
+    {
+      "id": "07377",
+      "median_px": 2.9895922153362204,
+      "failure": null
+    },
+    {
+      "id": "07231",
+      "median_px": 11.930791408986657,
+      "failure": null
+    },
+    {
+      "id": "19450",
+      "median_px": 4.05191199871725,
+      "failure": null
+    },
+    {
+      "id": "07477",
+      "median_px": 5.904518652877456,
+      "failure": null
+    },
+    {
+      "id": "15367",
+      "median_px": 3.002432443511771,
+      "failure": null
+    },
+    {
+      "id": "15278",
+      "median_px": 29.606380185513224,
+      "failure": null
+    },
+    {
+      "id": "07325",
+      "median_px": 41.44913752293002,
+      "failure": null
+    },
+    {
+      "id": "03528",
+      "median_px": 16.98959249899824,
+      "failure": null
+    },
+    {
+      "id": "03117",
+      "median_px": 38.66900956312404,
+      "failure": null
+    },
+    {
+      "id": "11398",
+      "median_px": 3.3610599719723093,
+      "failure": null
+    },
+    {
+      "id": "07546",
+      "median_px": 46.50861410691001,
+      "failure": null
+    },
+    {
+      "id": "11264",
+      "median_px": 4.2082295455020144,
+      "failure": null
+    },
+    {
+      "id": "11657",
+      "median_px": 18.91262402666943,
+      "failure": null
+    },
+    {
+      "id": "11531",
+      "median_px": 40.389038983451165,
+      "failure": null
+    },
+    {
+      "id": "07253",
+      "median_px": 5.190227278450102,
+      "failure": null
+    },
+    {
+      "id": "07374",
+      "median_px": 2.885670104757089,
+      "failure": null
+    },
+    {
+      "id": "15251",
+      "median_px": 7.315882365251165,
+      "failure": null
+    },
+    {
+      "id": "03287",
+      "median_px": 2.506746963269634,
+      "failure": null
+    }
+  ],
+  "chart": "Fixed native material chart; no per-capture gauge matching",
+  "warning": "Additional-training development split; overlaps original pretraining. Not independent generalization or the historical C4 metric."
+}

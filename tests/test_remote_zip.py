@@ -9,6 +9,7 @@ from oneshotscan.data.remote_zip import (
     RangeReader,
     UVDOC_BENCHMARK_URL,
     UVDOC_RAW_URL,
+    UVDOC_TRAINING_URL,
     read_member,
     WARPDOC_URL,
     _HTTPSRangeOpener,
@@ -79,6 +80,19 @@ def test_remote_zip_uses_bounded_ranges_and_reads_data_without_extraction():
 
         assert 0 < reader.received_bytes <= 4096
         assert reader.requests > 0
+
+
+def test_training_archive_uses_the_same_bounded_range_guards():
+    data = zip_bytes()
+    with RangeReader(
+        url=UVDOC_TRAINING_URL,
+        budget_bytes=4096,
+        opener=opener_for(data, url=UVDOC_TRAINING_URL),
+    ) as reader:
+        with zipfile.ZipFile(reader) as archive:
+            assert read_member(archive, "samples/label.json") == b'{"grid": [9, 7]}'
+        assert reader.receipt()["url"] == UVDOC_TRAINING_URL
+        assert reader.charged_bytes <= 4096
 
 
 def test_remote_zip_rejects_ignored_ranges_and_excess_transfer():

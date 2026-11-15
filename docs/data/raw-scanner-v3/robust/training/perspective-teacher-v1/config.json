@@ -1,0 +1,28 @@
+{
+  "experiment": "perspective-teacher-v1",
+  "steps": 2000,
+  "eval_every": 500,
+  "batch_size": 4,
+  "seed": 20261115,
+  "learning_rate": 5e-06,
+  "teacher_weight": 0.25,
+  "weight_decay": 0.0001,
+  "initial_checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23",
+  "manifest_sha256": "35bfb05f9380d9c796aeb6ab61713ccf3a218e848e3d276b3729f93937b2e927",
+  "selection_sha256": "995584cfea8a98c6bdc50c54a7edaaa42acb87a2c17618b6a4206dffca16cf57",
+  "source_hashes": {
+    "/home/zentrale/project/research/raw_v3_robust/train.py": "b8445e5034a2ed9ff411cae6716e42d3c7b984db7cdf7c1aad5bba702e23a5f3",
+    "/home/zentrale/project/research/raw_v3_robust/augmentation.py": "f0ed78afec36cb8d297ba6b9f2783c6bea32042b64aad7c87e1a79632f036623",
+    "research/raw_v3_learning/data.py": "0268cde2ef195cdb9d956ce2a180382b9195f6aa3101660d8d374ee6fa48e4d8",
+    "research/raw_v3_learning/fine_tune.py": "c22314a34af534df98f2088d12b1895097da4b39ce18aa8da87a3149417bc978",
+    "src/oneshotscan/geometry/rgb_grid.py": "1bdc1f7c38f330c24d581e8af60cfccab0877fbde4660e5800e69a01c3f4aa25",
+    "docs/raw-v3-robust-protocol.md": "82dd98c6a71daae1ab8dfba7a6947c4e250af7aa5f9dc9e118461ddd684827c1"
+  },
+  "scoring": "fixed native chart; no label-dependent orientation selection",
+  "trainable_parameters": 7898595,
+  "bn_statistics_frozen": true,
+  "auxiliary_3d_head_frozen": true,
+  "device": "NVIDIA GeForce RTX 2080",
+  "torch": "2.7.1+cu118",
+  "cuda": "11.8"
+}

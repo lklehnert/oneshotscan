@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "availability_sha256": "cae8dac0700d93ff5ee7a2942dbab3b7e6c198204b7c891eacae14cc7efd6378",
+  "source_blobs_verified": {
+    "LICENSE.md": "2f30e1f8ad86112a0c9880f928f1131915cdbb9baa0759ba4d43ef3378b16cb9",
+    "model_pretrained/readme.txt": "19b6047783308d38a7cce0815e57fe1f65647b154134baba4fc931d18bfba403",
+    "inference.py": "483ae6636c01557c183cc5595c23394ff5ef958ea5d1d30da75e69507680c412",
+    "GeoTr.py": "84f945c4d9f943b1f2e25e0e06a523887bb815c5361ca525290662b24955aed6",
+    "extractor.py": "f3091caedb1d488543b4720410ad2911228d2706cbf33ec70c634d68074ba2cb",
+    "position_encoding.py": "ce4faeb91d360ea38c12bf90c3be4db190ce4558a8970b8620a74152f2e0e855",
+    "requirements.txt": "6b9ff7e0267007c0b4ebc07badbeb8498af94e41508b48545d2827d4ed03dd4a"
+  },
+  "owner_statement_urls": [
+    "https://github.com/fh2019ustc/DocTr-Plus/issues/25#issuecomment-3550580101",
+    "https://github.com/fh2019ustc/DocTr-Plus/issues/26#issuecomment-3393045504"
+  ],
+  "no_weight_in_pinned_tree": true,
+  "empty_official_releases": true,
+  "downloaded_bytes": 245573,
+  "scope": "Availability/provenance audit only; not model inference or quality evidence"
+}

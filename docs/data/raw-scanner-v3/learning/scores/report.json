@@ -1,0 +1,4709 @@
+{
+  "dense_metric": "Fixed native chart, UVDoc45x31/native89x61 source pixels; rejected/outside nodes get source-diagonal penalties; NO C4 search",
+  "freeze_sha256": "c82563188d664335ffebd33212b2892883cba2e5f6f5d5a082e6d06755952d3a",
+  "per_sample": [
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.694764567645786,
+          "median": 7.123264558560996,
+          "p95": 11.460118693637762
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.694764567645786,
+          "median": 7.123264558560996,
+          "p95": 11.460118693637762
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 64.58915544850215,
+          "median": 34.11815837304207,
+          "p95": 53.9209551013321
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.2001986875337,
+          "median": 8.836201715404425,
+          "p95": 14.799975429297328
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 64.58915544850215,
+          "median": 34.11815837304207,
+          "p95": 53.9209551013321
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.461719436039477,
+          "median": 8.184009655521491,
+          "p95": 14.986172031275753
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.922279003778648,
+          "median": 10.011226776270023,
+          "p95": 15.531633979969968
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.461719436039477,
+          "median": 8.184009655521491,
+          "p95": 14.986172031275753
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.037292004247831,
+          "median": 1.9609436053621738,
+          "p95": 5.9557645344729275
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.037292004247831,
+          "median": 1.9609436053621738,
+          "p95": 5.9557645344729275
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.484772825740993,
+          "median": 4.932376667127449,
+          "p95": 8.200109775958126
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.287165385775234,
+          "median": 4.3029424293574206,
+          "p95": 9.340436328997367
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.484772825740993,
+          "median": 4.932376667127449,
+          "p95": 8.200109775958126
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.229222601634419,
+          "median": 3.5930401461928656,
+          "p95": 9.122329652558612
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.407055341025796,
+          "median": 4.682334015770013,
+          "p95": 10.865897861562624
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.229222601634419,
+          "median": 3.5930401461928656,
+          "p95": 9.122329652558612
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.894601352529769,
+          "median": 7.369920953654498,
+          "p95": 10.248393620347358
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.894601352529769,
+          "median": 7.369920953654498,
+          "p95": 10.248393620347358
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.470523530568535,
+          "median": 9.152413862579811,
+          "p95": 16.525620471292015
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.295118769845356,
+          "median": 8.7759896983792,
+          "p95": 14.84336000428979
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.470523530568535,
+          "median": 9.152413862579811,
+          "p95": 16.525620471292015
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.393406331693528,
+          "median": 7.801914595656556,
+          "p95": 11.652113838465294
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.32356782726909,
+          "median": 7.248058062672645,
+          "p95": 13.249638408297967
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.393406331693528,
+          "median": 7.801914595656556,
+          "p95": 11.652113838465294
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00003",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.48732374432572,
+          "median": 2.957709640606517,
+          "p95": 6.192883726707775
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.48732374432572,
+          "median": 2.957709640606517,
+          "p95": 6.192883726707775
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.372655010117786,
+          "median": 3.4086661219766334,
+          "p95": 6.9525213359524685
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.669822356408291,
+          "median": 3.942343795165979,
+          "p95": 9.641303203092278
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.372655010117786,
+          "median": 3.4086661219766334,
+          "p95": 6.9525213359524685
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.18359860662963,
+          "median": 4.306279108882224,
+          "p95": 9.207440217112513
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.56711648396457,
+          "median": 5.30743198480103,
+          "p95": 13.003487479668548
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.18359860662963,
+          "median": 4.306279108882224,
+          "p95": 9.207440217112513
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00004",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.86040648336971,
+          "median": 7.998391479253132,
+          "p95": 20.32475705152912
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.86040648336971,
+          "median": 7.998391479253132,
+          "p95": 20.32475705152912
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.094773045459455,
+          "median": 6.837077216278464,
+          "p95": 23.36937525439685
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.81871925540284,
+          "median": 6.923799333599836,
+          "p95": 25.253388124721486
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.094773045459455,
+          "median": 6.837077216278464,
+          "p95": 23.36937525439685
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 30.995479296251382,
+          "median": 8.729789099042366,
+          "p95": 21.862810616854453
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 41.544994006027615,
+          "median": 8.373973489418713,
+          "p95": 25.919931129762105
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 30.995479296251382,
+          "median": 8.729789099042366,
+          "p95": 21.862810616854453
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00005",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.739672218402312,
+          "median": 4.377209272950245,
+          "p95": 10.703578625538723
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.739672218402312,
+          "median": 4.377209272950245,
+          "p95": 10.703578625538723
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.299484012423985,
+          "median": 4.335195145861628,
+          "p95": 9.100188571889245
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.575837630859926,
+          "median": 5.046744363189647,
+          "p95": 11.619615623717005
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.299484012423985,
+          "median": 4.335195145861628,
+          "p95": 9.100188571889245
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.602679479146323,
+          "median": 5.717934554099211,
+          "p95": 12.497599309033534
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.56719397867702,
+          "median": 6.674682638577357,
+          "p95": 13.613001263895738
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.602679479146323,
+          "median": 5.717934554099211,
+          "p95": 12.497599309033534
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00006",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.639817338789204,
+          "median": 5.133968469702051,
+          "p95": 7.833714665442384
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.639817338789204,
+          "median": 5.133968469702051,
+          "p95": 7.833714665442384
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.69151099614191,
+          "median": 12.94202830376934,
+          "p95": 23.138932383628237
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 53.92038050156394,
+          "median": 13.094482573907728,
+          "p95": 38.443038947792026
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.69151099614191,
+          "median": 12.94202830376934,
+          "p95": 23.138932383628237
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.143097411023389,
+          "median": 7.213566362074458,
+          "p95": 12.044628054727815
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.418815768632427,
+          "median": 9.368382667628744,
+          "p95": 20.213064292184477
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.143097411023389,
+          "median": 7.213566362074458,
+          "p95": 12.044628054727815
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00007",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.393438386821817,
+          "median": 8.244025531028546,
+          "p95": 17.364483871350448
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.393438386821817,
+          "median": 8.244025531028546,
+          "p95": 17.364483871350448
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.218493777608103,
+          "median": 9.844011064224397,
+          "p95": 20.88338071251867
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.759778023641495,
+          "median": 7.780312255057987,
+          "p95": 14.951771418721815
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.218493777608103,
+          "median": 9.844011064224397,
+          "p95": 20.88338071251867
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.484339805981723,
+          "median": 8.229094526022216,
+          "p95": 20.26474159582912
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.557729924199524,
+          "median": 4.944608570542583,
+          "p95": 15.463025602814017
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.484339805981723,
+          "median": 8.229094526022216,
+          "p95": 20.26474159582912
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00008",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.486322159511221,
+          "median": 3.064059536939322,
+          "p95": 6.09551888463152
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.486322159511221,
+          "median": 3.064059536939322,
+          "p95": 6.09551888463152
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.7274659563468,
+          "median": 5.58603004974058,
+          "p95": 12.162103295524012
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 37.32651616973782,
+          "median": 8.025531489167658,
+          "p95": 20.83673539203425
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.7274659563468,
+          "median": 5.58603004974058,
+          "p95": 12.162103295524012
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.709952025653925,
+          "median": 2.912836082020148,
+          "p95": 10.258782594270983
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.366516316132536,
+          "median": 4.015127311772199,
+          "p95": 14.019371824483287
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.709952025653925,
+          "median": 2.912836082020148,
+          "p95": 10.258782594270983
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00009",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.341834253241917,
+          "median": 12.163113704448628,
+          "p95": 19.383231825598028
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.341834253241917,
+          "median": 12.163113704448628,
+          "p95": 19.383231825598028
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 34.246487914236496,
+          "median": 17.296100028919888,
+          "p95": 28.810404862845097
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.58914874558342,
+          "median": 18.474231568420738,
+          "p95": 31.96172754430583
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 34.246487914236496,
+          "median": 17.296100028919888,
+          "p95": 28.810404862845097
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.247616795513196,
+          "median": 11.55423319367658,
+          "p95": 21.99659986903468
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 42.439065756155074,
+          "median": 18.10077875849664,
+          "p95": 31.190359734692464
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.247616795513196,
+          "median": 11.55423319367658,
+          "p95": 21.99659986903468
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00010",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.539498865592343,
+          "median": 3.5772400609152686,
+          "p95": 8.076731719900748
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.539498865592343,
+          "median": 3.5772400609152686,
+          "p95": 8.076731719900748
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.6236414970814,
+          "median": 7.149518904700659,
+          "p95": 20.492754082263442
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.056715656335063,
+          "median": 3.9522366239586595,
+          "p95": 8.581598356968481
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.6236414970814,
+          "median": 7.149518904700659,
+          "p95": 20.492754082263442
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.302776554225607,
+          "median": 4.067166086757635,
+          "p95": 8.40366569284307
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.034076063122903,
+          "median": 4.1445961051742275,
+          "p95": 11.20668481325951
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.302776554225607,
+          "median": 4.067166086757635,
+          "p95": 8.40366569284307
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00011",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.809078724071565,
+          "median": 7.5121657685489724,
+          "p95": 15.644134841504984
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.809078724071565,
+          "median": 7.5121657685489724,
+          "p95": 15.644134841504984
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.83888328960661,
+          "median": 7.236529340925636,
+          "p95": 16.07967700797465
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.444143262031883,
+          "median": 7.009938187746426,
+          "p95": 18.065917995503597
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.83888328960661,
+          "median": 7.236529340925636,
+          "p95": 16.07967700797465
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.763813650247144,
+          "median": 8.911287574610554,
+          "p95": 17.555304082429913
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.89242252256699,
+          "median": 6.692764570647549,
+          "p95": 19.451625944972548
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.763813650247144,
+          "median": 8.911287574610554,
+          "p95": 17.555304082429913
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00012",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.083576204061707,
+          "median": 11.16253607293873,
+          "p95": 19.66092738233007
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.083576204061707,
+          "median": 11.16253607293873,
+          "p95": 19.66092738233007
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.941366569745767,
+          "median": 10.093448239945527,
+          "p95": 20.23908889643357
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.565830079638925,
+          "median": 8.969755096106221,
+          "p95": 18.554244244576104
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.941366569745767,
+          "median": 10.093448239945527,
+          "p95": 20.23908889643357
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.29444681458929,
+          "median": 11.16748002539211,
+          "p95": 20.5096120646796
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.168910965461595,
+          "median": 10.088293172073866,
+          "p95": 20.65017548812954
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.29444681458929,
+          "median": 11.16748002539211,
+          "p95": 20.5096120646796
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00013",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.470347320350776,
+          "median": 6.8810089041359985,
+          "p95": 13.74427782008466
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.470347320350776,
+          "median": 6.8810089041359985,
+          "p95": 13.74427782008466
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.782568061366486,
+          "median": 8.181209079441203,
+          "p95": 13.312976907147268
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.88679563714666,
+          "median": 7.240618462174035,
+          "p95": 13.939055794000213
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.782568061366486,
+          "median": 8.181209079441203,
+          "p95": 13.312976907147268
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.770708123821432,
+          "median": 7.594698585149854,
+          "p95": 14.211815291999288
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.35481051879797,
+          "median": 8.055752839889157,
+          "p95": 16.61028659678586
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.770708123821432,
+          "median": 7.594698585149854,
+          "p95": 14.211815291999288
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00014",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.91583241549597,
+          "median": 7.72240363101601,
+          "p95": 15.608219104441897
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.91583241549597,
+          "median": 7.72240363101601,
+          "p95": 15.608219104441897
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 97.89456030723579,
+          "median": 37.23791535323926,
+          "p95": 76.9169065411727
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 56.730542280034946,
+          "median": 23.864869758669755,
+          "p95": 42.157271929169646
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 97.89456030723579,
+          "median": 37.23791535323926,
+          "p95": 76.9169065411727
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.64587644431482,
+          "median": 7.922076434317832,
+          "p95": 15.695613214882465
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.77212389250661,
+          "median": 10.216301265555893,
+          "p95": 16.620088510424022
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.64587644431482,
+          "median": 7.922076434317832,
+          "p95": 15.695613214882465
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00015",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.413303783730296,
+          "median": 6.443217601097962,
+          "p95": 8.418576048717668
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.413303783730296,
+          "median": 6.443217601097962,
+          "p95": 8.418576048717668
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 35.96196178704009,
+          "median": 6.315211581314321,
+          "p95": 23.702702256307713
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 50.46164277117913,
+          "median": 8.050315278287872,
+          "p95": 27.80442607919621
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 35.96196178704009,
+          "median": 6.315211581314321,
+          "p95": 23.702702256307713
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.16168385407067,
+          "median": 5.92935396483488,
+          "p95": 9.912311444561514
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.2632745175757,
+          "median": 9.162279561864203,
+          "p95": 16.32428197077088
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.16168385407067,
+          "median": 5.92935396483488,
+          "p95": 9.912311444561514
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00016",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.25443939134272,
+          "median": 4.916837406004238,
+          "p95": 9.462318032482557
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.25443939134272,
+          "median": 4.916837406004238,
+          "p95": 9.462318032482557
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 233.94618128467295,
+          "median": 88.15570245001545,
+          "p95": 205.24782008475003
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 225.05627047757181,
+          "median": 83.60092163176688,
+          "p95": 193.40744835040348
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 233.94618128467295,
+          "median": 88.15570245001545,
+          "p95": 205.24782008475003
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.1185648903829,
+          "median": 5.986875931866795,
+          "p95": 12.291045238485601
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.21311034982504,
+          "median": 8.662414024164347,
+          "p95": 14.170350127185205
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.1185648903829,
+          "median": 5.986875931866795,
+          "p95": 12.291045238485601
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00017",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.457319452377376,
+          "median": 4.2773882898812,
+          "p95": 9.122491411731708
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.457319452377376,
+          "median": 4.2773882898812,
+          "p95": 9.122491411731708
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 81.05606181130817,
+          "median": 15.788082188492485,
+          "p95": 56.144324874304964
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.543789248094015,
+          "median": 3.757506762724965,
+          "p95": 13.375586490807382
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 81.05606181130817,
+          "median": 15.788082188492485,
+          "p95": 56.144324874304964
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.009820131604616,
+          "median": 5.657979434677695,
+          "p95": 12.895170475583734
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.919963277267776,
+          "median": 9.170520516570216,
+          "p95": 15.392518250638336
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.009820131604616,
+          "median": 5.657979434677695,
+          "p95": 12.895170475583734
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00018",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.237243374427996,
+          "median": 4.023102396231661,
+          "p95": 7.960905340864926
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.237243374427996,
+          "median": 4.023102396231661,
+          "p95": 7.960905340864926
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.94297335252326,
+          "median": 6.306545650146256,
+          "p95": 9.499490329127875
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.536595527047071,
+          "median": 6.535782502687709,
+          "p95": 9.326354684655259
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.94297335252326,
+          "median": 6.306545650146256,
+          "p95": 9.499490329127875
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.205713308004352,
+          "median": 5.259782409257674,
+          "p95": 12.05806086315122
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.395344487419102,
+          "median": 8.251237797140996,
+          "p95": 14.061605271119571
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.205713308004352,
+          "median": 5.259782409257674,
+          "p95": 12.05806086315122
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00019",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.72421840091766,
+          "median": 2.9046174252856662,
+          "p95": 5.9539660479332515
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.72421840091766,
+          "median": 2.9046174252856662,
+          "p95": 5.9539660479332515
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.825721885132544,
+          "median": 2.644161776768959,
+          "p95": 5.593263473045738
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.237252008587587,
+          "median": 3.627621647789141,
+          "p95": 5.86070424551846
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.825721885132544,
+          "median": 2.644161776768959,
+          "p95": 5.593263473045738
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.575525063180375,
+          "median": 3.4411266369185305,
+          "p95": 7.628854169881057
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.714648548453134,
+          "median": 5.619442630104052,
+          "p95": 9.2208085339737
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.575525063180375,
+          "median": 3.4411266369185305,
+          "p95": 7.628854169881057
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00020",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.867225919146017,
+          "median": 3.964016839646006,
+          "p95": 7.37120657105655
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.867225919146017,
+          "median": 3.964016839646006,
+          "p95": 7.37120657105655
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.088432515504856,
+          "median": 2.985353253550653,
+          "p95": 5.564536897771858
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.100150795727632,
+          "median": 3.3759114182979157,
+          "p95": 6.418030982045133
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.088432515504856,
+          "median": 2.985353253550653,
+          "p95": 5.564536897771858
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.187064140619503,
+          "median": 4.751866939677597,
+          "p95": 9.769865756700803
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.242856689895508,
+          "median": 6.545242346105711,
+          "p95": 10.477380920819298
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.187064140619503,
+          "median": 4.751866939677597,
+          "p95": 9.769865756700803
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00021",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.90853066949839,
+          "median": 3.3134232627479623,
+          "p95": 6.8154485861227245
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.90853066949839,
+          "median": 3.3134232627479623,
+          "p95": 6.8154485861227245
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.475276308799474,
+          "median": 3.5101100234181657,
+          "p95": 6.11341680228318
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.133640908458187,
+          "median": 4.202643697704261,
+          "p95": 8.738580433300946
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.475276308799474,
+          "median": 3.5101100234181657,
+          "p95": 6.11341680228318
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.980906055968735,
+          "median": 3.5553814832618,
+          "p95": 10.713059078950733
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.022802231386855,
+          "median": 6.08837450425131,
+          "p95": 12.855325398781442
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.980906055968735,
+          "median": 3.5553814832618,
+          "p95": 10.713059078950733
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00022",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.531930870534158,
+          "median": 6.944100760232306,
+          "p95": 10.706280842772822
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.531930870534158,
+          "median": 6.944100760232306,
+          "p95": 10.706280842772822
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.643363499448085,
+          "median": 7.118981687598861,
+          "p95": 15.474968204123385
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.80467391813944,
+          "median": 5.945022301490899,
+          "p95": 15.241231237393372
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.643363499448085,
+          "median": 7.118981687598861,
+          "p95": 15.474968204123385
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.256635733879524,
+          "median": 7.141284177542977,
+          "p95": 11.366938572711824
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.488482866415065,
+          "median": 5.161181141035597,
+          "p95": 9.752565903899084
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.256635733879524,
+          "median": 7.141284177542977,
+          "p95": 11.366938572711824
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00023",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.17526909332698,
+          "median": 2.2536304958503965,
+          "p95": 5.692858351826958
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.17526909332698,
+          "median": 2.2536304958503965,
+          "p95": 5.692858351826958
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.647611865268699,
+          "median": 4.044217854749138,
+          "p95": 8.15412959597357
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.90889465200845,
+          "median": 4.916410023430439,
+          "p95": 7.691755247726409
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.647611865268699,
+          "median": 4.044217854749138,
+          "p95": 8.15412959597357
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.548504020821452,
+          "median": 4.745807048141959,
+          "p95": 8.434166117934579
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.200968376584655,
+          "median": 9.290867154515011,
+          "p95": 17.346844925782023
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.548504020821452,
+          "median": 4.745807048141959,
+          "p95": 8.434166117934579
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00024",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.493072658794782,
+          "median": 2.6307780753874055,
+          "p95": 4.923566565992373
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.493072658794782,
+          "median": 2.6307780753874055,
+          "p95": 4.923566565992373
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.061294238839952,
+          "median": 3.885642103148771,
+          "p95": 9.023275747903376
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.93836230482439,
+          "median": 3.7216551301303165,
+          "p95": 7.536946947740496
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.061294238839952,
+          "median": 3.885642103148771,
+          "p95": 9.023275747903376
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.76880700160934,
+          "median": 4.790358161354881,
+          "p95": 8.153051103021985
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.184858132842727,
+          "median": 6.585910988562882,
+          "p95": 14.711983141422467
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.76880700160934,
+          "median": 4.790358161354881,
+          "p95": 8.153051103021985
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00025",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.311613610570973,
+          "median": 2.4919226984274325,
+          "p95": 5.439267693684668
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.311613610570973,
+          "median": 2.4919226984274325,
+          "p95": 5.439267693684668
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.108117755083901,
+          "median": 2.9033510023501,
+          "p95": 5.472489162021219
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.862665690237716,
+          "median": 3.8325810404636242,
+          "p95": 7.469415487994641
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.108117755083901,
+          "median": 2.9033510023501,
+          "p95": 5.472489162021219
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.70691243675118,
+          "median": 4.124177445860463,
+          "p95": 7.491799167490629
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.24013440461335,
+          "median": 7.520916795749799,
+          "p95": 13.698052047276136
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.70691243675118,
+          "median": 4.124177445860463,
+          "p95": 7.491799167490629
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00026",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.411535099492426,
+          "median": 11.0490987357566,
+          "p95": 20.213102184001926
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.411535099492426,
+          "median": 11.0490987357566,
+          "p95": 20.213102184001926
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 27.840528910798405,
+          "median": 12.588090786114693,
+          "p95": 24.80272683508018
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.38267027915135,
+          "median": 13.06405496814353,
+          "p95": 24.364513341018007
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 27.840528910798405,
+          "median": 12.588090786114693,
+          "p95": 24.80272683508018
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.290203553103172,
+          "median": 11.11070950457357,
+          "p95": 19.79891051855703
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.082670842017105,
+          "median": 9.21386543992614,
+          "p95": 15.104072211175033
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.290203553103172,
+          "median": 11.11070950457357,
+          "p95": 19.79891051855703
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00027",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.45660516626939,
+          "median": 5.845297152138287,
+          "p95": 10.422717088809392
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.45660516626939,
+          "median": 5.845297152138287,
+          "p95": 10.422717088809392
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.760183108598335,
+          "median": 7.216084249269872,
+          "p95": 14.242932716418666
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.99191346602216,
+          "median": 6.142327881021162,
+          "p95": 13.947291472149548
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.760183108598335,
+          "median": 7.216084249269872,
+          "p95": 14.242932716418666
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.022648304060882,
+          "median": 6.20793720409913,
+          "p95": 10.267327584452032
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.52269610603019,
+          "median": 5.516045144602735,
+          "p95": 10.86265598571964
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.022648304060882,
+          "median": 6.20793720409913,
+          "p95": 10.267327584452032
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00028",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.782708801193609,
+          "median": 3.782659438077455,
+          "p95": 7.648789985942143
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.782708801193609,
+          "median": 3.782659438077455,
+          "p95": 7.648789985942143
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.828877779271716,
+          "median": 5.854753033797596,
+          "p95": 9.789001831273142
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.09913897343141,
+          "median": 8.371205284351301,
+          "p95": 15.211688813217656
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.828877779271716,
+          "median": 5.854753033797596,
+          "p95": 9.789001831273142
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.170004159821435,
+          "median": 5.035262144587291,
+          "p95": 9.60900848433123
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.40261052869639,
+          "median": 7.752621867925733,
+          "p95": 12.923752930343886
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.170004159821435,
+          "median": 5.035262144587291,
+          "p95": 9.60900848433123
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00029",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.218737159772306,
+          "median": 1.9694154033842366,
+          "p95": 5.31812519567872
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.218737159772306,
+          "median": 1.9694154033842366,
+          "p95": 5.31812519567872
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.186274365092697,
+          "median": 2.8886165402278094,
+          "p95": 5.318174644478978
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.466772707317938,
+          "median": 3.7110218331725635,
+          "p95": 5.897358467560373
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.186274365092697,
+          "median": 2.8886165402278094,
+          "p95": 5.318174644478978
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.462611772761026,
+          "median": 2.758939906132056,
+          "p95": 8.974896616501194
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.864492936966666,
+          "median": 4.920278503198958,
+          "p95": 13.817698250463565
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.462611772761026,
+          "median": 2.758939906132056,
+          "p95": 8.974896616501194
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00030",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.225847406670619,
+          "median": 4.083701286405457,
+          "p95": 7.62733373153812
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.225847406670619,
+          "median": 4.083701286405457,
+          "p95": 7.62733373153812
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.12939113699121,
+          "median": 7.043588670519464,
+          "p95": 12.028377945458704
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 44.72895148304797,
+          "median": 7.161074485607889,
+          "p95": 16.09680285930962
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.12939113699121,
+          "median": 7.043588670519464,
+          "p95": 12.028377945458704
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.197411345722927,
+          "median": 3.829812471823808,
+          "p95": 11.162871672864526
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.856878455006285,
+          "median": 4.804967624400098,
+          "p95": 16.013004333118523
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.197411345722927,
+          "median": 3.829812471823808,
+          "p95": 11.162871672864526
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00031",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.779528804588466,
+          "median": 4.917067231841696,
+          "p95": 8.00605154225149
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.779528804588466,
+          "median": 4.917067231841696,
+          "p95": 8.00605154225149
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.146995394277962,
+          "median": 6.963581754869608,
+          "p95": 17.32189606611591
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.608185875413575,
+          "median": 6.963045767924692,
+          "p95": 13.229783602612327
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.146995394277962,
+          "median": 6.963581754869608,
+          "p95": 17.32189606611591
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.52179836904831,
+          "median": 5.085298813894446,
+          "p95": 10.482170979239182
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.340933638423945,
+          "median": 5.4002262242757055,
+          "p95": 12.821530884418328
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.52179836904831,
+          "median": 5.085298813894446,
+          "p95": 10.482170979239182
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00032",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.130422528034286,
+          "median": 4.005864140026337,
+          "p95": 7.133043743468031
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.130422528034286,
+          "median": 4.005864140026337,
+          "p95": 7.133043743468031
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.554972738727466,
+          "median": 5.454660742253742,
+          "p95": 7.629402083831158
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.379843529347395,
+          "median": 5.546428576628843,
+          "p95": 7.8958968771197515
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.554972738727466,
+          "median": 5.454660742253742,
+          "p95": 7.629402083831158
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.414226672243759,
+          "median": 4.716882227025749,
+          "p95": 9.574139371080909
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.510051592883705,
+          "median": 5.004986818533965,
+          "p95": 12.797359959473555
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.414226672243759,
+          "median": 4.716882227025749,
+          "p95": 9.574139371080909
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00033",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.960854285309784,
+          "median": 4.180708113112845,
+          "p95": 8.343281160741622
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.960854285309784,
+          "median": 4.180708113112845,
+          "p95": 8.343281160741622
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.409570319470351,
+          "median": 4.5434092932457375,
+          "p95": 8.624584608189549
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.749496333382433,
+          "median": 5.586567739997872,
+          "p95": 10.62863587763107
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.409570319470351,
+          "median": 4.5434092932457375,
+          "p95": 8.624584608189549
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.45501399503736,
+          "median": 4.170953189398524,
+          "p95": 12.398283368535697
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.956712708078822,
+          "median": 6.135358056400269,
+          "p95": 12.5381547178839
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.45501399503736,
+          "median": 4.170953189398524,
+          "p95": 12.398283368535697
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00034",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.691181444115287,
+          "median": 6.7818724881714605,
+          "p95": 13.280771799938426
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.691181444115287,
+          "median": 6.7818724881714605,
+          "p95": 13.280771799938426
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.459693963210093,
+          "median": 7.218618433022094,
+          "p95": 13.702942173293215
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.766252017421127,
+          "median": 7.8548888714487735,
+          "p95": 16.375720451091258
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.459693963210093,
+          "median": 7.218618433022094,
+          "p95": 13.702942173293215
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.355536746811307,
+          "median": 8.758825627758782,
+          "p95": 15.497138407914543
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.719105437622932,
+          "median": 8.132131711817186,
+          "p95": 14.943102812901317
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.355536746811307,
+          "median": 8.758825627758782,
+          "p95": 15.497138407914543
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00035",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.23258797007374,
+          "median": 4.666439303279676,
+          "p95": 10.801899738988233
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 523.2748823578427,
+          "median": 221.98001140968458,
+          "p95": 405.13218540970547
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.970508098382954,
+          "median": 4.91293072227175,
+          "p95": 11.345149661350908
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.77003181279038,
+          "median": 5.050971343948062,
+          "p95": 13.880613434859432
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 520.2061426337426,
+          "median": 221.37611901400447,
+          "p95": 402.75315544678483
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.353432921505988,
+          "median": 5.635123694061023,
+          "p95": 11.49626398084019
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.662179837131035,
+          "median": 6.298424505199873,
+          "p95": 17.0624327720439
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 523.2526846515202,
+          "median": 221.36294689529075,
+          "p95": 405.0353206600208
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00036",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.545569524377138,
+          "median": 5.052965604562598,
+          "p95": 8.291879119782056
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.545569524377138,
+          "median": 5.052965604562598,
+          "p95": 8.291879119782056
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.848442340397981,
+          "median": 2.984185991469884,
+          "p95": 5.771190348990852
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.150651404104806,
+          "median": 3.424730782352977,
+          "p95": 6.42342828105455
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.848442340397981,
+          "median": 2.984185991469884,
+          "p95": 5.771190348990852
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.155979206357292,
+          "median": 6.028275531103383,
+          "p95": 9.592054403455407
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.302536229912437,
+          "median": 7.241013727675026,
+          "p95": 13.60999160010212
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.155979206357292,
+          "median": 6.028275531103383,
+          "p95": 9.592054403455407
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00037",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.653261335161648,
+          "median": 3.174099208334933,
+          "p95": 5.200087362757662
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.653261335161648,
+          "median": 3.174099208334933,
+          "p95": 5.200087362757662
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.05016886464878,
+          "median": 3.2278645738493976,
+          "p95": 5.205408454383497
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.511188298711254,
+          "median": 3.3703030630484005,
+          "p95": 7.805531029494499
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.05016886464878,
+          "median": 3.2278645738493976,
+          "p95": 5.205408454383497
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.619890782237023,
+          "median": 4.520637056297436,
+          "p95": 8.559021159589689
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.562246072228014,
+          "median": 5.2463298337563495,
+          "p95": 9.915590817379504
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.619890782237023,
+          "median": 4.520637056297436,
+          "p95": 8.559021159589689
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00038",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.14485868150342,
+          "median": 7.637449868674094,
+          "p95": 11.318525276236794
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.14485868150342,
+          "median": 7.637449868674094,
+          "p95": 11.318525276236794
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.729509990836377,
+          "median": 7.697808753752349,
+          "p95": 12.385263764359443
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.274321712636342,
+          "median": 9.84897079730006,
+          "p95": 13.902712109541444
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.729509990836377,
+          "median": 7.697808753752349,
+          "p95": 12.385263764359443
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.234518191178203,
+          "median": 8.767947407978845,
+          "p95": 13.980820618648918
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.940639510769973,
+          "median": 11.838443236690424,
+          "p95": 17.983643953650116
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.234518191178203,
+          "median": 8.767947407978845,
+          "p95": 13.980820618648918
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00039",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.820645320079983,
+          "median": 3.516194770987427,
+          "p95": 7.152830452942855
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.820645320079983,
+          "median": 3.516194770987427,
+          "p95": 7.152830452942855
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.657902174332335,
+          "median": 4.829844842589252,
+          "p95": 9.560747652457906
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.257968541827054,
+          "median": 3.709895865668681,
+          "p95": 10.40732232944453
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.657902174332335,
+          "median": 4.829844842589252,
+          "p95": 9.560747652457906
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.405606005972373,
+          "median": 5.169347722806539,
+          "p95": 11.150681420273894
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.424380667036896,
+          "median": 4.92488731342323,
+          "p95": 14.346824556069516
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.405606005972373,
+          "median": 5.169347722806539,
+          "p95": 11.150681420273894
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00040",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.333376555196379,
+          "median": 4.793112390255012,
+          "p95": 7.800979740746809
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.333376555196379,
+          "median": 4.793112390255012,
+          "p95": 7.800979740746809
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.102098186449016,
+          "median": 6.3286233482419805,
+          "p95": 10.255069434243712
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.712691729735674,
+          "median": 6.622954645823246,
+          "p95": 12.911813944118128
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.102098186449016,
+          "median": 6.3286233482419805,
+          "p95": 10.255069434243712
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.474461428317593,
+          "median": 5.833693638209507,
+          "p95": 10.734406352650248
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.730419187111423,
+          "median": 7.504590506262048,
+          "p95": 18.349217394586198
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.474461428317593,
+          "median": 5.833693638209507,
+          "p95": 10.734406352650248
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00041",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.59048269164452,
+          "median": 3.350128159744121,
+          "p95": 6.138692610980373
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.59048269164452,
+          "median": 3.350128159744121,
+          "p95": 6.138692610980373
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.831654227981632,
+          "median": 4.152189252287529,
+          "p95": 7.154328684141643
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.032775443268179,
+          "median": 4.238281613554183,
+          "p95": 8.149449036910047
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.831654227981632,
+          "median": 4.152189252287529,
+          "p95": 7.154328684141643
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.51697379947545,
+          "median": 3.686314600877437,
+          "p95": 13.1977121694449
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.731602741506173,
+          "median": 7.303512999542007,
+          "p95": 14.197073791499092
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.51697379947545,
+          "median": 3.686314600877437,
+          "p95": 13.1977121694449
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00042",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.143455461804457,
+          "median": 3.19608901962033,
+          "p95": 6.0891244805313915
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.143455461804457,
+          "median": 3.19608901962033,
+          "p95": 6.0891244805313915
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.270771793984808,
+          "median": 3.4197784876787085,
+          "p95": 6.365299690254395
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.006621907386041,
+          "median": 2.572186293758665,
+          "p95": 5.074804416023209
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.270771793984808,
+          "median": 3.4197784876787085,
+          "p95": 6.365299690254395
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.594881957532838,
+          "median": 4.515105443083453,
+          "p95": 7.0319613715492215
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.530142491292715,
+          "median": 4.134866017786777,
+          "p95": 10.113702386855577
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.594881957532838,
+          "median": 4.515105443083453,
+          "p95": 7.0319613715492215
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00043",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.945444225000665,
+          "median": 6.3539077112673255,
+          "p95": 10.417328209555993
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.945444225000665,
+          "median": 6.3539077112673255,
+          "p95": 10.417328209555993
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 27.714420523825783,
+          "median": 16.53669120212944,
+          "p95": 23.67857454325094
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 53.828084213061445,
+          "median": 27.65328980593728,
+          "p95": 41.48741356562783
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 27.714420523825783,
+          "median": 16.53669120212944,
+          "p95": 23.67857454325094
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.281660265869894,
+          "median": 6.792174928482807,
+          "p95": 9.56303643178868
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.030677865378166,
+          "median": 9.639880052662319,
+          "p95": 13.509889138526857
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.281660265869894,
+          "median": 6.792174928482807,
+          "p95": 9.56303643178868
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00044",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.158785269675153,
+          "median": 3.9414909642152423,
+          "p95": 8.59506571279043
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.158785269675153,
+          "median": 3.9414909642152423,
+          "p95": 8.59506571279043
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.314819131815497,
+          "median": 4.469075775283404,
+          "p95": 7.377370633315198
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.94427916428844,
+          "median": 4.880811201283803,
+          "p95": 8.537449707757345
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.314819131815497,
+          "median": 4.469075775283404,
+          "p95": 7.377370633315198
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.152212571289931,
+          "median": 5.017285814702188,
+          "p95": 9.539859045452351
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.81524938756745,
+          "median": 6.585835463690885,
+          "p95": 12.976467712557842
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.152212571289931,
+          "median": 5.017285814702188,
+          "p95": 9.539859045452351
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00045",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.50303626284663,
+          "median": 6.634236772444173,
+          "p95": 17.70128757252611
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.50303626284663,
+          "median": 6.634236772444173,
+          "p95": 17.70128757252611
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 40.74649336723375,
+          "median": 15.432478841534339,
+          "p95": 27.936573829776453
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 42.17129572093784,
+          "median": 16.65254246790914,
+          "p95": 29.761521562881736
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 40.74649336723375,
+          "median": 15.432478841534339,
+          "p95": 27.936573829776453
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 40.44449097699116,
+          "median": 8.591185195168759,
+          "p95": 20.960831154974027
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 44.13165241309572,
+          "median": 17.216766682066513,
+          "p95": 29.55338247100084
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 40.44449097699116,
+          "median": 8.591185195168759,
+          "p95": 20.960831154974027
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00046",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.602261809297996,
+          "median": 8.706899312881175,
+          "p95": 17.733234295570504
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.602261809297996,
+          "median": 8.706899312881175,
+          "p95": 17.733234295570504
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.96270557499337,
+          "median": 9.622653786077542,
+          "p95": 17.953494236204218
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 56.41924734236148,
+          "median": 13.333104361268205,
+          "p95": 37.028737545182786
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.96270557499337,
+          "median": 9.622653786077542,
+          "p95": 17.953494236204218
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.281316347996082,
+          "median": 8.149669038056523,
+          "p95": 16.23752574032918
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.126015725984647,
+          "median": 6.868014648609759,
+          "p95": 14.99735795773937
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.281316347996082,
+          "median": 8.149669038056523,
+          "p95": 16.23752574032918
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00047",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.407841512531217,
+          "median": 5.762689879776324,
+          "p95": 9.582956157378417
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.407841512531217,
+          "median": 5.762689879776324,
+          "p95": 9.582956157378417
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.59402629765718,
+          "median": 5.501945534280791,
+          "p95": 10.095835853061397
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.176977573595874,
+          "median": 7.94866090076477,
+          "p95": 12.105253360339438
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.59402629765718,
+          "median": 5.501945534280791,
+          "p95": 10.095835853061397
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.724218632668272,
+          "median": 5.939318486369435,
+          "p95": 10.260885473936028
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.558981315367916,
+          "median": 7.182247503055353,
+          "p95": 12.141985982445542
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.724218632668272,
+          "median": 5.939318486369435,
+          "p95": 10.260885473936028
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00048",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.861465588099787,
+          "median": 7.233813598166514,
+          "p95": 13.308758226630733
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.861465588099787,
+          "median": 7.233813598166514,
+          "p95": 13.308758226630733
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.66134991750461,
+          "median": 5.77970882085733,
+          "p95": 13.510695608298839
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.60787181989448,
+          "median": 8.902544496188694,
+          "p95": 16.699952009273215
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.66134991750461,
+          "median": 5.77970882085733,
+          "p95": 13.510695608298839
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.033572405541253,
+          "median": 8.255133874023393,
+          "p95": 13.426187397774374
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.688647594374284,
+          "median": 7.935855397667591,
+          "p95": 13.57249794969973
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.033572405541253,
+          "median": 8.255133874023393,
+          "p95": 13.426187397774374
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00049",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.917654917592964,
+          "median": 4.67085799978626,
+          "p95": 9.180579587862752
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.917654917592964,
+          "median": 4.67085799978626,
+          "p95": 9.180579587862752
+        },
+        "full-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.720662290224718,
+          "median": 6.049556570405206,
+          "p95": 10.87611683012642
+        },
+        "full-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.90885906535435,
+          "median": 7.85384030966812,
+          "p95": 13.85248099778891
+        },
+        "full-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.720662290224718,
+          "median": 6.049556570405206,
+          "p95": 10.87611683012642
+        },
+        "head-balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.777515063302006,
+          "median": 6.057732104412369,
+          "p95": 10.545724761242443
+        },
+        "head-fast": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.946830582513616,
+          "median": 6.2225453494068255,
+          "p95": 11.641510045302084
+        },
+        "head-framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.777515063302006,
+          "median": 6.057732104412369,
+          "p95": 10.545724761242443
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1509.9934929661176,
+          "median": 731.145310251334,
+          "p95": 1259.6512834065586
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 982.4950357238939,
+          "median": 507.7207111194015,
+          "p95": 836.3709302711038
+        },
+        "full-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1312.5666493053866,
+          "median": 646.1222514025623,
+          "p95": 1075.927808037356
+        },
+        "full-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1290.2714723991187,
+          "median": 625.886413513615,
+          "p95": 1031.2610869769383
+        },
+        "full-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 986.2876445411717,
+          "median": 507.06066683973876,
+          "p95": 836.7215907248813
+        },
+        "head-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1507.4981951609723,
+          "median": 727.8329281310907,
+          "p95": 1253.6076947893562
+        },
+        "head-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1503.138992702277,
+          "median": 737.0496036645419,
+          "p95": 1262.2344017221556
+        },
+        "head-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 981.14834135691,
+          "median": 506.21106487343377,
+          "p95": 835.8962645506846
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1561.26077128412,
+          "median": 760.2912658746831,
+          "p95": 1307.6569001172447
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1209.1968467269298,
+          "median": 616.1845724051474,
+          "p95": 1004.6452077883114
+        },
+        "full-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1483.685153940699,
+          "median": 724.1202534758597,
+          "p95": 1226.7783162171968
+        },
+        "full-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1484.519774464258,
+          "median": 732.2555559062829,
+          "p95": 1230.0114456459075
+        },
+        "full-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1209.0193948226272,
+          "median": 612.9036846828681,
+          "p95": 1004.0272020058321
+        },
+        "head-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1555.4527894994997,
+          "median": 757.6033878743093,
+          "p95": 1301.723393286952
+        },
+        "head-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1508.4191032058325,
+          "median": 745.0640948833695,
+          "p95": 1266.5357856220862
+        },
+        "head-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1204.601219881583,
+          "median": 613.9869667821399,
+          "p95": 1002.66464877731
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1333.8824206046415,
+          "median": 566.376869797392,
+          "p95": 1011.6179621356014
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 928.1529764462591,
+          "median": 432.98022279107175,
+          "p95": 711.0683331403518
+        },
+        "full-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1347.7961398574878,
+          "median": 557.8614672874777,
+          "p95": 1015.6324809934215
+        },
+        "full-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1352.6302253237877,
+          "median": 564.2118002190457,
+          "p95": 1024.414827203051
+        },
+        "full-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 929.6381067578199,
+          "median": 432.7883865420269,
+          "p95": 710.7845164211686
+        },
+        "head-balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1335.0327383725821,
+          "median": 565.101968519049,
+          "p95": 1008.1436544349556
+        },
+        "head-fast": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1335.0126847574268,
+          "median": 565.2903463831677,
+          "p95": 1011.4417369497207
+        },
+        "head-framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 927.6216938387785,
+          "median": 432.58084521770434,
+          "p95": 709.6074211431528
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 11,
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5182183686392381,
+          "median": 0.09765537340875712,
+          "p95": 0.43410576959314184
+        },
+        "framed": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5209107042393499,
+          "median": 0.09868335858450648,
+          "p95": 0.4364652351083812
+        },
+        "full-balanced": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5252788086727257,
+          "median": 0.09899570008244232,
+          "p95": 0.44002218695466894
+        },
+        "full-fast": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.524559813524507,
+          "median": 0.09933979698985874,
+          "p95": 0.43951581021757724
+        },
+        "full-framed": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5243715061654747,
+          "median": 0.09913746772795237,
+          "p95": 0.4393246984779702
+        },
+        "head-balanced": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5193940222405505,
+          "median": 0.0973674312899736,
+          "p95": 0.4349887040504351
+        },
+        "head-fast": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5185344013874809,
+          "median": 0.09481582249260069,
+          "p95": 0.43379068560850476
+        },
+        "head-framed": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5227886241109927,
+          "median": 0.09923811212515436,
+          "p95": 0.43807852171382494
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 4,
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-balanced": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-fast": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-framed": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-balanced": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-fast": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-framed": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 6,
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-balanced": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-fast": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "full-framed": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-balanced": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-fast": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "head-framed": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 368,
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.024071591310482983,
+              "median": 0.021872208104647833,
+              "p95": 0.0237755370664248
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.015356208652372918,
+              "median": 0.0037562411466946838,
+              "p95": 0.014446372888511284
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013324905608205232,
+              "median": 0.00616246536296156,
+              "p95": 0.01293240589131433
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.012580515164473574,
+              "median": 0.004073762957001429,
+              "p95": 0.01205111474068615
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.008815809843370688,
+              "median": 0.002208845430512799,
+              "p95": 0.00861359894868964
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.013058637942840123,
+              "median": 0.004031888928000427,
+              "p95": 0.008207052439376531
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.01585780364756818,
+              "median": 0.003566927112057688,
+              "p95": 0.008847615814432793
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.009582689762658842,
+              "median": 0.0025557572892211753,
+              "p95": 0.009554086371407967
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.024071591310482983,
+          "median": 0.0037240977884903355,
+          "p95": 0.012793680695442424
+        },
+        "framed": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.04305828947182941,
+              "median": 0.0014583037832095705,
+              "p95": 0.03682200286977244
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.01284994333723213,
+              "median": 0.0024926814149532186,
+              "p95": 0.011619856813930783
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013674074188960094,
+              "median": 0.003512670642830124,
+              "p95": 0.0077808756543519975
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.013649245101948655,
+              "median": 0.001739450432923419,
+              "p95": 0.007745827462640232
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.0044849770534538995,
+              "median": 0.0020279548647793447,
+              "p95": 0.004465556830055618
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.009258523290782165,
+              "median": 0.0018685357043876829,
+              "p95": 0.008535816533456664
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.00662336721058945,
+              "median": 0.0023272673272014266,
+              "p95": 0.004134345185488825
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.002763571124249228,
+              "median": 0.002222170323015981,
+              "p95": 0.0027097265300225935
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.04305828947182941,
+          "median": 0.002294620217386753,
+          "p95": 0.007778689427358664
+        },
+        "full-balanced": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.029040214934774936,
+              "median": 0.016535335745769184,
+              "p95": 0.02717215086547188
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.01980133933956073,
+              "median": 0.0032154235318393107,
+              "p95": 0.019237494939532647
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.012529782534632553,
+              "median": 0.006596266002271328,
+              "p95": 0.01129307344294825
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.010067975632203132,
+              "median": 0.004095299209028834,
+              "p95": 0.009472085844094598
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.010004126741149113,
+              "median": 0.002033404425056495,
+              "p95": 0.009338624581590491
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.015290938241784636,
+              "median": 0.004102519755676824,
+              "p95": 0.01327256057168916
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.010765923548328208,
+              "median": 0.004361090876059417,
+              "p95": 0.007252762715127689
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.006564133619178859,
+              "median": 0.004324146815653093,
+              "p95": 0.006525725187288948
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.029040214934774936,
+          "median": 0.0043641520717920875,
+          "p95": 0.011562456691227836
+        },
+        "full-fast": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.030595787622251826,
+              "median": 0.013910909373728724,
+              "p95": 0.028110426299251305
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.01770146308162124,
+              "median": 0.004254676372642955,
+              "p95": 0.016320941309651515
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.0162613123793948,
+              "median": 0.007544620055188781,
+              "p95": 0.014318810971631894
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.014238990095175557,
+              "median": 0.004604204387452686,
+              "p95": 0.0105255502946142
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.012836279122219577,
+              "median": 0.0029667466248122637,
+              "p95": 0.012577849272300627
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.013251761360029847,
+              "median": 0.003777380952123025,
+              "p95": 0.010750069031615772
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.0071913398788343505,
+              "median": 0.0025169652399758343,
+              "p95": 0.00541774649223919
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.004474560787241909,
+              "median": 0.003119361386788237,
+              "p95": 0.0042854248813405296
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.030595787622251826,
+          "median": 0.0033624235888966465,
+          "p95": 0.013189439024358304
+        },
+        "full-framed": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.03996765460432651,
+              "median": 0.004116795820892427,
+              "p95": 0.03459005024565152
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.01545636581339526,
+              "median": 0.0026265696921197847,
+              "p95": 0.013688200259131018
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.016101266837524168,
+              "median": 0.004042345266477995,
+              "p95": 0.011157100658078413
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.014680081646045161,
+              "median": 0.002028512195324031,
+              "p95": 0.009726544174127529
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.0076999550247098475,
+              "median": 0.0014196352949132768,
+              "p95": 0.00744963978356534
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.008885896490857382,
+              "median": 0.001756586622267517,
+              "p95": 0.008178254670507796
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.006988144249107505,
+              "median": 0.002806127152780488,
+              "p95": 0.0040309926722478405
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.004039821659155139,
+              "median": 0.0019727128085189434,
+              "p95": 0.003946656546080099
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.03996765460432651,
+          "median": 0.002752819991167826,
+          "p95": 0.00828114131059402
+        },
+        "head-balanced": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.02306599259750186,
+              "median": 0.021133305643972585,
+              "p95": 0.02297759895201045
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.011682839436875873,
+              "median": 0.00435930210894867,
+              "p95": 0.011549840472670157
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013019680184420958,
+              "median": 0.005970036638812874,
+              "p95": 0.012737576663300271
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.012033335515209896,
+              "median": 0.0048914290979351,
+              "p95": 0.011634399137407174
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.009259199721375145,
+              "median": 0.0023396504239005804,
+              "p95": 0.00893382307992376
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.009690642167838366,
+              "median": 0.003297024077102804,
+              "p95": 0.005978290539799924
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.01302081225655669,
+              "median": 0.0028578980190562524,
+              "p95": 0.008055707551579399
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.00824607159472335,
+              "median": 0.002087638806773026,
+              "p95": 0.008192354195811713
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.02306599259750186,
+          "median": 0.0035339848379362,
+          "p95": 0.011643351607594577
+        },
+        "head-fast": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.024511821136877873,
+              "median": 0.022478922002243537,
+              "p95": 0.02439305933725484
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.012742273002275841,
+              "median": 0.0054445557856557135,
+              "p95": 0.01152449723695248
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013244706554367762,
+              "median": 0.004740285336449302,
+              "p95": 0.01103277228012547
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.010703213536784401,
+              "median": 0.004230853263335402,
+              "p95": 0.009636825777910061
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.011954425878772703,
+              "median": 0.003541388443501587,
+              "p95": 0.010861858683286547
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.00958416231957671,
+              "median": 0.004135470354185273,
+              "p95": 0.006749050646375655
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.013815334324868428,
+              "median": 0.0023902878747595214,
+              "p95": 0.006926315450945967
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.007908150339673164,
+              "median": 0.0025583390260163863,
+              "p95": 0.007549530012792436
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.024511821136877873,
+          "median": 0.0036346652608906984,
+          "p95": 0.010656773846192754
+        },
+        "head-framed": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.04394474520566011,
+              "median": 0.0013215391308449471,
+              "p95": 0.037639547561514074
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.012023432796650899,
+              "median": 0.002251053003940769,
+              "p95": 0.010939375260261676
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.012882644177791062,
+              "median": 0.003271730875686432,
+              "p95": 0.007719923765825128
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.01243154789854245,
+              "median": 0.0019707493044681564,
+              "p95": 0.007478935015324436
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.005896317677118667,
+              "median": 0.0017536471953717124,
+              "p95": 0.005660401392415279
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.007906454795103665,
+              "median": 0.0013372883777540239,
+              "p95": 0.0065415373910600785
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.004285913332087276,
+              "median": 0.0015035687144477302,
+              "p95": 0.0030391809983683006
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.0018773388038080129,
+              "median": 0.0015341907158266154,
+              "p95": 0.001780045296426054
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.04394474520566011,
+          "median": 0.0017514826968074854,
+          "p95": 0.006932375781022288
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 16,
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0014269072116791172,
+          "p95": 0.652300524001481
+        },
+        "framed": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0003768687814222647,
+          "p95": 0.6502829241288319
+        },
+        "full-balanced": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0034490206944551814,
+          "p95": 0.6517225732908489
+        },
+        "full-fast": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.005053207166469599,
+          "p95": 0.6525340195702587
+        },
+        "full-framed": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0005337074393530453,
+          "p95": 0.650249220030719
+        },
+        "head-balanced": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0016948647957724275,
+          "p95": 0.6520571704388103
+        },
+        "head-fast": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0028706646556620136,
+          "p95": 0.6531364379385234
+        },
+        "head-framed": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0005218534626360897,
+          "p95": 0.6502647491916451
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 128,
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41776403759923647,
+          "median": 0.0017947035122146938,
+          "p95": 0.011881157175933313
+        },
+        "framed": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41851469828426613,
+          "median": 0.0021581094493707768,
+          "p95": 0.007399333639640793
+        },
+        "full-balanced": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41691611854687005,
+          "median": 0.002315311120352213,
+          "p95": 0.006856991546978988
+        },
+        "full-fast": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.4159822840725993,
+          "median": 0.0032923690590416386,
+          "p95": 0.007080705743385365
+        },
+        "full-framed": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.4185019546453468,
+          "median": 0.0016568134723527544,
+          "p95": 0.005920559904789063
+        },
+        "head-balanced": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41755217076215234,
+          "median": 0.001939081423834474,
+          "p95": 0.012489774870972975
+        },
+        "head-fast": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41701649619629516,
+          "median": 0.0038286928929882995,
+          "p95": 0.012919022980028524
+        },
+        "head-framed": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41845497532171366,
+          "median": 0.0020306988496524014,
+          "p95": 0.007812217039732596
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-fast": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-fast": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-fast": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-fast": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 484,
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.055337333730478264,
+          "median": 0.005941082041629481,
+          "p95": 0.012249900536414976
+        },
+        "framed": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.05326732921279772,
+          "median": 0.005897062217500315,
+          "p95": 0.011587586182026308
+        },
+        "full-balanced": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.05244291456825425,
+          "median": 0.006316593942107252,
+          "p95": 0.013783057095680812
+        },
+        "full-fast": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.04230344826518391,
+          "median": 0.006265768563560754,
+          "p95": 0.01610444176768108
+        },
+        "full-framed": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.053574073622976885,
+          "median": 0.006286153917349468,
+          "p95": 0.013463127899760034
+        },
+        "head-balanced": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.05570728212605874,
+          "median": 0.0059216657976325455,
+          "p95": 0.012293158873337515
+        },
+        "head-fast": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.04503762156566573,
+          "median": 0.005812519728883374,
+          "p95": 0.014792812787117807
+        },
+        "head-framed": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.05408771048608141,
+          "median": 0.0056320209892694265,
+          "p95": 0.01172506560752233
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 24,
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.005795604234883761,
+          "median": 0.002818723247100775,
+          "p95": 0.005795604234883761
+        },
+        "framed": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.003759414068724816,
+          "median": 0.0015217382522381417,
+          "p95": 0.003759414068724816
+        },
+        "full-balanced": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.0058893798986416595,
+          "median": 0.003115308706277735,
+          "p95": 0.0058524868903639445
+        },
+        "full-fast": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.00658272562216155,
+          "median": 0.005838473202931825,
+          "p95": 0.006535397923585018
+        },
+        "full-framed": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.003559446874202672,
+          "median": 0.0013926566556721883,
+          "p95": 0.003559446874202672
+        },
+        "head-balanced": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.005842919163221695,
+          "median": 0.0028189693418570567,
+          "p95": 0.005842919163221695
+        },
+        "head-fast": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.007706856911934991,
+          "median": 0.003945402841115573,
+          "p95": 0.007706856911934991
+        },
+        "head-framed": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.0036174129170723226,
+          "median": 0.000889837922874037,
+          "p95": 0.003078577410881722
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 90,
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33645651434541435,
+          "median": 0.005137084232814401,
+          "p95": 0.07864326656941298
+        },
+        "framed": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33870820345215147,
+          "median": 0.005296701867963401,
+          "p95": 0.08089710557861746
+        },
+        "full-balanced": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.3451809749842616,
+          "median": 0.005572518307303585,
+          "p95": 0.08221149634491717
+        },
+        "full-fast": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.3434905782165577,
+          "median": 0.00986088980301687,
+          "p95": 0.08821576199691608
+        },
+        "full-framed": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33891658766243926,
+          "median": 0.005363908477314234,
+          "p95": 0.07913849030604635
+        },
+        "head-balanced": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.337367353462479,
+          "median": 0.005603234380351986,
+          "p95": 0.07883536686310878
+        },
+        "head-fast": {
+          "count": 45,
+          "failure": null,
+          "match_support": 0.9333333333333333,
+          "maximum": 1.0,
+          "median": 0.007283315003754161,
+          "p95": 0.3016763040254045
+        },
+        "head-framed": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33808361112658686,
+          "median": 0.0061610466665928355,
+          "p95": 0.08090406042109931
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-fast": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "full-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-balanced": {
+          "count": 0,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-fast": {
+          "count": 0,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "head-framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    }
+  ],
+  "pooled_dense": {
+    "native": {
+      "balanced": {
+        "count": 16287,
+        "maximum": 1561.26077128412,
+        "median": 672.6733024780626,
+        "p95": 1241.359011364747
+      },
+      "framed": {
+        "count": 16287,
+        "maximum": 1209.1968467269298,
+        "median": 502.3065720239884,
+        "p95": 908.249443533153
+      },
+      "full-balanced": {
+        "count": 16287,
+        "maximum": 1483.685153940699,
+        "median": 636.003557391909,
+        "p95": 1138.8765655356601
+      },
+      "full-fast": {
+        "count": 16287,
+        "maximum": 1484.519774464258,
+        "median": 635.0605619773183,
+        "p95": 1131.652296420723
+      },
+      "full-framed": {
+        "count": 16287,
+        "maximum": 1209.0193948226272,
+        "median": 501.82542562961476,
+        "p95": 906.6864584094287
+      },
+      "head-balanced": {
+        "count": 16287,
+        "maximum": 1555.4527894994997,
+        "median": 670.1381313239401,
+        "p95": 1236.125244295205
+      },
+      "head-fast": {
+        "count": 16287,
+        "maximum": 1508.4191032058325,
+        "median": 670.1716375169128,
+        "p95": 1225.3211247119136
+      },
+      "head-framed": {
+        "count": 16287,
+        "maximum": 1204.601219881583,
+        "median": 501.9628270505999,
+        "p95": 905.7256337010973
+      }
+    },
+    "uvdoc": {
+      "balanced": {
+        "count": 69750,
+        "maximum": 38.50303626284663,
+        "median": 4.687623362808418,
+        "p95": 13.15330705691264
+      },
+      "framed": {
+        "count": 69750,
+        "maximum": 523.2748823578427,
+        "median": 4.770169378011645,
+        "p95": 15.214751951330932
+      },
+      "full-balanced": {
+        "count": 69750,
+        "maximum": 233.94618128467295,
+        "median": 5.724632874609344,
+        "p95": 27.332530111384894
+      },
+      "full-fast": {
+        "count": 69750,
+        "maximum": 225.05627047757181,
+        "median": 5.981835177137622,
+        "p95": 26.852714138275758
+      },
+      "full-framed": {
+        "count": 69750,
+        "maximum": 520.2061426337426,
+        "median": 5.852077356932014,
+        "p95": 43.84876109014968
+      },
+      "head-balanced": {
+        "count": 69750,
+        "maximum": 40.44449097699116,
+        "median": 5.83599850246812,
+        "p95": 14.007251662395706
+      },
+      "head-fast": {
+        "count": 69750,
+        "maximum": 44.13165241309572,
+        "median": 7.050876996601394,
+        "p95": 16.89823162232087
+      },
+      "head-framed": {
+        "count": 69750,
+        "maximum": 523.2526846515202,
+        "median": 5.9320494891068565,
+        "p95": 15.748949755361894
+      }
+    }
+  },
+  "scope": "Consumed regression/development only; not independent generalization",
+  "scorer_sha256": "f18a915099fc73212c2c222d0bb295de56381d8a93ecfe5b9cc6e7e603f1f4bb",
+  "warpdoc_metric": "Common SIFT + fixed calibration-affine proxy; sparse, not dense truth; zero matches contribute no errors"
+}

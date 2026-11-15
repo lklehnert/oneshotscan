@@ -40,6 +40,12 @@ regress individual cases and is not default. See the
 **[v2 results, alternatives, instructions and limitations](docs/raw-scanner-v2.md)**
 and **[all-case v2 gallery](docs/examples/raw-scanner-v2/gallery.md)**.
 
+The subsequent **[v3 training/geometry investigation](docs/raw-scanner-v3-research.md)**
+is disclosed as a negative research result: no new candidate replaces v2, and
+WarpDoc `fold-0001` is not claimed fixed. Its
+[all-arm comparison](docs/examples/raw-scanner-v3/fold-0001.md) and audited
+numerical evidence are retained instead of promoting a regression.
+
 For full-frame modes, photograph/crop the page closely. The old optional
 `--crop auto` helps some large-background inputs but is **experimental and can fail
 badly**. Use `--rotate 90` for a sideways page (CCW), and
