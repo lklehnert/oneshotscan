@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "device": "NVIDIA GeForce RTX 2080",
+  "freeze_sha256": "8afe26ca39ff3b3f054c885283336fcc8ddcd5b8c1d4e0f8b721ade9bd8004f5",
+  "per_sample": [
+    {
+      "exact_map": true,
+      "id": "fold-0001",
+      "rescue_used": false
+    },
+    {
+      "exact_map": true,
+      "id": "random-0000",
+      "rescue_used": false
+    },
+    {
+      "exact_map": true,
+      "id": "random-0001",
+      "rescue_used": false
+    },
+    {
+      "exact_map": true,
+      "id": "rotate-0000",
+      "rescue_used": true
+    },
+    {
+      "exact_map": true,
+      "id": "rotate-0001",
+      "rescue_used": true
+    }
+  ]
+}

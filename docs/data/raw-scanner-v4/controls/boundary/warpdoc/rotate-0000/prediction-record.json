@@ -1,0 +1,104 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+  "id": "rotate-0000",
+  "image": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true,
+        "mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.541606065390557,
+          "predicted_paper_coverage": 0.9250811679727572,
+          "sampled_paper_fraction": 0.584381103515625
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/balanced/backward-map.npz"
+    },
+    "boundary-coons": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.8271469558242454,
+          "predicted_paper_coverage": 0.914982497329653,
+          "sampled_paper_fraction": 0.883819580078125
+        },
+        "boundary_used": true,
+        "interior_residual_used": false,
+        "metric_aspect_recovered": false,
+        "model_proposal_failure": null,
+        "result_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9932048456988624,
+          "predicted_paper_coverage": 0.9962509385873072,
+          "sampled_paper_fraction": 0.99359130859375
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/boundary-coons/backward-map.npz"
+    },
+    "boundary-gated": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.8271469558242454,
+          "predicted_paper_coverage": 0.914982497329653,
+          "sampled_paper_fraction": 0.883819580078125
+        },
+        "boundary_used": true,
+        "interior_residual_used": true,
+        "metric_aspect_recovered": false,
+        "model_proposal_failure": null,
+        "result_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9932048456988624,
+          "predicted_paper_coverage": 0.9962509385873072,
+          "sampled_paper_fraction": 0.9933929443359375
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/boundary-gated/backward-map.npz"
+    },
+    "boundary-model": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.8271469558242454,
+          "predicted_paper_coverage": 0.914982497329653,
+          "sampled_paper_fraction": 0.883819580078125
+        },
+        "boundary_used": true,
+        "interior_residual_used": true,
+        "metric_aspect_recovered": false,
+        "model_proposal_failure": null,
+        "result_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9932048456988624,
+          "predicted_paper_coverage": 0.9962509385873072,
+          "sampled_paper_fraction": 0.9933929443359375
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/boundary-model/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true,
+        "mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.8271469558242454,
+          "predicted_paper_coverage": 0.914982497329653,
+          "sampled_paper_fraction": 0.883819580078125
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/framed/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    2048,
+    1536
+  ]
+}

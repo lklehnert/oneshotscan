@@ -1,0 +1,4309 @@
+{
+  "chart": "unchanged v2 framed chart; OCR orientation changes analysis only",
+  "checkpoints": {
+    "mbd": {
+      "checkpoint": "artifacts/models/mbd.pkl",
+      "checkpoint_sha256": "7c2dc15a6b0e613adf7c3a794891f44caef544b92c5898ac610ae689e9cd9085"
+    },
+    "uvdoc": {
+      "checkpoint": "artifacts/models/uvdoc.pkl",
+      "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23"
+    }
+  },
+  "complete": true,
+  "files_sha256": {
+    "native/08_00010_1/balanced/backward-map.npz": "ed523da80ab76aea634a735743b646f31adb20a977a9157999ddf3e941613a66",
+    "native/08_00010_1/balanced/diagnostics.json": "67ab4faa9ddcac5226ae71a712823603a296bdca8eb5fb6ff8e91e0720fa256c",
+    "native/08_00010_1/balanced/scan.png": "047bf63e81e48bccb0cb2cd4d4e615fcd71461d919d659b99d16741b723886af",
+    "native/08_00010_1/balanced/valid.png": "c01f8f77e758c26df9b99e3c31ceae8a2d66878fa62b01f994f9837a3278bb2b",
+    "native/08_00010_1/framed/backward-map.npz": "f1daf0196ea1c2a262dbbc9f890d6c2b538ec2c485c35c026ff9220ed3c3f21f",
+    "native/08_00010_1/framed/diagnostics.json": "c79cef4837e79f33f33ca111459ba6ed485a55860d0acc99be352fd322b42c7d",
+    "native/08_00010_1/framed/scan.png": "2a6cee4b13b4d618810b70410962a2c60037056468670bb0057db828420cace5",
+    "native/08_00010_1/framed/valid.png": "08cc6c3ac83a3fba100b2e974ddf465f958da80c77aa7307f7b6a733ef689e2a",
+    "native/08_00010_1/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "native/08_00010_1/prediction-record.json": "f9feb4ee109fe9b36898e82ba8c59e038371a4202f7e7fade81ec9bb9bb493f7",
+    "native/08_00010_1/textline-framed/backward-map.npz": "f1daf0196ea1c2a262dbbc9f890d6c2b538ec2c485c35c026ff9220ed3c3f21f",
+    "native/08_00010_1/textline-framed/diagnostics.json": "c79cef4837e79f33f33ca111459ba6ed485a55860d0acc99be352fd322b42c7d",
+    "native/08_00010_1/textline-framed/scan.png": "2a6cee4b13b4d618810b70410962a2c60037056468670bb0057db828420cace5",
+    "native/08_00010_1/textline-framed/valid.png": "08cc6c3ac83a3fba100b2e974ddf465f958da80c77aa7307f7b6a733ef689e2a",
+    "native/08_00018_1/balanced/backward-map.npz": "ba4e5d6eef86272ba45ffd1de5ff992a73f197d1f7b57f1f0a52175bf8dd2cab",
+    "native/08_00018_1/balanced/diagnostics.json": "427bcde7391ebc6d7b5a55c4ae9df9d106286a5fe061249d0f7e6e73891795a2",
+    "native/08_00018_1/balanced/scan.png": "5f1a17550fa42b093ce5073f4bb6190134b1871e7485590df0e8de14ddaf035f",
+    "native/08_00018_1/balanced/valid.png": "4e4470530d5b34124c62292d4620f0392aea95a148d062934a200070f1670e2f",
+    "native/08_00018_1/framed/backward-map.npz": "f271b8260437bc6cba69df79231bbf5c7bad879c2cca8035f3876f2ce94f739b",
+    "native/08_00018_1/framed/diagnostics.json": "648a27d72b3617dac7aa227c061b1c42222f5b6606d6cdb13e5626e9700540fe",
+    "native/08_00018_1/framed/scan.png": "2f92006a443cc3b0aa6d85bdf61b8a04ed25c11de5019b40c59f2ecb56767c52",
+    "native/08_00018_1/framed/valid.png": "a72a1089d08d9c035a2a1fd0e7c03a595fc421fc11e040354ea8a512ccb3023e",
+    "native/08_00018_1/measured-lines.npz": "6a2032e85c1fcf13febbb2aa4a1599057bdf4d59603305f99a240d0fa90675e8",
+    "native/08_00018_1/prediction-record.json": "b047e300c0ad01bcedc4a2ca1e05c4c2b519a2eb3b117d3701faad409c5b5c67",
+    "native/08_00018_1/textline-framed/backward-map.npz": "f271b8260437bc6cba69df79231bbf5c7bad879c2cca8035f3876f2ce94f739b",
+    "native/08_00018_1/textline-framed/diagnostics.json": "648a27d72b3617dac7aa227c061b1c42222f5b6606d6cdb13e5626e9700540fe",
+    "native/08_00018_1/textline-framed/scan.png": "2f92006a443cc3b0aa6d85bdf61b8a04ed25c11de5019b40c59f2ecb56767c52",
+    "native/08_00018_1/textline-framed/valid.png": "a72a1089d08d9c035a2a1fd0e7c03a595fc421fc11e040354ea8a512ccb3023e",
+    "native/10_00041_1/balanced/backward-map.npz": "b83aa617c347afe1c1fbc6ac05aef78959a4aecff5faedc54b6355c8ed17ef11",
+    "native/10_00041_1/balanced/diagnostics.json": "2c55c0ec7941f4261a955cf70cfdbd0bfe5ab56be216b14302e6b1e7792da89e",
+    "native/10_00041_1/balanced/scan.png": "143f6392215695cb54528d538f2fa515381760765c6216b75a000999b896728c",
+    "native/10_00041_1/balanced/valid.png": "7aaf263ebb04944a3eb2532f9be68ba17b84932bba78069a292ec412e01ae0d6",
+    "native/10_00041_1/framed/backward-map.npz": "f13158fbd0112242edc42db0c93e22bb58a36d89eb83db64c3edd4562765fe46",
+    "native/10_00041_1/framed/diagnostics.json": "a9737a4eb7e4340259035d69b6358e670e236c7822e4eeeec91ef9cc7f88691f",
+    "native/10_00041_1/framed/scan.png": "1bde808fe3a5233ef3cf972bc77d090a02b88896979b11b45c6ae3368a779657",
+    "native/10_00041_1/framed/valid.png": "c39f8140711a24f5e33744a52ce050fc279093692bcc45989948123557ced711",
+    "native/10_00041_1/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "native/10_00041_1/prediction-record.json": "34809c9769c49837c5654ba050320ac5b656f04e7fe3f85914898abd465d66e7",
+    "native/10_00041_1/textline-framed/backward-map.npz": "f13158fbd0112242edc42db0c93e22bb58a36d89eb83db64c3edd4562765fe46",
+    "native/10_00041_1/textline-framed/diagnostics.json": "a9737a4eb7e4340259035d69b6358e670e236c7822e4eeeec91ef9cc7f88691f",
+    "native/10_00041_1/textline-framed/scan.png": "1bde808fe3a5233ef3cf972bc77d090a02b88896979b11b45c6ae3368a779657",
+    "native/10_00041_1/textline-framed/valid.png": "c39f8140711a24f5e33744a52ce050fc279093692bcc45989948123557ced711",
+    "protocol.md": "cf1d69211b601436afc9cc4cd352ca0950e4308468cf9133fdb99f16bc39cf9d",
+    "uvdoc/00000/balanced/backward-map.npz": "a9e0c6022631e7a7a5d28df3e3397316995ea46903e74007582c8b3064242bbe",
+    "uvdoc/00000/balanced/diagnostics.json": "059bded682e50f25a2d934f289ec694bfbd7bfb1053d66ae8c92cb3821f293ac",
+    "uvdoc/00000/balanced/scan.png": "b13ed5d93a331e2cfc297d08d2d8965fe030fe0fb62633fe9eab0af179f9c5df",
+    "uvdoc/00000/balanced/valid.png": "577cdfbb8e08bde2aec307b935e0ca4647e63cf11f0bfe41bc18422de7d75f29",
+    "uvdoc/00000/framed/backward-map.npz": "a9e0c6022631e7a7a5d28df3e3397316995ea46903e74007582c8b3064242bbe",
+    "uvdoc/00000/framed/diagnostics.json": "059bded682e50f25a2d934f289ec694bfbd7bfb1053d66ae8c92cb3821f293ac",
+    "uvdoc/00000/framed/scan.png": "b13ed5d93a331e2cfc297d08d2d8965fe030fe0fb62633fe9eab0af179f9c5df",
+    "uvdoc/00000/framed/valid.png": "577cdfbb8e08bde2aec307b935e0ca4647e63cf11f0bfe41bc18422de7d75f29",
+    "uvdoc/00000/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00000/prediction-record.json": "87fbf9948e16f2127dbf1090c8f7daa2bb91cae842e1f049ec2e7ae01e6599a2",
+    "uvdoc/00000/textline-framed/backward-map.npz": "a9e0c6022631e7a7a5d28df3e3397316995ea46903e74007582c8b3064242bbe",
+    "uvdoc/00000/textline-framed/diagnostics.json": "059bded682e50f25a2d934f289ec694bfbd7bfb1053d66ae8c92cb3821f293ac",
+    "uvdoc/00000/textline-framed/scan.png": "b13ed5d93a331e2cfc297d08d2d8965fe030fe0fb62633fe9eab0af179f9c5df",
+    "uvdoc/00000/textline-framed/valid.png": "577cdfbb8e08bde2aec307b935e0ca4647e63cf11f0bfe41bc18422de7d75f29",
+    "uvdoc/00001/balanced/backward-map.npz": "2a0ea058e65c3944c591626a6406bcee1083f06e37f4c95ea6c3b47bdf923941",
+    "uvdoc/00001/balanced/diagnostics.json": "a965b1f2b4ebaf7f10054e435337405b99a3b2444d9a928a3d1c024f1f5dde7e",
+    "uvdoc/00001/balanced/scan.png": "546bd980c3008d8e632e34d587af312aa0abac68aa35ab136a7791cc4db75525",
+    "uvdoc/00001/balanced/valid.png": "55347d6cc6a98c56d9236017ee55d5cdd142177f8864befae79f8a19e5edd6cd",
+    "uvdoc/00001/framed/backward-map.npz": "2a0ea058e65c3944c591626a6406bcee1083f06e37f4c95ea6c3b47bdf923941",
+    "uvdoc/00001/framed/diagnostics.json": "a965b1f2b4ebaf7f10054e435337405b99a3b2444d9a928a3d1c024f1f5dde7e",
+    "uvdoc/00001/framed/scan.png": "546bd980c3008d8e632e34d587af312aa0abac68aa35ab136a7791cc4db75525",
+    "uvdoc/00001/framed/valid.png": "55347d6cc6a98c56d9236017ee55d5cdd142177f8864befae79f8a19e5edd6cd",
+    "uvdoc/00001/measured-lines.npz": "d8fa51cf445bd0bc527ddea52935a4352194e24e89c6a20746a1516ad9b72c3c",
+    "uvdoc/00001/prediction-record.json": "62695706e69f2c5842053ab2e12acc3a1d08b4299928abfa58930968b477c826",
+    "uvdoc/00001/textline-framed/backward-map.npz": "2a0ea058e65c3944c591626a6406bcee1083f06e37f4c95ea6c3b47bdf923941",
+    "uvdoc/00001/textline-framed/diagnostics.json": "a965b1f2b4ebaf7f10054e435337405b99a3b2444d9a928a3d1c024f1f5dde7e",
+    "uvdoc/00001/textline-framed/scan.png": "546bd980c3008d8e632e34d587af312aa0abac68aa35ab136a7791cc4db75525",
+    "uvdoc/00001/textline-framed/valid.png": "55347d6cc6a98c56d9236017ee55d5cdd142177f8864befae79f8a19e5edd6cd",
+    "uvdoc/00002/balanced/backward-map.npz": "be987df01b1816320f99edcac61be6ca4043d5dc2399e561fed6fb584d9d5c44",
+    "uvdoc/00002/framed/backward-map.npz": "be987df01b1816320f99edcac61be6ca4043d5dc2399e561fed6fb584d9d5c44",
+    "uvdoc/00002/measured-lines.npz": "8442f2f2509f6b7741af1cda0153ca3709bd9077c78236e3324711782ced3ad6",
+    "uvdoc/00002/prediction-record.json": "6ee5bfa2e46083794d0a32bd192b228344616944b267f6c31007141e77a6d029",
+    "uvdoc/00002/textline-framed/backward-map.npz": "be987df01b1816320f99edcac61be6ca4043d5dc2399e561fed6fb584d9d5c44",
+    "uvdoc/00003/balanced/backward-map.npz": "c0ce8ef58f2f9b3cc942f110cc3f2a14ee261c8e1968aa0e243a246db29d2595",
+    "uvdoc/00003/framed/backward-map.npz": "c0ce8ef58f2f9b3cc942f110cc3f2a14ee261c8e1968aa0e243a246db29d2595",
+    "uvdoc/00003/measured-lines.npz": "510f2f3bb8f3a19cf8b46344fdf3097471fd3451b183c8b262f1c263a225ae45",
+    "uvdoc/00003/prediction-record.json": "ef5556feeca331b3c57fd25b6b7f2dfd5310b5febc3c2cc11bf9e42359ba5b68",
+    "uvdoc/00003/textline-framed/backward-map.npz": "c0ce8ef58f2f9b3cc942f110cc3f2a14ee261c8e1968aa0e243a246db29d2595",
+    "uvdoc/00004/balanced/backward-map.npz": "8854669d8579341fe8f48a2806b0ee446d6b95004ce6c6c40c5fd312d532853c",
+    "uvdoc/00004/framed/backward-map.npz": "8854669d8579341fe8f48a2806b0ee446d6b95004ce6c6c40c5fd312d532853c",
+    "uvdoc/00004/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00004/prediction-record.json": "c05c03babc44840f7ab63c6dea8ba18e5029d456461bbc807713f6c38487648a",
+    "uvdoc/00004/textline-framed/backward-map.npz": "8854669d8579341fe8f48a2806b0ee446d6b95004ce6c6c40c5fd312d532853c",
+    "uvdoc/00005/balanced/backward-map.npz": "b637e3f497f53244f29a2c6d13e5b1c7f2a84691486ab98c33745cc76058a428",
+    "uvdoc/00005/framed/backward-map.npz": "b637e3f497f53244f29a2c6d13e5b1c7f2a84691486ab98c33745cc76058a428",
+    "uvdoc/00005/measured-lines.npz": "ddc032af3d9b2eb541dfda8ca51d67109bfeddf10a54ad720963fe270f3528c9",
+    "uvdoc/00005/prediction-record.json": "d296a470079b898c97e0328c99eefd2a33b4bcf6d5db771e9a48014c1fcce91f",
+    "uvdoc/00005/textline-framed/backward-map.npz": "b637e3f497f53244f29a2c6d13e5b1c7f2a84691486ab98c33745cc76058a428",
+    "uvdoc/00006/balanced/backward-map.npz": "0e58a288647b6efc1d759444a2d000266455a9c10e73ba30fd594513bd13086d",
+    "uvdoc/00006/framed/backward-map.npz": "0e58a288647b6efc1d759444a2d000266455a9c10e73ba30fd594513bd13086d",
+    "uvdoc/00006/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00006/prediction-record.json": "97e39caea81fcc5bef4698e6cef70193b38cf39508387832ad31af603e48f11f",
+    "uvdoc/00006/textline-framed/backward-map.npz": "0e58a288647b6efc1d759444a2d000266455a9c10e73ba30fd594513bd13086d",
+    "uvdoc/00007/balanced/backward-map.npz": "554e5635e0e3e1e7daf214111f3157f69f59e7348507345b71445de4d562f105",
+    "uvdoc/00007/framed/backward-map.npz": "554e5635e0e3e1e7daf214111f3157f69f59e7348507345b71445de4d562f105",
+    "uvdoc/00007/measured-lines.npz": "b4cdce88bf190b0aab6df4c4625725c6897e6117e1e5b8d286eda8084de8a162",
+    "uvdoc/00007/prediction-record.json": "d9af773bbd3b57d10c09126817440995cce807659d1988cd72d5b7112a0685b4",
+    "uvdoc/00007/textline-framed/backward-map.npz": "554e5635e0e3e1e7daf214111f3157f69f59e7348507345b71445de4d562f105",
+    "uvdoc/00008/balanced/backward-map.npz": "ff1602e0e482654e2acbfedc226ebd039e0bb364266d4614f0ce19234a507ec0",
+    "uvdoc/00008/framed/backward-map.npz": "ff1602e0e482654e2acbfedc226ebd039e0bb364266d4614f0ce19234a507ec0",
+    "uvdoc/00008/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00008/prediction-record.json": "9d16e096dcf73d23ac8de49b08a34a750920ddb007a9855b0b1e4c81752b8485",
+    "uvdoc/00008/textline-framed/backward-map.npz": "ff1602e0e482654e2acbfedc226ebd039e0bb364266d4614f0ce19234a507ec0",
+    "uvdoc/00009/balanced/backward-map.npz": "895d995fcad3305279c7cd53d033292247eaedb01015851997638ff72f924313",
+    "uvdoc/00009/framed/backward-map.npz": "895d995fcad3305279c7cd53d033292247eaedb01015851997638ff72f924313",
+    "uvdoc/00009/measured-lines.npz": "0e9b30e988b2558ed2ca2a58e7f8500fe8766637c56559dfc205895fb33d3a43",
+    "uvdoc/00009/prediction-record.json": "a60b6d38b1f1c5ef17e541bb62407b2d482f1584f13fae269d7c6e8ac6a44157",
+    "uvdoc/00009/textline-framed/backward-map.npz": "895d995fcad3305279c7cd53d033292247eaedb01015851997638ff72f924313",
+    "uvdoc/00010/balanced/backward-map.npz": "f5daf5be0bb5c04327706caddd46f6398da9cee6349192e9ef740965e04442d4",
+    "uvdoc/00010/framed/backward-map.npz": "f5daf5be0bb5c04327706caddd46f6398da9cee6349192e9ef740965e04442d4",
+    "uvdoc/00010/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00010/prediction-record.json": "4b7934cbb05cf9c74d022b112361bdc33babde6f1fe564a74140c9e28d4806df",
+    "uvdoc/00010/textline-framed/backward-map.npz": "f5daf5be0bb5c04327706caddd46f6398da9cee6349192e9ef740965e04442d4",
+    "uvdoc/00011/balanced/backward-map.npz": "e962a5daef138a2cc091ce849babb907e4d66ed05f5c55d26da8c2f564ac9d88",
+    "uvdoc/00011/framed/backward-map.npz": "e962a5daef138a2cc091ce849babb907e4d66ed05f5c55d26da8c2f564ac9d88",
+    "uvdoc/00011/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00011/prediction-record.json": "9e2689a65731c107703a2263a50b1864491d28822a396126a193c4299ec5c843",
+    "uvdoc/00011/textline-framed/backward-map.npz": "e962a5daef138a2cc091ce849babb907e4d66ed05f5c55d26da8c2f564ac9d88",
+    "uvdoc/00012/balanced/backward-map.npz": "7637f3d19a59849e8586101992100cb344390c314326005b0d65b660e0e3306f",
+    "uvdoc/00012/framed/backward-map.npz": "7637f3d19a59849e8586101992100cb344390c314326005b0d65b660e0e3306f",
+    "uvdoc/00012/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00012/prediction-record.json": "55aa17b0fd1a73df6a398e199581ebcc1bc687b1e6703f21d64fef8f5e171907",
+    "uvdoc/00012/textline-framed/backward-map.npz": "7637f3d19a59849e8586101992100cb344390c314326005b0d65b660e0e3306f",
+    "uvdoc/00013/balanced/backward-map.npz": "dd4bf73649f9644fc4ab70c5e012ad8c57b60eabb76a22854632840a1755b649",
+    "uvdoc/00013/framed/backward-map.npz": "dd4bf73649f9644fc4ab70c5e012ad8c57b60eabb76a22854632840a1755b649",
+    "uvdoc/00013/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00013/prediction-record.json": "9f9aefe52e1a7f7e880d204df575737f0339fb4edb19ea02761e6b520eb539e9",
+    "uvdoc/00013/textline-framed/backward-map.npz": "dd4bf73649f9644fc4ab70c5e012ad8c57b60eabb76a22854632840a1755b649",
+    "uvdoc/00014/balanced/backward-map.npz": "431e63183f20e4483f069ed9a1c56496d84a5a6f56a37a6ec64403bda0db4fcd",
+    "uvdoc/00014/framed/backward-map.npz": "431e63183f20e4483f069ed9a1c56496d84a5a6f56a37a6ec64403bda0db4fcd",
+    "uvdoc/00014/measured-lines.npz": "2fac87605a4f69c42babd9f32fce5d97550c2ab7d14928adbaf0d5a86bd59b6d",
+    "uvdoc/00014/prediction-record.json": "99e73de4d0f1e9796c47ad7ddaff9660a434d449197f54b23da39320451d9434",
+    "uvdoc/00014/textline-framed/backward-map.npz": "431e63183f20e4483f069ed9a1c56496d84a5a6f56a37a6ec64403bda0db4fcd",
+    "uvdoc/00015/balanced/backward-map.npz": "dade8386ea27ad1b1caceefee05d61c15fd4c2ac15021bb5affb3c75a510499a",
+    "uvdoc/00015/framed/backward-map.npz": "dade8386ea27ad1b1caceefee05d61c15fd4c2ac15021bb5affb3c75a510499a",
+    "uvdoc/00015/measured-lines.npz": "6967f2b3fd1d6a5035ff38a931ce939d868236a7d7da95be8dae6c89a3c049a3",
+    "uvdoc/00015/prediction-record.json": "8386a29a005d05f6475e78a0f8a1795e20a85458e753426b271687f613ae5fd1",
+    "uvdoc/00015/textline-framed/backward-map.npz": "dade8386ea27ad1b1caceefee05d61c15fd4c2ac15021bb5affb3c75a510499a",
+    "uvdoc/00016/balanced/backward-map.npz": "cb2d76c2f9889f850e020df5231e814283c05a41916455a89241b6493bb6783b",
+    "uvdoc/00016/framed/backward-map.npz": "cb2d76c2f9889f850e020df5231e814283c05a41916455a89241b6493bb6783b",
+    "uvdoc/00016/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00016/prediction-record.json": "ca8e108091b7e723bfa25cf3e96b40f22fc3c1b3c0767f13652ed0cb0a4f0206",
+    "uvdoc/00016/textline-framed/backward-map.npz": "cb2d76c2f9889f850e020df5231e814283c05a41916455a89241b6493bb6783b",
+    "uvdoc/00017/balanced/backward-map.npz": "b79e5bf381f662b1d0fe84f3284debebf61e83d2143732bfda0906c5533814f0",
+    "uvdoc/00017/framed/backward-map.npz": "b79e5bf381f662b1d0fe84f3284debebf61e83d2143732bfda0906c5533814f0",
+    "uvdoc/00017/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00017/prediction-record.json": "6c3b6fb9777671c80283f0d190cd1a9ad315d20a86e18ac4197581533e2e7b1e",
+    "uvdoc/00017/textline-framed/backward-map.npz": "b79e5bf381f662b1d0fe84f3284debebf61e83d2143732bfda0906c5533814f0",
+    "uvdoc/00018/balanced/backward-map.npz": "caf51dbd6266bee86cf255339562373bd4b40971406a16f9de6462ccc2795051",
+    "uvdoc/00018/framed/backward-map.npz": "caf51dbd6266bee86cf255339562373bd4b40971406a16f9de6462ccc2795051",
+    "uvdoc/00018/measured-lines.npz": "aedd3740885b3e6bb2b89d1ac538ff42978817efe07b179f3f8a82d8a8e0ea0b",
+    "uvdoc/00018/prediction-record.json": "6825c5017d51366481b0d7d73a68428d13d60c5b4955ad268679cea099c75bf8",
+    "uvdoc/00018/textline-framed/backward-map.npz": "caf51dbd6266bee86cf255339562373bd4b40971406a16f9de6462ccc2795051",
+    "uvdoc/00019/balanced/backward-map.npz": "943b82e80164395d79ef6b97bd9b31ee0193b9e033f59d9b54783c6b2f935605",
+    "uvdoc/00019/framed/backward-map.npz": "943b82e80164395d79ef6b97bd9b31ee0193b9e033f59d9b54783c6b2f935605",
+    "uvdoc/00019/measured-lines.npz": "9af27c2f0bd54f51878048e9c869724dad00e0a9be1f6200418b4d22f709a610",
+    "uvdoc/00019/prediction-record.json": "ab7e78225ee871d9825fd642a4992a81cf91b9e0325f2e19327bf7a0e3b81cb6",
+    "uvdoc/00019/textline-framed/backward-map.npz": "943b82e80164395d79ef6b97bd9b31ee0193b9e033f59d9b54783c6b2f935605",
+    "uvdoc/00020/balanced/backward-map.npz": "14052689f4595686798b84e43b240e51125724f1a655485881dfc9a8ef4b68a6",
+    "uvdoc/00020/framed/backward-map.npz": "14052689f4595686798b84e43b240e51125724f1a655485881dfc9a8ef4b68a6",
+    "uvdoc/00020/measured-lines.npz": "0864835cff6afd4cd47d8acb2a8a46c07b95176e32d39c2edae1de1bb67ab171",
+    "uvdoc/00020/prediction-record.json": "99c088b80dce70b109acb5b5ff400fba5d6168af0dc037f32b03031af6230fbe",
+    "uvdoc/00020/textline-framed/backward-map.npz": "14052689f4595686798b84e43b240e51125724f1a655485881dfc9a8ef4b68a6",
+    "uvdoc/00021/balanced/backward-map.npz": "a4be0a4f6cf3ecf2fc98b6e332834022bb5ef363a2d953730759e6e5b282f20a",
+    "uvdoc/00021/framed/backward-map.npz": "a4be0a4f6cf3ecf2fc98b6e332834022bb5ef363a2d953730759e6e5b282f20a",
+    "uvdoc/00021/measured-lines.npz": "fefb7244b03b200f0ff16f66f23ce66321fe73aa2a9bcdd346e6cce3f7e7884c",
+    "uvdoc/00021/prediction-record.json": "a64be2924be8a61e80c9a0c6be38cb8b9704a9aff7ceee1022ca5a98ba05a865",
+    "uvdoc/00021/textline-framed/backward-map.npz": "a4be0a4f6cf3ecf2fc98b6e332834022bb5ef363a2d953730759e6e5b282f20a",
+    "uvdoc/00022/balanced/backward-map.npz": "ae5b8e3a4ff4a9e632d81c8c274fc7b491bc778a87353075d6a09805bb34e722",
+    "uvdoc/00022/framed/backward-map.npz": "ae5b8e3a4ff4a9e632d81c8c274fc7b491bc778a87353075d6a09805bb34e722",
+    "uvdoc/00022/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00022/prediction-record.json": "ebcb76c26707b89ca94a9848ea8e8393ce34ca80231b341c51256a69a92e7d97",
+    "uvdoc/00022/textline-framed/backward-map.npz": "ae5b8e3a4ff4a9e632d81c8c274fc7b491bc778a87353075d6a09805bb34e722",
+    "uvdoc/00023/balanced/backward-map.npz": "c6a052e46e9f9f5bcacb3b9b46986d67bf1f27f533165ec96731f246bef70f37",
+    "uvdoc/00023/framed/backward-map.npz": "c6a052e46e9f9f5bcacb3b9b46986d67bf1f27f533165ec96731f246bef70f37",
+    "uvdoc/00023/measured-lines.npz": "cea8df2a875106c20a94da4b67ed8115b044306535276f7059bc265d4f2decf5",
+    "uvdoc/00023/prediction-record.json": "bc9792ba82e5190581ec836adead26412b2fc05caab4ef4ae5c44bdc86b64cb6",
+    "uvdoc/00023/textline-framed/backward-map.npz": "c6a052e46e9f9f5bcacb3b9b46986d67bf1f27f533165ec96731f246bef70f37",
+    "uvdoc/00024/balanced/backward-map.npz": "7e95d34dbbaca7952559dfd1bafc0ca2994baaae898d0e69d4376d6c1482d46d",
+    "uvdoc/00024/framed/backward-map.npz": "7e95d34dbbaca7952559dfd1bafc0ca2994baaae898d0e69d4376d6c1482d46d",
+    "uvdoc/00024/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00024/prediction-record.json": "6c5f35f01e26b0de7f3bc0fd1b4527b75cfe90625da7dc33dfa37b313805a3fb",
+    "uvdoc/00024/textline-framed/backward-map.npz": "7e95d34dbbaca7952559dfd1bafc0ca2994baaae898d0e69d4376d6c1482d46d",
+    "uvdoc/00025/balanced/backward-map.npz": "440b522c2b035ae4a603e7d2f683101a88a8852463a4cc250c2467f82660f95b",
+    "uvdoc/00025/framed/backward-map.npz": "440b522c2b035ae4a603e7d2f683101a88a8852463a4cc250c2467f82660f95b",
+    "uvdoc/00025/measured-lines.npz": "bf3924c51ab9d381a63288290da0a85ce0b3415d70dc055cd3d9dab70c397b84",
+    "uvdoc/00025/prediction-record.json": "2919918511a91b233684a097a07fea511ba8ed054be07defc2b64b3ad1e30191",
+    "uvdoc/00025/textline-framed/backward-map.npz": "440b522c2b035ae4a603e7d2f683101a88a8852463a4cc250c2467f82660f95b",
+    "uvdoc/00026/balanced/backward-map.npz": "cdb944470ce4b953f8c052cd872484a2624d3bc3c40b4993878ea5f4a4e0e127",
+    "uvdoc/00026/framed/backward-map.npz": "cdb944470ce4b953f8c052cd872484a2624d3bc3c40b4993878ea5f4a4e0e127",
+    "uvdoc/00026/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00026/prediction-record.json": "2626c6519bdea7dcdf15dd793d34ac3526d8a24eb831f53a15b40c61b7298af6",
+    "uvdoc/00026/textline-framed/backward-map.npz": "cdb944470ce4b953f8c052cd872484a2624d3bc3c40b4993878ea5f4a4e0e127",
+    "uvdoc/00027/balanced/backward-map.npz": "cff9f1d97511c37838ee8703675f6a4bde05f3a2b3ba9a1c8647c92811efcbb7",
+    "uvdoc/00027/framed/backward-map.npz": "cff9f1d97511c37838ee8703675f6a4bde05f3a2b3ba9a1c8647c92811efcbb7",
+    "uvdoc/00027/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00027/prediction-record.json": "b896a03a5472adab70884dcf5ae32df6dd30351904a24bc3bb5fe8a0817739d6",
+    "uvdoc/00027/textline-framed/backward-map.npz": "cff9f1d97511c37838ee8703675f6a4bde05f3a2b3ba9a1c8647c92811efcbb7",
+    "uvdoc/00028/balanced/backward-map.npz": "58d2ea4a770dcba7bb1fa98018719f80de364f03d3f1a912ace02220b7b5c794",
+    "uvdoc/00028/framed/backward-map.npz": "58d2ea4a770dcba7bb1fa98018719f80de364f03d3f1a912ace02220b7b5c794",
+    "uvdoc/00028/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00028/prediction-record.json": "aaaad3ca9147c4dc55e5e1b32cb2f307643c7b0a8af987d89340fd3720135ca4",
+    "uvdoc/00028/textline-framed/backward-map.npz": "58d2ea4a770dcba7bb1fa98018719f80de364f03d3f1a912ace02220b7b5c794",
+    "uvdoc/00029/balanced/backward-map.npz": "578725a1b94586751203dd220e076690d83ef3036ca68663528d785dbd2ce782",
+    "uvdoc/00029/framed/backward-map.npz": "578725a1b94586751203dd220e076690d83ef3036ca68663528d785dbd2ce782",
+    "uvdoc/00029/measured-lines.npz": "e6b8d8cb044d01cd2abda0c2912ee4d629cf41b4ec7e563886bc73726835bbe2",
+    "uvdoc/00029/prediction-record.json": "a32c5e3fa9f5a31460b2a0878099a1d39d3730f9e7b09e0396228c0da2228332",
+    "uvdoc/00029/textline-framed/backward-map.npz": "578725a1b94586751203dd220e076690d83ef3036ca68663528d785dbd2ce782",
+    "uvdoc/00030/balanced/backward-map.npz": "6701e9054b09f6dfac7819418469093c9e649427befabf8159ec0c810ac3ac61",
+    "uvdoc/00030/framed/backward-map.npz": "6701e9054b09f6dfac7819418469093c9e649427befabf8159ec0c810ac3ac61",
+    "uvdoc/00030/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00030/prediction-record.json": "624cae76be2c2d60f1cc431e35fe4615181a63e1f19d4d7621c71fdb833b8540",
+    "uvdoc/00030/textline-framed/backward-map.npz": "6701e9054b09f6dfac7819418469093c9e649427befabf8159ec0c810ac3ac61",
+    "uvdoc/00031/balanced/backward-map.npz": "ad26dfe3b9f51ed885433aeb53e10d2711e7bcb40416cf8bedd5092da1e78955",
+    "uvdoc/00031/framed/backward-map.npz": "ad26dfe3b9f51ed885433aeb53e10d2711e7bcb40416cf8bedd5092da1e78955",
+    "uvdoc/00031/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00031/prediction-record.json": "ba52accfcd2a9a075564c72410bda67089bdcbe25132892cc1f76f5ace91b144",
+    "uvdoc/00031/textline-framed/backward-map.npz": "ad26dfe3b9f51ed885433aeb53e10d2711e7bcb40416cf8bedd5092da1e78955",
+    "uvdoc/00032/balanced/backward-map.npz": "e0e37a201bc1ec297ec0ef09cdb00546e75404675eb62d393cb1e4bbebdad8b8",
+    "uvdoc/00032/framed/backward-map.npz": "e0e37a201bc1ec297ec0ef09cdb00546e75404675eb62d393cb1e4bbebdad8b8",
+    "uvdoc/00032/measured-lines.npz": "8ccc01c2b299a404f10b6b8981717903d87eb68fcbb09f8dfab9e6d1da2502d6",
+    "uvdoc/00032/prediction-record.json": "4722c49aba6f7d79ae5b6536f938022025e2ed1a72faeca342bbce87502244a4",
+    "uvdoc/00032/textline-framed/backward-map.npz": "e0e37a201bc1ec297ec0ef09cdb00546e75404675eb62d393cb1e4bbebdad8b8",
+    "uvdoc/00033/balanced/backward-map.npz": "ff378a8b0e18b0ddcd43b0cff23ca2b4c707ba9c09517bb233e3d2bc0e860119",
+    "uvdoc/00033/framed/backward-map.npz": "ff378a8b0e18b0ddcd43b0cff23ca2b4c707ba9c09517bb233e3d2bc0e860119",
+    "uvdoc/00033/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00033/prediction-record.json": "b6eae1164fc369bdf7f31998c1a2f8eaaf772bfb751d6910bb6e5e3bcfc3aa37",
+    "uvdoc/00033/textline-framed/backward-map.npz": "ff378a8b0e18b0ddcd43b0cff23ca2b4c707ba9c09517bb233e3d2bc0e860119",
+    "uvdoc/00034/balanced/backward-map.npz": "372eff0972a766eaf3df37059d0f3b1bd07d58c32aa7afec934b3ea54295d20c",
+    "uvdoc/00034/framed/backward-map.npz": "372eff0972a766eaf3df37059d0f3b1bd07d58c32aa7afec934b3ea54295d20c",
+    "uvdoc/00034/measured-lines.npz": "a1f1ae68c218757cff2834be1a324fc91fb5667c7b11976d6b73fd11b22cde9d",
+    "uvdoc/00034/prediction-record.json": "f1d2cc0c92a88650ef7042af1261b65fa1076f1d626a0b5f5646e75e3567dcfc",
+    "uvdoc/00034/textline-framed/backward-map.npz": "372eff0972a766eaf3df37059d0f3b1bd07d58c32aa7afec934b3ea54295d20c",
+    "uvdoc/00035/balanced/backward-map.npz": "47723a0d306b709f1b7536490f252d87bb6b258a306e6f4970cee251670c2a93",
+    "uvdoc/00035/framed/backward-map.npz": "21e89ac3765d940dcf9b6f552701e5d9d71ccbf67cac946dbb6f1df8db504d10",
+    "uvdoc/00035/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00035/prediction-record.json": "42542e6b4d841d204b46c6769d8a6fdd09923cffc0fbab7fe1ec409cfa96e064",
+    "uvdoc/00035/textline-framed/backward-map.npz": "21e89ac3765d940dcf9b6f552701e5d9d71ccbf67cac946dbb6f1df8db504d10",
+    "uvdoc/00036/balanced/backward-map.npz": "cb09233227489fd662791ac1645961a893d320b0a4e87dc045757a8bfa9d30b5",
+    "uvdoc/00036/framed/backward-map.npz": "cb09233227489fd662791ac1645961a893d320b0a4e87dc045757a8bfa9d30b5",
+    "uvdoc/00036/measured-lines.npz": "f32701780339c71490edf5a3f8e37bf3ea6227a73fa03239a87772908d2acd54",
+    "uvdoc/00036/prediction-record.json": "670155d8759745b5ca77814ab21e3fb74b6ae42fbaf0159516010e3c08dca0c5",
+    "uvdoc/00036/textline-framed/backward-map.npz": "cb09233227489fd662791ac1645961a893d320b0a4e87dc045757a8bfa9d30b5",
+    "uvdoc/00037/balanced/backward-map.npz": "b05b458f5273da4acebf6a650de9e50bb83c2928a4efef1203971699a8c9fcbc",
+    "uvdoc/00037/framed/backward-map.npz": "b05b458f5273da4acebf6a650de9e50bb83c2928a4efef1203971699a8c9fcbc",
+    "uvdoc/00037/measured-lines.npz": "0ef0df81d92c510ed20eeedff4de3ece904611a447404cbd22c17a00b3257013",
+    "uvdoc/00037/prediction-record.json": "81680f87eeb5a382152921635b68ea31126897a0d1d02e438478ae6c95960a4c",
+    "uvdoc/00037/textline-framed/backward-map.npz": "b05b458f5273da4acebf6a650de9e50bb83c2928a4efef1203971699a8c9fcbc",
+    "uvdoc/00038/balanced/backward-map.npz": "3934bdcb66113fd0c5907b59bd0ab55e4c48f2cf0d268a0836985f9b4140df1e",
+    "uvdoc/00038/framed/backward-map.npz": "3934bdcb66113fd0c5907b59bd0ab55e4c48f2cf0d268a0836985f9b4140df1e",
+    "uvdoc/00038/measured-lines.npz": "d05ab50228ca88e46db9942efcfecd9834765316c6eb68e4d1cf82ad259133e0",
+    "uvdoc/00038/prediction-record.json": "d15d5becf1166e01403e11d19cc2256fa23ce6935fb910e23447006a38b09429",
+    "uvdoc/00038/textline-framed/backward-map.npz": "3934bdcb66113fd0c5907b59bd0ab55e4c48f2cf0d268a0836985f9b4140df1e",
+    "uvdoc/00039/balanced/backward-map.npz": "54ce0465611df7fcd1d1682a1a8d70979b0c8c4864d354cddec717fbadc1e46c",
+    "uvdoc/00039/framed/backward-map.npz": "54ce0465611df7fcd1d1682a1a8d70979b0c8c4864d354cddec717fbadc1e46c",
+    "uvdoc/00039/measured-lines.npz": "4fb53284bc6634e37e1c1585e2a94c6d0ac55f7cf9c3a14843a8a3c2ba812935",
+    "uvdoc/00039/prediction-record.json": "1cc466ade09c94e4b143e14392d04ec11efb1d7cff20b7b409f37b759d3af15f",
+    "uvdoc/00039/textline-framed/backward-map.npz": "54ce0465611df7fcd1d1682a1a8d70979b0c8c4864d354cddec717fbadc1e46c",
+    "uvdoc/00040/balanced/backward-map.npz": "0632bda98d51f14f6a950541735f9f01174faf2ec82fbf61dde723555c4cd4ba",
+    "uvdoc/00040/framed/backward-map.npz": "0632bda98d51f14f6a950541735f9f01174faf2ec82fbf61dde723555c4cd4ba",
+    "uvdoc/00040/measured-lines.npz": "9a81d000f7f75b7908759f438a6befb86e8f296f23a8b6226a01d818f4c05d2a",
+    "uvdoc/00040/prediction-record.json": "5648b75360c4a7162b252764a5ab1cf27429a7085cc50ede3f904517ac3e7079",
+    "uvdoc/00040/textline-framed/backward-map.npz": "0632bda98d51f14f6a950541735f9f01174faf2ec82fbf61dde723555c4cd4ba",
+    "uvdoc/00041/balanced/backward-map.npz": "803c7b51a921b6cc2ab3961469585c29f39b786f14282ff5e1455e5b1dd1f14f",
+    "uvdoc/00041/framed/backward-map.npz": "803c7b51a921b6cc2ab3961469585c29f39b786f14282ff5e1455e5b1dd1f14f",
+    "uvdoc/00041/measured-lines.npz": "1fd50f03c1742ba92f486df3e63ae114448399c0e7f68fafa0c32a105c69bb36",
+    "uvdoc/00041/prediction-record.json": "2e9ad43b05def9d4a15089eba32badde582670c6413b133a1f780b6c5a1f5196",
+    "uvdoc/00041/textline-framed/backward-map.npz": "803c7b51a921b6cc2ab3961469585c29f39b786f14282ff5e1455e5b1dd1f14f",
+    "uvdoc/00042/balanced/backward-map.npz": "45429cc76d27fd7f755b654fb601be0607e5e7d031a223a67f16b74a2ae21063",
+    "uvdoc/00042/framed/backward-map.npz": "45429cc76d27fd7f755b654fb601be0607e5e7d031a223a67f16b74a2ae21063",
+    "uvdoc/00042/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00042/prediction-record.json": "11760116ac01682cb22eaf821256c03357b65226153050c81212d872ac103fb9",
+    "uvdoc/00042/textline-framed/backward-map.npz": "45429cc76d27fd7f755b654fb601be0607e5e7d031a223a67f16b74a2ae21063",
+    "uvdoc/00043/balanced/backward-map.npz": "9f57c7ab2e026fc66d2510340a751f4b3995c4e4926b6aaccd82806feb647459",
+    "uvdoc/00043/framed/backward-map.npz": "9f57c7ab2e026fc66d2510340a751f4b3995c4e4926b6aaccd82806feb647459",
+    "uvdoc/00043/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00043/prediction-record.json": "939e17226b9838034210326c115c690a27d58830e6e738c8fea4c909215ecd40",
+    "uvdoc/00043/textline-framed/backward-map.npz": "9f57c7ab2e026fc66d2510340a751f4b3995c4e4926b6aaccd82806feb647459",
+    "uvdoc/00044/balanced/backward-map.npz": "4098ceb3bedb1a952f6b2aba8d1471a80b9f16acf030e670f4c48286d98dbece",
+    "uvdoc/00044/framed/backward-map.npz": "4098ceb3bedb1a952f6b2aba8d1471a80b9f16acf030e670f4c48286d98dbece",
+    "uvdoc/00044/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00044/prediction-record.json": "83c38f68a04909d6085fa50e2d91a41d50b9ef0cc19e1d0fb159669365160e38",
+    "uvdoc/00044/textline-framed/backward-map.npz": "4098ceb3bedb1a952f6b2aba8d1471a80b9f16acf030e670f4c48286d98dbece",
+    "uvdoc/00045/balanced/backward-map.npz": "3315bfb2086deaadd683a71dffc4c0b7a6f3054f2502a4c8cdeda8443284201e",
+    "uvdoc/00045/framed/backward-map.npz": "3315bfb2086deaadd683a71dffc4c0b7a6f3054f2502a4c8cdeda8443284201e",
+    "uvdoc/00045/measured-lines.npz": "f8e188c11ac52486376402ba964db872e90a9f5956c5150cfeb251a7c075072a",
+    "uvdoc/00045/prediction-record.json": "06d61f5593680717d40d392a254644914fd7b33cf4b3473fff94c03c974df37f",
+    "uvdoc/00045/textline-framed/backward-map.npz": "3315bfb2086deaadd683a71dffc4c0b7a6f3054f2502a4c8cdeda8443284201e",
+    "uvdoc/00046/balanced/backward-map.npz": "31cb7ee6321634b50912fcadee2390be7c0d150dd0637a3435b8211ac3279bd3",
+    "uvdoc/00046/framed/backward-map.npz": "31cb7ee6321634b50912fcadee2390be7c0d150dd0637a3435b8211ac3279bd3",
+    "uvdoc/00046/measured-lines.npz": "e065c81e302da36195aa645199d7f8ff222a7aa6c1cc6ed431c0cacf7f6f62cb",
+    "uvdoc/00046/prediction-record.json": "48a92f694571e414dc9b2eee94453e74982f1c2ea38794441f0d269e670a7a1c",
+    "uvdoc/00046/textline-framed/backward-map.npz": "b3f1c6c0144a175c3f762208050f7b01bb272ba05d8885a62d553b7c3c608dfe",
+    "uvdoc/00046/textline-framed/raw-proposal.npz": "1ce9bf4f20cd5afb5502049c76d6fa765ebdf504e68d238c54bd381c709a19ad",
+    "uvdoc/00047/balanced/backward-map.npz": "b8c7dba3795bce563002b970b5d28b5475d4e44607c4828c8667d6df83fcd49c",
+    "uvdoc/00047/framed/backward-map.npz": "b8c7dba3795bce563002b970b5d28b5475d4e44607c4828c8667d6df83fcd49c",
+    "uvdoc/00047/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "uvdoc/00047/prediction-record.json": "e379d212cb018d642c5bb42bb94da342776110aab0fcb52a0121dee89de6b7e1",
+    "uvdoc/00047/textline-framed/backward-map.npz": "b8c7dba3795bce563002b970b5d28b5475d4e44607c4828c8667d6df83fcd49c",
+    "uvdoc/00048/balanced/backward-map.npz": "aba28261a977ef427f140f198c157fadeb15075004883f4eacd0632a68098e67",
+    "uvdoc/00048/framed/backward-map.npz": "aba28261a977ef427f140f198c157fadeb15075004883f4eacd0632a68098e67",
+    "uvdoc/00048/measured-lines.npz": "8b184468fe7d3d38d3d2868744025db6ffcd8cb63386d86b4bbfd087f890f30b",
+    "uvdoc/00048/prediction-record.json": "9633112471353808ce4b64bf8fb5855f7975bb08820ac95edb8bd81c08dd4548",
+    "uvdoc/00048/textline-framed/backward-map.npz": "aba28261a977ef427f140f198c157fadeb15075004883f4eacd0632a68098e67",
+    "uvdoc/00049/balanced/backward-map.npz": "4be91103e28df94d20bf32997258442f09d467f8f1a04b84afbf0e9eee328ca0",
+    "uvdoc/00049/framed/backward-map.npz": "4be91103e28df94d20bf32997258442f09d467f8f1a04b84afbf0e9eee328ca0",
+    "uvdoc/00049/measured-lines.npz": "f74623359f599d17f18f37eb3f41d74c683d04f128064fdec42d9ebf196475a3",
+    "uvdoc/00049/prediction-record.json": "aaf5530ae83d4bdc5c70d6d3fef52d6ab6825e16adf444e69fda24a6bd2c2786",
+    "uvdoc/00049/textline-framed/backward-map.npz": "4be91103e28df94d20bf32997258442f09d467f8f1a04b84afbf0e9eee328ca0",
+    "warpdoc/curved-0000/balanced/backward-map.npz": "bdd98dc9703b6f0c0eb1d94a2481acb8c9c916b1757a1e4f39712308de00a9db",
+    "warpdoc/curved-0000/balanced/diagnostics.json": "e1793c7b8213b7f5307ed0df36c214fad65824522b060cd46a8020661e67302d",
+    "warpdoc/curved-0000/balanced/scan.png": "285f650e32c7f0e676e7906dfcac96591ce8cdf7e4710973d09742fbbe999c12",
+    "warpdoc/curved-0000/balanced/valid.png": "4b1bca5b375c5dd130c0f446f30839c94077b697ea9cef8a74204e6ee1b3441d",
+    "warpdoc/curved-0000/framed/backward-map.npz": "ad21b940638ee14e1cc9313a4349d21ebad32737af454696597cda53589094ac",
+    "warpdoc/curved-0000/framed/diagnostics.json": "edcd184146e35037887aa063380a6f030b23055fe3f048203c442c617f554025",
+    "warpdoc/curved-0000/framed/scan.png": "41a6fb6498a9ed32d55ddc4b121c69b659582df366aae93c393136323a0aae3f",
+    "warpdoc/curved-0000/framed/valid.png": "f666fb105d2190ef6476da174dd1f12c9548909e2a86d9e8ce268638abc3c932",
+    "warpdoc/curved-0000/measured-lines.npz": "487c3abf024091af32232c8f7e361b4cbc67ad555d4b59e9a4ae7fe487db0bd1",
+    "warpdoc/curved-0000/prediction-record.json": "d2ae9b3192132af59ce975eb9c3e70a2a4f9c0bb50d5e47bf4f126f7b92eed31",
+    "warpdoc/curved-0000/textline-framed/backward-map.npz": "ad21b940638ee14e1cc9313a4349d21ebad32737af454696597cda53589094ac",
+    "warpdoc/curved-0000/textline-framed/diagnostics.json": "edcd184146e35037887aa063380a6f030b23055fe3f048203c442c617f554025",
+    "warpdoc/curved-0000/textline-framed/scan.png": "41a6fb6498a9ed32d55ddc4b121c69b659582df366aae93c393136323a0aae3f",
+    "warpdoc/curved-0000/textline-framed/valid.png": "f666fb105d2190ef6476da174dd1f12c9548909e2a86d9e8ce268638abc3c932",
+    "warpdoc/curved-0001/balanced/backward-map.npz": "991e67205a564ef92863ca4041ed595cfdac9c0b791e159000d0495499a5c978",
+    "warpdoc/curved-0001/balanced/diagnostics.json": "a77e87af6275bc61aea141824bc29ea3d4201d7505a0713074aafa5500ae023e",
+    "warpdoc/curved-0001/balanced/scan.png": "89d2ba5e386e73e2e06506bfdaaa4967d7956804c1c821a4e61d4b5f290b16e3",
+    "warpdoc/curved-0001/balanced/valid.png": "4b1bca5b375c5dd130c0f446f30839c94077b697ea9cef8a74204e6ee1b3441d",
+    "warpdoc/curved-0001/framed/backward-map.npz": "4b3886dea918912e7d6a63374d6da6b72ea92b421b234177a29e9b8a6f602dc5",
+    "warpdoc/curved-0001/framed/diagnostics.json": "8c1bb16213fa9612fb0020575cfbca07e0fd790772f73eed30509a927ee9efa9",
+    "warpdoc/curved-0001/framed/scan.png": "d9632a196987ffa3f3ac5518f3c724a1748de560813fbb12a291bfabe226f2f2",
+    "warpdoc/curved-0001/framed/valid.png": "f413474bc41a57cd227fe3ed6a63efbe88313aabc0ca32dc1bb6d18dff39e66f",
+    "warpdoc/curved-0001/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/curved-0001/prediction-record.json": "0a7928327a8cec04958a668a3e9c99cbf4c711b24db0124b55782eeaf4577567",
+    "warpdoc/curved-0001/textline-framed/backward-map.npz": "4b3886dea918912e7d6a63374d6da6b72ea92b421b234177a29e9b8a6f602dc5",
+    "warpdoc/curved-0001/textline-framed/diagnostics.json": "8c1bb16213fa9612fb0020575cfbca07e0fd790772f73eed30509a927ee9efa9",
+    "warpdoc/curved-0001/textline-framed/scan.png": "d9632a196987ffa3f3ac5518f3c724a1748de560813fbb12a291bfabe226f2f2",
+    "warpdoc/curved-0001/textline-framed/valid.png": "f413474bc41a57cd227fe3ed6a63efbe88313aabc0ca32dc1bb6d18dff39e66f",
+    "warpdoc/fold-0000/balanced/backward-map.npz": "0b0d87b102a10f884ef84d49b5c11e2dc4b22e0035534ff41a11a032a0022c95",
+    "warpdoc/fold-0000/balanced/diagnostics.json": "850e5994c877b63f39e210c812c2d8ece79434176779a0460749913812cb5f81",
+    "warpdoc/fold-0000/balanced/scan.png": "1e55aa1f231e1fad3e9b65671e7098e0f21cf00dc9e6b783619e52452c67c994",
+    "warpdoc/fold-0000/balanced/valid.png": "b87e0832a4ab1afcc9af957ffddbcfaab6be3ad913f894725090e39c4bed5fab",
+    "warpdoc/fold-0000/framed/backward-map.npz": "8e90f19d43703ced372b6a1f3a4e4a252d38c25beb7b932cb482b1e30060c525",
+    "warpdoc/fold-0000/framed/diagnostics.json": "90ef2e1b0e49b50cd5b900f90000bfc4f6b4433ab22c914fc17ad2dfa445ce13",
+    "warpdoc/fold-0000/framed/scan.png": "323954052cb474c1990d45679151f32c0524c1c79610f87afdf563fe73395aad",
+    "warpdoc/fold-0000/framed/valid.png": "dfe7237e9b1cd898093ee8f5239c0324d7079566a95d460aaa70d0cb59192f9d",
+    "warpdoc/fold-0000/measured-lines.npz": "0e7b2536043396d76fe49d64c445225fdc45f151801f7999dd5eaf04b3307a6c",
+    "warpdoc/fold-0000/prediction-record.json": "cc633079e0992a1a319fcf3491e9eec9ce9f7d759b343c53e6c0d932ddf90dfa",
+    "warpdoc/fold-0000/textline-framed/backward-map.npz": "8e90f19d43703ced372b6a1f3a4e4a252d38c25beb7b932cb482b1e30060c525",
+    "warpdoc/fold-0000/textline-framed/diagnostics.json": "90ef2e1b0e49b50cd5b900f90000bfc4f6b4433ab22c914fc17ad2dfa445ce13",
+    "warpdoc/fold-0000/textline-framed/scan.png": "323954052cb474c1990d45679151f32c0524c1c79610f87afdf563fe73395aad",
+    "warpdoc/fold-0000/textline-framed/valid.png": "dfe7237e9b1cd898093ee8f5239c0324d7079566a95d460aaa70d0cb59192f9d",
+    "warpdoc/fold-0001/balanced/backward-map.npz": "528bf96b985de507a2482e43d372cd017ee7b1f6c57ad5b8153ac23e7b2deac0",
+    "warpdoc/fold-0001/balanced/diagnostics.json": "e114e3312444204932676be8cb4bcb06ee9e07770d0d488020e20065b0883a7e",
+    "warpdoc/fold-0001/balanced/scan.png": "a311bbf8959368ef08be562302b758e3628b3f489a26669eedd2a9ceb2a67c52",
+    "warpdoc/fold-0001/balanced/valid.png": "5a4a45b87f57600fc882f63abed410fffcca430d4935b5588816610ccd9556a9",
+    "warpdoc/fold-0001/framed/backward-map.npz": "ea95085b86f0ae30e6c198986636cd7d6014be25c86e772d9c089c6e6e47ab21",
+    "warpdoc/fold-0001/framed/diagnostics.json": "76d51e32dbd3cb39b98d1f66dbccb8c0d1a7a9f05935fa292ea01e9d68ecb055",
+    "warpdoc/fold-0001/framed/scan.png": "d9411516ed44c761cbb66c95d23673f31f2c1dd85254f5c14de5b5d1e4800097",
+    "warpdoc/fold-0001/framed/valid.png": "f646e7e3449e6e0efd2649d0f62f4e632d812f055893b360a76dfc077ef34219",
+    "warpdoc/fold-0001/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/fold-0001/prediction-record.json": "f08e64060842443c4577372db3e8db8357e8990a110fa51c3ba984c0c2f283bd",
+    "warpdoc/fold-0001/textline-framed/backward-map.npz": "ea95085b86f0ae30e6c198986636cd7d6014be25c86e772d9c089c6e6e47ab21",
+    "warpdoc/fold-0001/textline-framed/diagnostics.json": "76d51e32dbd3cb39b98d1f66dbccb8c0d1a7a9f05935fa292ea01e9d68ecb055",
+    "warpdoc/fold-0001/textline-framed/scan.png": "d9411516ed44c761cbb66c95d23673f31f2c1dd85254f5c14de5b5d1e4800097",
+    "warpdoc/fold-0001/textline-framed/valid.png": "f646e7e3449e6e0efd2649d0f62f4e632d812f055893b360a76dfc077ef34219",
+    "warpdoc/incomplete-0000/balanced/backward-map.npz": "90b9f4839944d91a318e29cc563cda0831fe735af526b00b9cd865107f94e9a0",
+    "warpdoc/incomplete-0000/balanced/diagnostics.json": "167f35da3b8267ce87ad0d415f81c6e6b0c25c128659c416c497af96653dbe73",
+    "warpdoc/incomplete-0000/balanced/scan.png": "cd8677e4d4635e02dd837f0d93a328563431ef5876c87188e6f91212cba34f26",
+    "warpdoc/incomplete-0000/balanced/valid.png": "e3066a4cd24b9dbb650282df80cb8c9bbed25c9da08c1b76e256f624fa1115d8",
+    "warpdoc/incomplete-0000/framed/backward-map.npz": "c4e7adbcb3f7691e97b1e7956aa45d3ce80e35cebf759b1baca5c32440761465",
+    "warpdoc/incomplete-0000/framed/diagnostics.json": "10ec17efe3640a295fd36f157fa378f66df361de1e76dc817f20997254ecfb05",
+    "warpdoc/incomplete-0000/framed/scan.png": "3adc44067ff61cc0b1c7e8ac248e61d56088f7e3d0ef1e3d4777720001369a1d",
+    "warpdoc/incomplete-0000/framed/valid.png": "e39b2fc645485a6824613ab0001b3999fff7d02559e4948850e00bbef044101e",
+    "warpdoc/incomplete-0000/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/incomplete-0000/prediction-record.json": "052146d52d7c45b2cbb6314c12ba4af1e981806bda6b3126d370517de1846f11",
+    "warpdoc/incomplete-0000/textline-framed/backward-map.npz": "c4e7adbcb3f7691e97b1e7956aa45d3ce80e35cebf759b1baca5c32440761465",
+    "warpdoc/incomplete-0000/textline-framed/diagnostics.json": "10ec17efe3640a295fd36f157fa378f66df361de1e76dc817f20997254ecfb05",
+    "warpdoc/incomplete-0000/textline-framed/scan.png": "3adc44067ff61cc0b1c7e8ac248e61d56088f7e3d0ef1e3d4777720001369a1d",
+    "warpdoc/incomplete-0000/textline-framed/valid.png": "e39b2fc645485a6824613ab0001b3999fff7d02559e4948850e00bbef044101e",
+    "warpdoc/incomplete-0001/balanced/backward-map.npz": "ceb98e4ff82fcb32ad7fa0ed0a559994c9a43c023b67ddbf31c2eec87686df75",
+    "warpdoc/incomplete-0001/balanced/diagnostics.json": "c33d642f9484aab581838c9f5b5e978b052de06e4eb5af2834562e5c908ac64e",
+    "warpdoc/incomplete-0001/balanced/scan.png": "c70cf24037403887e61c02229a9a1659fb38f8a1214a9de9ce66b4ee345cb1e9",
+    "warpdoc/incomplete-0001/balanced/valid.png": "2aede78815e91853b55b9dee95ae47975bf469a6f9ef034faed408bfab3d827c",
+    "warpdoc/incomplete-0001/framed/backward-map.npz": "82698ff58801e72147cd762838690d8596b639b429539d381097aa460ef20f8f",
+    "warpdoc/incomplete-0001/framed/diagnostics.json": "95d4c72b20c295ccf13f7d417b37e7c3d943c2c1b4f11607782eee1057bfe06b",
+    "warpdoc/incomplete-0001/framed/scan.png": "3c65bcdfe16ea1d82900ee3f9b4230c698d51a96f55801dead63174a77dc6730",
+    "warpdoc/incomplete-0001/framed/valid.png": "55c3626bbf0c767082f7b503cfbc1850b9ac26676005d3a0d233797759acfe8c",
+    "warpdoc/incomplete-0001/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/incomplete-0001/prediction-record.json": "71a14ff6e1019d9fff6c644e4b28f48bf092c3ff504f2e6d79fb6f48d2ee78b5",
+    "warpdoc/incomplete-0001/textline-framed/backward-map.npz": "82698ff58801e72147cd762838690d8596b639b429539d381097aa460ef20f8f",
+    "warpdoc/incomplete-0001/textline-framed/diagnostics.json": "95d4c72b20c295ccf13f7d417b37e7c3d943c2c1b4f11607782eee1057bfe06b",
+    "warpdoc/incomplete-0001/textline-framed/scan.png": "3c65bcdfe16ea1d82900ee3f9b4230c698d51a96f55801dead63174a77dc6730",
+    "warpdoc/incomplete-0001/textline-framed/valid.png": "55c3626bbf0c767082f7b503cfbc1850b9ac26676005d3a0d233797759acfe8c",
+    "warpdoc/perspective-0000/balanced/backward-map.npz": "c8139feb3d57b55ac8edfcbcd871eccdd9e971ec720afd1a8c93e56a7146d625",
+    "warpdoc/perspective-0000/balanced/diagnostics.json": "724bcff69e57e23a0e12fba786a52b87e9fc66300008bbeae418ec7afec4f3a5",
+    "warpdoc/perspective-0000/balanced/scan.png": "799ceffec47568675029c845ce4bdd424f12baa7d010e5c44d9a5922e65a3f63",
+    "warpdoc/perspective-0000/balanced/valid.png": "16c35d217cdd9e3528d5a3785d72c8d7c62d8eccd2511ecb657e290e2a124254",
+    "warpdoc/perspective-0000/framed/backward-map.npz": "7999ab0d59b376f0a8daa34252492c0d3ea18cc14b4eb5c67642409be8a4ddd1",
+    "warpdoc/perspective-0000/framed/diagnostics.json": "4dae66102b28b4fc59eb8bd867cab150bbe444d04de916063e15ea7bfc5c06c5",
+    "warpdoc/perspective-0000/framed/scan.png": "ab236499060bcdde28c38cc29f19661af1a25158c4247c511e163fdf8d8396c3",
+    "warpdoc/perspective-0000/framed/valid.png": "e5517e405bcd8c58769ca67ecb6e63c3ef983bd6459140a78024b884199115ea",
+    "warpdoc/perspective-0000/measured-lines.npz": "87b371fc8c82bf9cacdba83c10dd34e469dd4d92f1ed6fc0a46cdbbe7274f448",
+    "warpdoc/perspective-0000/prediction-record.json": "36b6fc596c86c2b5dcc27ff7cb900bfe808a7f548a0e8466625e596bbac8a03f",
+    "warpdoc/perspective-0000/textline-framed/backward-map.npz": "7999ab0d59b376f0a8daa34252492c0d3ea18cc14b4eb5c67642409be8a4ddd1",
+    "warpdoc/perspective-0000/textline-framed/diagnostics.json": "4dae66102b28b4fc59eb8bd867cab150bbe444d04de916063e15ea7bfc5c06c5",
+    "warpdoc/perspective-0000/textline-framed/scan.png": "ab236499060bcdde28c38cc29f19661af1a25158c4247c511e163fdf8d8396c3",
+    "warpdoc/perspective-0000/textline-framed/valid.png": "e5517e405bcd8c58769ca67ecb6e63c3ef983bd6459140a78024b884199115ea",
+    "warpdoc/perspective-0001/balanced/backward-map.npz": "58d1089d2c3d863f5df5478f19b662ea3baff9fedd1b4c25e8611442b5077249",
+    "warpdoc/perspective-0001/balanced/diagnostics.json": "357220c122a35e1a51079db437a6b070fcd4090c895ac9562c45e56a6d7e7331",
+    "warpdoc/perspective-0001/balanced/scan.png": "de8eb684d0136f4648cb72758b599c3562a064349f3b897717ee497c19e7cb3d",
+    "warpdoc/perspective-0001/balanced/valid.png": "5bcb254195a3fda9eae35ad14e2c4333eebd5c6aee06683d95895543a89476e7",
+    "warpdoc/perspective-0001/framed/backward-map.npz": "a86a616e54243fb3c0ebf61a20040202eeadc7201f7f22a3c6ae415e48845e75",
+    "warpdoc/perspective-0001/framed/diagnostics.json": "78547d922465808978387660df6920c29403c53402f419d5878e6ff8d6ef12e7",
+    "warpdoc/perspective-0001/framed/scan.png": "a81163211b991de7abac490591b3130f17c053dfbc96332478699538e46bdafb",
+    "warpdoc/perspective-0001/framed/valid.png": "7744bd83a27aaf38e94f5175f1e1878a44ef5e91a4ade52d7d9e2228236587f8",
+    "warpdoc/perspective-0001/measured-lines.npz": "821691b1d2174dd7107bc1d956f7c3e7094eebe511a7cdc3a6c39b28127d12a1",
+    "warpdoc/perspective-0001/prediction-record.json": "2ec2d12a2320f498c399eb124f5ae8b77d6e2554ee0020747204fd18365675b3",
+    "warpdoc/perspective-0001/textline-framed/backward-map.npz": "a86a616e54243fb3c0ebf61a20040202eeadc7201f7f22a3c6ae415e48845e75",
+    "warpdoc/perspective-0001/textline-framed/diagnostics.json": "78547d922465808978387660df6920c29403c53402f419d5878e6ff8d6ef12e7",
+    "warpdoc/perspective-0001/textline-framed/scan.png": "a81163211b991de7abac490591b3130f17c053dfbc96332478699538e46bdafb",
+    "warpdoc/perspective-0001/textline-framed/valid.png": "7744bd83a27aaf38e94f5175f1e1878a44ef5e91a4ade52d7d9e2228236587f8",
+    "warpdoc/random-0000/balanced/backward-map.npz": "c4615030c299de00856abed7034a0d18cacab4ff34b62e2eef4a5fcc553d2ef7",
+    "warpdoc/random-0000/balanced/diagnostics.json": "67d32dfaca716d4259e1e8fd6c85b224d9cfc5d5ce81de71479631869c35d19d",
+    "warpdoc/random-0000/balanced/scan.png": "8a895535f312151b72cde04ca3b99f132ff156f498437101c72c82e9b0c0a775",
+    "warpdoc/random-0000/balanced/valid.png": "55c3626bbf0c767082f7b503cfbc1850b9ac26676005d3a0d233797759acfe8c",
+    "warpdoc/random-0000/framed/backward-map.npz": "c338b05bd4bc0db98fa03ef1e8b66ad9993c19e57de7192efcde0551fe5bc33d",
+    "warpdoc/random-0000/framed/diagnostics.json": "0b04cbf466d89e043ae5f2e955eabaa32fdb29edd343c6ce585f95a1efb9b6a1",
+    "warpdoc/random-0000/framed/scan.png": "565a83cb2b2f7ef404b21ae507d2008dfc0b38a8a9aa4d40dc81eacd42da0782",
+    "warpdoc/random-0000/framed/valid.png": "e575ae7c9eeaffa834e2adabba558f5ad4b544e7d753755461a667e23d570500",
+    "warpdoc/random-0000/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/random-0000/prediction-record.json": "221ccf2e0a4586f2cbb24cd4d50086df8e75c8f4df3ef1c93e45a6464e2b8370",
+    "warpdoc/random-0000/textline-framed/backward-map.npz": "c338b05bd4bc0db98fa03ef1e8b66ad9993c19e57de7192efcde0551fe5bc33d",
+    "warpdoc/random-0000/textline-framed/diagnostics.json": "0b04cbf466d89e043ae5f2e955eabaa32fdb29edd343c6ce585f95a1efb9b6a1",
+    "warpdoc/random-0000/textline-framed/scan.png": "565a83cb2b2f7ef404b21ae507d2008dfc0b38a8a9aa4d40dc81eacd42da0782",
+    "warpdoc/random-0000/textline-framed/valid.png": "e575ae7c9eeaffa834e2adabba558f5ad4b544e7d753755461a667e23d570500",
+    "warpdoc/random-0001/balanced/backward-map.npz": "da30c2f1ce2274364173a6e536155190bd63d567873307fdceb38a64284c1ae0",
+    "warpdoc/random-0001/balanced/diagnostics.json": "339accdbd644ca05dade9bac6200571bb1503f8db8286b9c75045d62dbc32d55",
+    "warpdoc/random-0001/balanced/scan.png": "d6f0d1d4cd4b9e926b2e8964d0b8460ef748ace54deeb69dacaa8e7cdf28a836",
+    "warpdoc/random-0001/balanced/valid.png": "65d2f2aba7f4f9b9f59b1bce63a4ae5cd9349f0224ea2901a54e20a29eeee080",
+    "warpdoc/random-0001/framed/backward-map.npz": "4f82875f4976602066dc8ea5491525d6c624f161644315e845010f4215078e1a",
+    "warpdoc/random-0001/framed/diagnostics.json": "e6738d44f374be829096610bd3886eeb75e4bb4656496fa17aa1b2ad58f11506",
+    "warpdoc/random-0001/framed/scan.png": "41fa76ace8003204339de86f7386a044ead20ae3a9074f10fa79082343723bf7",
+    "warpdoc/random-0001/framed/valid.png": "2a6f46fbe2117e0ef431b1fe7de034487d33c081baa1748912015c51510e4266",
+    "warpdoc/random-0001/measured-lines.npz": "ec51fdce0f284cce93c2b4b5749339e1fad474c300f72958435c54300cbe0e14",
+    "warpdoc/random-0001/prediction-record.json": "71b4445a27a6adff6a62a32143282f3deeddc84290b085d9cbcb521678ff1642",
+    "warpdoc/random-0001/textline-framed/backward-map.npz": "4f82875f4976602066dc8ea5491525d6c624f161644315e845010f4215078e1a",
+    "warpdoc/random-0001/textline-framed/diagnostics.json": "e6738d44f374be829096610bd3886eeb75e4bb4656496fa17aa1b2ad58f11506",
+    "warpdoc/random-0001/textline-framed/scan.png": "41fa76ace8003204339de86f7386a044ead20ae3a9074f10fa79082343723bf7",
+    "warpdoc/random-0001/textline-framed/valid.png": "2a6f46fbe2117e0ef431b1fe7de034487d33c081baa1748912015c51510e4266",
+    "warpdoc/rotate-0000/balanced/backward-map.npz": "6ad345c890af66a0370972054ce83bfd2fd24164c19095efa2db173c8b44a88d",
+    "warpdoc/rotate-0000/balanced/diagnostics.json": "1515b8e45f1be8b15dd57b621aea2627f115704387d49d2c5defe5bd4e0c60de",
+    "warpdoc/rotate-0000/balanced/scan.png": "5b09f1cb8dda072d8525d1290c851001f35b6f5bb62e6f7d9d92e8f6779c3594",
+    "warpdoc/rotate-0000/balanced/valid.png": "7a8f236bcc387fdf6f1335c9d81fc43d4abbda63b8b4cb18a1d618d6b988482d",
+    "warpdoc/rotate-0000/framed/backward-map.npz": "35d991463dfab7a473bdfe296f8305bf31e6d0eb77a47644e0bba64548605810",
+    "warpdoc/rotate-0000/framed/diagnostics.json": "68860c7dad02669404b36a2127fd4e701d05a95673509ea25f2756affb781716",
+    "warpdoc/rotate-0000/framed/scan.png": "7515a174a7611d59258aa0c16e000b9b0ad606b0ee197828c28762ab4df02db8",
+    "warpdoc/rotate-0000/framed/valid.png": "ab939397356126c453b27cb3b9fcf05bb472cc3c5295b3bf8534d73355b749f9",
+    "warpdoc/rotate-0000/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/rotate-0000/prediction-record.json": "ab2d2caa176e9d8112de34e74a43038a59181ab3c95824682bfe063c867888ca",
+    "warpdoc/rotate-0000/textline-framed/backward-map.npz": "35d991463dfab7a473bdfe296f8305bf31e6d0eb77a47644e0bba64548605810",
+    "warpdoc/rotate-0000/textline-framed/diagnostics.json": "68860c7dad02669404b36a2127fd4e701d05a95673509ea25f2756affb781716",
+    "warpdoc/rotate-0000/textline-framed/scan.png": "7515a174a7611d59258aa0c16e000b9b0ad606b0ee197828c28762ab4df02db8",
+    "warpdoc/rotate-0000/textline-framed/valid.png": "ab939397356126c453b27cb3b9fcf05bb472cc3c5295b3bf8534d73355b749f9",
+    "warpdoc/rotate-0001/framed/backward-map.npz": "28da1437a7529ebc43390c2ecc278a446e29925da784320b16f4c1eaeff04bb3",
+    "warpdoc/rotate-0001/framed/diagnostics.json": "9224e85f25d3aaba90a6ef59c4b1d90232c18bd194e4537b56250462e7eb0e35",
+    "warpdoc/rotate-0001/framed/scan.png": "5144ed51ce5d046a74f50c270f4bc4d1f8b4c3c73a0f28073b300092eede36fb",
+    "warpdoc/rotate-0001/framed/valid.png": "89bb006b2398037570a6cd3b3be9699d8e9e00f8a2a2ee88122620ec08028915",
+    "warpdoc/rotate-0001/measured-lines.npz": "2139a90e145e31d14733b100ba719d941f444625b66cf97f5e03d95f78549c8d",
+    "warpdoc/rotate-0001/prediction-record.json": "7646979abee710fbdda176fabb39c87ae151744127d222d31019f004ff9507f9",
+    "warpdoc/rotate-0001/textline-framed/backward-map.npz": "28da1437a7529ebc43390c2ecc278a446e29925da784320b16f4c1eaeff04bb3",
+    "warpdoc/rotate-0001/textline-framed/diagnostics.json": "9224e85f25d3aaba90a6ef59c4b1d90232c18bd194e4537b56250462e7eb0e35",
+    "warpdoc/rotate-0001/textline-framed/scan.png": "5144ed51ce5d046a74f50c270f4bc4d1f8b4c3c73a0f28073b300092eede36fb",
+    "warpdoc/rotate-0001/textline-framed/valid.png": "89bb006b2398037570a6cd3b3be9699d8e9e00f8a2a2ee88122620ec08028915"
+  },
+  "inference_source_sha256": "56a64b82f8cd8a90a7952809cb417b00524df5000d2c819e8c4bb4ef85d96ce2",
+  "per_sample": [
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+      "id": "00000",
+      "image": "data/raw-scan-benchmark/img/00000.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 148,
+                "turns": 0
+              },
+              {
+                "confident_words": 2,
+                "turns": 1
+              },
+              {
+                "confident_words": 29,
+                "turns": 2
+              },
+              {
+                "confident_words": 4,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1330,
+        1041
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+      "id": "00001",
+      "image": "data/raw-scan-benchmark/img/00001.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 15,
+            "observations": 110,
+            "ocr_views": [
+              {
+                "confident_words": 167,
+                "turns": 0
+              },
+              {
+                "confident_words": 42,
+                "turns": 1
+              },
+              {
+                "confident_words": 42,
+                "turns": 2
+              },
+              {
+                "confident_words": 167,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.8738333218167443,
+                "before_px": 0.9935248877675078
+              },
+              {
+                "after_px": 0.5998611361891334,
+                "before_px": 0.6340950069468947
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1252,
+        969
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+      "id": "00002",
+      "image": "data/raw-scan-benchmark/img/00002.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00002/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00002/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 1,
+            "observations": 6,
+            "ocr_views": [
+              {
+                "confident_words": 463,
+                "turns": 0
+              },
+              {
+                "confident_words": 1,
+                "turns": 1
+              },
+              {
+                "confident_words": 8,
+                "turns": 2
+              },
+              {
+                "confident_words": 61,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00002/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1286,
+        1021
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+      "id": "00003",
+      "image": "data/raw-scan-benchmark/img/00003.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00003/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00003/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 20,
+            "observations": 174,
+            "ocr_views": [
+              {
+                "confident_words": 207,
+                "turns": 0
+              },
+              {
+                "confident_words": 44,
+                "turns": 1
+              },
+              {
+                "confident_words": 45,
+                "turns": 2
+              },
+              {
+                "confident_words": 203,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.44460230228783604,
+                "before_px": 0.5429271757273008
+              },
+              {
+                "after_px": 0.4332512358625748,
+                "before_px": 0.5178116287920627
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00003/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1221,
+        1018
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+      "id": "00004",
+      "image": "data/raw-scan-benchmark/img/00004.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00004/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00004/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 91,
+                "turns": 0
+              },
+              {
+                "confident_words": 4,
+                "turns": 1
+              },
+              {
+                "confident_words": 25,
+                "turns": 2
+              },
+              {
+                "confident_words": 23,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00004/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1262,
+        990
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+      "id": "00005",
+      "image": "data/raw-scan-benchmark/img/00005.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00005/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00005/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "baseline observations cover less than40% of page height",
+            "lines": 14,
+            "observations": 111,
+            "ocr_views": [
+              {
+                "confident_words": 134,
+                "turns": 0
+              },
+              {
+                "confident_words": 25,
+                "turns": 1
+              },
+              {
+                "confident_words": 22,
+                "turns": 2
+              },
+              {
+                "confident_words": 134,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00005/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1206,
+        881
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+      "id": "00006",
+      "image": "data/raw-scan-benchmark/img/00006.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00006/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00006/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 3,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 112,
+                "turns": 0
+              },
+              {
+                "confident_words": 26,
+                "turns": 1
+              },
+              {
+                "confident_words": 25,
+                "turns": 2
+              },
+              {
+                "confident_words": 113,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00006/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1148,
+        1008
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+      "id": "00007",
+      "image": "data/raw-scan-benchmark/img/00007.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00007/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00007/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "baseline observations cover less than40% of page height",
+            "lines": 9,
+            "observations": 75,
+            "ocr_views": [
+              {
+                "confident_words": 247,
+                "turns": 0
+              },
+              {
+                "confident_words": 9,
+                "turns": 1
+              },
+              {
+                "confident_words": 19,
+                "turns": 2
+              },
+              {
+                "confident_words": 106,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00007/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1205,
+        974
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+      "id": "00008",
+      "image": "data/raw-scan-benchmark/img/00008.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00008/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00008/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 8,
+                "turns": 0
+              },
+              {
+                "confident_words": 1,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 7,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00008/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1196,
+        891
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+      "id": "00009",
+      "image": "data/raw-scan-benchmark/img/00009.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00009/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00009/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 3,
+            "observations": 22,
+            "ocr_views": [
+              {
+                "confident_words": 83,
+                "turns": 0
+              },
+              {
+                "confident_words": 13,
+                "turns": 1
+              },
+              {
+                "confident_words": 15,
+                "turns": 2
+              },
+              {
+                "confident_words": 82,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00009/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1217,
+        1043
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+      "id": "00010",
+      "image": "data/raw-scan-benchmark/img/00010.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00010/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00010/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 104,
+                "turns": 0
+              },
+              {
+                "confident_words": 6,
+                "turns": 1
+              },
+              {
+                "confident_words": 14,
+                "turns": 2
+              },
+              {
+                "confident_words": 30,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00010/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1180,
+        869
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+      "id": "00011",
+      "image": "data/raw-scan-benchmark/img/00011.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00011/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00011/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 0,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00011/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1275,
+        983
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+      "id": "00012",
+      "image": "data/raw-scan-benchmark/img/00012.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00012/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00012/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 49,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 6,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00012/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1206,
+        874
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+      "id": "00013",
+      "image": "data/raw-scan-benchmark/img/00013.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00013/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00013/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 8,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00013/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1300,
+        947
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+      "id": "00014",
+      "image": "data/raw-scan-benchmark/img/00014.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00014/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00014/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 8,
+            "observations": 64,
+            "ocr_views": [
+              {
+                "confident_words": 161,
+                "turns": 0
+              },
+              {
+                "confident_words": 15,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 143,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.62511939953142,
+                "before_px": 0.6291070402510056
+              },
+              {
+                "after_px": 0.8236904772879423,
+                "before_px": 0.8264400677379083
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00014/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1185,
+        890
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+      "id": "00015",
+      "image": "data/raw-scan-benchmark/img/00015.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00015/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00015/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 2,
+            "observations": 13,
+            "ocr_views": [
+              {
+                "confident_words": 199,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 15,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00015/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1184,
+        848
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+      "id": "00016",
+      "image": "data/raw-scan-benchmark/img/00016.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00016/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00016/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 0,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00016/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1161,
+        812
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+      "id": "00017",
+      "image": "data/raw-scan-benchmark/img/00017.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00017/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00017/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 95,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 7,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00017/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1161,
+        845
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+      "id": "00018",
+      "image": "data/raw-scan-benchmark/img/00018.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00018/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00018/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 18,
+            "observations": 137,
+            "ocr_views": [
+              {
+                "confident_words": 403,
+                "turns": 0
+              },
+              {
+                "confident_words": 12,
+                "turns": 1
+              },
+              {
+                "confident_words": 11,
+                "turns": 2
+              },
+              {
+                "confident_words": 142,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.8424280434757561,
+                "before_px": 0.8487122996736706
+              },
+              {
+                "after_px": 0.5921823206971936,
+                "before_px": 0.5901610712445745
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00018/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1161,
+        862
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+      "id": "00019",
+      "image": "data/raw-scan-benchmark/img/00019.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00019/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00019/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 20,
+            "observations": 147,
+            "ocr_views": [
+              {
+                "confident_words": 195,
+                "turns": 0
+              },
+              {
+                "confident_words": 29,
+                "turns": 1
+              },
+              {
+                "confident_words": 46,
+                "turns": 2
+              },
+              {
+                "confident_words": 110,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.3346964936884819,
+                "before_px": 0.3481253360449483
+              },
+              {
+                "after_px": 0.43989186161279636,
+                "before_px": 0.4458134283575912
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00019/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1307,
+        870
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+      "id": "00020",
+      "image": "data/raw-scan-benchmark/img/00020.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00020/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00020/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 27,
+            "observations": 233,
+            "ocr_views": [
+              {
+                "confident_words": 317,
+                "turns": 0
+              },
+              {
+                "confident_words": 67,
+                "turns": 1
+              },
+              {
+                "confident_words": 67,
+                "turns": 2
+              },
+              {
+                "confident_words": 317,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.3641633740867826,
+                "before_px": 0.3879885608751789
+              },
+              {
+                "after_px": 0.45468192201173274,
+                "before_px": 0.477368978579785
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00020/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1330,
+        984
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+      "id": "00021",
+      "image": "data/raw-scan-benchmark/img/00021.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00021/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00021/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 20,
+            "observations": 164,
+            "ocr_views": [
+              {
+                "confident_words": 412,
+                "turns": 0
+              },
+              {
+                "confident_words": 16,
+                "turns": 1
+              },
+              {
+                "confident_words": 28,
+                "turns": 2
+              },
+              {
+                "confident_words": 411,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.46649439569567674,
+                "before_px": 0.479948799288947
+              },
+              {
+                "after_px": 0.4487485101413728,
+                "before_px": 0.46585948244411346
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00021/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1270,
+        894
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+      "id": "00022",
+      "image": "data/raw-scan-benchmark/img/00022.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00022/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00022/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 3,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 86,
+                "turns": 0
+              },
+              {
+                "confident_words": 19,
+                "turns": 1
+              },
+              {
+                "confident_words": 19,
+                "turns": 2
+              },
+              {
+                "confident_words": 87,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00022/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1420,
+        951
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+      "id": "00023",
+      "image": "data/raw-scan-benchmark/img/00023.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00023/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00023/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 26,
+            "observations": 296,
+            "ocr_views": [
+              {
+                "confident_words": 367,
+                "turns": 0
+              },
+              {
+                "confident_words": 45,
+                "turns": 1
+              },
+              {
+                "confident_words": 15,
+                "turns": 2
+              },
+              {
+                "confident_words": 306,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.6685614459608784,
+                "before_px": 0.7029137234844368
+              },
+              {
+                "after_px": 0.5592338910801314,
+                "before_px": 0.6150227345362601
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00023/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1229,
+        946
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+      "id": "00024",
+      "image": "data/raw-scan-benchmark/img/00024.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00024/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00024/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 62,
+                "turns": 0
+              },
+              {
+                "confident_words": 1,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 41,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00024/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1239,
+        968
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+      "id": "00025",
+      "image": "data/raw-scan-benchmark/img/00025.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00025/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00025/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 11,
+            "observations": 91,
+            "ocr_views": [
+              {
+                "confident_words": 178,
+                "turns": 0
+              },
+              {
+                "confident_words": 37,
+                "turns": 1
+              },
+              {
+                "confident_words": 30,
+                "turns": 2
+              },
+              {
+                "confident_words": 178,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.5069360350961469,
+                "before_px": 0.6093764281893529
+              },
+              {
+                "after_px": 0.5340250238667594,
+                "before_px": 0.6191204352021877
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00025/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1217,
+        976
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+      "id": "00026",
+      "image": "data/raw-scan-benchmark/img/00026.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00026/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00026/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 3,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 5,
+                "turns": 0
+              },
+              {
+                "confident_words": 1,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 8,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00026/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1262,
+        899
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+      "id": "00027",
+      "image": "data/raw-scan-benchmark/img/00027.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00027/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00027/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 79,
+                "turns": 0
+              },
+              {
+                "confident_words": 6,
+                "turns": 1
+              },
+              {
+                "confident_words": 7,
+                "turns": 2
+              },
+              {
+                "confident_words": 70,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00027/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1173,
+        862
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+      "id": "00028",
+      "image": "data/raw-scan-benchmark/img/00028.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00028/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00028/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 43,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 9,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00028/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1179,
+        863
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+      "id": "00029",
+      "image": "data/raw-scan-benchmark/img/00029.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00029/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00029/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 27,
+            "observations": 242,
+            "ocr_views": [
+              {
+                "confident_words": 463,
+                "turns": 0
+              },
+              {
+                "confident_words": 7,
+                "turns": 1
+              },
+              {
+                "confident_words": 50,
+                "turns": 2
+              },
+              {
+                "confident_words": 46,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.45840214893167847,
+                "before_px": 0.46084368506252904
+              },
+              {
+                "after_px": 0.43822651200063495,
+                "before_px": 0.44211299848185964
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00029/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1184,
+        813
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+      "id": "00030",
+      "image": "data/raw-scan-benchmark/img/00030.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00030/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00030/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 42,
+                "turns": 0
+              },
+              {
+                "confident_words": 5,
+                "turns": 1
+              },
+              {
+                "confident_words": 4,
+                "turns": 2
+              },
+              {
+                "confident_words": 42,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00030/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1251,
+        974
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+      "id": "00031",
+      "image": "data/raw-scan-benchmark/img/00031.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00031/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00031/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 0,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00031/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1303,
+        928
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+      "id": "00032",
+      "image": "data/raw-scan-benchmark/img/00032.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00032/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00032/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 5,
+            "observations": 27,
+            "ocr_views": [
+              {
+                "confident_words": 119,
+                "turns": 0
+              },
+              {
+                "confident_words": 24,
+                "turns": 1
+              },
+              {
+                "confident_words": 35,
+                "turns": 2
+              },
+              {
+                "confident_words": 99,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00032/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1216,
+        832
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+      "id": "00033",
+      "image": "data/raw-scan-benchmark/img/00033.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00033/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00033/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 592,
+                "turns": 0
+              },
+              {
+                "confident_words": 2,
+                "turns": 1
+              },
+              {
+                "confident_words": 10,
+                "turns": 2
+              },
+              {
+                "confident_words": 100,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00033/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1309,
+        881
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+      "id": "00034",
+      "image": "data/raw-scan-benchmark/img/00034.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00034/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00034/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "baseline observations cover less than40% of page height",
+            "lines": 18,
+            "observations": 139,
+            "ocr_views": [
+              {
+                "confident_words": 489,
+                "turns": 0
+              },
+              {
+                "confident_words": 8,
+                "turns": 1
+              },
+              {
+                "confident_words": 35,
+                "turns": 2
+              },
+              {
+                "confident_words": 58,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00034/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1347,
+        785
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+      "id": "00035",
+      "image": "data/raw-scan-benchmark/img/00035.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00035/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00035/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 0,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00035/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1309,
+        843
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+      "id": "00036",
+      "image": "data/raw-scan-benchmark/img/00036.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00036/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00036/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 5,
+            "observations": 32,
+            "ocr_views": [
+              {
+                "confident_words": 157,
+                "turns": 0
+              },
+              {
+                "confident_words": 12,
+                "turns": 1
+              },
+              {
+                "confident_words": 31,
+                "turns": 2
+              },
+              {
+                "confident_words": 71,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00036/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1091,
+        925
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+      "id": "00037",
+      "image": "data/raw-scan-benchmark/img/00037.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00037/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00037/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "baseline observations cover less than40% of page height",
+            "lines": 16,
+            "observations": 141,
+            "ocr_views": [
+              {
+                "confident_words": 197,
+                "turns": 0
+              },
+              {
+                "confident_words": 35,
+                "turns": 1
+              },
+              {
+                "confident_words": 39,
+                "turns": 2
+              },
+              {
+                "confident_words": 184,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00037/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1166,
+        867
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+      "id": "00038",
+      "image": "data/raw-scan-benchmark/img/00038.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00038/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00038/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 5,
+            "observations": 35,
+            "ocr_views": [
+              {
+                "confident_words": 244,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 5,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00038/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1186,
+        934
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+      "id": "00039",
+      "image": "data/raw-scan-benchmark/img/00039.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00039/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00039/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 2,
+            "observations": 21,
+            "ocr_views": [
+              {
+                "confident_words": 43,
+                "turns": 0
+              },
+              {
+                "confident_words": 4,
+                "turns": 1
+              },
+              {
+                "confident_words": 3,
+                "turns": 2
+              },
+              {
+                "confident_words": 22,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00039/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1198,
+        956
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+      "id": "00040",
+      "image": "data/raw-scan-benchmark/img/00040.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00040/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00040/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 4,
+            "observations": 33,
+            "ocr_views": [
+              {
+                "confident_words": 78,
+                "turns": 0
+              },
+              {
+                "confident_words": 6,
+                "turns": 1
+              },
+              {
+                "confident_words": 11,
+                "turns": 2
+              },
+              {
+                "confident_words": 32,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00040/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1225,
+        928
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+      "id": "00041",
+      "image": "data/raw-scan-benchmark/img/00041.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00041/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00041/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "baseline observations cover less than40% of page height",
+            "lines": 20,
+            "observations": 186,
+            "ocr_views": [
+              {
+                "confident_words": 329,
+                "turns": 0
+              },
+              {
+                "confident_words": 14,
+                "turns": 1
+              },
+              {
+                "confident_words": 39,
+                "turns": 2
+              },
+              {
+                "confident_words": 108,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00041/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1275,
+        1030
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+      "id": "00042",
+      "image": "data/raw-scan-benchmark/img/00042.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00042/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00042/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 64,
+                "turns": 0
+              },
+              {
+                "confident_words": 9,
+                "turns": 1
+              },
+              {
+                "confident_words": 13,
+                "turns": 2
+              },
+              {
+                "confident_words": 26,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00042/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1144,
+        868
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+      "id": "00043",
+      "image": "data/raw-scan-benchmark/img/00043.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00043/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00043/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 75,
+                "turns": 0
+              },
+              {
+                "confident_words": 3,
+                "turns": 1
+              },
+              {
+                "confident_words": 9,
+                "turns": 2
+              },
+              {
+                "confident_words": 22,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00043/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1190,
+        917
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+      "id": "00044",
+      "image": "data/raw-scan-benchmark/img/00044.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00044/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00044/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 270,
+                "turns": 0
+              },
+              {
+                "confident_words": 21,
+                "turns": 1
+              },
+              {
+                "confident_words": 35,
+                "turns": 2
+              },
+              {
+                "confident_words": 159,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00044/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1237,
+        931
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+      "id": "00045",
+      "image": "data/raw-scan-benchmark/img/00045.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00045/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00045/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 16,
+            "observations": 130,
+            "ocr_views": [
+              {
+                "confident_words": 170,
+                "turns": 0
+              },
+              {
+                "confident_words": 25,
+                "turns": 1
+              },
+              {
+                "confident_words": 32,
+                "turns": 2
+              },
+              {
+                "confident_words": 113,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.7694718696724604,
+                "before_px": 0.7709508434205806
+              },
+              {
+                "after_px": 0.8651167321692932,
+                "before_px": 0.8773142050808783
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00045/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1217,
+        927
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+      "id": "00046",
+      "image": "data/raw-scan-benchmark/img/00046.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00046/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00046/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "boundary_coordinates_preserved": true,
+            "lines": 11,
+            "maximum_material_displacement": 0.004188127914478923,
+            "observations": 81,
+            "ocr_views": [
+              {
+                "confident_words": 183,
+                "turns": 0
+              },
+              {
+                "confident_words": 31,
+                "turns": 1
+              },
+              {
+                "confident_words": 29,
+                "turns": 2
+              },
+              {
+                "confident_words": 181,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": true,
+            "whole_line_crossfit": [
+              {
+                "after_px": 1.7382650483442597,
+                "before_px": 2.13002929630277
+              },
+              {
+                "after_px": 1.5587036109255221,
+                "before_px": 1.9099891953524284
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00046/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1179,
+        848
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+      "id": "00047",
+      "image": "data/raw-scan-benchmark/img/00047.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00047/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00047/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 127,
+                "turns": 0
+              },
+              {
+                "confident_words": 10,
+                "turns": 1
+              },
+              {
+                "confident_words": 8,
+                "turns": 2
+              },
+              {
+                "confident_words": 11,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00047/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1222,
+        861
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+      "id": "00048",
+      "image": "data/raw-scan-benchmark/img/00048.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00048/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00048/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 9,
+            "observations": 65,
+            "ocr_views": [
+              {
+                "confident_words": 257,
+                "turns": 0
+              },
+              {
+                "confident_words": 2,
+                "turns": 1
+              },
+              {
+                "confident_words": 27,
+                "turns": 2
+              },
+              {
+                "confident_words": 2,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.8467122845542829,
+                "before_px": 0.8608050054474549
+              },
+              {
+                "after_px": 1.11749687598876,
+                "before_px": 1.124929841165557
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00048/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1194,
+        875
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+      "id": "00049",
+      "image": "data/raw-scan-benchmark/img/00049.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00049/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "uvdoc/00049/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 1,
+            "observations": 6,
+            "ocr_views": [
+              {
+                "confident_words": 269,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 24,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "uvdoc/00049/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1223,
+        878
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "id": "08_00010_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/08_00010_1/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/08_00010_1/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 2,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 9,
+                "turns": 0
+              },
+              {
+                "confident_words": 8,
+                "turns": 1
+              },
+              {
+                "confident_words": 95,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "native/08_00010_1/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "id": "08_00018_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/08_00018_1/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/08_00018_1/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 2,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 2,
+            "observations": 12,
+            "ocr_views": [
+              {
+                "confident_words": 7,
+                "turns": 0
+              },
+              {
+                "confident_words": 12,
+                "turns": 1
+              },
+              {
+                "confident_words": 81,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "native/08_00018_1/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "id": "10_00041_1",
+      "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/10_00041_1/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "native/10_00041_1/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 1,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 0,
+                "turns": 0
+              },
+              {
+                "confident_words": 215,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 13,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "native/10_00041_1/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1",
+      "id": "curved-0000",
+      "image": "data/warpdoc-check-v2/image/curved/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 8,
+            "observations": 50,
+            "ocr_views": [
+              {
+                "confident_words": 718,
+                "turns": 0
+              },
+              {
+                "confident_words": 113,
+                "turns": 1
+              },
+              {
+                "confident_words": 82,
+                "turns": 2
+              },
+              {
+                "confident_words": 688,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4",
+      "id": "curved-0001",
+      "image": "data/warpdoc-check-v2/image/curved/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 431,
+                "turns": 0
+              },
+              {
+                "confident_words": 31,
+                "turns": 1
+              },
+              {
+                "confident_words": 25,
+                "turns": 2
+              },
+              {
+                "confident_words": 345,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/curved-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6",
+      "id": "fold-0000",
+      "image": "data/warpdoc-check-v2/image/fold/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 4,
+            "observations": 30,
+            "ocr_views": [
+              {
+                "confident_words": 727,
+                "turns": 0
+              },
+              {
+                "confident_words": 76,
+                "turns": 1
+              },
+              {
+                "confident_words": 93,
+                "turns": 2
+              },
+              {
+                "confident_words": 676,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+      "id": "fold-0001",
+      "image": "data/warpdoc-check-v2/image/fold/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 2,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 3,
+                "turns": 0
+              },
+              {
+                "confident_words": 2,
+                "turns": 1
+              },
+              {
+                "confident_words": 13,
+                "turns": 2
+              },
+              {
+                "confident_words": 13,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/fold-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788",
+      "id": "incomplete-0000",
+      "image": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 238,
+                "turns": 0
+              },
+              {
+                "confident_words": 5,
+                "turns": 1
+              },
+              {
+                "confident_words": 35,
+                "turns": 2
+              },
+              {
+                "confident_words": 36,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261",
+      "id": "incomplete-0001",
+      "image": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 15,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 1,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        1571,
+        1179
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf",
+      "id": "perspective-0000",
+      "image": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 30,
+            "observations": 297,
+            "ocr_views": [
+              {
+                "confident_words": 433,
+                "turns": 0
+              },
+              {
+                "confident_words": 70,
+                "turns": 1
+              },
+              {
+                "confident_words": 85,
+                "turns": 2
+              },
+              {
+                "confident_words": 299,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.36673713803083985,
+                "before_px": 0.40731780121365846
+              },
+              {
+                "after_px": 0.39763978765198865,
+                "before_px": 0.4313085748107048
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806",
+      "id": "perspective-0001",
+      "image": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 1,
+            "observations": 6,
+            "ocr_views": [
+              {
+                "confident_words": 832,
+                "turns": 0
+              },
+              {
+                "confident_words": 93,
+                "turns": 1
+              },
+              {
+                "confident_words": 96,
+                "turns": 2
+              },
+              {
+                "confident_words": 782,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/perspective-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7",
+      "id": "random-0000",
+      "image": "data/warpdoc-check-v2/image/random/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 6,
+                "turns": 0
+              },
+              {
+                "confident_words": 0,
+                "turns": 1
+              },
+              {
+                "confident_words": 0,
+                "turns": 2
+              },
+              {
+                "confident_words": 6,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21",
+      "id": "random-0001",
+      "image": "data/warpdoc-check-v2/image/random/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0001/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "whole-line crossfit did not improve in both directions",
+            "lines": 14,
+            "observations": 111,
+            "ocr_views": [
+              {
+                "confident_words": 592,
+                "turns": 0
+              },
+              {
+                "confident_words": 76,
+                "turns": 1
+              },
+              {
+                "confident_words": 80,
+                "turns": 2
+              },
+              {
+                "confident_words": 549,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false,
+            "whole_line_crossfit": [
+              {
+                "after_px": 0.8590829799737595,
+                "before_px": 0.8808538509837773
+              },
+              {
+                "after_px": 1.1612393037327309,
+                "before_px": 1.1765258366161866
+              }
+            ]
+          },
+          "failure": null,
+          "map_file": "warpdoc/random-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+      "id": "rotate-0000",
+      "image": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/rotate-0000/balanced/backward-map.npz"
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/rotate-0000/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 3,
+                "turns": 0
+              },
+              {
+                "confident_words": 1,
+                "turns": 1
+              },
+              {
+                "confident_words": 3,
+                "turns": 2
+              },
+              {
+                "confident_words": 0,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/rotate-0000/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02",
+      "id": "rotate-0001",
+      "image": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+      "methods": {
+        "balanced": {
+          "diagnostics": {},
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": null
+        },
+        "framed": {
+          "diagnostics": {
+            "frozen_v2_control": true
+          },
+          "failure": null,
+          "map_file": "warpdoc/rotate-0001/framed/backward-map.npz"
+        },
+        "textline-framed": {
+          "diagnostics": {
+            "analysis_turns": 0,
+            "fallback": "insufficient measured ink baselines",
+            "lines": 0,
+            "observations": 0,
+            "ocr_views": [
+              {
+                "confident_words": 5,
+                "turns": 0
+              },
+              {
+                "confident_words": 2,
+                "turns": 1
+              },
+              {
+                "confident_words": 2,
+                "turns": 2
+              },
+              {
+                "confident_words": 5,
+                "turns": 3
+              }
+            ],
+            "reading_orientation_guaranteed": false,
+            "used": false
+          },
+          "failure": null,
+          "map_file": "warpdoc/rotate-0001/textline-framed/backward-map.npz"
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    }
+  ],
+  "references_opened": false,
+  "shared_scorer_sha256": "f18a915099fc73212c2c222d0bb295de56381d8a93ecfe5b9cc6e7e603f1f4bb",
+  "sources_sha256": {
+    "/home/zentrale/project/scripts/compare_raw_v4_geometry.py": "cd9228f65fe22eeba77fa997bacf1da80e8138a522a5bd36a5064c1a46f72455",
+    "/home/zentrale/project/scripts/compare_raw_v4_textlines.py": "56a64b82f8cd8a90a7952809cb417b00524df5000d2c819e8c4bb4ef85d96ce2",
+    "docs/raw-v4-geometry-protocol.md": "a978bb682d0343fbec177ad1177f4f2fccc4988a5fc0017767a66f4b50cdb8bb",
+    "docs/raw-v4-textlines-protocol.md": "cf1d69211b601436afc9cc4cd352ca0950e4308468cf9133fdb99f16bc39cf9d",
+    "research/raw_v4_geometry/predictor.py": "417f93f1652db15dda08941de81b1d73ea5897948a21d7f5db1652f6a64d5a6f",
+    "research/raw_v4_textlines/__init__.py": "89bcce077ad0719aad36b1162af3c37259682aef86821ab843b4b4f2f6576c68",
+    "research/raw_v4_textlines/ocr.py": "abdd19c8de5295b1da1b93c0149e6143067b4d3aababd1fe0c7a493b9fc703a3",
+    "research/raw_v4_textlines/refine.py": "5f1446cbdd850b2a8bc2ce9af71710308c7f4eeeccb085c7fd53a1b4ca1fc843",
+    "research/raw_v4_textlines/surface.py": "4d2437484badee08c6e41459f86640d3bea5f20a8ba86f333534fca00627cb40",
+    "scripts/compare_raw_v3_learning.py": "f18a915099fc73212c2c222d0bb295de56381d8a93ecfe5b9cc6e7e603f1f4bb",
+    "src/oneshotscan/geometry/docres.py": "838dd0675907b4b617a1197f996a6c7dd8aaffc6955ad6feada7736ff6110fa6",
+    "src/oneshotscan/geometry/equivariant_grid.py": "d7d88721630dfff46869b4bb8c78c76ed0b71820bd8c327b1e205fdeda686b96",
+    "src/oneshotscan/geometry/framed_grid.py": "db2aca5e75d559e3a538b9b9dd1b247c880729e3b20f507a5518af2d4e6764ec",
+    "src/oneshotscan/geometry/rgb_grid.py": "1bdc1f7c38f330c24d581e8af60cfccab0877fbde4660e5800e69a01c3f4aa25",
+    "src/oneshotscan/pipeline/raw_scan.py": "31d9717f0c61b71938aa2ebec0aadfca416da6391d8a41dba07ef79307f8c3f9"
+  },
+  "tesseract_version": "tesseract 5.5.4",
+  "tools_sha256": {
+    "/usr/bin/tesseract": "76b85c70a36001cd0924789fb23ba9e9d6134e3d56a78f7db160c8f85ae62d98",
+    "/usr/share/tesseract/tessdata/eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "upstream_freeze_sha256": "81659951d131f8cbae932c068e6145bbde9a1eb161ef5191aa390e905842a492"
+}

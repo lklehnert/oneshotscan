@@ -46,6 +46,14 @@ WarpDoc `fold-0001` is not claimed fixed. Its
 [all-arm comparison](docs/examples/raw-scanner-v3/fold-0001.md) and audited
 numerical evidence are retained instead of promoting a regression.
 
+The **[v4 localization investigation](docs/raw-scanner-v4-research.md)** separates
+paper isolation from interior dewarping. An opt-in repository script now rescues
+two off-axis WarpDoc captures using source-only predicted-mask consistency;
+the other63 regression maps stay exactly v2 Framed. This is **not** a general
+crease fix or a new default. See the
+[all-five comparison gallery](docs/examples/raw-scanner-v4/gallery.md), including
+unchanged results, rejected controls and undefined sparse scores.
+
 For full-frame modes, photograph/crop the page closely. The old optional
 `--crop auto` helps some large-background inputs but is **experimental and can fail
 badly**. Use `--rotate 90` for a sideways page (CCW), and

@@ -1,0 +1,282 @@
+{
+  "auditor_sha256": "264d215f6a0eab133879267406ca57b0dbfd6c349340621e1747fa3b08bb47bf",
+  "captures": 65,
+  "complete": true,
+  "dense_errors_recomputed_without_chart_search": true,
+  "exact_original_rgb_and_mask_replays": 41,
+  "freeze_sha256": "e587607632f222997121f5c6b2e5ec11da6eb85d0a0ed41a52c8832641332f51",
+  "method_counts": {
+    "balanced": {
+      "captures": 65,
+      "maps": 64,
+      "rejected": 1
+    },
+    "framed": {
+      "captures": 65,
+      "maps": 65,
+      "rejected": 0
+    },
+    "geotr": {
+      "captures": 65,
+      "maps": 15,
+      "rejected": 50
+    },
+    "geotr-uvdoc-chart": {
+      "captures": 65,
+      "maps": 15,
+      "rejected": 50
+    }
+  },
+  "per_capture_pooled_and_fold_tile_statistics_reproduced": true,
+  "replays": [
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "method": "geotr",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "method": "geotr-uvdoc-chart",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00003",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00003",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "geotr",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "geotr-uvdoc-chart",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "method": "framed",
+      "support": 1.0
+    }
+  ],
+  "scope": "Consumed regression/development evidence, not independent generalization or visual certification",
+  "scores_sha256": "adef240912aef737c7998eb5714bf9eb27ac4ab4654763f46b9bf810a04665c6",
+  "visual_inspection_certified": false
+}

@@ -1,0 +1,75 @@
+{
+  "dataset": "native",
+  "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+  "id": "10_00041_1",
+  "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "native/10_00041_1/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "native/10_00041_1/framed/backward-map.npz"
+    },
+    "localized": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9755714438602366,
+          "predicted_paper_coverage": 0.975820737809363,
+          "sampled_paper_fraction": 0.9993438720703125
+        },
+        "localization_fallback": "no substantial predicted page-isolation failure",
+        "localization_rescue_used": false,
+        "metric_aspect_recovered": false,
+        "pose": {
+          "analysis_hw": [
+            712,
+            488
+          ],
+          "analysis_to_source": [
+            [
+              0.017935456189260176,
+              1.4476848998047744,
+              301.1938082677866
+            ],
+            [
+              -1.5373248199158436,
+              0.016889657123810315,
+              877.8551335302745
+            ]
+          ],
+          "axis_departure_degrees": 0.6684204339981079,
+          "center_xy": [
+            820.2130737304688,
+            509.52081298828125
+          ],
+          "chart_turns_against_predicted_anchor": 1,
+          "context_fraction": 0.05,
+          "median_anchor_disagreement_px": 4.831015768505007,
+          "rectangularity": 0.9421090152981744,
+          "unpadded_side_lengths": [
+            935.7945556640625,
+            655.148681640625
+          ],
+          "used": true
+        },
+        "predicted_mask_is_ground_truth": false,
+        "reading_orientation_guaranteed": false
+      },
+      "failure": null,
+      "map_file": "native/10_00041_1/localized/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    1080,
+    1920
+  ]
+}

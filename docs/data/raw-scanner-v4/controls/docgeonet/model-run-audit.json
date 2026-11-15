@@ -1,0 +1,9 @@
+{
+  "cases": 65,
+  "controls": 130,
+  "coordinate_replays": 130,
+  "freeze_sha256": "e1f5891a18f245bad4fae178d2572acadbcf1da85d6075a5ff9affd4f9f91eaf",
+  "localization_replays": 259,
+  "passed": true,
+  "rgb_replays": 69
+}

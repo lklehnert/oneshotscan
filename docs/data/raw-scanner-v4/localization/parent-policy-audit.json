@@ -1,0 +1,22 @@
+{
+  "audit_source_sha256": "8b5389c22722accdaf1c092940ed3c8871f29b92dbf4e9f5ed61402ac63107f9",
+  "captures": 65,
+  "complete": true,
+  "exact_selector_and_diagnostic_replays": 65,
+  "exact_v2_control_maps": 129,
+  "freeze_sha256": "8afe26ca39ff3b3f054c885283336fcc8ddcd5b8c1d4e0f8b721ade9bd8004f5",
+  "predicted_mask_is_ground_truth": false,
+  "rescues": [
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000"
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0001"
+    }
+  ],
+  "same_declared_control_failures": 1,
+  "sources_match_freeze": true,
+  "visual_inspection_certified": false
+}

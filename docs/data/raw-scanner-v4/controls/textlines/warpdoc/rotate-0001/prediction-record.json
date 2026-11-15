@@ -1,0 +1,54 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02",
+  "id": "rotate-0001",
+  "image": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {},
+      "failure": "Predicted grid has folded, mirrored or degenerate cells",
+      "map_file": null
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0001/framed/backward-map.npz"
+    },
+    "textline-framed": {
+      "diagnostics": {
+        "analysis_turns": 0,
+        "fallback": "insufficient measured ink baselines",
+        "lines": 0,
+        "observations": 0,
+        "ocr_views": [
+          {
+            "confident_words": 5,
+            "turns": 0
+          },
+          {
+            "confident_words": 2,
+            "turns": 1
+          },
+          {
+            "confident_words": 2,
+            "turns": 2
+          },
+          {
+            "confident_words": 5,
+            "turns": 3
+          }
+        ],
+        "reading_orientation_guaranteed": false,
+        "used": false
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0001/textline-framed/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    2048,
+    1536
+  ]
+}

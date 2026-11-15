@@ -1,0 +1,66 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21",
+  "id": "random-0001",
+  "image": "data/warpdoc-check-v2/image/random/0001.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0001/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0001/framed/backward-map.npz"
+    },
+    "textline-framed": {
+      "diagnostics": {
+        "analysis_turns": 0,
+        "fallback": "whole-line crossfit did not improve in both directions",
+        "lines": 14,
+        "observations": 111,
+        "ocr_views": [
+          {
+            "confident_words": 592,
+            "turns": 0
+          },
+          {
+            "confident_words": 76,
+            "turns": 1
+          },
+          {
+            "confident_words": 80,
+            "turns": 2
+          },
+          {
+            "confident_words": 549,
+            "turns": 3
+          }
+        ],
+        "reading_orientation_guaranteed": false,
+        "used": false,
+        "whole_line_crossfit": [
+          {
+            "after_px": 0.8590829799737595,
+            "before_px": 0.8808538509837773
+          },
+          {
+            "after_px": 1.1612393037327309,
+            "before_px": 1.1765258366161866
+          }
+        ]
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0001/textline-framed/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    4032,
+    3024
+  ]
+}

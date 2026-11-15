@@ -1,0 +1,80 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+  "id": "rotate-0000",
+  "image": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/framed/backward-map.npz"
+    },
+    "localized": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.8271469558242454,
+          "predicted_paper_coverage": 0.914982497329653,
+          "sampled_paper_fraction": 0.883819580078125
+        },
+        "candidate_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9710815934463877,
+          "predicted_paper_coverage": 0.9713167718942014,
+          "sampled_paper_fraction": 0.999542236328125
+        },
+        "localization_rescue_used": true,
+        "metric_aspect_recovered": false,
+        "pose": {
+          "analysis_hw": [
+            712,
+            488
+          ],
+          "analysis_to_source": [
+            [
+              1.5499993359686863,
+              1.2180457860991785,
+              -39.69145804007053
+            ],
+            [
+              -1.4160488654524892,
+              1.3332662492758642,
+              713.1107388193302
+            ]
+          ],
+          "axis_departure_degrees": 42.4142074584961,
+          "center_xy": [
+            770.7486572265625,
+            842.2789916992188
+          ],
+          "chart_turns_against_predicted_anchor": 0,
+          "context_fraction": 0.05,
+          "median_anchor_disagreement_px": 121.07437645100138,
+          "rectangularity": 0.8920842783715512,
+          "unpadded_side_lengths": [
+            1167.2608642578125,
+            905.706298828125
+          ],
+          "used": true
+        },
+        "predicted_mask_is_ground_truth": false,
+        "reading_orientation_guaranteed": false
+      },
+      "failure": null,
+      "map_file": "warpdoc/rotate-0000/localized/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    2048,
+    1536
+  ]
+}

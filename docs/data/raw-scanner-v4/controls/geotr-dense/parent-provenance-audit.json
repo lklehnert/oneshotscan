@@ -1,0 +1,30 @@
+{
+  "checkpoint_identities": {
+    "geotr": {
+      "bytes": 103072108,
+      "sha256": "83379101c03bb76195a9b8e2e03d906ceec102fea8738aa4190477c58032bccb"
+    },
+    "segmentation": {
+      "bytes": 4715923,
+      "sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4"
+    }
+  },
+  "complete": true,
+  "frozen_inference_source_counts": {
+    "artifacts/raw-v4-geotr/coarse-control/regression-v1": 24,
+    "artifacts/raw-v4-geotr/regression-v1": 21
+  },
+  "new_network_requests": 0,
+  "official_commit": "044648919b6b28f2cb1b288db6d8fd97749db537",
+  "parent_recomputed_from_saved_official_bodies": true,
+  "quality_or_visual_certification": false,
+  "verified_official_git_blobs": [
+    "README.md",
+    "LICENSE.md",
+    "GeoTr.py",
+    "extractor.py",
+    "position_encoding.py",
+    "seg.py",
+    "inference.py"
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "auditor_sha256": "264d215f6a0eab133879267406ca57b0dbfd6c349340621e1747fa3b08bb47bf",
+  "captures": 65,
+  "complete": true,
+  "dense_errors_recomputed_without_chart_search": true,
+  "exact_original_rgb_and_mask_replays": 50,
+  "freeze_sha256": "8afe26ca39ff3b3f054c885283336fcc8ddcd5b8c1d4e0f8b721ade9bd8004f5",
+  "method_counts": {
+    "balanced": {
+      "captures": 65,
+      "maps": 64,
+      "rejected": 1
+    },
+    "framed": {
+      "captures": 65,
+      "maps": 65,
+      "rejected": 0
+    },
+    "localized": {
+      "captures": 65,
+      "maps": 65,
+      "rejected": 0
+    }
+  },
+  "per_capture_pooled_and_fold_tile_statistics_reproduced": true,
+  "replays": [
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "method": "balanced",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "method": "localized",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "method": "framed",
+      "support": 1.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "method": "localized",
+      "support": 1.0
+    }
+  ],
+  "scope": "Consumed regression/development evidence, not independent generalization or visual certification",
+  "scores_sha256": "2ef81f786f10728df7719b9ff9104277ded430e334c0ee46bd65d05185426cad",
+  "visual_inspection_certified": false
+}

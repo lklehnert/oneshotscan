@@ -1,0 +1,96 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+  "id": "fold-0001",
+  "image": "data/warpdoc-check-v2/image/fold/0001.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true,
+        "mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.913663774956565,
+          "predicted_paper_coverage": 0.9858292545825964,
+          "sampled_paper_fraction": 0.913421630859375
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/balanced/backward-map.npz"
+    },
+    "boundary-coons": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9789198677911305,
+          "predicted_paper_coverage": 0.9791381839619407,
+          "sampled_paper_fraction": 0.9991455078125
+        },
+        "boundary_used": true,
+        "interior_residual_used": false,
+        "metric_aspect_recovered": false,
+        "model_proposal_failure": null,
+        "result_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9965882091647692,
+          "predicted_paper_coverage": 0.9982463885347117,
+          "sampled_paper_fraction": 0.99444580078125
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/boundary-coons/backward-map.npz"
+    },
+    "boundary-gated": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9789198677911305,
+          "predicted_paper_coverage": 0.9791381839619407,
+          "sampled_paper_fraction": 0.9991455078125
+        },
+        "boundary_used": false,
+        "metric_aspect_recovered": false
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/boundary-gated/backward-map.npz"
+    },
+    "boundary-model": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9789198677911305,
+          "predicted_paper_coverage": 0.9791381839619407,
+          "sampled_paper_fraction": 0.9991455078125
+        },
+        "boundary_used": true,
+        "interior_residual_used": true,
+        "metric_aspect_recovered": false,
+        "model_proposal_failure": null,
+        "result_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9965882091647692,
+          "predicted_paper_coverage": 0.9982463885347117,
+          "sampled_paper_fraction": 0.99444580078125
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/boundary-model/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true,
+        "mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9789198677911305,
+          "predicted_paper_coverage": 0.9791381839619407,
+          "sampled_paper_fraction": 0.9991455078125
+        }
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/framed/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    4032,
+    3024
+  ]
+}

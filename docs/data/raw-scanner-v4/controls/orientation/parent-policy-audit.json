@@ -1,0 +1,398 @@
+{
+  "controls_exact": true,
+  "accepted_proposals_exact": true,
+  "max_boundary_delta": 0.0,
+  "max_gate_fallback_delta": 0,
+  "per_sample": [
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00003",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00004",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00005",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00006",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00007",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00008",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00009",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00010",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00011",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00012",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00013",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00014",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00015",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00016",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00017",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00018",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00019",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00020",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00021",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00022",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00023",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00024",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00025",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00026",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00027",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00028",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00029",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00030",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00031",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00032",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00033",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00034",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00035",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00036",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00037",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00038",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00039",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00040",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00041",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00042",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00043",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00044",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00045",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00046",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00047",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00048",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00049",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0.0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    },
+    {
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "iteration_boundary_delta_vs_frozen_v2": 0.0,
+      "gate_fallback_delta_vs_frozen_v2": 0
+    }
+  ]
+}

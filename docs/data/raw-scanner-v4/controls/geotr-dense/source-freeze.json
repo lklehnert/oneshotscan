@@ -1,0 +1,23 @@
+{
+  "/home/zentrale/project/scripts/compare_raw_v4_geotr.py": "40fe05943b3f3413ccca232f84a6a5b26152056edca83bf124f981750248aef0",
+  "docs/raw-v4-geotr-protocol.md": "ebaecff4cf454342f0c10baa1c3eda85d0bdc8644292a6746424a8c61c95b624",
+  "research/geo_transformer_v4/LICENSE.md": "2f30e1f8ad86112a0c9880f928f1131915cdbb9baa0759ba4d43ef3378b16cb9",
+  "research/geo_transformer_v4/README.md": "f33902c10d5b82244265ebb12b4997caec54c16327a676d1c6a86764df8bab55",
+  "research/geo_transformer_v4/__init__.py": "432d646130bebf7528208a9fe62ec076b565493300fe7efd91d82b34514e5804",
+  "research/geo_transformer_v4/checkpoint.py": "27676ff1320ce68d3ffd28212313e72f3ecc90a312346e687aa68cdbb2272a65",
+  "research/geo_transformer_v4/predictor.py": "6c61c0e2cd4074bd12904d2e71eee53fd9b5fe5cd17111f3d9ce5690cf27385b",
+  "research/geo_transformer_v4/vendor/__init__.py": "8640f78fd040d5d7aef97e84fd28e1ad0c461933768120c855bea83b7549c2cf",
+  "research/geo_transformer_v4/vendor/extractor.py": "43d3c493905e7bb5eeae83d34f1751949b7daf541d6c275574390507105d6b1e",
+  "research/geo_transformer_v4/vendor/geotr.py": "0297d2d690a0ffc5e54045727d25766ef6af16e2d735428530bade4deb7d1a71",
+  "research/geo_transformer_v4/vendor/position_encoding.py": "fae45c0c63bfa70116e618ed8a79663a1406d38026e57f69a9e406700891e70a",
+  "research/geo_transformer_v4/vendor/seg.py": "a5691b7f13ff783b50ca170a013bc6385fe76e4ab9ba6d6f66eeda8e25d6c9f4",
+  "scripts/compare_raw_v3_learning.py": "f18a915099fc73212c2c222d0bb295de56381d8a93ecfe5b9cc6e7e603f1f4bb",
+  "src/oneshotscan/_vendor/LICENSE-UVDoc.txt": "cf80bdbde76b47756c7fa62b56854ae54902979016bb08a6ba2edbebf93e9b90",
+  "src/oneshotscan/_vendor/uvdoc.py": "ba7deaca18318bb8d7a7c13386973b6827a874b835f433089f47873753d506a3",
+  "src/oneshotscan/data/io.py": "1efcfd47e113a68523be3a1ae526e720e8d52466d88f41aa0e11d1f40438d8e9",
+  "src/oneshotscan/evaluation/paired_geometry.py": "af1d80b875b75058ed0e3d53c2fbd7ea815c4a2d0c25f239fcd28f7178b6c05c",
+  "src/oneshotscan/geometry/equivariant_grid.py": "d7d88721630dfff46869b4bb8c78c76ed0b71820bd8c327b1e205fdeda686b96",
+  "src/oneshotscan/geometry/resample.py": "56e091b249dbed695c3de7dea55cd77cf0e729a220bf0ca61810b19912060000",
+  "src/oneshotscan/geometry/rgb_grid.py": "1bdc1f7c38f330c24d581e8af60cfccab0877fbde4660e5800e69a01c3f4aa25",
+  "src/oneshotscan/pipeline/raw_scan.py": "31d9717f0c61b71938aa2ebec0aadfca416da6391d8a41dba07ef79307f8c3f9"
+}

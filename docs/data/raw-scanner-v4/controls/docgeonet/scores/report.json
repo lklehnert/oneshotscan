@@ -1,0 +1,2569 @@
+{
+  "dense_metric": "Fixed native chart, UVDoc45x31/native89x61 source pixels; rejected/outside nodes get source-diagonal penalties; NO C4 search",
+  "freeze_sha256": "e1f5891a18f245bad4fae178d2572acadbcf1da85d6075a5ff9affd4f9f91eaf",
+  "per_sample": [
+    {
+      "dataset": "uvdoc",
+      "id": "00000",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.694764567645786,
+          "median": 7.123264558560996,
+          "p95": 11.460118693637762
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.360082697756326,
+          "median": 19.216907735013788,
+          "p95": 29.346401275096593
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.360082697756326,
+          "median": 19.216907735013788,
+          "p95": 29.346401275096593
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.694764567645786,
+          "median": 7.123264558560996,
+          "p95": 11.460118693637762
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00001",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.037292004247831,
+          "median": 1.9609436053621738,
+          "p95": 5.9557645344729275
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.237940946183418,
+          "median": 9.651262280767831,
+          "p95": 16.071405368503395
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.237940946183418,
+          "median": 9.651262280767831,
+          "p95": 16.071405368503395
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.037292004247831,
+          "median": 1.9609436053621738,
+          "p95": 5.9557645344729275
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00002",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.894601352529769,
+          "median": 7.369920953654498,
+          "p95": 10.248393620347358
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.377324062670445,
+          "median": 3.5770408453832365,
+          "p95": 7.019489488441876
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.377324062670445,
+          "median": 3.5770408453832365,
+          "p95": 7.019489488441876
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.894601352529769,
+          "median": 7.369920953654498,
+          "p95": 10.248393620347358
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00003",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.48732374432572,
+          "median": 2.957709640606517,
+          "p95": 6.192883726707775
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.665335696799836,
+          "median": 6.2031793811315055,
+          "p95": 11.069757627616188
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.665335696799836,
+          "median": 6.2031793811315055,
+          "p95": 11.069757627616188
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.48732374432572,
+          "median": 2.957709640606517,
+          "p95": 6.192883726707775
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00004",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.86040648336971,
+          "median": 7.998391479253132,
+          "p95": 20.32475705152912
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 63.313060588119164,
+          "median": 16.256171811172237,
+          "p95": 52.06984467422423
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 63.313060588119164,
+          "median": 16.256171811172237,
+          "p95": 52.06984467422423
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.86040648336971,
+          "median": 7.998391479253132,
+          "p95": 20.32475705152912
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00005",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.739672218402312,
+          "median": 4.377209272950245,
+          "p95": 10.703578625538723
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.242795675709326,
+          "median": 5.117393699591621,
+          "p95": 10.051815650005148
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.242795675709326,
+          "median": 5.117393699591621,
+          "p95": 10.051815650005148
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.739672218402312,
+          "median": 4.377209272950245,
+          "p95": 10.703578625538723
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00006",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.639817338789204,
+          "median": 5.133968469702051,
+          "p95": 7.833714665442384
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 35.220082532157356,
+          "median": 9.755071400779267,
+          "p95": 19.98285317415551
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 35.220082532157356,
+          "median": 9.755071400779267,
+          "p95": 19.98285317415551
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.639817338789204,
+          "median": 5.133968469702051,
+          "p95": 7.833714665442384
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00007",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.393438386821817,
+          "median": 8.244025531028546,
+          "p95": 17.364483871350448
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.69684639626337,
+          "median": 9.59642788101964,
+          "p95": 24.652155298694783
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.69684639626337,
+          "median": 9.59642788101964,
+          "p95": 24.652155298694783
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.393438386821817,
+          "median": 8.244025531028546,
+          "p95": 17.364483871350448
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00008",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.486322159511221,
+          "median": 3.064059536939322,
+          "p95": 6.09551888463152
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.206352176068606,
+          "median": 4.489776169209394,
+          "p95": 9.783211763729907
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.206352176068606,
+          "median": 4.489776169209394,
+          "p95": 9.783211763729907
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.486322159511221,
+          "median": 3.064059536939322,
+          "p95": 6.09551888463152
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00009",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.341834253241917,
+          "median": 12.163113704448628,
+          "p95": 19.383231825598028
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 37.92212079857799,
+          "median": 19.821030347323322,
+          "p95": 33.66243048927936
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 37.92212079857799,
+          "median": 19.821030347323322,
+          "p95": 33.66243048927936
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.341834253241917,
+          "median": 12.163113704448628,
+          "p95": 19.383231825598028
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00010",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.539498865592343,
+          "median": 3.5772400609152686,
+          "p95": 8.076731719900748
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.82280954527407,
+          "median": 4.115035395008053,
+          "p95": 8.828894666123361
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 28.82280954527407,
+          "median": 4.115035395008053,
+          "p95": 8.828894666123361
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.539498865592343,
+          "median": 3.5772400609152686,
+          "p95": 8.076731719900748
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00011",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.809078724071565,
+          "median": 7.5121657685489724,
+          "p95": 15.644134841504984
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.90905434234229,
+          "median": 5.3311828993946015,
+          "p95": 17.364516249896095
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.90905434234229,
+          "median": 5.3311828993946015,
+          "p95": 17.364516249896095
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.809078724071565,
+          "median": 7.5121657685489724,
+          "p95": 15.644134841504984
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00012",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.083576204061707,
+          "median": 11.16253607293873,
+          "p95": 19.66092738233007
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.01818892088388,
+          "median": 8.049584046925382,
+          "p95": 14.403579524437678
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.01818892088388,
+          "median": 8.049584046925382,
+          "p95": 14.403579524437678
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 25.083576204061707,
+          "median": 11.16253607293873,
+          "p95": 19.66092738233007
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00013",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.470347320350776,
+          "median": 6.8810089041359985,
+          "p95": 13.74427782008466
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.539900756753255,
+          "median": 8.460230325783265,
+          "p95": 16.364055015834126
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.539900756753255,
+          "median": 8.460230325783265,
+          "p95": 16.364055015834126
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.470347320350776,
+          "median": 6.8810089041359985,
+          "p95": 13.74427782008466
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00014",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.91583241549597,
+          "median": 7.72240363101601,
+          "p95": 15.608219104441897
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.080749192669177,
+          "median": 7.760106724476212,
+          "p95": 15.72085374583146
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.080749192669177,
+          "median": 7.760106724476212,
+          "p95": 15.72085374583146
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.91583241549597,
+          "median": 7.72240363101601,
+          "p95": 15.608219104441897
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00015",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.413303783730296,
+          "median": 6.443217601097962,
+          "p95": 8.418576048717668
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.859174632470763,
+          "median": 6.9379037254823155,
+          "p95": 13.613012699889978
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.859174632470763,
+          "median": 6.9379037254823155,
+          "p95": 13.613012699889978
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.413303783730296,
+          "median": 6.443217601097962,
+          "p95": 8.418576048717668
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00016",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.25443939134272,
+          "median": 4.916837406004238,
+          "p95": 9.462318032482557
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 200.78854947011564,
+          "median": 59.96093155705502,
+          "p95": 137.37709973067666
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 200.78854947011564,
+          "median": 59.96093155705502,
+          "p95": 137.37709973067666
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.25443939134272,
+          "median": 4.916837406004238,
+          "p95": 9.462318032482557
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00017",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.457319452377376,
+          "median": 4.2773882898812,
+          "p95": 9.122491411731708
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 72.49742528371729,
+          "median": 13.568491460832501,
+          "p95": 25.793344078608413
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 72.49742528371729,
+          "median": 13.568491460832501,
+          "p95": 25.793344078608413
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.457319452377376,
+          "median": 4.2773882898812,
+          "p95": 9.122491411731708
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00018",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.237243374427996,
+          "median": 4.023102396231661,
+          "p95": 7.960905340864926
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.753118896826317,
+          "median": 6.294588522086805,
+          "p95": 9.605036703925267
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.753118896826317,
+          "median": 6.294588522086805,
+          "p95": 9.605036703925267
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.237243374427996,
+          "median": 4.023102396231661,
+          "p95": 7.960905340864926
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00019",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.72421840091766,
+          "median": 2.9046174252856662,
+          "p95": 5.9539660479332515
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.20477366821882,
+          "median": 4.942609176461301,
+          "p95": 9.04500474303877
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.20477366821882,
+          "median": 4.942609176461301,
+          "p95": 9.04500474303877
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.72421840091766,
+          "median": 2.9046174252856662,
+          "p95": 5.9539660479332515
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00020",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.867225919146017,
+          "median": 3.964016839646006,
+          "p95": 7.37120657105655
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.303152887688356,
+          "median": 5.311375270228187,
+          "p95": 12.142575735186869
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.303152887688356,
+          "median": 5.311375270228187,
+          "p95": 12.142575735186869
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.867225919146017,
+          "median": 3.964016839646006,
+          "p95": 7.37120657105655
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00021",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.90853066949839,
+          "median": 3.3134232627479623,
+          "p95": 6.8154485861227245
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 33.98693848601622,
+          "median": 11.569530004863026,
+          "p95": 17.35765635334923
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 33.98693848601622,
+          "median": 11.569530004863026,
+          "p95": 17.35765635334923
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.90853066949839,
+          "median": 3.3134232627479623,
+          "p95": 6.8154485861227245
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00022",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.531930870534158,
+          "median": 6.944100760232306,
+          "p95": 10.706280842772822
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.304817538917472,
+          "median": 6.100847544494361,
+          "p95": 13.261871349194612
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.304817538917472,
+          "median": 6.100847544494361,
+          "p95": 13.261871349194612
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.531930870534158,
+          "median": 6.944100760232306,
+          "p95": 10.706280842772822
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00023",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.17526909332698,
+          "median": 2.2536304958503965,
+          "p95": 5.692858351826958
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.852900525543808,
+          "median": 4.236475460290262,
+          "p95": 7.94884191027062
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.852900525543808,
+          "median": 4.236475460290262,
+          "p95": 7.94884191027062
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.17526909332698,
+          "median": 2.2536304958503965,
+          "p95": 5.692858351826958
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00024",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.493072658794782,
+          "median": 2.6307780753874055,
+          "p95": 4.923566565992373
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.13525141858516,
+          "median": 8.856407309395072,
+          "p95": 13.762557004237038
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.13525141858516,
+          "median": 8.856407309395072,
+          "p95": 13.762557004237038
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.493072658794782,
+          "median": 2.6307780753874055,
+          "p95": 4.923566565992373
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00025",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.311613610570973,
+          "median": 2.4919226984274325,
+          "p95": 5.439267693684668
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.312857575408835,
+          "median": 13.14528071016826,
+          "p95": 18.770605720484525
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.312857575408835,
+          "median": 13.14528071016826,
+          "p95": 18.770605720484525
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.311613610570973,
+          "median": 2.4919226984274325,
+          "p95": 5.439267693684668
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00026",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.411535099492426,
+          "median": 11.0490987357566,
+          "p95": 20.213102184001926
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.04248778937231,
+          "median": 8.352106305145785,
+          "p95": 17.731673222394573
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 23.04248778937231,
+          "median": 8.352106305145785,
+          "p95": 17.731673222394573
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.411535099492426,
+          "median": 11.0490987357566,
+          "p95": 20.213102184001926
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00027",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.45660516626939,
+          "median": 5.845297152138287,
+          "p95": 10.422717088809392
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.418879215002134,
+          "median": 4.94662885063148,
+          "p95": 10.133399625908282
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.418879215002134,
+          "median": 4.94662885063148,
+          "p95": 10.133399625908282
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.45660516626939,
+          "median": 5.845297152138287,
+          "p95": 10.422717088809392
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00028",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.782708801193609,
+          "median": 3.782659438077455,
+          "p95": 7.648789985942143
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.258316722702766,
+          "median": 9.962006518637008,
+          "p95": 16.667492098196757
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.258316722702766,
+          "median": 9.962006518637008,
+          "p95": 16.667492098196757
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.782708801193609,
+          "median": 3.782659438077455,
+          "p95": 7.648789985942143
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00029",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.218737159772306,
+          "median": 1.9694154033842366,
+          "p95": 5.31812519567872
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 49.2778216840304,
+          "median": 12.329734552087167,
+          "p95": 29.61065706345154
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 49.2778216840304,
+          "median": 12.329734552087167,
+          "p95": 29.61065706345154
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.218737159772306,
+          "median": 1.9694154033842366,
+          "p95": 5.31812519567872
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00030",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.225847406670619,
+          "median": 4.083701286405457,
+          "p95": 7.62733373153812
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.63873642767496,
+          "median": 11.073276500623031,
+          "p95": 18.973360360424547
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 20.63873642767496,
+          "median": 11.073276500623031,
+          "p95": 18.973360360424547
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.225847406670619,
+          "median": 4.083701286405457,
+          "p95": 7.62733373153812
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00031",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.779528804588466,
+          "median": 4.917067231841696,
+          "p95": 8.00605154225149
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.195916036160046,
+          "median": 7.994322059702999,
+          "p95": 17.423293137192683
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.195916036160046,
+          "median": 7.994322059702999,
+          "p95": 17.423293137192683
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.779528804588466,
+          "median": 4.917067231841696,
+          "p95": 8.00605154225149
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00032",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.130422528034286,
+          "median": 4.005864140026337,
+          "p95": 7.133043743468031
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.656215662841316,
+          "median": 5.754596241769401,
+          "p95": 10.897943680000722
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 13.656215662841316,
+          "median": 5.754596241769401,
+          "p95": 10.897943680000722
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.130422528034286,
+          "median": 4.005864140026337,
+          "p95": 7.133043743468031
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00033",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.960854285309784,
+          "median": 4.180708113112845,
+          "p95": 8.343281160741622
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.79067878913428,
+          "median": 11.888240660787998,
+          "p95": 16.47366641076602
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 21.79067878913428,
+          "median": 11.888240660787998,
+          "p95": 16.47366641076602
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.960854285309784,
+          "median": 4.180708113112845,
+          "p95": 8.343281160741622
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00034",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.691181444115287,
+          "median": 6.7818724881714605,
+          "p95": 13.280771799938426
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.340012965876063,
+          "median": 10.812119950139778,
+          "p95": 21.581889009482794
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.340012965876063,
+          "median": 10.812119950139778,
+          "p95": 21.581889009482794
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.691181444115287,
+          "median": 6.7818724881714605,
+          "p95": 13.280771799938426
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00035",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 18.23258797007374,
+          "median": 4.666439303279676,
+          "p95": 10.801899738988233
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 34.71069789682926,
+          "median": 8.060365463738616,
+          "p95": 22.935318298203505
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 34.71069789682926,
+          "median": 8.060365463738616,
+          "p95": 22.935318298203505
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 523.2748823578427,
+          "median": 221.98001140968458,
+          "p95": 405.13218540970547
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00036",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.545569524377138,
+          "median": 5.052965604562598,
+          "p95": 8.291879119782056
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.757952659245117,
+          "median": 8.465027559656075,
+          "p95": 20.156221074168386
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 22.757952659245117,
+          "median": 8.465027559656075,
+          "p95": 20.156221074168386
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 9.545569524377138,
+          "median": 5.052965604562598,
+          "p95": 8.291879119782056
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00037",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.653261335161648,
+          "median": 3.174099208334933,
+          "p95": 5.200087362757662
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.637212210649817,
+          "median": 3.9417920398147444,
+          "p95": 6.723561294492305
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.637212210649817,
+          "median": 3.9417920398147444,
+          "p95": 6.723561294492305
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 8.653261335161648,
+          "median": 3.174099208334933,
+          "p95": 5.200087362757662
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00038",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.14485868150342,
+          "median": 7.637449868674094,
+          "p95": 11.318525276236794
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.128345145005923,
+          "median": 7.9742491533197315,
+          "p95": 12.855583782917373
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.128345145005923,
+          "median": 7.9742491533197315,
+          "p95": 12.855583782917373
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.14485868150342,
+          "median": 7.637449868674094,
+          "p95": 11.318525276236794
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00039",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.820645320079983,
+          "median": 3.516194770987427,
+          "p95": 7.152830452942855
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.614205088699027,
+          "median": 5.7306766893232295,
+          "p95": 12.974004278277736
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.614205088699027,
+          "median": 5.7306766893232295,
+          "p95": 12.974004278277736
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.820645320079983,
+          "median": 3.516194770987427,
+          "p95": 7.152830452942855
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00040",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.333376555196379,
+          "median": 4.793112390255012,
+          "p95": 7.800979740746809
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.476276874640877,
+          "median": 7.327438668030505,
+          "p95": 14.079911240662394
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.476276874640877,
+          "median": 7.327438668030505,
+          "p95": 14.079911240662394
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 10.333376555196379,
+          "median": 4.793112390255012,
+          "p95": 7.800979740746809
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00041",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.59048269164452,
+          "median": 3.350128159744121,
+          "p95": 6.138692610980373
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 31.215727364368487,
+          "median": 5.311331587901901,
+          "p95": 21.545419450873833
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 31.215727364368487,
+          "median": 5.311331587901901,
+          "p95": 21.545419450873833
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 16.59048269164452,
+          "median": 3.350128159744121,
+          "p95": 6.138692610980373
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00042",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.143455461804457,
+          "median": 3.19608901962033,
+          "p95": 6.0891244805313915
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.295332132473623,
+          "median": 3.5350662492206544,
+          "p95": 7.240278459469581
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.295332132473623,
+          "median": 3.5350662492206544,
+          "p95": 7.240278459469581
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 7.143455461804457,
+          "median": 3.19608901962033,
+          "p95": 6.0891244805313915
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00043",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.945444225000665,
+          "median": 6.3539077112673255,
+          "p95": 10.417328209555993
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.27331706430911,
+          "median": 14.772518456083684,
+          "p95": 24.686828182215464
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 29.27331706430911,
+          "median": 14.772518456083684,
+          "p95": 24.686828182215464
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 12.945444225000665,
+          "median": 6.3539077112673255,
+          "p95": 10.417328209555993
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00044",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.158785269675153,
+          "median": 3.9414909642152423,
+          "p95": 8.59506571279043
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.361068601055184,
+          "median": 13.847865876144152,
+          "p95": 19.080473583783746
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 26.361068601055184,
+          "median": 13.847865876144152,
+          "p95": 19.080473583783746
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.158785269675153,
+          "median": 3.9414909642152423,
+          "p95": 8.59506571279043
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00045",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.50303626284663,
+          "median": 6.634236772444173,
+          "p95": 17.70128757252611
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.517286613146254,
+          "median": 13.16311638621781,
+          "p95": 21.563392620075046
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 32.517286613146254,
+          "median": 13.16311638621781,
+          "p95": 21.563392620075046
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.50303626284663,
+          "median": 6.634236772444173,
+          "p95": 17.70128757252611
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00046",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.602261809297996,
+          "median": 8.706899312881175,
+          "p95": 17.733234295570504
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.4884991281984,
+          "median": 18.313369435100544,
+          "p95": 33.77164376414767
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 38.4884991281984,
+          "median": 18.313369435100544,
+          "p95": 33.77164376414767
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 24.602261809297996,
+          "median": 8.706899312881175,
+          "p95": 17.733234295570504
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00047",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.407841512531217,
+          "median": 5.762689879776324,
+          "p95": 9.582956157378417
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.17994562154742,
+          "median": 5.741952429971921,
+          "p95": 11.737804092705263
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 15.17994562154742,
+          "median": 5.741952429971921,
+          "p95": 11.737804092705263
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.407841512531217,
+          "median": 5.762689879776324,
+          "p95": 9.582956157378417
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00048",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.861465588099787,
+          "median": 7.233813598166514,
+          "p95": 13.308758226630733
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.933696413215003,
+          "median": 5.615909166045052,
+          "p95": 11.35156426766691
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 17.933696413215003,
+          "median": 5.615909166045052,
+          "p95": 11.35156426766691
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 19.861465588099787,
+          "median": 7.233813598166514,
+          "p95": 13.308758226630733
+        }
+      }
+    },
+    {
+      "dataset": "uvdoc",
+      "id": "00049",
+      "methods": {
+        "balanced": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.917654917592964,
+          "median": 4.67085799978626,
+          "p95": 9.180579587862752
+        },
+        "docgeonet": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.43769473520211,
+          "median": 3.2640135254228326,
+          "p95": 11.51386829725371
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 14.43769473520211,
+          "median": 3.2640135254228326,
+          "p95": 11.51386829725371
+        },
+        "framed": {
+          "count": 1395,
+          "failure": null,
+          "maximum": 11.917654917592964,
+          "median": 4.67085799978626,
+          "p95": 9.180579587862752
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "08_00010_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1509.9934929661176,
+          "median": 731.145310251334,
+          "p95": 1259.6512834065586
+        },
+        "docgeonet": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1373.7489990988365,
+          "median": 666.9140918903014,
+          "p95": 1138.4573873618501
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1373.7489990988365,
+          "median": 666.9140918903014,
+          "p95": 1138.4573873618501
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 982.4950357238939,
+          "median": 507.7207111194015,
+          "p95": 836.3709302711038
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "08_00018_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1561.26077128412,
+          "median": 760.2912658746831,
+          "p95": 1307.6569001172447
+        },
+        "docgeonet": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1484.4652846122522,
+          "median": 729.6615542035853,
+          "p95": 1261.5032962822236
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1484.4652846122522,
+          "median": 729.6615542035853,
+          "p95": 1261.5032962822236
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1209.1968467269298,
+          "median": 616.1845724051474,
+          "p95": 1004.6452077883114
+        }
+      }
+    },
+    {
+      "dataset": "native",
+      "id": "10_00041_1",
+      "methods": {
+        "balanced": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1333.8824206046415,
+          "median": 566.376869797392,
+          "p95": 1011.6179621356014
+        },
+        "docgeonet": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1321.4222242374133,
+          "median": 567.4009918868115,
+          "p95": 1016.7273341053417
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 1321.4222242374133,
+          "median": 567.4009918868115,
+          "p95": 1016.7273341053417
+        },
+        "framed": {
+          "count": 5429,
+          "failure": null,
+          "maximum": 928.1529764462591,
+          "median": 432.98022279107175,
+          "p95": 711.0683331403518
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 11,
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5182183686392381,
+          "median": 0.09765537340875712,
+          "p95": 0.43410576959314184
+        },
+        "docgeonet": {
+          "count": 5,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 5,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 5,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.5209107042393499,
+          "median": 0.09868335858450648,
+          "p95": 0.4364652351083812
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 4,
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 2,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 6,
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 3,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 368,
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.024071591310482983,
+              "median": 0.021872208104647833,
+              "p95": 0.0237755370664248
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.015356208652372918,
+              "median": 0.0037562411466946838,
+              "p95": 0.014446372888511284
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013324905608205232,
+              "median": 0.00616246536296156,
+              "p95": 0.01293240589131433
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.012580515164473574,
+              "median": 0.004073762957001429,
+              "p95": 0.01205111474068615
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.008815809843370688,
+              "median": 0.002208845430512799,
+              "p95": 0.00861359894868964
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.013058637942840123,
+              "median": 0.004031888928000427,
+              "p95": 0.008207052439376531
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.01585780364756818,
+              "median": 0.003566927112057688,
+              "p95": 0.008847615814432793
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.009582689762658842,
+              "median": 0.0025557572892211753,
+              "p95": 0.009554086371407967
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.024071591310482983,
+          "median": 0.0037240977884903355,
+          "p95": 0.012793680695442424
+        },
+        "docgeonet": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.03121049411323696,
+              "median": 0.016147509021133495,
+              "p95": 0.028976228696975585
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.02206237918244355,
+              "median": 0.006645287917900231,
+              "p95": 0.020645168305451076
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.023132295022965044,
+              "median": 0.01240885555950514,
+              "p95": 0.021009475717023076
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.024211182649532592,
+              "median": 0.01140703757526772,
+              "p95": 0.0239048656109039
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.017206081319876422,
+              "median": 0.005183765043320397,
+              "p95": 0.014757383439687117
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.006051975189811718,
+              "median": 0.0026514958684089665,
+              "p95": 0.004410278162184409
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.008543323127854037,
+              "median": 0.001722268158972578,
+              "p95": 0.003386117624149783
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.005887737689283195,
+              "median": 0.00394217062672347,
+              "p95": 0.005525168430050105
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.03121049411323696,
+          "median": 0.002833227362325607,
+          "p95": 0.020713544015064065
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.03121049411323696,
+              "median": 0.016147509021133495,
+              "p95": 0.028976228696975585
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.02206237918244355,
+              "median": 0.006645287917900231,
+              "p95": 0.020645168305451076
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.023132295022965044,
+              "median": 0.01240885555950514,
+              "p95": 0.021009475717023076
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.024211182649532592,
+              "median": 0.01140703757526772,
+              "p95": 0.0239048656109039
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.017206081319876422,
+              "median": 0.005183765043320397,
+              "p95": 0.014757383439687117
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.006051975189811718,
+              "median": 0.0026514958684089665,
+              "p95": 0.004410278162184409
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.008543323127854037,
+              "median": 0.001722268158972578,
+              "p95": 0.003386117624149783
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.005887737689283195,
+              "median": 0.00394217062672347,
+              "p95": 0.005525168430050105
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.03121049411323696,
+          "median": 0.002833227362325607,
+          "p95": 0.020713544015064065
+        },
+        "framed": {
+          "count": 184,
+          "failure": null,
+          "fixed_spatial_tiles": {
+            "0": {
+              "count": 0,
+              "maximum": null,
+              "median": null,
+              "p95": null
+            },
+            "1": {
+              "count": 4,
+              "maximum": 0.04305828947182941,
+              "median": 0.0014583037832095705,
+              "p95": 0.03682200286977244
+            },
+            "2": {
+              "count": 26,
+              "maximum": 0.01284994333723213,
+              "median": 0.0024926814149532186,
+              "p95": 0.011619856813930783
+            },
+            "3": {
+              "count": 26,
+              "maximum": 0.013674074188960094,
+              "median": 0.003512670642830124,
+              "p95": 0.0077808756543519975
+            },
+            "4": {
+              "count": 14,
+              "maximum": 0.013649245101948655,
+              "median": 0.001739450432923419,
+              "p95": 0.007745827462640232
+            },
+            "5": {
+              "count": 15,
+              "maximum": 0.0044849770534538995,
+              "median": 0.0020279548647793447,
+              "p95": 0.004465556830055618
+            },
+            "6": {
+              "count": 30,
+              "maximum": 0.009258523290782165,
+              "median": 0.0018685357043876829,
+              "p95": 0.008535816533456664
+            },
+            "7": {
+              "count": 59,
+              "maximum": 0.00662336721058945,
+              "median": 0.0023272673272014266,
+              "p95": 0.004134345185488825
+            },
+            "8": {
+              "count": 10,
+              "maximum": 0.002763571124249228,
+              "median": 0.002222170323015981,
+              "p95": 0.0027097265300225935
+            }
+          },
+          "match_support": 1.0,
+          "maximum": 0.04305828947182941,
+          "median": 0.002294620217386753,
+          "p95": 0.007778689427358664
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 16,
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0014269072116791172,
+          "p95": 0.652300524001481
+        },
+        "docgeonet": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.009262921628745724,
+          "p95": 0.6537170955843491
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.009262921628745724,
+          "p95": 0.6537170955843491
+        },
+        "framed": {
+          "count": 8,
+          "failure": null,
+          "match_support": 0.9375,
+          "maximum": 1.0,
+          "median": 0.0003768687814222647,
+          "p95": 0.6502829241288319
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 128,
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41776403759923647,
+          "median": 0.0017947035122146938,
+          "p95": 0.011881157175933313
+        },
+        "docgeonet": {
+          "count": 64,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 64,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 64,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.41851469828426613,
+          "median": 0.0021581094493707768,
+          "p95": 0.007399333639640793
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 484,
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.055337333730478264,
+          "median": 0.005941082041629481,
+          "p95": 0.012249900536414976
+        },
+        "docgeonet": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.06263798754764721,
+          "median": 0.006135671321361428,
+          "p95": 0.013575970370205867
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.06263798754764721,
+          "median": 0.006135671321361428,
+          "p95": 0.013575970370205867
+        },
+        "framed": {
+          "count": 242,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.05326732921279772,
+          "median": 0.005897062217500315,
+          "p95": 0.011587586182026308
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 24,
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.005795604234883761,
+          "median": 0.002818723247100775,
+          "p95": 0.005795604234883761
+        },
+        "docgeonet": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.008718972692489958,
+          "median": 0.0032990032207888846,
+          "p95": 0.007346080534992868
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.008718972692489958,
+          "median": 0.0032990032207888846,
+          "p95": 0.007346080534992868
+        },
+        "framed": {
+          "count": 12,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.003759414068724816,
+          "median": 0.0015217382522381417,
+          "p95": 0.003759414068724816
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 90,
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "insufficient_matches": false,
+      "methods": {
+        "balanced": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33645651434541435,
+          "median": 0.005137084232814401,
+          "p95": 0.07864326656941298
+        },
+        "docgeonet": {
+          "count": 45,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 45,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "framed": {
+          "count": 45,
+          "failure": null,
+          "match_support": 1.0,
+          "maximum": 0.33870820345215147,
+          "median": 0.005296701867963401,
+          "p95": 0.08089710557861746
+        }
+      }
+    },
+    {
+      "common_mutual_matches": 0,
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "insufficient_matches": true,
+      "methods": {
+        "balanced": {
+          "count": 0,
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "docgeonet-uvdoc-chart": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        },
+        "framed": {
+          "count": 0,
+          "failure": null,
+          "match_support": 0,
+          "maximum": null,
+          "median": null,
+          "p95": null
+        }
+      }
+    }
+  ],
+  "pooled_dense": {
+    "native": {
+      "balanced": {
+        "count": 16287,
+        "maximum": 1561.26077128412,
+        "median": 672.6733024780626,
+        "p95": 1241.359011364747
+      },
+      "docgeonet": {
+        "count": 16287,
+        "maximum": 1484.4652846122522,
+        "median": 645.5995073612597,
+        "p95": 1175.1855768711948
+      },
+      "docgeonet-uvdoc-chart": {
+        "count": 16287,
+        "maximum": 1484.4652846122522,
+        "median": 645.5995073612597,
+        "p95": 1175.1855768711948
+      },
+      "framed": {
+        "count": 16287,
+        "maximum": 1209.1968467269298,
+        "median": 502.3065720239884,
+        "p95": 908.249443533153
+      }
+    },
+    "uvdoc": {
+      "balanced": {
+        "count": 69750,
+        "maximum": 38.50303626284663,
+        "median": 4.687623362808418,
+        "p95": 13.15330705691264
+      },
+      "docgeonet": {
+        "count": 69750,
+        "maximum": 200.78854947011564,
+        "median": 7.616568242405428,
+        "p95": 24.219345856961876
+      },
+      "docgeonet-uvdoc-chart": {
+        "count": 69750,
+        "maximum": 200.78854947011564,
+        "median": 7.616568242405428,
+        "p95": 24.219345856961876
+      },
+      "framed": {
+        "count": 69750,
+        "maximum": 523.2748823578427,
+        "median": 4.770169378011645,
+        "p95": 15.214751951330932
+      }
+    }
+  },
+  "scope": "Consumed regression/development only; not independent generalization",
+  "scorer_sha256": "f18a915099fc73212c2c222d0bb295de56381d8a93ecfe5b9cc6e7e603f1f4bb",
+  "warpdoc_metric": "Common SIFT + fixed calibration-affine proxy; sparse, not dense truth; zero matches contribute no errors"
+}

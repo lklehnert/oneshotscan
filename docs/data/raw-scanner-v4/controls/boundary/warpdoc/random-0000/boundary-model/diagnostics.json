@@ -1,0 +1,15 @@
+{
+  "generated_texture": false,
+  "grid_alignment": "endpoints",
+  "illumination_correction": false,
+  "output_hw": [
+    1200,
+    838
+  ],
+  "photo_bounds_valid_fraction": 1.0,
+  "source_hw": [
+    4032,
+    3024
+  ],
+  "source_sha256": "54d030a2657c03a91354c1c3be62b89118d3ae6b9d300881de99604f5f3688a7"
+}

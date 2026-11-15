@@ -1,0 +1,56 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+  "id": "fold-0001",
+  "image": "data/warpdoc-check-v2/image/fold/0001.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/framed/backward-map.npz"
+    },
+    "textline-framed": {
+      "diagnostics": {
+        "analysis_turns": 2,
+        "fallback": "insufficient measured ink baselines",
+        "lines": 0,
+        "observations": 0,
+        "ocr_views": [
+          {
+            "confident_words": 3,
+            "turns": 0
+          },
+          {
+            "confident_words": 2,
+            "turns": 1
+          },
+          {
+            "confident_words": 13,
+            "turns": 2
+          },
+          {
+            "confident_words": 13,
+            "turns": 3
+          }
+        ],
+        "reading_orientation_guaranteed": false,
+        "used": false
+      },
+      "failure": null,
+      "map_file": "warpdoc/fold-0001/textline-framed/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    4032,
+    3024
+  ]
+}

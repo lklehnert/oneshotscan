@@ -1,0 +1,4895 @@
+{
+  "chart": "fixed native chart; separate disclosed predicted-anchor registration; no reference-dependent C4",
+  "checkpoints": {
+    "geotr": {
+      "checkpoint": "artifacts/raw-v4-geotr/models/geotr.pth",
+      "checkpoint_sha256": "83379101c03bb76195a9b8e2e03d906ceec102fea8738aa4190477c58032bccb",
+      "elements": 25747330,
+      "inspection": {
+        "format": "torch-legacy-five-streams",
+        "globals": [
+          "collections OrderedDict",
+          "torch FloatStorage",
+          "torch._utils _rebuild_tensor_v2"
+        ],
+        "metadata_stream_ends": [
+          15,
+          21,
+          137,
+          73017,
+          80156
+        ]
+      },
+      "strict_state_tensors": 329
+    },
+    "predicted_chart_anchor": {
+      "checkpoint": "artifacts/models/uvdoc.pkl",
+      "checkpoint_sha256": "7e90861b8a516eb4bc51f84bd889cb77275743d2d1d3ca8091951ec9f2b7da23"
+    },
+    "segmentation": {
+      "checkpoint": "artifacts/models/seg.pth",
+      "checkpoint_sha256": "cb79fdec55a5ed435dc74d8112aa9285d8213bae475022f711c709744fb19dd4",
+      "elements": 1136989,
+      "inspection": {
+        "format": "torch-legacy-five-streams",
+        "globals": [
+          "collections OrderedDict",
+          "torch FloatStorage",
+          "torch LongStorage",
+          "torch._utils _rebuild_tensor_v2"
+        ],
+        "metadata_stream_ends": [
+          15,
+          21,
+          137,
+          142740,
+          161135
+        ]
+      },
+      "strict_state_tensors": 798
+    }
+  },
+  "complete": true,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 2080",
+    "matmul": [
+      [
+        14.0,
+        38.0,
+        62.0,
+        86.0
+      ],
+      [
+        38.0,
+        126.0,
+        214.0,
+        302.0
+      ],
+      [
+        62.0,
+        214.0,
+        366.0,
+        518.0
+      ],
+      [
+        86.0,
+        302.0,
+        518.0,
+        734.0
+      ]
+    ],
+    "torch": "2.7.1+cu118"
+  },
+  "files_sha256": {
+    "checkpoints-before-inference.json": "2eadd0fd946c33e68e8e15da3a97c2a0d0d0fd8d6e924de976b136c3bf8752aa",
+    "native/08_00010_1/balanced/backward-map.npz": "577f74ed386fa143600a38b00771d17642977fb695d26dcca460a1f984f3a572",
+    "native/08_00010_1/balanced/diagnostics.json": "67ab4faa9ddcac5226ae71a712823603a296bdca8eb5fb6ff8e91e0720fa256c",
+    "native/08_00010_1/balanced/scan.png": "047bf63e81e48bccb0cb2cd4d4e615fcd71461d919d659b99d16741b723886af",
+    "native/08_00010_1/balanced/valid.png": "c01f8f77e758c26df9b99e3c31ceae8a2d66878fa62b01f994f9837a3278bb2b",
+    "native/08_00010_1/framed/backward-map.npz": "0a1a043eeffa31e7956319725c43839230781c9f56fd6f56141abbac5505aa05",
+    "native/08_00010_1/framed/diagnostics.json": "c79cef4837e79f33f33ca111459ba6ed485a55860d0acc99be352fd322b42c7d",
+    "native/08_00010_1/framed/scan.png": "2a6cee4b13b4d618810b70410962a2c60037056468670bb0057db828420cace5",
+    "native/08_00010_1/framed/valid.png": "08cc6c3ac83a3fba100b2e974ddf465f958da80c77aa7307f7b6a733ef689e2a",
+    "native/08_00010_1/geotr-uvdoc-chart/backward-map.npz": "8d50801e81f25c35e2f8d0c9c21ef643c740ec587c37a24f48ccfc5580cbf2ad",
+    "native/08_00010_1/geotr/analysis-map.npz": "454cf5c0ca71823f30c2ff76efd9fe851331f54f1a3f94b833ca36acb20de154",
+    "native/08_00010_1/geotr/backward-map.npz": "8d50801e81f25c35e2f8d0c9c21ef643c740ec587c37a24f48ccfc5580cbf2ad",
+    "native/08_00018_1/balanced/backward-map.npz": "841f88e5251c5b6b40bbb75ffcdea7690c8a77cc086fd7632c62c12247d28001",
+    "native/08_00018_1/balanced/diagnostics.json": "427bcde7391ebc6d7b5a55c4ae9df9d106286a5fe061249d0f7e6e73891795a2",
+    "native/08_00018_1/balanced/scan.png": "5f1a17550fa42b093ce5073f4bb6190134b1871e7485590df0e8de14ddaf035f",
+    "native/08_00018_1/balanced/valid.png": "4e4470530d5b34124c62292d4620f0392aea95a148d062934a200070f1670e2f",
+    "native/08_00018_1/framed/backward-map.npz": "6bcf489831b669c05ac189ea6a7ab7f6262d2d78fdd6b970d41a81cd35968e6f",
+    "native/08_00018_1/framed/diagnostics.json": "648a27d72b3617dac7aa227c061b1c42222f5b6606d6cdb13e5626e9700540fe",
+    "native/08_00018_1/framed/scan.png": "2f92006a443cc3b0aa6d85bdf61b8a04ed25c11de5019b40c59f2ecb56767c52",
+    "native/08_00018_1/framed/valid.png": "a72a1089d08d9c035a2a1fd0e7c03a595fc421fc11e040354ea8a512ccb3023e",
+    "native/08_00018_1/geotr-uvdoc-chart/backward-map.npz": "5581ad45995bfef7d4de8241c26729a3eaacba33919953256cb8cc3097926151",
+    "native/08_00018_1/geotr/analysis-map.npz": "346b190fe3f5f280d3574fb5616d2ee1e4f367a0a6b35d01dab4145f4db2ad25",
+    "native/08_00018_1/geotr/backward-map.npz": "5581ad45995bfef7d4de8241c26729a3eaacba33919953256cb8cc3097926151",
+    "native/10_00041_1/balanced/backward-map.npz": "6285c74e33232c00179e363648e910c6e821bca73c370f5248b047237e243a7b",
+    "native/10_00041_1/balanced/diagnostics.json": "2c55c0ec7941f4261a955cf70cfdbd0bfe5ab56be216b14302e6b1e7792da89e",
+    "native/10_00041_1/balanced/scan.png": "143f6392215695cb54528d538f2fa515381760765c6216b75a000999b896728c",
+    "native/10_00041_1/balanced/valid.png": "7aaf263ebb04944a3eb2532f9be68ba17b84932bba78069a292ec412e01ae0d6",
+    "native/10_00041_1/framed/backward-map.npz": "289b62dc280622b291e1aa40025e80ab7bd841164c955e5c766a2a376aa2a107",
+    "native/10_00041_1/framed/diagnostics.json": "a9737a4eb7e4340259035d69b6358e670e236c7822e4eeeec91ef9cc7f88691f",
+    "native/10_00041_1/framed/scan.png": "1bde808fe3a5233ef3cf972bc77d090a02b88896979b11b45c6ae3368a779657",
+    "native/10_00041_1/framed/valid.png": "c39f8140711a24f5e33744a52ce050fc279093692bcc45989948123557ced711",
+    "native/10_00041_1/geotr-uvdoc-chart/backward-map.npz": "228ab3fe36a0894e58f0394b4df539f8d790778f827ab1eaee016e43d1602df1",
+    "native/10_00041_1/geotr-uvdoc-chart/diagnostics.json": "a83f65621d723666201f0e62ce315e175108f062abdf7f01ad19f7ef60f4728a",
+    "native/10_00041_1/geotr-uvdoc-chart/scan.png": "bb46cc5201e28807b2adeeffc4cddff09fb1ef0c8bf04a86cc28f5b8f7619059",
+    "native/10_00041_1/geotr-uvdoc-chart/valid.png": "5ae5844a9cb81f64f9bf98281272be20e645eeab49e080e91108b32c5c6d0bb0",
+    "native/10_00041_1/geotr/analysis-map.npz": "c8727ab0e34f9307947681295511da9a78633ea39cb2553876a630b69f6b9191",
+    "native/10_00041_1/geotr/backward-map.npz": "228ab3fe36a0894e58f0394b4df539f8d790778f827ab1eaee016e43d1602df1",
+    "native/10_00041_1/geotr/diagnostics.json": "a83f65621d723666201f0e62ce315e175108f062abdf7f01ad19f7ef60f4728a",
+    "native/10_00041_1/geotr/scan.png": "bb46cc5201e28807b2adeeffc4cddff09fb1ef0c8bf04a86cc28f5b8f7619059",
+    "native/10_00041_1/geotr/valid.png": "5ae5844a9cb81f64f9bf98281272be20e645eeab49e080e91108b32c5c6d0bb0",
+    "protocol.md": "ebaecff4cf454342f0c10baa1c3eda85d0bdc8644292a6746424a8c61c95b624",
+    "source-freeze.json": "4d0505c557c1471a666829a1bed7b97efca478324aaee6d43ca550f0acbf5b1d",
+    "uvdoc/00000/balanced/backward-map.npz": "fdf665471a9a106165accecff71b5cca7415c8a7d31a4461c2a752edd551c8ef",
+    "uvdoc/00000/balanced/diagnostics.json": "059bded682e50f25a2d934f289ec694bfbd7bfb1053d66ae8c92cb3821f293ac",
+    "uvdoc/00000/balanced/scan.png": "b13ed5d93a331e2cfc297d08d2d8965fe030fe0fb62633fe9eab0af179f9c5df",
+    "uvdoc/00000/balanced/valid.png": "577cdfbb8e08bde2aec307b935e0ca4647e63cf11f0bfe41bc18422de7d75f29",
+    "uvdoc/00000/framed/backward-map.npz": "fdf665471a9a106165accecff71b5cca7415c8a7d31a4461c2a752edd551c8ef",
+    "uvdoc/00000/framed/diagnostics.json": "059bded682e50f25a2d934f289ec694bfbd7bfb1053d66ae8c92cb3821f293ac",
+    "uvdoc/00000/framed/scan.png": "b13ed5d93a331e2cfc297d08d2d8965fe030fe0fb62633fe9eab0af179f9c5df",
+    "uvdoc/00000/framed/valid.png": "577cdfbb8e08bde2aec307b935e0ca4647e63cf11f0bfe41bc18422de7d75f29",
+    "uvdoc/00000/geotr-uvdoc-chart/backward-map.npz": "e2f485452d5a2f0bc081003da36bc90099dc2680dd65dac5671074afb6352532",
+    "uvdoc/00000/geotr/analysis-map.npz": "6edcf6857ed6553626ebf4deb1000968843f4caebc0f871cd2c4a507f68b03ec",
+    "uvdoc/00000/geotr/backward-map.npz": "e2f485452d5a2f0bc081003da36bc90099dc2680dd65dac5671074afb6352532",
+    "uvdoc/00001/balanced/backward-map.npz": "f0011874d4225d8fb1642ad09adb259c6ec09bcde42f1fe1e28252ce170ada22",
+    "uvdoc/00001/balanced/diagnostics.json": "a965b1f2b4ebaf7f10054e435337405b99a3b2444d9a928a3d1c024f1f5dde7e",
+    "uvdoc/00001/balanced/scan.png": "546bd980c3008d8e632e34d587af312aa0abac68aa35ab136a7791cc4db75525",
+    "uvdoc/00001/balanced/valid.png": "55347d6cc6a98c56d9236017ee55d5cdd142177f8864befae79f8a19e5edd6cd",
+    "uvdoc/00001/framed/backward-map.npz": "f0011874d4225d8fb1642ad09adb259c6ec09bcde42f1fe1e28252ce170ada22",
+    "uvdoc/00001/framed/diagnostics.json": "a965b1f2b4ebaf7f10054e435337405b99a3b2444d9a928a3d1c024f1f5dde7e",
+    "uvdoc/00001/framed/scan.png": "546bd980c3008d8e632e34d587af312aa0abac68aa35ab136a7791cc4db75525",
+    "uvdoc/00001/framed/valid.png": "55347d6cc6a98c56d9236017ee55d5cdd142177f8864befae79f8a19e5edd6cd",
+    "uvdoc/00001/geotr-uvdoc-chart/backward-map.npz": "0771b038dc41d83961cbbeb06b509724d98f598f819cf99844af1e8bb5c67776",
+    "uvdoc/00001/geotr/analysis-map.npz": "cbd85dbabf4fc1be4a528a5fea906fb920bb806cb46a55f8abc93e7c5b8e7e80",
+    "uvdoc/00001/geotr/backward-map.npz": "0771b038dc41d83961cbbeb06b509724d98f598f819cf99844af1e8bb5c67776",
+    "uvdoc/00002/balanced/backward-map.npz": "20fcaafeff8a53fb3167edc2192a6385c1d5ca847db6b60bc189262d202e9e11",
+    "uvdoc/00002/balanced/diagnostics.json": "a6f5fd6b469b1a546caff26caac3616038031365164d15be9ab6c49dcb6281f2",
+    "uvdoc/00002/balanced/scan.png": "453a835467178f858132bbfa3957a522e17f0e18691f58c968d76eba21f8cc31",
+    "uvdoc/00002/balanced/valid.png": "13e4f98ba6789b1ea930161b933f182834366f49182fb0391451a0d4004f4b33",
+    "uvdoc/00002/framed/backward-map.npz": "20fcaafeff8a53fb3167edc2192a6385c1d5ca847db6b60bc189262d202e9e11",
+    "uvdoc/00002/framed/diagnostics.json": "a6f5fd6b469b1a546caff26caac3616038031365164d15be9ab6c49dcb6281f2",
+    "uvdoc/00002/framed/scan.png": "453a835467178f858132bbfa3957a522e17f0e18691f58c968d76eba21f8cc31",
+    "uvdoc/00002/framed/valid.png": "13e4f98ba6789b1ea930161b933f182834366f49182fb0391451a0d4004f4b33",
+    "uvdoc/00002/geotr-uvdoc-chart/backward-map.npz": "af41089e2427ff5634a04a82f3ee5f2f17ff806c9ed68ca4adb75ce065b48536",
+    "uvdoc/00002/geotr-uvdoc-chart/diagnostics.json": "c9a875f02dac101e68602156a38f62fc4c6d65155dc6cecf253e22ba401464a0",
+    "uvdoc/00002/geotr-uvdoc-chart/scan.png": "7097242a88bdd81fb0407566e6fa60deedd9933807be046c26eaa0fad4f3a565",
+    "uvdoc/00002/geotr-uvdoc-chart/valid.png": "464c23f89a0c7bd2db6907d9825a41dc46f83d551333a5f5fd025306782b1b9c",
+    "uvdoc/00002/geotr/analysis-map.npz": "6c7dedc1612136dc4af73f00574542957599836954c4f2382703985a58828b28",
+    "uvdoc/00002/geotr/backward-map.npz": "af41089e2427ff5634a04a82f3ee5f2f17ff806c9ed68ca4adb75ce065b48536",
+    "uvdoc/00002/geotr/diagnostics.json": "c9a875f02dac101e68602156a38f62fc4c6d65155dc6cecf253e22ba401464a0",
+    "uvdoc/00002/geotr/scan.png": "7097242a88bdd81fb0407566e6fa60deedd9933807be046c26eaa0fad4f3a565",
+    "uvdoc/00002/geotr/valid.png": "464c23f89a0c7bd2db6907d9825a41dc46f83d551333a5f5fd025306782b1b9c",
+    "uvdoc/00003/balanced/backward-map.npz": "c66bb34bc164e1224b5c3aaac838743b4d015ee97a183c31b95b7363e12fb297",
+    "uvdoc/00003/balanced/diagnostics.json": "6b8df945f67e5dd732eba0d2c9bdab0fc388a13254696d319611ff65c3c71ec5",
+    "uvdoc/00003/balanced/scan.png": "7f9063d229bc0b7631d111de26897e1f42e1106b6111903c02f82c95c72ae1e5",
+    "uvdoc/00003/balanced/valid.png": "2a6f46fbe2117e0ef431b1fe7de034487d33c081baa1748912015c51510e4266",
+    "uvdoc/00003/framed/backward-map.npz": "c66bb34bc164e1224b5c3aaac838743b4d015ee97a183c31b95b7363e12fb297",
+    "uvdoc/00003/framed/diagnostics.json": "6b8df945f67e5dd732eba0d2c9bdab0fc388a13254696d319611ff65c3c71ec5",
+    "uvdoc/00003/framed/scan.png": "7f9063d229bc0b7631d111de26897e1f42e1106b6111903c02f82c95c72ae1e5",
+    "uvdoc/00003/framed/valid.png": "2a6f46fbe2117e0ef431b1fe7de034487d33c081baa1748912015c51510e4266",
+    "uvdoc/00003/geotr-uvdoc-chart/backward-map.npz": "2d1d40acc78a74b917bd75fd4d8d0fd7b3498f3da2e1a4f2259256da8705b817",
+    "uvdoc/00003/geotr/analysis-map.npz": "7ab652eef55512256e475bd8b4fcd96d2001d5229e77c929585a3c802605cc2d",
+    "uvdoc/00003/geotr/backward-map.npz": "2d1d40acc78a74b917bd75fd4d8d0fd7b3498f3da2e1a4f2259256da8705b817",
+    "uvdoc/00004/balanced/backward-map.npz": "ee066f2d9ce666068336e3cc1885ed5c1e06fa5a63be6be0c95cd90ef664fd1a",
+    "uvdoc/00004/framed/backward-map.npz": "ee066f2d9ce666068336e3cc1885ed5c1e06fa5a63be6be0c95cd90ef664fd1a",
+    "uvdoc/00004/geotr-uvdoc-chart/backward-map.npz": "907934928fde9144adafe650929a722589389b75018ad32aa0832977672db67a",
+    "uvdoc/00004/geotr/analysis-map.npz": "30dc847babcebd42fa8d3adb4cb9e87a386f8b6c61afa77d3ac02414e4916e8e",
+    "uvdoc/00004/geotr/backward-map.npz": "907934928fde9144adafe650929a722589389b75018ad32aa0832977672db67a",
+    "uvdoc/00005/balanced/backward-map.npz": "33233190e37d366293245b6d55ed7eeef88ba9f31d54f215ad63dc51fc1005c5",
+    "uvdoc/00005/framed/backward-map.npz": "33233190e37d366293245b6d55ed7eeef88ba9f31d54f215ad63dc51fc1005c5",
+    "uvdoc/00005/geotr-uvdoc-chart/backward-map.npz": "318c314063ccce5c0ac95c291c56b27c1f6173d674ead6be249132e9c3a72f0e",
+    "uvdoc/00005/geotr/analysis-map.npz": "a20d48fce6419038760f40aa64c9cb54c1ec221ed2f61077416faf16bd527cfe",
+    "uvdoc/00005/geotr/backward-map.npz": "318c314063ccce5c0ac95c291c56b27c1f6173d674ead6be249132e9c3a72f0e",
+    "uvdoc/00006/balanced/backward-map.npz": "f93b237d52865edf1a4cac43b5b45915c6dcb4821980dacdb7056eece7163498",
+    "uvdoc/00006/framed/backward-map.npz": "f93b237d52865edf1a4cac43b5b45915c6dcb4821980dacdb7056eece7163498",
+    "uvdoc/00006/geotr-uvdoc-chart/backward-map.npz": "8994ef7c89544122e020595530f790c1087b91a891adc1f601007fe17f283398",
+    "uvdoc/00006/geotr/analysis-map.npz": "a5b9e8d35d71e66529c208c8c67f0d1c5980dd6355f5f81f66e8b7fd8e36051d",
+    "uvdoc/00006/geotr/backward-map.npz": "8994ef7c89544122e020595530f790c1087b91a891adc1f601007fe17f283398",
+    "uvdoc/00007/balanced/backward-map.npz": "c627cadb12f21d8190f5478cead27fe8a8e1cb4ac113a9e45864553700f22b27",
+    "uvdoc/00007/framed/backward-map.npz": "c627cadb12f21d8190f5478cead27fe8a8e1cb4ac113a9e45864553700f22b27",
+    "uvdoc/00007/geotr-uvdoc-chart/backward-map.npz": "c9c430d29848e2e3d493a0ccb39e1b8b5c0f7f7d3858e0843782e397805cbd13",
+    "uvdoc/00007/geotr/analysis-map.npz": "80ec74d7fc0db5492f871c6fe376d3d4e6ddf3508e63e6d47d83c6a8659ff088",
+    "uvdoc/00007/geotr/backward-map.npz": "c9c430d29848e2e3d493a0ccb39e1b8b5c0f7f7d3858e0843782e397805cbd13",
+    "uvdoc/00008/balanced/backward-map.npz": "6114fbee4e0f0fb6262edc69490ff4be746cbd12106a6e1275a3369e09f9d403",
+    "uvdoc/00008/framed/backward-map.npz": "6114fbee4e0f0fb6262edc69490ff4be746cbd12106a6e1275a3369e09f9d403",
+    "uvdoc/00008/geotr-uvdoc-chart/backward-map.npz": "fa1d459ce8c4df5067f669b8d04bd773025d45312ff8a815e0da5c4ff9c2da10",
+    "uvdoc/00008/geotr/analysis-map.npz": "1091d90e62b935bd977d686ddb96fb0144fc94541ac683f2485bfefa447844c0",
+    "uvdoc/00008/geotr/backward-map.npz": "fa1d459ce8c4df5067f669b8d04bd773025d45312ff8a815e0da5c4ff9c2da10",
+    "uvdoc/00009/balanced/backward-map.npz": "2810160f6bf6080ac8112a5bc6f35a93b1054c8763f26ea17bea231c0ab024f3",
+    "uvdoc/00009/framed/backward-map.npz": "2810160f6bf6080ac8112a5bc6f35a93b1054c8763f26ea17bea231c0ab024f3",
+    "uvdoc/00009/geotr-uvdoc-chart/backward-map.npz": "3600406e9df36f94e40b7e9c4dfb7737f5bf9b4273efc8e533039a39173e73b2",
+    "uvdoc/00009/geotr/analysis-map.npz": "216d28456472c12f9a9753d2cd80286791d0758a6252b0a1cec8fcd17cd0070f",
+    "uvdoc/00009/geotr/backward-map.npz": "3600406e9df36f94e40b7e9c4dfb7737f5bf9b4273efc8e533039a39173e73b2",
+    "uvdoc/00010/balanced/backward-map.npz": "52bf2848bf3c45d464808d1eede806e1f8f5db78e0b799f6801ecb7e08725952",
+    "uvdoc/00010/framed/backward-map.npz": "52bf2848bf3c45d464808d1eede806e1f8f5db78e0b799f6801ecb7e08725952",
+    "uvdoc/00010/geotr-uvdoc-chart/backward-map.npz": "50a3fcbb0a1f089778e201154a652d5a4c537c324f6f9c7f3e78ee2cf93b89ff",
+    "uvdoc/00010/geotr/analysis-map.npz": "1ce83eaab0af501d5d63c1fe7b5b439fcd8e8478b75b0fdc66c9b1b10d840c80",
+    "uvdoc/00010/geotr/backward-map.npz": "50a3fcbb0a1f089778e201154a652d5a4c537c324f6f9c7f3e78ee2cf93b89ff",
+    "uvdoc/00011/balanced/backward-map.npz": "013dbb2589812db30cbb5b291c0c4a5e930ee03c722a024b06ca4e6cf733b20b",
+    "uvdoc/00011/framed/backward-map.npz": "013dbb2589812db30cbb5b291c0c4a5e930ee03c722a024b06ca4e6cf733b20b",
+    "uvdoc/00011/geotr-uvdoc-chart/backward-map.npz": "38131fcbfcd0b9766d3de00090be8727733e774bd4e5e1b5c444c5d4eb81eb82",
+    "uvdoc/00011/geotr/analysis-map.npz": "f97d590961359079997816c3507684a732c54ccc59fbd806ee9334252d2a48ea",
+    "uvdoc/00011/geotr/backward-map.npz": "38131fcbfcd0b9766d3de00090be8727733e774bd4e5e1b5c444c5d4eb81eb82",
+    "uvdoc/00012/balanced/backward-map.npz": "e33b028a1ee6b21800cf2e67c5decfe98b3f96e9cb2655e1d5694d8639218bd7",
+    "uvdoc/00012/framed/backward-map.npz": "e33b028a1ee6b21800cf2e67c5decfe98b3f96e9cb2655e1d5694d8639218bd7",
+    "uvdoc/00012/geotr-uvdoc-chart/backward-map.npz": "1724ecddf1c2ee5457a27d94dadfb797caba3513b7c9e7db386dbe287f2b0fc9",
+    "uvdoc/00012/geotr/analysis-map.npz": "e3ff104089a265ab0749a7b7ec65f8aacaa2ea56b31cb01be7a6623d239a467d",
+    "uvdoc/00012/geotr/backward-map.npz": "1724ecddf1c2ee5457a27d94dadfb797caba3513b7c9e7db386dbe287f2b0fc9",
+    "uvdoc/00013/balanced/backward-map.npz": "d4e44b968e4b08a2e61ed4f4dd16afb75c93ce6ecd7123e499b1b0ea51fb51be",
+    "uvdoc/00013/framed/backward-map.npz": "d4e44b968e4b08a2e61ed4f4dd16afb75c93ce6ecd7123e499b1b0ea51fb51be",
+    "uvdoc/00013/geotr-uvdoc-chart/backward-map.npz": "68e1511138b7245250887d2baffe4e4936c5479232b8f5f569ea807a93a23bf5",
+    "uvdoc/00013/geotr/analysis-map.npz": "82a025e9b0fc0b2b60a38060ae9ba4c0dea90b24e36d71a07b97092278f2d550",
+    "uvdoc/00013/geotr/backward-map.npz": "68e1511138b7245250887d2baffe4e4936c5479232b8f5f569ea807a93a23bf5",
+    "uvdoc/00014/balanced/backward-map.npz": "7470ddb947a8b1c39a5aee54200711322bdbca041924ec49be6317c47fa3be92",
+    "uvdoc/00014/framed/backward-map.npz": "7470ddb947a8b1c39a5aee54200711322bdbca041924ec49be6317c47fa3be92",
+    "uvdoc/00014/geotr-uvdoc-chart/backward-map.npz": "135439eb34900a06adeba2370060d1e299a360ab04745c7581a43e391c1b1cc5",
+    "uvdoc/00014/geotr/analysis-map.npz": "180314cd55e9ff3226298c8580891fea34b831142f6e47bc5a9062d3675891c0",
+    "uvdoc/00014/geotr/backward-map.npz": "135439eb34900a06adeba2370060d1e299a360ab04745c7581a43e391c1b1cc5",
+    "uvdoc/00015/balanced/backward-map.npz": "f7ef0bf95e341d8afe0192bc439eadeac93f1c86464b49702ef1a3d12041abc0",
+    "uvdoc/00015/framed/backward-map.npz": "f7ef0bf95e341d8afe0192bc439eadeac93f1c86464b49702ef1a3d12041abc0",
+    "uvdoc/00015/geotr-uvdoc-chart/backward-map.npz": "ee14746193eb8aa05e4e05ee7604807c28f46e12602d6b23554f5ba394635c23",
+    "uvdoc/00015/geotr/analysis-map.npz": "effdc8cf492f9bf0e2769bab2dfd627609a287e89b515838fa881d68d3e68adc",
+    "uvdoc/00015/geotr/backward-map.npz": "ee14746193eb8aa05e4e05ee7604807c28f46e12602d6b23554f5ba394635c23",
+    "uvdoc/00016/balanced/backward-map.npz": "cbdcbd8a571cb5ab4417b7b6b8844e5799b5c1a589e4f516d519f86b3a1d8e4c",
+    "uvdoc/00016/framed/backward-map.npz": "cbdcbd8a571cb5ab4417b7b6b8844e5799b5c1a589e4f516d519f86b3a1d8e4c",
+    "uvdoc/00016/geotr-uvdoc-chart/backward-map.npz": "f3149dad12468cf64cb8380438e869688c63e024cefb0619c11f915f8ba88519",
+    "uvdoc/00016/geotr/analysis-map.npz": "575321835b54752e9bfd0f42fc5740937f9e413120a8c7b4c01000400503be2a",
+    "uvdoc/00016/geotr/backward-map.npz": "f3149dad12468cf64cb8380438e869688c63e024cefb0619c11f915f8ba88519",
+    "uvdoc/00017/balanced/backward-map.npz": "1f1e0dd383ca2d24419d575a7840fde66af861bb696ca320f2b6b471dcb6f2e1",
+    "uvdoc/00017/framed/backward-map.npz": "1f1e0dd383ca2d24419d575a7840fde66af861bb696ca320f2b6b471dcb6f2e1",
+    "uvdoc/00017/geotr-uvdoc-chart/backward-map.npz": "5f53ca1473421ca3ec7c092973dd3d96242ee94792c995e8224e2be45812b88b",
+    "uvdoc/00017/geotr/analysis-map.npz": "58300ce57fab0cabcb1d3b5d297a5295316d8bbb4480321e9d1ed95771eb51a8",
+    "uvdoc/00017/geotr/backward-map.npz": "5f53ca1473421ca3ec7c092973dd3d96242ee94792c995e8224e2be45812b88b",
+    "uvdoc/00018/balanced/backward-map.npz": "bc010275162f02a212e9181b02808a1a060bfe85345ac5fb1ebc5dcbbacb9f82",
+    "uvdoc/00018/framed/backward-map.npz": "bc010275162f02a212e9181b02808a1a060bfe85345ac5fb1ebc5dcbbacb9f82",
+    "uvdoc/00018/geotr-uvdoc-chart/backward-map.npz": "a0ac46844c6eebc3b89cc9e2962a00e2f7c1a590809aea3af00535598cc08b7d",
+    "uvdoc/00018/geotr/analysis-map.npz": "dbf1883833998a0b675ae5f21ef71592c615047486080e637a4caeae89bd86de",
+    "uvdoc/00018/geotr/backward-map.npz": "a0ac46844c6eebc3b89cc9e2962a00e2f7c1a590809aea3af00535598cc08b7d",
+    "uvdoc/00019/balanced/backward-map.npz": "df02a6f29ffc15938b5817493ac8cdab4d0a632c57f16e8a3529b62405be7dda",
+    "uvdoc/00019/framed/backward-map.npz": "df02a6f29ffc15938b5817493ac8cdab4d0a632c57f16e8a3529b62405be7dda",
+    "uvdoc/00019/geotr-uvdoc-chart/backward-map.npz": "8babee63cfd9a4e9a7917105f27a5c1df8ca5a0707e6c30d03334a4a43dcd4e4",
+    "uvdoc/00019/geotr/analysis-map.npz": "5d4e341d1b98b0b1785837e469c16d3a30f922b3ce0d3cac141ca9358192ae70",
+    "uvdoc/00019/geotr/backward-map.npz": "8babee63cfd9a4e9a7917105f27a5c1df8ca5a0707e6c30d03334a4a43dcd4e4",
+    "uvdoc/00020/balanced/backward-map.npz": "ff6b0aff2e75899311b312896ffcdcab41ebabf52b3014d16645da61989d9778",
+    "uvdoc/00020/framed/backward-map.npz": "ff6b0aff2e75899311b312896ffcdcab41ebabf52b3014d16645da61989d9778",
+    "uvdoc/00020/geotr-uvdoc-chart/backward-map.npz": "2ecc47000d7f2f64eee795c6cc286cf9744609e04b9b684bcb526753e546ca36",
+    "uvdoc/00020/geotr/analysis-map.npz": "abc8817f02709f4db02049d29354a619fba714a9266db43662863cc27d27db3b",
+    "uvdoc/00020/geotr/backward-map.npz": "2ecc47000d7f2f64eee795c6cc286cf9744609e04b9b684bcb526753e546ca36",
+    "uvdoc/00021/balanced/backward-map.npz": "f3c35baa0b2fc485b58af2f2d10528f262568b1f86073fbc3c5680e9d77479b4",
+    "uvdoc/00021/framed/backward-map.npz": "f3c35baa0b2fc485b58af2f2d10528f262568b1f86073fbc3c5680e9d77479b4",
+    "uvdoc/00021/geotr-uvdoc-chart/backward-map.npz": "b86fd121082a1445a06e4b3b090cc5c3f21c41ea972a2daad39c15ea061506a6",
+    "uvdoc/00021/geotr/analysis-map.npz": "2299c7e8e2579ae6e862206d31543a995f7cb99163d88ad05d41d03d31b83374",
+    "uvdoc/00021/geotr/backward-map.npz": "b86fd121082a1445a06e4b3b090cc5c3f21c41ea972a2daad39c15ea061506a6",
+    "uvdoc/00022/balanced/backward-map.npz": "43e399d6f6b448c7566645a698ca420e686f311853f1cdc77c84cb737a88d450",
+    "uvdoc/00022/framed/backward-map.npz": "43e399d6f6b448c7566645a698ca420e686f311853f1cdc77c84cb737a88d450",
+    "uvdoc/00022/geotr-uvdoc-chart/backward-map.npz": "38bdfe0a9e8322ba93d0f59e8ba196cfe680e5bf0652eeaae41e521a58f6bab3",
+    "uvdoc/00022/geotr/analysis-map.npz": "f4c42acfe0179f2595378a6017b9a9f4e1ce6369ed8f333d22e11bedbd224186",
+    "uvdoc/00022/geotr/backward-map.npz": "38bdfe0a9e8322ba93d0f59e8ba196cfe680e5bf0652eeaae41e521a58f6bab3",
+    "uvdoc/00023/balanced/backward-map.npz": "35b7c1ec29e319c41f9a9cb3721a23ceaa05b194c81fcf99dbc6c861cff487d2",
+    "uvdoc/00023/framed/backward-map.npz": "35b7c1ec29e319c41f9a9cb3721a23ceaa05b194c81fcf99dbc6c861cff487d2",
+    "uvdoc/00023/geotr-uvdoc-chart/backward-map.npz": "064c03d57e9d7de4699b883c2ffee7bbd3bc550c7923f2fd3f630fbc9deedb5c",
+    "uvdoc/00023/geotr/analysis-map.npz": "1a10e222f47022049f282ca11feedd85d8ee928db73f2cd2575b4c1c0f767fc5",
+    "uvdoc/00023/geotr/backward-map.npz": "064c03d57e9d7de4699b883c2ffee7bbd3bc550c7923f2fd3f630fbc9deedb5c",
+    "uvdoc/00024/balanced/backward-map.npz": "67d71aebb796e41eb26b8be2ec3bcc3aa7dd0fa17ec1e0433acfb06e95abfccf",
+    "uvdoc/00024/framed/backward-map.npz": "67d71aebb796e41eb26b8be2ec3bcc3aa7dd0fa17ec1e0433acfb06e95abfccf",
+    "uvdoc/00024/geotr-uvdoc-chart/backward-map.npz": "5d0c4be6b534e600f18ca60481d03127e2eca59e12c1f448f82f92dc3e0a77a7",
+    "uvdoc/00024/geotr/analysis-map.npz": "9b77656cad82bcf664e1023e17afc934db82ad22bce82603d1a9e439acbc0e39",
+    "uvdoc/00024/geotr/backward-map.npz": "5d0c4be6b534e600f18ca60481d03127e2eca59e12c1f448f82f92dc3e0a77a7",
+    "uvdoc/00025/balanced/backward-map.npz": "be88f706fb2743791f23e17a8ef8b42999c29ea5c6d2233ea96a4af7f8f13854",
+    "uvdoc/00025/framed/backward-map.npz": "be88f706fb2743791f23e17a8ef8b42999c29ea5c6d2233ea96a4af7f8f13854",
+    "uvdoc/00025/geotr-uvdoc-chart/backward-map.npz": "6aadd3a6e896fe92123ea696c48cf07d5b4401ec55ac311d386e59f0fbca6cb7",
+    "uvdoc/00025/geotr/analysis-map.npz": "b54930e469ef72fd1c87b936b5f9501271e65808dff2a4f8795437cfe2448afa",
+    "uvdoc/00025/geotr/backward-map.npz": "6aadd3a6e896fe92123ea696c48cf07d5b4401ec55ac311d386e59f0fbca6cb7",
+    "uvdoc/00026/balanced/backward-map.npz": "f8aa670051546d2ab5cc03155183c76f159e17a6d8befd439a3564ed971f1a3f",
+    "uvdoc/00026/framed/backward-map.npz": "f8aa670051546d2ab5cc03155183c76f159e17a6d8befd439a3564ed971f1a3f",
+    "uvdoc/00026/geotr-uvdoc-chart/backward-map.npz": "0e74ea25ec605e9cbae22ad1560ed1ee9f75185ac25a3010a6a5fcf50cf090d8",
+    "uvdoc/00026/geotr/analysis-map.npz": "75d6dbe9d1a95723e2dd9d8119e173c9e760afb90aa2c951a63e0feacf24d3a1",
+    "uvdoc/00026/geotr/backward-map.npz": "0e74ea25ec605e9cbae22ad1560ed1ee9f75185ac25a3010a6a5fcf50cf090d8",
+    "uvdoc/00027/balanced/backward-map.npz": "4d497613a5a3364d0700989cc7fc93c3c2abfa60d96c08ab59aecf7b1e9530f9",
+    "uvdoc/00027/framed/backward-map.npz": "4d497613a5a3364d0700989cc7fc93c3c2abfa60d96c08ab59aecf7b1e9530f9",
+    "uvdoc/00027/geotr-uvdoc-chart/backward-map.npz": "94bf5b2e2ac909b9c8e48fdf1448a88c8c6713c8f852754d684336786b147f60",
+    "uvdoc/00027/geotr/analysis-map.npz": "57956b6ae4a0f8647256533ccc92188624fdbe6cf4a9ee54a4789e4a7d70f0ad",
+    "uvdoc/00027/geotr/backward-map.npz": "94bf5b2e2ac909b9c8e48fdf1448a88c8c6713c8f852754d684336786b147f60",
+    "uvdoc/00028/balanced/backward-map.npz": "aa0d0ff00e6c7a627271deeafc2892686c0c1c7c5f6faa2ae02503fcf29afc65",
+    "uvdoc/00028/framed/backward-map.npz": "aa0d0ff00e6c7a627271deeafc2892686c0c1c7c5f6faa2ae02503fcf29afc65",
+    "uvdoc/00028/geotr-uvdoc-chart/backward-map.npz": "149467a3ed92b9da7a4af39c68585a261f588720635165c2bb46cf5e046b69a3",
+    "uvdoc/00028/geotr/analysis-map.npz": "e7ecec268a63e6e974afbf578b3ff1bbf905563b0b1411aacef2952decc6743e",
+    "uvdoc/00028/geotr/backward-map.npz": "149467a3ed92b9da7a4af39c68585a261f588720635165c2bb46cf5e046b69a3",
+    "uvdoc/00029/balanced/backward-map.npz": "079f2ba2e83166631f90182d0c023cfd6b07c53612b982da274482395e592a59",
+    "uvdoc/00029/framed/backward-map.npz": "079f2ba2e83166631f90182d0c023cfd6b07c53612b982da274482395e592a59",
+    "uvdoc/00029/geotr-uvdoc-chart/backward-map.npz": "8decafe01a3cc16f632fa32898d9801d7a4d38388a003a23faf5d6a92219ecaf",
+    "uvdoc/00029/geotr/analysis-map.npz": "d343db0f4362057c996ec13378137369867a5bd286164c01d147d69825a6c268",
+    "uvdoc/00029/geotr/backward-map.npz": "8decafe01a3cc16f632fa32898d9801d7a4d38388a003a23faf5d6a92219ecaf",
+    "uvdoc/00030/balanced/backward-map.npz": "48e48f956184b3dda61bf1a023cd54f88512b1e3cd20215301a562b064aec79e",
+    "uvdoc/00030/framed/backward-map.npz": "48e48f956184b3dda61bf1a023cd54f88512b1e3cd20215301a562b064aec79e",
+    "uvdoc/00030/geotr-uvdoc-chart/backward-map.npz": "a033dbfc5392da02abce36832d5cae1545af5e67edb7ce58e4527456ab2878db",
+    "uvdoc/00030/geotr/analysis-map.npz": "370223370167063ebc454033f5cac80336ba7e0a684fdd1be8cf756dee893248",
+    "uvdoc/00030/geotr/backward-map.npz": "a033dbfc5392da02abce36832d5cae1545af5e67edb7ce58e4527456ab2878db",
+    "uvdoc/00031/balanced/backward-map.npz": "eaf293d2892adfec20efffaf96e5429cd3c217becc99f75bfabc0520c38f6735",
+    "uvdoc/00031/framed/backward-map.npz": "eaf293d2892adfec20efffaf96e5429cd3c217becc99f75bfabc0520c38f6735",
+    "uvdoc/00031/geotr-uvdoc-chart/backward-map.npz": "bd253d156f82b347a738bf1b3c793bbf64fa04e596ffd37b819070cf3ad52f3e",
+    "uvdoc/00031/geotr/analysis-map.npz": "a3de4ab61903eea682d2af66c7daf23d3ad70985181b8071ef637041e6f9293a",
+    "uvdoc/00031/geotr/backward-map.npz": "bd253d156f82b347a738bf1b3c793bbf64fa04e596ffd37b819070cf3ad52f3e",
+    "uvdoc/00032/balanced/backward-map.npz": "efa34f76ba9b915e9ca57bc1188e0a2cf087d85082e1ee8e2e46fea90d5a5f2d",
+    "uvdoc/00032/framed/backward-map.npz": "efa34f76ba9b915e9ca57bc1188e0a2cf087d85082e1ee8e2e46fea90d5a5f2d",
+    "uvdoc/00032/geotr-uvdoc-chart/backward-map.npz": "2c4bced4a1c62d2fadd4bdb02cd153030ac50a914c1eb92ece02e80947c26583",
+    "uvdoc/00032/geotr/analysis-map.npz": "84b73b9eb5b0626fe896dabb7d07139294b407250005db5284beff83a5e22fa6",
+    "uvdoc/00032/geotr/backward-map.npz": "2c4bced4a1c62d2fadd4bdb02cd153030ac50a914c1eb92ece02e80947c26583",
+    "uvdoc/00033/balanced/backward-map.npz": "afbad00424e252630e792b36f1dcff0c90f9b8527391b52186b98de4309db3fb",
+    "uvdoc/00033/framed/backward-map.npz": "afbad00424e252630e792b36f1dcff0c90f9b8527391b52186b98de4309db3fb",
+    "uvdoc/00033/geotr-uvdoc-chart/backward-map.npz": "5da3bf3621d641178e04fd8ce10a50d3f79a56d4c6f83f39703a86923017b00a",
+    "uvdoc/00033/geotr/analysis-map.npz": "d144c5fe8b256c5be7d1295300138650e10e48c0fe9bfdd1e426080d28f30cbe",
+    "uvdoc/00033/geotr/backward-map.npz": "5da3bf3621d641178e04fd8ce10a50d3f79a56d4c6f83f39703a86923017b00a",
+    "uvdoc/00034/balanced/backward-map.npz": "3756eb934ac4c43139ca3c533ee5f3cea0d6e86bf88724f901db972fbc1b5484",
+    "uvdoc/00034/framed/backward-map.npz": "3756eb934ac4c43139ca3c533ee5f3cea0d6e86bf88724f901db972fbc1b5484",
+    "uvdoc/00034/geotr-uvdoc-chart/backward-map.npz": "775dd9af16a107e12b116d7181201d3f3548debd9ce296246c490bc4af3c72af",
+    "uvdoc/00034/geotr/analysis-map.npz": "6107c4db015d795319ffd7a718f84038ad57e5f5bd56016a87c29ce4128d16ba",
+    "uvdoc/00034/geotr/backward-map.npz": "775dd9af16a107e12b116d7181201d3f3548debd9ce296246c490bc4af3c72af",
+    "uvdoc/00035/balanced/backward-map.npz": "89cc20c560d12774f3d9624deea6f7ccb53d21ac74f6092cae4013f1526ae08f",
+    "uvdoc/00035/framed/backward-map.npz": "9a455ff2b53cab7318cc50b500f9bbf44e656042ebbbc6b9c933371835309708",
+    "uvdoc/00035/geotr-uvdoc-chart/backward-map.npz": "cd3e7dcb9c8244abbc7813e85a93adc02fc57b2094d7440bb10f4f4e30e927a0",
+    "uvdoc/00035/geotr/analysis-map.npz": "2a9ed121a8fd0568d655bc6611304b78c4c34e3c0892795fabab7bdb110366f5",
+    "uvdoc/00035/geotr/backward-map.npz": "cd3e7dcb9c8244abbc7813e85a93adc02fc57b2094d7440bb10f4f4e30e927a0",
+    "uvdoc/00036/balanced/backward-map.npz": "d7a07ff3934baa9697a0b31b7dacabdb6231384acf56dc1d2e9baabafa9d9226",
+    "uvdoc/00036/framed/backward-map.npz": "d7a07ff3934baa9697a0b31b7dacabdb6231384acf56dc1d2e9baabafa9d9226",
+    "uvdoc/00036/geotr-uvdoc-chart/backward-map.npz": "d3879a085b11ee25e3fe6b6edd22a1d73202f88a3c9ae94709c8c686b768978e",
+    "uvdoc/00036/geotr/analysis-map.npz": "b393e4bffb001c3fe1b39b6848985106f90bef67fc3d1d96178915f91291a0ff",
+    "uvdoc/00036/geotr/backward-map.npz": "d3879a085b11ee25e3fe6b6edd22a1d73202f88a3c9ae94709c8c686b768978e",
+    "uvdoc/00037/balanced/backward-map.npz": "7fa0f07e69a43dee78bf37edff469dd2911e6f357dcbe945e4dc4faf3825eb0a",
+    "uvdoc/00037/framed/backward-map.npz": "7fa0f07e69a43dee78bf37edff469dd2911e6f357dcbe945e4dc4faf3825eb0a",
+    "uvdoc/00037/geotr-uvdoc-chart/backward-map.npz": "f403601c6e13b72b4b14d5293121a80500bf560817f2914fbea2f3194800ce83",
+    "uvdoc/00037/geotr/analysis-map.npz": "8508c846a706359d581b8eb65f7cb5d29da50a18548bd2fed1126471c3a27652",
+    "uvdoc/00037/geotr/backward-map.npz": "f403601c6e13b72b4b14d5293121a80500bf560817f2914fbea2f3194800ce83",
+    "uvdoc/00038/balanced/backward-map.npz": "581863c8ad08bc64692a994d4ebda46a5b9f03c7679f797ee2708b4fd31b4bf4",
+    "uvdoc/00038/framed/backward-map.npz": "581863c8ad08bc64692a994d4ebda46a5b9f03c7679f797ee2708b4fd31b4bf4",
+    "uvdoc/00038/geotr-uvdoc-chart/backward-map.npz": "23d2d6a2a978f8a439c03e364675343be4c383ffd8e4cfc4e7548b9b194f76ec",
+    "uvdoc/00038/geotr/analysis-map.npz": "ed0ef0361165967afd3bc2a04ea9f093fd27911f47ce847de89924f4de039ee0",
+    "uvdoc/00038/geotr/backward-map.npz": "23d2d6a2a978f8a439c03e364675343be4c383ffd8e4cfc4e7548b9b194f76ec",
+    "uvdoc/00039/balanced/backward-map.npz": "7ed5813f5857b150cefdf72a50618074bc32e09c7426686a3d2daff3df04d403",
+    "uvdoc/00039/framed/backward-map.npz": "7ed5813f5857b150cefdf72a50618074bc32e09c7426686a3d2daff3df04d403",
+    "uvdoc/00039/geotr-uvdoc-chart/backward-map.npz": "2749afa9702750fbdc0543c224b020b49ee5b6fd9b1b97f0c64493afd31d6efa",
+    "uvdoc/00039/geotr/analysis-map.npz": "d9884d2da9c34cd5091b2a0e18de2f57c07ba57e82788da9f9d69186c3628c79",
+    "uvdoc/00039/geotr/backward-map.npz": "2749afa9702750fbdc0543c224b020b49ee5b6fd9b1b97f0c64493afd31d6efa",
+    "uvdoc/00040/balanced/backward-map.npz": "632679bf836f79588b31fae065e67b83c64e32119316726bfb2b0667606ce051",
+    "uvdoc/00040/framed/backward-map.npz": "632679bf836f79588b31fae065e67b83c64e32119316726bfb2b0667606ce051",
+    "uvdoc/00040/geotr-uvdoc-chart/backward-map.npz": "104e784edcfcbd2427d6c4a9f83bf9981ed218bc807f0b544b370cdd61d5d38a",
+    "uvdoc/00040/geotr/analysis-map.npz": "0971eaa3ca1d1d8137332fd0f95f8c32e136f7ff5ef72cf32aadb5848519afb8",
+    "uvdoc/00040/geotr/backward-map.npz": "104e784edcfcbd2427d6c4a9f83bf9981ed218bc807f0b544b370cdd61d5d38a",
+    "uvdoc/00041/balanced/backward-map.npz": "bab5d73e5c6559a768fd0b5d8bbb217085a8e4d6bc78fb7ec6e03a3015c7a752",
+    "uvdoc/00041/framed/backward-map.npz": "bab5d73e5c6559a768fd0b5d8bbb217085a8e4d6bc78fb7ec6e03a3015c7a752",
+    "uvdoc/00041/geotr-uvdoc-chart/backward-map.npz": "af9ffbbc59080e6924f4417e987b68bf647d2678377c388221c03890f8879417",
+    "uvdoc/00041/geotr/analysis-map.npz": "29f4b3534f26744f919fe88605f3ce0f4eba0b54c4ce8b6357dbd2d74eb4bd8e",
+    "uvdoc/00041/geotr/backward-map.npz": "af9ffbbc59080e6924f4417e987b68bf647d2678377c388221c03890f8879417",
+    "uvdoc/00042/balanced/backward-map.npz": "27c0351520cde1512c7abb74d31abd5f781b4c65b91155291cc832eda2985735",
+    "uvdoc/00042/framed/backward-map.npz": "27c0351520cde1512c7abb74d31abd5f781b4c65b91155291cc832eda2985735",
+    "uvdoc/00042/geotr-uvdoc-chart/backward-map.npz": "c7a926444eaff5fd29a398660b979d40fe25520623bec27f5819b230dad393ab",
+    "uvdoc/00042/geotr/analysis-map.npz": "353e8541bc461c644770be383ddd71faa9ece3b2e752b3ccd02a98390209dfde",
+    "uvdoc/00042/geotr/backward-map.npz": "c7a926444eaff5fd29a398660b979d40fe25520623bec27f5819b230dad393ab",
+    "uvdoc/00043/balanced/backward-map.npz": "817f7351502b452e3a66dc968e7331b11d3155af54e985bea0e2a2a5d80028e5",
+    "uvdoc/00043/framed/backward-map.npz": "817f7351502b452e3a66dc968e7331b11d3155af54e985bea0e2a2a5d80028e5",
+    "uvdoc/00043/geotr-uvdoc-chart/backward-map.npz": "e9a4a5fd72f6baaeff40d90b4a27fde3a13c8929586ae5376217818ac08b5adc",
+    "uvdoc/00043/geotr/analysis-map.npz": "4c7607b91692adc64f4c8f00b56e208d6ac1667a378c382f8cc5434bc182ac29",
+    "uvdoc/00043/geotr/backward-map.npz": "e9a4a5fd72f6baaeff40d90b4a27fde3a13c8929586ae5376217818ac08b5adc",
+    "uvdoc/00044/balanced/backward-map.npz": "e8fedfbb984f021b272ad4496600f1c3d9adc5e7c80853916ab736e67e941ee8",
+    "uvdoc/00044/framed/backward-map.npz": "e8fedfbb984f021b272ad4496600f1c3d9adc5e7c80853916ab736e67e941ee8",
+    "uvdoc/00044/geotr-uvdoc-chart/backward-map.npz": "43f31de38b99b967d18731a67d9364fd162ce61d8e94d5049a8d81610faba0f4",
+    "uvdoc/00044/geotr/analysis-map.npz": "f1e6ed4178d0d812f1e47e1de39d730235b59cf2e99798d7d6b165eb26bba68d",
+    "uvdoc/00044/geotr/backward-map.npz": "43f31de38b99b967d18731a67d9364fd162ce61d8e94d5049a8d81610faba0f4",
+    "uvdoc/00045/balanced/backward-map.npz": "17a54dafcc87dbc816f48fb7d21bd35d2fcb4dc12086b92621d6234c91f260e4",
+    "uvdoc/00045/framed/backward-map.npz": "17a54dafcc87dbc816f48fb7d21bd35d2fcb4dc12086b92621d6234c91f260e4",
+    "uvdoc/00045/geotr-uvdoc-chart/backward-map.npz": "a32f58ef563c4e30c480c8c8ecf6d6bbc76d0b8fe42c762bfbe3cfe7970d8427",
+    "uvdoc/00045/geotr/analysis-map.npz": "e1c8886628ebdb1342775a6c0dd1f8d2bfa360f0917e5c7062042bb8c4d11d1a",
+    "uvdoc/00045/geotr/backward-map.npz": "a32f58ef563c4e30c480c8c8ecf6d6bbc76d0b8fe42c762bfbe3cfe7970d8427",
+    "uvdoc/00046/balanced/backward-map.npz": "99cd5a442ca03963a4ff4273046035a2af1d3966287726fe7138ae2c5fc05de7",
+    "uvdoc/00046/framed/backward-map.npz": "99cd5a442ca03963a4ff4273046035a2af1d3966287726fe7138ae2c5fc05de7",
+    "uvdoc/00046/geotr-uvdoc-chart/backward-map.npz": "92f748adb111cee084deea72619e7f632c7ba78de91c356ddb27a33403ebe5e7",
+    "uvdoc/00046/geotr/analysis-map.npz": "16be42a0134fe2af3527bebce1ad3078783e0216fe0a850e8a5035816a877b9a",
+    "uvdoc/00046/geotr/backward-map.npz": "92f748adb111cee084deea72619e7f632c7ba78de91c356ddb27a33403ebe5e7",
+    "uvdoc/00047/balanced/backward-map.npz": "eed6e84d10eed4763884681f12f7369c7e072851bd1430c0e39eac5829c87c71",
+    "uvdoc/00047/framed/backward-map.npz": "eed6e84d10eed4763884681f12f7369c7e072851bd1430c0e39eac5829c87c71",
+    "uvdoc/00047/geotr-uvdoc-chart/backward-map.npz": "df6533c0b810621b67c5badfe13f5bb49fa735d3d456578dc3673056b73ba4eb",
+    "uvdoc/00047/geotr/analysis-map.npz": "18f8639bdc404b4a2e5348b0a08f0e63b50f7fd7dbe2827ba6fdc4cef8cd715d",
+    "uvdoc/00047/geotr/backward-map.npz": "df6533c0b810621b67c5badfe13f5bb49fa735d3d456578dc3673056b73ba4eb",
+    "uvdoc/00048/balanced/backward-map.npz": "a5fbd83f4ec90f44a738b32d7787202cc64a7d68a13a8ab91d9e6ddbecd6e4a2",
+    "uvdoc/00048/framed/backward-map.npz": "a5fbd83f4ec90f44a738b32d7787202cc64a7d68a13a8ab91d9e6ddbecd6e4a2",
+    "uvdoc/00048/geotr-uvdoc-chart/backward-map.npz": "b9fc8190dd576a6e15c2b37c0e1ccec8e9bbcc21bf17b5f694b9599a9aae164c",
+    "uvdoc/00048/geotr/analysis-map.npz": "16ee3cb762878f0a673d10ca0218fcf05ef8573fef8cc3010423984632dbc72b",
+    "uvdoc/00048/geotr/backward-map.npz": "b9fc8190dd576a6e15c2b37c0e1ccec8e9bbcc21bf17b5f694b9599a9aae164c",
+    "uvdoc/00049/balanced/backward-map.npz": "ff4c9fb61762a1872cb0590265cf5226472aed0b4a95c92af07d4502fcae75e1",
+    "uvdoc/00049/framed/backward-map.npz": "ff4c9fb61762a1872cb0590265cf5226472aed0b4a95c92af07d4502fcae75e1",
+    "uvdoc/00049/geotr-uvdoc-chart/backward-map.npz": "f83203bfb57041bdcdfb4beaecc75f22dfd46a902e8416478d4b707b9db4d7c3",
+    "uvdoc/00049/geotr/analysis-map.npz": "576c1d96978951cf778df090bc2e4b5e4af11695d361929d4af2f13a84d8f639",
+    "uvdoc/00049/geotr/backward-map.npz": "f83203bfb57041bdcdfb4beaecc75f22dfd46a902e8416478d4b707b9db4d7c3",
+    "warpdoc/curved-0000/balanced/backward-map.npz": "310e53de39ea8dc8140c7ee64dbe15c6cb5391877db638d8ed3f1a0d48aa934e",
+    "warpdoc/curved-0000/balanced/diagnostics.json": "e1793c7b8213b7f5307ed0df36c214fad65824522b060cd46a8020661e67302d",
+    "warpdoc/curved-0000/balanced/scan.png": "285f650e32c7f0e676e7906dfcac96591ce8cdf7e4710973d09742fbbe999c12",
+    "warpdoc/curved-0000/balanced/valid.png": "4b1bca5b375c5dd130c0f446f30839c94077b697ea9cef8a74204e6ee1b3441d",
+    "warpdoc/curved-0000/framed/backward-map.npz": "d194f129a77ad6a11ec5233c42c8e588769cbccb341ffc98450c08f3bd4b1c8c",
+    "warpdoc/curved-0000/framed/diagnostics.json": "edcd184146e35037887aa063380a6f030b23055fe3f048203c442c617f554025",
+    "warpdoc/curved-0000/framed/scan.png": "41a6fb6498a9ed32d55ddc4b121c69b659582df366aae93c393136323a0aae3f",
+    "warpdoc/curved-0000/framed/valid.png": "f666fb105d2190ef6476da174dd1f12c9548909e2a86d9e8ce268638abc3c932",
+    "warpdoc/curved-0000/geotr-uvdoc-chart/backward-map.npz": "ad7a0bd3c64643d1e3cd93646fd5c83340489a194977a5d5e1c9df5d0390b0e2",
+    "warpdoc/curved-0000/geotr/analysis-map.npz": "70869dde3a079af80d9f229b5d055539e570558b915f9f0c3b2b68c5d139cae2",
+    "warpdoc/curved-0000/geotr/backward-map.npz": "ad7a0bd3c64643d1e3cd93646fd5c83340489a194977a5d5e1c9df5d0390b0e2",
+    "warpdoc/curved-0001/balanced/backward-map.npz": "027875a2fe709f32956950ed199caa3a02f8b255b0d0d31a831ba132e50b1913",
+    "warpdoc/curved-0001/balanced/diagnostics.json": "a77e87af6275bc61aea141824bc29ea3d4201d7505a0713074aafa5500ae023e",
+    "warpdoc/curved-0001/balanced/scan.png": "89d2ba5e386e73e2e06506bfdaaa4967d7956804c1c821a4e61d4b5f290b16e3",
+    "warpdoc/curved-0001/balanced/valid.png": "4b1bca5b375c5dd130c0f446f30839c94077b697ea9cef8a74204e6ee1b3441d",
+    "warpdoc/curved-0001/framed/backward-map.npz": "9d6b397988ee6b05d6d3d45a684634e64d73acba6dbd72cf953ec1207606b498",
+    "warpdoc/curved-0001/framed/diagnostics.json": "8c1bb16213fa9612fb0020575cfbca07e0fd790772f73eed30509a927ee9efa9",
+    "warpdoc/curved-0001/framed/scan.png": "d9632a196987ffa3f3ac5518f3c724a1748de560813fbb12a291bfabe226f2f2",
+    "warpdoc/curved-0001/framed/valid.png": "f413474bc41a57cd227fe3ed6a63efbe88313aabc0ca32dc1bb6d18dff39e66f",
+    "warpdoc/curved-0001/geotr-uvdoc-chart/backward-map.npz": "aaa22329358b1ec902203c84b7124f21efef7013b8203ca95272742b61f3c77e",
+    "warpdoc/curved-0001/geotr/analysis-map.npz": "b6ae8c832cf7e7ef57f46d42b2f0166535c5be2ac38ba7ccb98a16dfbd5cc79f",
+    "warpdoc/curved-0001/geotr/backward-map.npz": "aaa22329358b1ec902203c84b7124f21efef7013b8203ca95272742b61f3c77e",
+    "warpdoc/fold-0000/balanced/backward-map.npz": "a9306743de1ea055b3302613efc6a314a9e4c74918447bf64e50796b5395de4f",
+    "warpdoc/fold-0000/balanced/diagnostics.json": "850e5994c877b63f39e210c812c2d8ece79434176779a0460749913812cb5f81",
+    "warpdoc/fold-0000/balanced/scan.png": "1e55aa1f231e1fad3e9b65671e7098e0f21cf00dc9e6b783619e52452c67c994",
+    "warpdoc/fold-0000/balanced/valid.png": "b87e0832a4ab1afcc9af957ffddbcfaab6be3ad913f894725090e39c4bed5fab",
+    "warpdoc/fold-0000/framed/backward-map.npz": "6904b8c01fe1b2399a2bd98f343dfab39ce4f5892da27edae26988394e91ee5b",
+    "warpdoc/fold-0000/framed/diagnostics.json": "90ef2e1b0e49b50cd5b900f90000bfc4f6b4433ab22c914fc17ad2dfa445ce13",
+    "warpdoc/fold-0000/framed/scan.png": "323954052cb474c1990d45679151f32c0524c1c79610f87afdf563fe73395aad",
+    "warpdoc/fold-0000/framed/valid.png": "dfe7237e9b1cd898093ee8f5239c0324d7079566a95d460aaa70d0cb59192f9d",
+    "warpdoc/fold-0000/geotr-uvdoc-chart/backward-map.npz": "cd94398cc99d905db691574b07c6866345013f2ddf4627787147a947c45f568a",
+    "warpdoc/fold-0000/geotr/analysis-map.npz": "15853f4491e6c1499c90729cfb8d5316d3378158c9a8a72ce9c98bf1d81b7eb8",
+    "warpdoc/fold-0000/geotr/backward-map.npz": "cd94398cc99d905db691574b07c6866345013f2ddf4627787147a947c45f568a",
+    "warpdoc/fold-0001/balanced/backward-map.npz": "9f525ac840b5a23792de6262fc098c042e70ce889489827cdc44a98d2102d779",
+    "warpdoc/fold-0001/balanced/diagnostics.json": "e114e3312444204932676be8cb4bcb06ee9e07770d0d488020e20065b0883a7e",
+    "warpdoc/fold-0001/balanced/scan.png": "a311bbf8959368ef08be562302b758e3628b3f489a26669eedd2a9ceb2a67c52",
+    "warpdoc/fold-0001/balanced/valid.png": "5a4a45b87f57600fc882f63abed410fffcca430d4935b5588816610ccd9556a9",
+    "warpdoc/fold-0001/framed/backward-map.npz": "624177ddcda55bf8a084ab40979fd48d95e09e763574f84834b1737f1db3fdf6",
+    "warpdoc/fold-0001/framed/diagnostics.json": "76d51e32dbd3cb39b98d1f66dbccb8c0d1a7a9f05935fa292ea01e9d68ecb055",
+    "warpdoc/fold-0001/framed/scan.png": "d9411516ed44c761cbb66c95d23673f31f2c1dd85254f5c14de5b5d1e4800097",
+    "warpdoc/fold-0001/framed/valid.png": "f646e7e3449e6e0efd2649d0f62f4e632d812f055893b360a76dfc077ef34219",
+    "warpdoc/fold-0001/geotr-uvdoc-chart/backward-map.npz": "3ac9803b9a3b70c9ea6e84c381e56a904035175a12adab062378a2676ecca805",
+    "warpdoc/fold-0001/geotr/analysis-map.npz": "bbac464153af7316417436235c6209bc64e641eeb0db27c8804dd297477d06d0",
+    "warpdoc/fold-0001/geotr/backward-map.npz": "3ac9803b9a3b70c9ea6e84c381e56a904035175a12adab062378a2676ecca805",
+    "warpdoc/incomplete-0000/balanced/backward-map.npz": "6e65a2fd5d99675e0973efb0fa2f915cfcc425029f0099ecf9619d79efd5a73d",
+    "warpdoc/incomplete-0000/balanced/diagnostics.json": "167f35da3b8267ce87ad0d415f81c6e6b0c25c128659c416c497af96653dbe73",
+    "warpdoc/incomplete-0000/balanced/scan.png": "cd8677e4d4635e02dd837f0d93a328563431ef5876c87188e6f91212cba34f26",
+    "warpdoc/incomplete-0000/balanced/valid.png": "e3066a4cd24b9dbb650282df80cb8c9bbed25c9da08c1b76e256f624fa1115d8",
+    "warpdoc/incomplete-0000/framed/backward-map.npz": "d1b4594bc101caabe45f0d9a0d090fa6271287ac09157735ab00e943269a7342",
+    "warpdoc/incomplete-0000/framed/diagnostics.json": "10ec17efe3640a295fd36f157fa378f66df361de1e76dc817f20997254ecfb05",
+    "warpdoc/incomplete-0000/framed/scan.png": "3adc44067ff61cc0b1c7e8ac248e61d56088f7e3d0ef1e3d4777720001369a1d",
+    "warpdoc/incomplete-0000/framed/valid.png": "e39b2fc645485a6824613ab0001b3999fff7d02559e4948850e00bbef044101e",
+    "warpdoc/incomplete-0000/geotr-uvdoc-chart/backward-map.npz": "444b80d85f860ff2cdd84683fe120ae92041bcaefbce0d80eb1fb848bbeb955b",
+    "warpdoc/incomplete-0000/geotr/analysis-map.npz": "f9617bf40365590de35a891f1656aa2dcfa0da4272be75e173948fb571ce4d72",
+    "warpdoc/incomplete-0000/geotr/backward-map.npz": "444b80d85f860ff2cdd84683fe120ae92041bcaefbce0d80eb1fb848bbeb955b",
+    "warpdoc/incomplete-0001/balanced/backward-map.npz": "a977cb9f626a6960242737eee9fc660c06ed1a71e41ddb8784d9973037c5c246",
+    "warpdoc/incomplete-0001/balanced/diagnostics.json": "c33d642f9484aab581838c9f5b5e978b052de06e4eb5af2834562e5c908ac64e",
+    "warpdoc/incomplete-0001/balanced/scan.png": "c70cf24037403887e61c02229a9a1659fb38f8a1214a9de9ce66b4ee345cb1e9",
+    "warpdoc/incomplete-0001/balanced/valid.png": "2aede78815e91853b55b9dee95ae47975bf469a6f9ef034faed408bfab3d827c",
+    "warpdoc/incomplete-0001/framed/backward-map.npz": "be2043960588ac02e99908ebe07bc77e64d5059c327a55f1d1e1fe2658f532e8",
+    "warpdoc/incomplete-0001/framed/diagnostics.json": "95d4c72b20c295ccf13f7d417b37e7c3d943c2c1b4f11607782eee1057bfe06b",
+    "warpdoc/incomplete-0001/framed/scan.png": "3c65bcdfe16ea1d82900ee3f9b4230c698d51a96f55801dead63174a77dc6730",
+    "warpdoc/incomplete-0001/framed/valid.png": "55c3626bbf0c767082f7b503cfbc1850b9ac26676005d3a0d233797759acfe8c",
+    "warpdoc/incomplete-0001/geotr-uvdoc-chart/backward-map.npz": "6d0d0d3d839dcc43cfc3948bc8c3bf14c99e1eef4e2607c02be566f0d51a9f84",
+    "warpdoc/incomplete-0001/geotr/analysis-map.npz": "57e8f2435a324efb82f5609c59ab9291fe61d312e311d3f5016b44a7497c4a8a",
+    "warpdoc/incomplete-0001/geotr/backward-map.npz": "6d0d0d3d839dcc43cfc3948bc8c3bf14c99e1eef4e2607c02be566f0d51a9f84",
+    "warpdoc/perspective-0000/balanced/backward-map.npz": "c6223abb9d716f57b4a3ae4f86f952b14a107f3be4d5129cc423d65983400596",
+    "warpdoc/perspective-0000/balanced/diagnostics.json": "724bcff69e57e23a0e12fba786a52b87e9fc66300008bbeae418ec7afec4f3a5",
+    "warpdoc/perspective-0000/balanced/scan.png": "799ceffec47568675029c845ce4bdd424f12baa7d010e5c44d9a5922e65a3f63",
+    "warpdoc/perspective-0000/balanced/valid.png": "16c35d217cdd9e3528d5a3785d72c8d7c62d8eccd2511ecb657e290e2a124254",
+    "warpdoc/perspective-0000/framed/backward-map.npz": "c9545e42acc32715621c3ba8e09352b3cd2f8bcf0b017b24c830483abc1f8e40",
+    "warpdoc/perspective-0000/framed/diagnostics.json": "4dae66102b28b4fc59eb8bd867cab150bbe444d04de916063e15ea7bfc5c06c5",
+    "warpdoc/perspective-0000/framed/scan.png": "ab236499060bcdde28c38cc29f19661af1a25158c4247c511e163fdf8d8396c3",
+    "warpdoc/perspective-0000/framed/valid.png": "e5517e405bcd8c58769ca67ecb6e63c3ef983bd6459140a78024b884199115ea",
+    "warpdoc/perspective-0000/geotr-uvdoc-chart/backward-map.npz": "d923b31e1b2e5d1cc52d8693d66f282d9d9b9f898ddb57c3f02f7c07f1fc7307",
+    "warpdoc/perspective-0000/geotr/analysis-map.npz": "aece459993287c618db2e2c73bfc737ccc4c061ddc99a3d9048edaa891ca527c",
+    "warpdoc/perspective-0000/geotr/backward-map.npz": "d923b31e1b2e5d1cc52d8693d66f282d9d9b9f898ddb57c3f02f7c07f1fc7307",
+    "warpdoc/perspective-0001/balanced/backward-map.npz": "4e338d5bc46d5dd3fda7b5575650870fae09a4b87ab73b906bda30bd26672bcb",
+    "warpdoc/perspective-0001/balanced/diagnostics.json": "357220c122a35e1a51079db437a6b070fcd4090c895ac9562c45e56a6d7e7331",
+    "warpdoc/perspective-0001/balanced/scan.png": "de8eb684d0136f4648cb72758b599c3562a064349f3b897717ee497c19e7cb3d",
+    "warpdoc/perspective-0001/balanced/valid.png": "5bcb254195a3fda9eae35ad14e2c4333eebd5c6aee06683d95895543a89476e7",
+    "warpdoc/perspective-0001/framed/backward-map.npz": "25d66e800dc7739162efcebae5e5080533b3d486bd5e9cdeb7081dc6f40a31bd",
+    "warpdoc/perspective-0001/framed/diagnostics.json": "78547d922465808978387660df6920c29403c53402f419d5878e6ff8d6ef12e7",
+    "warpdoc/perspective-0001/framed/scan.png": "a81163211b991de7abac490591b3130f17c053dfbc96332478699538e46bdafb",
+    "warpdoc/perspective-0001/framed/valid.png": "7744bd83a27aaf38e94f5175f1e1878a44ef5e91a4ade52d7d9e2228236587f8",
+    "warpdoc/perspective-0001/geotr-uvdoc-chart/backward-map.npz": "d4ae1e7edd818293f1ad6dc8ee289b5461ee246121fcbe5ff3d3b9f94317c89e",
+    "warpdoc/perspective-0001/geotr/analysis-map.npz": "c85e5f38397ea1ac2c453b08cc08275c4c0eb943ef16c0e9bf1c56c0a5af9f17",
+    "warpdoc/perspective-0001/geotr/backward-map.npz": "d4ae1e7edd818293f1ad6dc8ee289b5461ee246121fcbe5ff3d3b9f94317c89e",
+    "warpdoc/random-0000/balanced/backward-map.npz": "43218d76a7deb8f28d9442dca5bb8b89d3862b5ecd20eb6eab4df420271292f2",
+    "warpdoc/random-0000/balanced/diagnostics.json": "67d32dfaca716d4259e1e8fd6c85b224d9cfc5d5ce81de71479631869c35d19d",
+    "warpdoc/random-0000/balanced/scan.png": "8a895535f312151b72cde04ca3b99f132ff156f498437101c72c82e9b0c0a775",
+    "warpdoc/random-0000/balanced/valid.png": "55c3626bbf0c767082f7b503cfbc1850b9ac26676005d3a0d233797759acfe8c",
+    "warpdoc/random-0000/framed/backward-map.npz": "30f14cffefe1c1e46cf8581249342cdad7cc4a7888ab10f90b870770e7bf0e54",
+    "warpdoc/random-0000/framed/diagnostics.json": "0b04cbf466d89e043ae5f2e955eabaa32fdb29edd343c6ce585f95a1efb9b6a1",
+    "warpdoc/random-0000/framed/scan.png": "565a83cb2b2f7ef404b21ae507d2008dfc0b38a8a9aa4d40dc81eacd42da0782",
+    "warpdoc/random-0000/framed/valid.png": "e575ae7c9eeaffa834e2adabba558f5ad4b544e7d753755461a667e23d570500",
+    "warpdoc/random-0000/geotr-uvdoc-chart/backward-map.npz": "e92143ff6586c158aab80b5ce2739e3f295bc12eedab002d6d0c412bc342ff48",
+    "warpdoc/random-0000/geotr/analysis-map.npz": "9aaa053161f8226e3d6c487467c1fe703752b780bf850fb0a4c4158a247fe5af",
+    "warpdoc/random-0000/geotr/backward-map.npz": "e92143ff6586c158aab80b5ce2739e3f295bc12eedab002d6d0c412bc342ff48",
+    "warpdoc/random-0001/balanced/backward-map.npz": "09510a42e4c8078705ea249540d3582f073c666515e0393f8865d43f17ed9c11",
+    "warpdoc/random-0001/balanced/diagnostics.json": "339accdbd644ca05dade9bac6200571bb1503f8db8286b9c75045d62dbc32d55",
+    "warpdoc/random-0001/balanced/scan.png": "d6f0d1d4cd4b9e926b2e8964d0b8460ef748ace54deeb69dacaa8e7cdf28a836",
+    "warpdoc/random-0001/balanced/valid.png": "65d2f2aba7f4f9b9f59b1bce63a4ae5cd9349f0224ea2901a54e20a29eeee080",
+    "warpdoc/random-0001/framed/backward-map.npz": "06cecdaef79cbb4758b117165a07b93c43680ba6d4d019581b48061a36c997a9",
+    "warpdoc/random-0001/framed/diagnostics.json": "e6738d44f374be829096610bd3886eeb75e4bb4656496fa17aa1b2ad58f11506",
+    "warpdoc/random-0001/framed/scan.png": "41fa76ace8003204339de86f7386a044ead20ae3a9074f10fa79082343723bf7",
+    "warpdoc/random-0001/framed/valid.png": "2a6f46fbe2117e0ef431b1fe7de034487d33c081baa1748912015c51510e4266",
+    "warpdoc/random-0001/geotr-uvdoc-chart/backward-map.npz": "d7c50d10d90e7d5c0d88cfc747841340719e7b17de0a47abce00d1719d67325e",
+    "warpdoc/random-0001/geotr/analysis-map.npz": "c504244066d6bf458890a06942479863f2626198236e55d2c7cb7e95b1d8d4a2",
+    "warpdoc/random-0001/geotr/backward-map.npz": "d7c50d10d90e7d5c0d88cfc747841340719e7b17de0a47abce00d1719d67325e",
+    "warpdoc/rotate-0000/balanced/backward-map.npz": "f1848d6628e58571245d165890bc013d09f89d7eab0a557b29cc352929918158",
+    "warpdoc/rotate-0000/balanced/diagnostics.json": "1515b8e45f1be8b15dd57b621aea2627f115704387d49d2c5defe5bd4e0c60de",
+    "warpdoc/rotate-0000/balanced/scan.png": "5b09f1cb8dda072d8525d1290c851001f35b6f5bb62e6f7d9d92e8f6779c3594",
+    "warpdoc/rotate-0000/balanced/valid.png": "7a8f236bcc387fdf6f1335c9d81fc43d4abbda63b8b4cb18a1d618d6b988482d",
+    "warpdoc/rotate-0000/framed/backward-map.npz": "adbcf6d7c7f14168649b9e4b447ef61338b7eb6ad9a08223538775f7e0b0b0e1",
+    "warpdoc/rotate-0000/framed/diagnostics.json": "68860c7dad02669404b36a2127fd4e701d05a95673509ea25f2756affb781716",
+    "warpdoc/rotate-0000/framed/scan.png": "7515a174a7611d59258aa0c16e000b9b0ad606b0ee197828c28762ab4df02db8",
+    "warpdoc/rotate-0000/framed/valid.png": "ab939397356126c453b27cb3b9fcf05bb472cc3c5295b3bf8534d73355b749f9",
+    "warpdoc/rotate-0000/geotr-uvdoc-chart/backward-map.npz": "0d01d6f307e85a5fc5976836f375e7ab1f9a6e3c962ed86ff271f3fa7e84d7a4",
+    "warpdoc/rotate-0000/geotr/analysis-map.npz": "c312123427bcf8801d02aa220a379128d68f15362663f9747a7baa28f28cbb3a",
+    "warpdoc/rotate-0000/geotr/backward-map.npz": "0d01d6f307e85a5fc5976836f375e7ab1f9a6e3c962ed86ff271f3fa7e84d7a4",
+    "warpdoc/rotate-0001/framed/backward-map.npz": "a34aa8fe9e87600b87a661539aac08e224ea118f1ad3f470c311dda6f819e94d",
+    "warpdoc/rotate-0001/framed/diagnostics.json": "9224e85f25d3aaba90a6ef59c4b1d90232c18bd194e4537b56250462e7eb0e35",
+    "warpdoc/rotate-0001/framed/scan.png": "5144ed51ce5d046a74f50c270f4bc4d1f8b4c3c73a0f28073b300092eede36fb",
+    "warpdoc/rotate-0001/framed/valid.png": "89bb006b2398037570a6cd3b3be9699d8e9e00f8a2a2ee88122620ec08028915",
+    "warpdoc/rotate-0001/geotr-uvdoc-chart/backward-map.npz": "3d1d77fe4f9d0c6af047796ce525dd4a27877c98d08a3590586c9518b65ec0e7",
+    "warpdoc/rotate-0001/geotr/analysis-map.npz": "f5e3642f3bc37920af7f00bf8247c2baed824ae02bd564c3aaa69e2ebb0fcbed",
+    "warpdoc/rotate-0001/geotr/backward-map.npz": "3d1d77fe4f9d0c6af047796ce525dd4a27877c98d08a3590586c9518b65ec0e7"
+  },
+  "inference_source_sha256": "40fe05943b3f3413ccca232f84a6a5b26152056edca83bf124f981750248aef0",
+  "per_sample": [
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+      "id": "00000",
+      "image": "data/raw-scan-benchmark/img/00000.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00000/balanced/backward-map.npz",
+          "seconds": 0.6903936930000008
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00000/framed/backward-map.npz",
+          "seconds": 0.6247545290000005
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.651813268661499,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00000/geotr/backward-map.npz",
+          "seconds": 0.42104215100000175
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              3.866972198471777,
+              529.5848240503452,
+              752.3392803403792,
+              530.3718728140277
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.651813268661499,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.7336938410000009
+        }
+      },
+      "source_hw": [
+        1330,
+        1041
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+      "id": "00001",
+      "image": "data/raw-scan-benchmark/img/00001.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00001/balanced/backward-map.npz",
+          "seconds": 0.6282048470000028
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00001/framed/backward-map.npz",
+          "seconds": 0.6097007020000014
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7221378087997437,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00001/geotr/backward-map.npz",
+          "seconds": 0.06721047900000343
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              10.062095562732695,
+              531.1627937517433,
+              752.3872607520344,
+              531.058610219463
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7221378087997437,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3282722580000055
+        }
+      },
+      "source_hw": [
+        1252,
+        969
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+      "id": "00002",
+      "image": "data/raw-scan-benchmark/img/00002.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00002/balanced/backward-map.npz",
+          "seconds": 0.6326081409999986
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00002/framed/backward-map.npz",
+          "seconds": 0.6119016829999993
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7311198115348816,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00002/geotr/backward-map.npz",
+          "seconds": 0.07300755300000006
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              3.7477734784508763,
+              539.7061316985884,
+              761.9951989069488,
+              538.4943433155632
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7311198115348816,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00002/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.9007261930000006
+        }
+      },
+      "source_hw": [
+        1286,
+        1021
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+      "id": "00003",
+      "image": "data/raw-scan-benchmark/img/00003.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00003/balanced/backward-map.npz",
+          "seconds": 0.6399869359999997
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00003/framed/backward-map.npz",
+          "seconds": 0.6095787589999979
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7323133945465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00003/geotr/backward-map.npz",
+          "seconds": 0.06821164999999851
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.477840164057221,
+              530.6942925672174,
+              752.200732312669,
+              531.8328612047767
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7323133945465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00003/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3214848349999997
+        }
+      },
+      "source_hw": [
+        1221,
+        1018
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+      "id": "00004",
+      "image": "data/raw-scan-benchmark/img/00004.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00004/balanced/backward-map.npz",
+          "seconds": 0.05453270199999949
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00004/framed/backward-map.npz",
+          "seconds": 0.04528206999999895
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.6509331464767456,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00004/geotr/backward-map.npz",
+          "seconds": 0.06883907899999997
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              17.470725839866198,
+              517.0493376669025,
+              739.3782786997608,
+              528.5505567724617
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.6509331464767456,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00004/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3278288399999987
+        }
+      },
+      "source_hw": [
+        1262,
+        990
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+      "id": "00005",
+      "image": "data/raw-scan-benchmark/img/00005.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00005/balanced/backward-map.npz",
+          "seconds": 0.04490565900000121
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00005/framed/backward-map.npz",
+          "seconds": 0.03695041400000321
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8642216324806213,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00005/geotr/backward-map.npz",
+          "seconds": 0.0668364859999997
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              6.406444388439115,
+              537.3818905115199,
+              757.9302054073505,
+              532.8808954628046
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8642216324806213,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00005/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3160284219999987
+        }
+      },
+      "source_hw": [
+        1206,
+        881
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+      "id": "00006",
+      "image": "data/raw-scan-benchmark/img/00006.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00006/balanced/backward-map.npz",
+          "seconds": 0.0525561099999976
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00006/framed/backward-map.npz",
+          "seconds": 0.04396618999999902
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8055314421653748,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00006/geotr/backward-map.npz",
+          "seconds": 0.0664049250000005
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.588597141954113,
+              529.4646061522805,
+              748.4721070434915,
+              531.9208877046051
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8055314421653748,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00006/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3194230770000033
+        }
+      },
+      "source_hw": [
+        1148,
+        1008
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+      "id": "00007",
+      "image": "data/raw-scan-benchmark/img/00007.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00007/balanced/backward-map.npz",
+          "seconds": 0.05400099100000233
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00007/framed/backward-map.npz",
+          "seconds": 0.04246386399999835
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7362316846847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00007/geotr/backward-map.npz",
+          "seconds": 0.06710331900000455
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.455893867295912,
+              534.0210203361945,
+              754.7229761928106,
+              530.2597324335077
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7362316846847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00007/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32388969900000575
+        }
+      },
+      "source_hw": [
+        1205,
+        974
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+      "id": "00008",
+      "image": "data/raw-scan-benchmark/img/00008.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00008/balanced/backward-map.npz",
+          "seconds": 0.05451450300000005
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00008/framed/backward-map.npz",
+          "seconds": 0.0461169999999953
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8878881931304932,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00008/geotr/backward-map.npz",
+          "seconds": 0.06612585900000312
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.496267128139272,
+              538.7256071900997,
+              763.8266865546034,
+              541.5005451183324
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8878881931304932,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00008/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32338191299999863
+        }
+      },
+      "source_hw": [
+        1196,
+        891
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+      "id": "00009",
+      "image": "data/raw-scan-benchmark/img/00009.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00009/balanced/backward-map.npz",
+          "seconds": 0.04880921799999527
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00009/framed/backward-map.npz",
+          "seconds": 0.04400009400000471
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7371238470077515,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00009/geotr/backward-map.npz",
+          "seconds": 0.06726927900000135
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              16.494185134439984,
+              528.3509566881647,
+              747.924938461255,
+              532.2436398187198
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7371238470077515,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00009/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3220474700000082
+        }
+      },
+      "source_hw": [
+        1217,
+        1043
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+      "id": "00010",
+      "image": "data/raw-scan-benchmark/img/00010.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00010/balanced/backward-map.npz",
+          "seconds": 0.051216816999996695
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00010/framed/backward-map.npz",
+          "seconds": 0.04567665799999787
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.9024884104728699,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00010/geotr/backward-map.npz",
+          "seconds": 0.06569027799999816
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              10.881681917115136,
+              541.9946722379871,
+              764.6666590667634,
+              537.2358841717308
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.9024884104728699,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00010/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.31531168600000115
+        }
+      },
+      "source_hw": [
+        1180,
+        869
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+      "id": "00011",
+      "image": "data/raw-scan-benchmark/img/00011.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00011/balanced/backward-map.npz",
+          "seconds": 0.0505861230000022
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00011/framed/backward-map.npz",
+          "seconds": 0.044303892999998595
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.6819540858268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00011/geotr/backward-map.npz",
+          "seconds": 0.06715328800000009
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.117407493158302,
+              518.5004272144841,
+              733.3073605895555,
+              518.1046289279534
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.6819540858268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00011/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3250415109999949
+        }
+      },
+      "source_hw": [
+        1275,
+        983
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+      "id": "00012",
+      "image": "data/raw-scan-benchmark/img/00012.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00012/balanced/backward-map.npz",
+          "seconds": 0.0574105509999967
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00012/framed/backward-map.npz",
+          "seconds": 0.043641061999998954
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8273534178733826,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00012/geotr/backward-map.npz",
+          "seconds": 0.06614525999999898
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.452740265727976,
+              525.761780286539,
+              743.7028488682759,
+              526.3579459537779
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8273534178733826,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00012/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.33079451099999346
+        }
+      },
+      "source_hw": [
+        1206,
+        874
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+      "id": "00013",
+      "image": "data/raw-scan-benchmark/img/00013.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00013/balanced/backward-map.npz",
+          "seconds": 0.050481603000001485
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00013/framed/backward-map.npz",
+          "seconds": 0.03780904499999593
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7514346837997437,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00013/geotr/backward-map.npz",
+          "seconds": 0.06651723000000231
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              13.851549114690968,
+              542.3512936104316,
+              767.4773078101633,
+              543.8346047439212
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7514346837997437,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00013/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32108110299999737
+        }
+      },
+      "source_hw": [
+        1300,
+        947
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+      "id": "00014",
+      "image": "data/raw-scan-benchmark/img/00014.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00014/balanced/backward-map.npz",
+          "seconds": 0.05125456899999392
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00014/framed/backward-map.npz",
+          "seconds": 0.03699386499999946
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.849271833896637,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00014/geotr/backward-map.npz",
+          "seconds": 0.06576861000000633
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              8.381846111663643,
+              529.8813231245617,
+              750.2980038506552,
+              530.1872344709311
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.849271833896637,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00014/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3211236680000127
+        }
+      },
+      "source_hw": [
+        1185,
+        890
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+      "id": "00015",
+      "image": "data/raw-scan-benchmark/img/00015.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00015/balanced/backward-map.npz",
+          "seconds": 0.046351139999998736
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00015/framed/backward-map.npz",
+          "seconds": 0.03683148400000391
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8875868320465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00015/geotr/backward-map.npz",
+          "seconds": 0.06831955900000253
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.465161696049406,
+              531.7019000080314,
+              753.393656584539,
+              532.2578190068475
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8875868320465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00015/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3284571980000024
+        }
+      },
+      "source_hw": [
+        1184,
+        848
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+      "id": "00016",
+      "image": "data/raw-scan-benchmark/img/00016.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00016/balanced/backward-map.npz",
+          "seconds": 0.044208093000001725
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00016/framed/backward-map.npz",
+          "seconds": 0.03577355000000182
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.857952356338501,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00016/geotr/backward-map.npz",
+          "seconds": 0.06479857299999736
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              33.411463159501125,
+              521.9751425885075,
+              728.455100558463,
+              507.8591351223445
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.857952356338501,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00016/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32446007899999785
+        }
+      },
+      "source_hw": [
+        1161,
+        812
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+      "id": "00017",
+      "image": "data/raw-scan-benchmark/img/00017.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00017/balanced/backward-map.npz",
+          "seconds": 0.050171152000004327
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00017/framed/backward-map.npz",
+          "seconds": 0.04155689000000251
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8989077210426331,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00017/geotr/backward-map.npz",
+          "seconds": 0.06552915700000028
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              13.800629403794577,
+              527.5375231734461,
+              748.6175878595722,
+              529.9844400897574
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8989077210426331,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00017/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3249026860000015
+        }
+      },
+      "source_hw": [
+        1161,
+        845
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+      "id": "00018",
+      "image": "data/raw-scan-benchmark/img/00018.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00018/balanced/backward-map.npz",
+          "seconds": 0.057947689000002356
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00018/framed/backward-map.npz",
+          "seconds": 0.0413672680000019
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8873938918113708,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00018/geotr/backward-map.npz",
+          "seconds": 0.0654749760000044
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.283620444071989,
+              529.9565623557737,
+              751.7957193053237,
+              532.1253430097383
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8873938918113708,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00018/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.319731510000004
+        }
+      },
+      "source_hw": [
+        1161,
+        862
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+      "id": "00019",
+      "image": "data/raw-scan-benchmark/img/00019.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00019/balanced/backward-map.npz",
+          "seconds": 0.052867734000003
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00019/framed/backward-map.npz",
+          "seconds": 0.043290767000002006
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8743007183074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00019/geotr/backward-map.npz",
+          "seconds": 0.06606726900000126
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              4.528743326389969,
+              555.3041886675513,
+              786.8978461522225,
+              555.052897751703
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8743007183074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00019/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3205613410000012
+        }
+      },
+      "source_hw": [
+        1307,
+        870
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+      "id": "00020",
+      "image": "data/raw-scan-benchmark/img/00020.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00020/balanced/backward-map.npz",
+          "seconds": 0.06081367000000171
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00020/framed/backward-map.npz",
+          "seconds": 0.04392417400000426
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7655165195465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00020/geotr/backward-map.npz",
+          "seconds": 0.07220866400000148
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.1631337891299225,
+              557.0570971114814,
+              789.9254313650017,
+              558.0225439926222
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7655165195465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00020/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3369765340000015
+        }
+      },
+      "source_hw": [
+        1330,
+        984
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+      "id": "00021",
+      "image": "data/raw-scan-benchmark/img/00021.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00021/balanced/backward-map.npz",
+          "seconds": 0.055238848000001894
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00021/framed/backward-map.npz",
+          "seconds": 0.042517809000003126
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8915051221847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00021/geotr/backward-map.npz",
+          "seconds": 0.06700790300000392
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              4.584189876152232,
+              572.1531201143462,
+              808.819419894773,
+              571.0734710215346
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8915051221847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00021/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32308041800000353
+        }
+      },
+      "source_hw": [
+        1270,
+        894
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+      "id": "00022",
+      "image": "data/raw-scan-benchmark/img/00022.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00022/balanced/backward-map.npz",
+          "seconds": 0.04974241099999688
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00022/framed/backward-map.npz",
+          "seconds": 0.03748063399999779
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8065441846847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00022/geotr/backward-map.npz",
+          "seconds": 0.06719171700000004
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              6.200417005928617,
+              587.266942542972,
+              830.708400308802,
+              587.9578239578183
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8065441846847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00022/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32648779999999533
+        }
+      },
+      "source_hw": [
+        1420,
+        951
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+      "id": "00023",
+      "image": "data/raw-scan-benchmark/img/00023.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00023/balanced/backward-map.npz",
+          "seconds": 0.049385162000000093
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00023/framed/backward-map.npz",
+          "seconds": 0.035481341999997085
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8553361296653748,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00023/geotr/backward-map.npz",
+          "seconds": 0.06607505899999921
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              8.461866944808577,
+              564.0296079251004,
+              797.5467828073893,
+              561.504815335034
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8553361296653748,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00023/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32447383499999916
+        }
+      },
+      "source_hw": [
+        1229,
+        946
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+      "id": "00024",
+      "image": "data/raw-scan-benchmark/img/00024.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00024/balanced/backward-map.npz",
+          "seconds": 0.053931559999995216
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00024/framed/backward-map.npz",
+          "seconds": 0.04054758699999894
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8367452621459961,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00024/geotr/backward-map.npz",
+          "seconds": 0.06638296300000235
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              8.4131749636902,
+              561.0103538614987,
+              795.1378918578264,
+              560.8583493735446
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8367452621459961,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00024/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32553847999999874
+        }
+      },
+      "source_hw": [
+        1239,
+        968
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+      "id": "00025",
+      "image": "data/raw-scan-benchmark/img/00025.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00025/balanced/backward-map.npz",
+          "seconds": 0.08527594499999935
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00025/framed/backward-map.npz",
+          "seconds": 0.06413824599999884
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8624493479728699,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00025/geotr/backward-map.npz",
+          "seconds": 0.0765644640000005
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              16.65823760216735,
+              571.9705992295562,
+              810.1099649994408,
+              571.2937413929849
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8624493479728699,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00025/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32670255599999365
+        }
+      },
+      "source_hw": [
+        1217,
+        976
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+      "id": "00026",
+      "image": "data/raw-scan-benchmark/img/00026.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00026/balanced/backward-map.npz",
+          "seconds": 0.05334591300000113
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00026/framed/backward-map.npz",
+          "seconds": 0.04095003700000177
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8357446193695068,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00026/geotr/backward-map.npz",
+          "seconds": 0.06629542300000679
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.832866705130632,
+              559.8983853297659,
+              788.0995029924355,
+              555.5792733056883
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8357446193695068,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00026/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32881236500000455
+        }
+      },
+      "source_hw": [
+        1262,
+        899
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+      "id": "00027",
+      "image": "data/raw-scan-benchmark/img/00027.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00027/balanced/backward-map.npz",
+          "seconds": 0.054534953999997526
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00027/framed/backward-map.npz",
+          "seconds": 0.04849771599999997
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8571325540542603,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00027/geotr/backward-map.npz",
+          "seconds": 0.06547542999999933
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.684728494836161,
+              531.6801322497712,
+              752.8707823635376,
+              530.7401993624607
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8571325540542603,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00027/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3301010249999976
+        }
+      },
+      "source_hw": [
+        1173,
+        862
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+      "id": "00028",
+      "image": "data/raw-scan-benchmark/img/00028.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00028/balanced/backward-map.npz",
+          "seconds": 0.05511942600000452
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00028/framed/backward-map.npz",
+          "seconds": 0.044698788999994576
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8752290606498718,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00028/geotr/backward-map.npz",
+          "seconds": 0.06611045600000409
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.601425821554527,
+              536.5790105072481,
+              758.7153850530077,
+              533.9714359864063
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8752290606498718,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00028/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.31915333399999923
+        }
+      },
+      "source_hw": [
+        1179,
+        863
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+      "id": "00029",
+      "image": "data/raw-scan-benchmark/img/00029.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00029/balanced/backward-map.npz",
+          "seconds": 0.056918983000002754
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00029/framed/backward-map.npz",
+          "seconds": 0.03990493700000286
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.9269748330116272,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00029/geotr/backward-map.npz",
+          "seconds": 0.06611267299999923
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              4.712036429703659,
+              528.5681844154176,
+              748.2201631897269,
+              527.325724474225
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.9269748330116272,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00029/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.30879059800000164
+        }
+      },
+      "source_hw": [
+        1184,
+        813
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+      "id": "00030",
+      "image": "data/raw-scan-benchmark/img/00030.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00030/balanced/backward-map.npz",
+          "seconds": 0.050222893000004376
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00030/framed/backward-map.npz",
+          "seconds": 0.04163811400000128
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8533468246459961,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00030/geotr/backward-map.npz",
+          "seconds": 0.06950665800000166
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              10.680540869606341,
+              568.4237681628126,
+              802.1796962999949,
+              565.7848894719679
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8533468246459961,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00030/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3286571419999973
+        }
+      },
+      "source_hw": [
+        1251,
+        974
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+      "id": "00031",
+      "image": "data/raw-scan-benchmark/img/00031.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00031/balanced/backward-map.npz",
+          "seconds": 0.05309395399999772
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00031/framed/backward-map.npz",
+          "seconds": 0.04105465899999672
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8391926884651184,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00031/geotr/backward-map.npz",
+          "seconds": 0.06634750199999928
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.735059298872475,
+              562.70900429035,
+              793.2023949836336,
+              557.8966910489855
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8391926884651184,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00031/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32583174599999865
+        }
+      },
+      "source_hw": [
+        1303,
+        928
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+      "id": "00032",
+      "image": "data/raw-scan-benchmark/img/00032.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00032/balanced/backward-map.npz",
+          "seconds": 0.05150452499999858
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00032/framed/backward-map.npz",
+          "seconds": 0.03604466600000222
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.9030068516731262,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00032/geotr/backward-map.npz",
+          "seconds": 0.06536477400000251
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.959642541053244,
+              544.0512490270149,
+              770.1449909404278,
+              545.2693019917838
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.9030068516731262,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00032/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3161342890000043
+        }
+      },
+      "source_hw": [
+        1216,
+        832
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+      "id": "00033",
+      "image": "data/raw-scan-benchmark/img/00033.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00033/balanced/backward-map.npz",
+          "seconds": 0.05594271200000378
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00033/framed/backward-map.npz",
+          "seconds": 0.04206807199999929
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8762538433074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00033/geotr/backward-map.npz",
+          "seconds": 0.06615421699999757
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.881272272882354,
+              571.9278401376516,
+              809.7303478860216,
+              574.3507636710938
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8762538433074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00033/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32737882599999324
+        }
+      },
+      "source_hw": [
+        1309,
+        881
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+      "id": "00034",
+      "image": "data/raw-scan-benchmark/img/00034.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00034/balanced/backward-map.npz",
+          "seconds": 0.05721903700000297
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00034/framed/backward-map.npz",
+          "seconds": 0.04171236300000203
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.82421875,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00034/geotr/backward-map.npz",
+          "seconds": 0.06758946499999752
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.351061811552546,
+              528.961055854821,
+              754.821618464485,
+              527.7820482171069
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.82421875,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00034/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3382907979999956
+        }
+      },
+      "source_hw": [
+        1347,
+        785
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+      "id": "00035",
+      "image": "data/raw-scan-benchmark/img/00035.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00035/balanced/backward-map.npz",
+          "seconds": 0.0539225959999996
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00035/framed/backward-map.npz",
+          "seconds": 0.03784650899999775
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8612075448036194,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00035/geotr/backward-map.npz",
+          "seconds": 0.06635772100000281
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.26922356458063,
+              540.2215354453941,
+              768.9648600300252,
+              543.1386709552091
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8612075448036194,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00035/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.31714944299999814
+        }
+      },
+      "source_hw": [
+        1309,
+        843
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+      "id": "00036",
+      "image": "data/raw-scan-benchmark/img/00036.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00036/balanced/backward-map.npz",
+          "seconds": 0.050894573000000776
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00036/framed/backward-map.npz",
+          "seconds": 0.04177756400000021
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8474392294883728,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00036/geotr/backward-map.npz",
+          "seconds": 0.06641060500000151
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              9.71122166282579,
+              530.2508804823711,
+              751.190008754828,
+              527.5795926326622
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8474392294883728,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00036/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.322920510000003
+        }
+      },
+      "source_hw": [
+        1091,
+        925
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+      "id": "00037",
+      "image": "data/raw-scan-benchmark/img/00037.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00037/balanced/backward-map.npz",
+          "seconds": 0.055778246999999226
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00037/framed/backward-map.npz",
+          "seconds": 0.04270106499999571
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8891782760620117,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00037/geotr/backward-map.npz",
+          "seconds": 0.06547414900000348
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              6.637063062523124,
+              533.2269344943583,
+              753.8979503779746,
+              531.4244049009322
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8891782760620117,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00037/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.31706822800000367
+        }
+      },
+      "source_hw": [
+        1166,
+        867
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+      "id": "00038",
+      "image": "data/raw-scan-benchmark/img/00038.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00038/balanced/backward-map.npz",
+          "seconds": 0.048549407000002986
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00038/framed/backward-map.npz",
+          "seconds": 0.04150692700000036
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8570601940155029,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00038/geotr/backward-map.npz",
+          "seconds": 0.06576772000000375
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              11.857819389245641,
+              545.6660937593772,
+              773.1170154438698,
+              548.4716759533819
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8570601940155029,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00038/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.31793979000000405
+        }
+      },
+      "source_hw": [
+        1186,
+        934
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+      "id": "00039",
+      "image": "data/raw-scan-benchmark/img/00039.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00039/balanced/backward-map.npz",
+          "seconds": 0.053938199999997494
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00039/framed/backward-map.npz",
+          "seconds": 0.044420130000006
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8360339403152466,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00039/geotr/backward-map.npz",
+          "seconds": 0.06669320599999651
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.879585580227648,
+              547.4260845120036,
+              769.9426412335733,
+              543.0189977953531
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8360339403152466,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00039/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3236758609999981
+        }
+      },
+      "source_hw": [
+        1198,
+        956
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+      "id": "00040",
+      "image": "data/raw-scan-benchmark/img/00040.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00040/balanced/backward-map.npz",
+          "seconds": 0.05186251499999628
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00040/framed/backward-map.npz",
+          "seconds": 0.04386626000000149
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8476924300193787,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00040/geotr/backward-map.npz",
+          "seconds": 0.06653651100000246
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.3862618877109885,
+              545.5261538813317,
+              770.1072968385595,
+              544.7901164004113
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8476924300193787,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00040/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3277783060000061
+        }
+      },
+      "source_hw": [
+        1225,
+        928
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+      "id": "00041",
+      "image": "data/raw-scan-benchmark/img/00041.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00041/balanced/backward-map.npz",
+          "seconds": 0.05693919300000516
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00041/framed/backward-map.npz",
+          "seconds": 0.042582549000002246
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.7766806483268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00041/geotr/backward-map.npz",
+          "seconds": 0.06740249499999607
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.542450216734019,
+              552.4544326565122,
+              777.9494485455854,
+              550.474388288769
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.7766806483268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "uvdoc/00041/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32876929799999743
+        }
+      },
+      "source_hw": [
+        1275,
+        1030
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+      "id": "00042",
+      "image": "data/raw-scan-benchmark/img/00042.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00042/balanced/backward-map.npz",
+          "seconds": 0.055723670999995534
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00042/framed/backward-map.npz",
+          "seconds": 0.04576428300001112
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8672357201576233,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00042/geotr/backward-map.npz",
+          "seconds": 0.06530633900000282
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              4.769063757338197,
+              523.1907405716671,
+              740.2884559690858,
+              521.5707748949579
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8672357201576233,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00042/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3198645990000131
+        }
+      },
+      "source_hw": [
+        1144,
+        868
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+      "id": "00043",
+      "image": "data/raw-scan-benchmark/img/00043.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00043/balanced/backward-map.npz",
+          "seconds": 0.04943820199999038
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00043/framed/backward-map.npz",
+          "seconds": 0.037159326000008264
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8247251510620117,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00043/geotr/backward-map.npz",
+          "seconds": 0.06667367699999716
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              7.730880786257192,
+              526.4583512453924,
+              746.2250883808442,
+              528.4339404448134
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8247251510620117,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00043/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.33120596599998464
+        }
+      },
+      "source_hw": [
+        1190,
+        917
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+      "id": "00044",
+      "image": "data/raw-scan-benchmark/img/00044.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00044/balanced/backward-map.npz",
+          "seconds": 0.05051651499999821
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00044/framed/backward-map.npz",
+          "seconds": 0.04334138299999779
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8690321445465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00044/geotr/backward-map.npz",
+          "seconds": 0.06647476199999858
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.644343986492405,
+              547.6259131599031,
+              771.4097731887987,
+              546.006465461944
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8690321445465088,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00044/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32471735499999
+        }
+      },
+      "source_hw": [
+        1237,
+        931
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+      "id": "00045",
+      "image": "data/raw-scan-benchmark/img/00045.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00045/balanced/backward-map.npz",
+          "seconds": 0.05214270399999066
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00045/framed/backward-map.npz",
+          "seconds": 0.03887048999999365
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8224585056304932,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00045/geotr/backward-map.npz",
+          "seconds": 0.06773255299999903
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              12.382741599173423,
+              533.5566825669864,
+              759.0270171662946,
+              537.9892254553843
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8224585056304932,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00045/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.319404440999989
+        }
+      },
+      "source_hw": [
+        1217,
+        927
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+      "id": "00046",
+      "image": "data/raw-scan-benchmark/img/00046.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00046/balanced/backward-map.npz",
+          "seconds": 0.051054432000000816
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00046/framed/backward-map.npz",
+          "seconds": 0.04091231799999662
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8704306483268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00046/geotr/backward-map.npz",
+          "seconds": 0.06580733999999211
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              8.703617586596742,
+              524.7935163765543,
+              745.1325521385668,
+              526.1165644101112
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8704306483268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00046/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3238317249999909
+        }
+      },
+      "source_hw": [
+        1179,
+        848
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+      "id": "00047",
+      "image": "data/raw-scan-benchmark/img/00047.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00047/balanced/backward-map.npz",
+          "seconds": 0.05097647699999186
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00047/framed/backward-map.npz",
+          "seconds": 0.04446565899999655
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8782069683074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00047/geotr/backward-map.npz",
+          "seconds": 0.06525787299999308
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              6.2613768574741995,
+              531.7723736061586,
+              754.1125682308883,
+              533.6240691622197
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8782069683074951,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00047/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32120073900000534
+        }
+      },
+      "source_hw": [
+        1222,
+        861
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+      "id": "00048",
+      "image": "data/raw-scan-benchmark/img/00048.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00048/balanced/backward-map.npz",
+          "seconds": 0.05472881899999038
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00048/framed/backward-map.npz",
+          "seconds": 0.04325173099999802
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8562524318695068,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00048/geotr/backward-map.npz",
+          "seconds": 0.06737904300000253
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              5.888627610487973,
+              536.0850705289945,
+              759.8142669705522,
+              535.3959033205813
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8562524318695068,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00048/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3292643570000138
+        }
+      },
+      "source_hw": [
+        1194,
+        875
+      ]
+    },
+    {
+      "dataset": "uvdoc",
+      "file_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+      "id": "00049",
+      "image": "data/raw-scan-benchmark/img/00049.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "uvdoc/00049/balanced/backward-map.npz",
+          "seconds": 0.05514660400000082
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "uvdoc/00049/framed/backward-map.npz",
+          "seconds": 0.04271652299999573
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.8557701706886292,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00049/geotr/backward-map.npz",
+          "seconds": 0.06639586400000042
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              6.9467530148146,
+              534.3948135417737,
+              755.8212505789177,
+              534.213528766462
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.8557701706886292,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "uvdoc/00049/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.32101665999999796
+        }
+      },
+      "source_hw": [
+        1223,
+        878
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "id": "08_00010_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00010_1-input.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "native/08_00010_1/balanced/backward-map.npz",
+          "seconds": 0.5096706499999897
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "native/08_00010_1/framed/backward-map.npz",
+          "seconds": 0.6064092689999967
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.5039544701576233,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "native/08_00010_1/geotr/backward-map.npz",
+          "seconds": 0.07378738299999554
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              78.04469314702781,
+              654.3666055216402,
+              937.2772427055729,
+              663.2370674418638
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.5039544701576233,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "native/08_00010_1/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.322551512000004
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "id": "08_00018_1",
+      "image": "docs/examples/content-cyclic-native-v1/08_00018_1-input.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "native/08_00018_1/balanced/backward-map.npz",
+          "seconds": 0.5640332469999976
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "native/08_00018_1/framed/backward-map.npz",
+          "seconds": 0.6304722360000028
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.5413170456886292,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "native/08_00018_1/geotr/backward-map.npz",
+          "seconds": 0.07843476000000749
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              25.554724177207834,
+              630.5974749424951,
+              895.7848716576457,
+              631.1294572020458
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.5413170456886292,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "native/08_00018_1/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3287896440000111
+        }
+      },
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "dataset": "native",
+      "file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "id": "10_00041_1",
+      "image": "docs/examples/content-cyclic-native-v1/10_00041_1-input.png",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "native/10_00041_1/balanced/backward-map.npz",
+          "seconds": 0.5710169999999977
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "native/10_00041_1/framed/backward-map.npz",
+          "seconds": 0.6524229300000002
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.6463879346847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "native/10_00041_1/geotr/backward-map.npz",
+          "seconds": 0.07170330699999283
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              12.202626821395095,
+              677.4758820745174,
+              970.1034682371692,
+              681.5612946478411
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.6463879346847534,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": null,
+          "map_file": "native/10_00041_1/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.8376237699999933
+        }
+      },
+      "source_hw": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1",
+      "id": "curved-0000",
+      "image": "data/warpdoc-check-v2/image/curved/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/curved-0000/balanced/backward-map.npz",
+          "seconds": 1.0827166669999997
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/curved-0000/framed/backward-map.npz",
+          "seconds": 1.0994912809999988
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.3451003134250641,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/curved-0000/geotr/backward-map.npz",
+          "seconds": 0.18590593500000807
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              190.61956583911336,
+              1269.0405440667023,
+              1748.876262309972,
+              1230.0668138786514
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.3451003134250641,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/curved-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5167845800000066
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4",
+      "id": "curved-0001",
+      "image": "data/warpdoc-check-v2/image/curved/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/curved-0001/balanced/backward-map.npz",
+          "seconds": 1.0630693490000027
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/curved-0001/framed/backward-map.npz",
+          "seconds": 1.0416321279999892
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.4823615849018097,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/curved-0001/geotr/backward-map.npz",
+          "seconds": 0.18343041699999674
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              185.86030398551512,
+              1505.0468174127654,
+              2056.298928182738,
+              1419.5042666461468
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.4823615849018097,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/curved-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5156755480000044
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6",
+      "id": "fold-0000",
+      "image": "data/warpdoc-check-v2/image/fold/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/fold-0000/balanced/backward-map.npz",
+          "seconds": 1.063673547999997
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/fold-0000/framed/backward-map.npz",
+          "seconds": 1.0791710709999904
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.33904802799224854,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/fold-0000/geotr/backward-map.npz",
+          "seconds": 0.18848768499999835
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              224.05239222162706,
+              1262.2622830552061,
+              1752.8789459134148,
+              1237.1497814901475
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.33904802799224854,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/fold-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5204870190000008
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+      "id": "fold-0001",
+      "image": "data/warpdoc-check-v2/image/fold/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/fold-0001/balanced/backward-map.npz",
+          "seconds": 1.2133038050000096
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/fold-0001/framed/backward-map.npz",
+          "seconds": 1.1301101729999914
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.4518229067325592,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/fold-0001/geotr/backward-map.npz",
+          "seconds": 0.18635900600000355
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              79.62850445480139,
+              1347.0253404628154,
+              1905.3293595172852,
+              1349.6766785417017
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.4518229067325592,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/fold-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5177423610000034
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788",
+      "id": "incomplete-0000",
+      "image": "data/warpdoc-check-v2/image/incomplete/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0000/balanced/backward-map.npz",
+          "seconds": 0.636083861000003
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0000/framed/backward-map.npz",
+          "seconds": 0.7002676569999977
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.3372275233268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/incomplete-0000/geotr/backward-map.npz",
+          "seconds": 0.09045838199999423
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              89.07593866202036,
+              746.5418724486843,
+              1009.379848444251,
+              680.9545442999905
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.3372275233268738,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/incomplete-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.36213814500000296
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261",
+      "id": "incomplete-0001",
+      "image": "data/warpdoc-check-v2/image/incomplete/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0001/balanced/backward-map.npz",
+          "seconds": 0.6353865800000023
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/incomplete-0001/framed/backward-map.npz",
+          "seconds": 0.6243360080000002
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.4563319981098175,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/incomplete-0001/geotr/backward-map.npz",
+          "seconds": 0.07025735499999541
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              52.375062729230514,
+              543.1796317889192,
+              761.3859553736,
+              533.3689599095411
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.4563319981098175,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/incomplete-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3256868670000017
+        }
+      },
+      "source_hw": [
+        1571,
+        1179
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf",
+      "id": "perspective-0000",
+      "image": "data/warpdoc-check-v2/image/perspective/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/perspective-0000/balanced/backward-map.npz",
+          "seconds": 1.1412682710000013
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/perspective-0000/framed/backward-map.npz",
+          "seconds": 1.035977428999999
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.3280767798423767,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/perspective-0000/geotr/backward-map.npz",
+          "seconds": 0.1832444359999954
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              446.1679847777404,
+              1547.5105341151036,
+              2132.512237947253,
+              1511.2865117168164
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.3280767798423767,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/perspective-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5102549749999952
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806",
+      "id": "perspective-0001",
+      "image": "data/warpdoc-check-v2/image/perspective/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/perspective-0001/balanced/backward-map.npz",
+          "seconds": 1.188687286000004
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/perspective-0001/framed/backward-map.npz",
+          "seconds": 1.1085956950000053
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.34817466139793396,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/perspective-0001/geotr/backward-map.npz",
+          "seconds": 0.19049455799999748
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              223.7595397280989,
+              1394.5242035791482,
+              1816.2909996672242,
+              1181.470366526589
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.34817466139793396,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/perspective-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5250334480000021
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7",
+      "id": "random-0000",
+      "image": "data/warpdoc-check-v2/image/random/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/random-0000/balanced/backward-map.npz",
+          "seconds": 1.1285721099999932
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/random-0000/framed/backward-map.npz",
+          "seconds": 1.142321582000008
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.5218219757080078,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/random-0000/geotr/backward-map.npz",
+          "seconds": 0.1948311399999909
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              43.05717025469677,
+              1401.0684485664133,
+              1976.952965843496,
+              1405.2827010636133
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.5218219757080078,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/random-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5329813539999861
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21",
+      "id": "random-0001",
+      "image": "data/warpdoc-check-v2/image/random/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/random-0001/balanced/backward-map.npz",
+          "seconds": 1.0869261779999988
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/random-0001/framed/backward-map.npz",
+          "seconds": 1.089343590999988
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.35815730690956116,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/random-0001/geotr/backward-map.npz",
+          "seconds": 0.18497815899999637
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              202.29639953217205,
+              1264.4641782669087,
+              1801.774777336133,
+              1281.372710551757
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.35815730690956116,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/random-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.5054856419999965
+        }
+      },
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+      "id": "rotate-0000",
+      "image": "data/warpdoc-check-v2/image/rotate/0000.jpg",
+      "methods": {
+        "balanced": {
+          "failure": null,
+          "map_file": "warpdoc/rotate-0000/balanced/backward-map.npz",
+          "seconds": 0.7365699829999954
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/rotate-0000/framed/backward-map.npz",
+          "seconds": 0.8041597909999894
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.3218918740749359,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/rotate-0000/geotr/backward-map.npz",
+          "seconds": 0.08687950899999919
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              143.99922222501596,
+              654.3893811611593,
+              1016.692188641469,
+              795.7686327562046
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.3218918740749359,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/rotate-0000/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.358370733000001
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "dataset": "warpdoc",
+      "file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02",
+      "id": "rotate-0001",
+      "image": "data/warpdoc-check-v2/image/rotate/0001.jpg",
+      "methods": {
+        "balanced": {
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": null,
+          "seconds": 3.679000002421162e-06
+        },
+        "framed": {
+          "failure": null,
+          "map_file": "warpdoc/rotate-0001/framed/backward-map.npz",
+          "seconds": 0.7233445969999934
+        },
+        "geotr": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "generated_texture": false,
+            "illumination_correction": false,
+            "segmentation_foreground_fraction": 0.33259791135787964,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/rotate-0001/geotr/backward-map.npz",
+          "seconds": 0.08767234600000506
+        },
+        "geotr-uvdoc-chart": {
+          "diagnostics": {
+            "analysis_input_hw": [
+              288,
+              288
+            ],
+            "annotation_or_reference_used": false,
+            "coordinate_blending": false,
+            "generated_texture": false,
+            "illumination_correction": false,
+            "mean_distance_to_predicted_anchor_px": [
+              224.3724399235894,
+              779.9622722866551,
+              1132.1913705444767,
+              843.5592803306894
+            ],
+            "predicted_anchor_c4_turns_ccw": 0,
+            "segmentation_foreground_fraction": 0.33259791135787964,
+            "stored_endpoint_grid_hw": [
+              289,
+              289
+            ]
+          },
+          "failure": "Predicted grid has folded, mirrored or degenerate cells",
+          "map_file": "warpdoc/rotate-0001/geotr-uvdoc-chart/backward-map.npz",
+          "seconds": 0.3474803350000144
+        }
+      },
+      "source_hw": [
+        2048,
+        1536
+      ]
+    }
+  ],
+  "predictor_source_sha256": "6c61c0e2cd4074bd12904d2e71eee53fd9b5fe5cd17111f3d9ce5690cf27385b",
+  "references_opened": false
+}

@@ -1,0 +1,56 @@
+{
+  "edges": {
+    "bottom": {
+      "boundary_distance_samples": 101,
+      "mean_predicted_boundary_distance_mask_px": 22.03786460878134,
+      "mean_predicted_foreground_probability": 0.1588126608839414,
+      "p95_predicted_boundary_distance_mask_px": 39.276401238170614,
+      "photo_support_fraction": 1.0,
+      "predicted_foreground_fraction": 0.13861386138613863,
+      "samples": 101
+    },
+    "left": {
+      "boundary_distance_samples": 101,
+      "mean_predicted_boundary_distance_mask_px": 25.315754867981365,
+      "mean_predicted_foreground_probability": 0.021529550706933277,
+      "p95_predicted_boundary_distance_mask_px": 41.45196956800768,
+      "photo_support_fraction": 1.0,
+      "predicted_foreground_fraction": 0.0,
+      "samples": 101
+    },
+    "right": {
+      "boundary_distance_samples": 101,
+      "mean_predicted_boundary_distance_mask_px": 19.460093387616176,
+      "mean_predicted_foreground_probability": 0.0889424854347923,
+      "p95_predicted_boundary_distance_mask_px": 36.59276385536843,
+      "photo_support_fraction": 1.0,
+      "predicted_foreground_fraction": 0.0891089108910891,
+      "samples": 101
+    },
+    "top": {
+      "boundary_distance_samples": 101,
+      "mean_predicted_boundary_distance_mask_px": 9.865964754197883,
+      "mean_predicted_foreground_probability": 0.3776170733960034,
+      "p95_predicted_boundary_distance_mask_px": 29.474922911751847,
+      "photo_support_fraction": 1.0,
+      "predicted_foreground_fraction": 0.38613861386138615,
+      "samples": 101
+    }
+  },
+  "interior": {
+    "boundary_distance_samples": 9801,
+    "mean_predicted_boundary_distance_mask_px": 18.20993203533323,
+    "mean_predicted_foreground_probability": 0.5423000648810921,
+    "p95_predicted_boundary_distance_mask_px": 46.391319396627296,
+    "photo_support_fraction": 1.0,
+    "predicted_foreground_fraction": 0.5407611468217529,
+    "samples": 9801
+  },
+  "polygon": {
+    "area_mask_pixels": 39324,
+    "enclosed_background_fraction": 0.34393754450208525,
+    "enclosed_predicted_foreground_recall": 0.9662908723173153,
+    "predicted_foreground_pixels": 26699
+  },
+  "predicted_mask_not_ground_truth": true
+}

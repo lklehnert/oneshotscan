@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "entries": 355,
+  "licenses": [
+    "oneshotscan/_vendor/LICENSE-UVDoc.txt",
+    "oneshotscan/_vendor/docres/LICENSE-DeepLab.txt",
+    "oneshotscan/_vendor/docres/LICENSE-DocRes.txt",
+    "oneshotscan/_vendor/docres/LICENSE-Restormer.txt"
+  ],
+  "production_source_bytes_match": true,
+  "research_weights_and_corpora_excluded": true,
+  "wheel_sha256": "00ddbc71b4889b1ef4a0dc742d630309f21c2b4fa57a649c1dc8fd1325a4ac4c"
+}

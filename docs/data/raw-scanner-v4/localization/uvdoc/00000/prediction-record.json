@@ -1,0 +1,75 @@
+{
+  "dataset": "uvdoc",
+  "file_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+  "id": "00000",
+  "image": "data/raw-scan-benchmark/img/00000.png",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "uvdoc/00000/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "uvdoc/00000/framed/backward-map.npz"
+    },
+    "localized": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9758162852069584,
+          "predicted_paper_coverage": 0.9758477701911106,
+          "sampled_paper_fraction": 0.999908447265625
+        },
+        "localization_fallback": "no substantial predicted page-isolation failure",
+        "localization_rescue_used": false,
+        "metric_aspect_recovered": false,
+        "pose": {
+          "analysis_hw": [
+            712,
+            488
+          ],
+          "analysis_to_source": [
+            [
+              1.854381707043467,
+              -0.37960838796504937,
+              198.85121906899087
+            ],
+            [
+              0.3798733517777701,
+              1.853088265308114,
+              -59.181402267890235
+            ]
+          ],
+          "axis_departure_degrees": 11.576974868774414,
+          "center_xy": [
+            515.4423828125,
+            692.0906372070312
+          ],
+          "chart_turns_against_predicted_anchor": 0,
+          "context_fraction": 0.05,
+          "median_anchor_disagreement_px": 1.9076414425343433,
+          "rectangularity": 0.9171746195074213,
+          "unpadded_side_lengths": [
+            799.5735473632812,
+            1222.642333984375
+          ],
+          "used": true
+        },
+        "predicted_mask_is_ground_truth": false,
+        "reading_orientation_guaranteed": false
+      },
+      "failure": null,
+      "map_file": "uvdoc/00000/localized/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    1330,
+    1041
+  ]
+}

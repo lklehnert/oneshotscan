@@ -1,0 +1,75 @@
+{
+  "dataset": "warpdoc",
+  "file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7",
+  "id": "random-0000",
+  "image": "data/warpdoc-check-v2/image/random/0000.jpg",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0000/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0000/framed/backward-map.npz"
+    },
+    "localized": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.9847103519286193,
+          "predicted_paper_coverage": 0.9857505533594043,
+          "sampled_paper_fraction": 0.997955322265625
+        },
+        "localization_fallback": "no substantial predicted page-isolation failure",
+        "localization_rescue_used": false,
+        "metric_aspect_recovered": false,
+        "pose": {
+          "analysis_hw": [
+            712,
+            488
+          ],
+          "analysis_to_source": [
+            [
+              5.818130626805576,
+              0.08503774782694266,
+              -46.25517522182349
+            ],
+            [
+              -0.09696888033621262,
+              5.10226294612312,
+              160.1793200150987
+            ]
+          ],
+          "axis_departure_degrees": 0.9548416137695268,
+          "center_xy": [
+            1400.6905517578125,
+            1950.421875
+          ],
+          "chart_turns_against_predicted_anchor": 0,
+          "context_fraction": 0.05,
+          "median_anchor_disagreement_px": 4.656842840730794,
+          "rectangularity": 0.7697499411072921,
+          "unpadded_side_lengths": [
+            3298.375244140625,
+            2503.985595703125
+          ],
+          "used": true
+        },
+        "predicted_mask_is_ground_truth": false,
+        "reading_orientation_guaranteed": false
+      },
+      "failure": null,
+      "map_file": "warpdoc/random-0000/localized/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    4032,
+    3024
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "captures": 65,
+  "complete": true,
+  "exact_boundary_policy_replays": 195,
+  "exact_raw_proposals": 58,
+  "exact_v2_control_maps": 129,
+  "freeze_sha256": "4a69c02245e7ba0e83cc4e46ec6fef5c781e64a81319aaba94aab1a788245224",
+  "sources_match_freeze": true,
+  "visual_inspection_certified": false
+}

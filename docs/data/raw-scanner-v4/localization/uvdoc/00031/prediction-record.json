@@ -1,0 +1,47 @@
+{
+  "dataset": "uvdoc",
+  "file_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+  "id": "00031",
+  "image": "data/raw-scan-benchmark/img/00031.png",
+  "methods": {
+    "balanced": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "uvdoc/00031/balanced/backward-map.npz"
+    },
+    "framed": {
+      "diagnostics": {
+        "frozen_v2_control": true
+      },
+      "failure": null,
+      "map_file": "uvdoc/00031/framed/backward-map.npz"
+    },
+    "localized": {
+      "diagnostics": {
+        "anchor_mask_agreement": {
+          "independent_ground_truth": false,
+          "mask_footprint_iou": 0.6101682499576039,
+          "predicted_paper_coverage": 0.9875032480187086,
+          "sampled_paper_fraction": 0.6342315673828125
+        },
+        "localization_fallback": "no eligible off-axis pose candidate",
+        "localization_rescue_used": false,
+        "metric_aspect_recovered": false,
+        "pose": {
+          "fallback": "Foreground is insufficiently rectangular for pose analysis",
+          "used": false
+        },
+        "predicted_mask_is_ground_truth": false,
+        "reading_orientation_guaranteed": false
+      },
+      "failure": null,
+      "map_file": "uvdoc/00031/localized/backward-map.npz"
+    }
+  },
+  "source_hw": [
+    1303,
+    928
+  ]
+}
