@@ -1,0 +1,539 @@
+{
+  "groups": {
+    "warpdoc": {
+      "count": 12,
+      "detected": {
+        "paper-edge": 1,
+        "paper-smooth": 1,
+        "shared-edge": 0,
+        "shared-smooth": 0
+      },
+      "mean": {}
+    }
+  },
+  "per_case": [
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9990060583112458,
+        "classical": 0.9990249905338887,
+        "crease-only": 0.0,
+        "mixed-context": 0.0,
+        "mixed-paper": 0.0,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.2692659030670201,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.2692659030670201,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9990249905338887,
+      "photo_support": 1.0,
+      "source": "curved-0000",
+      "source_file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9999552071668533,
+        "classical": 0.9999552071668533,
+        "crease-only": 0.000509518477043673,
+        "mixed-context": 0.000509518477043673,
+        "mixed-paper": 0.8231886898096304,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.8231662933930571,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.6316741321388578,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.6316741321388578,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": true
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": {
+          "bright_anchor": -0.4528760164561686,
+          "coefficients": [
+            -0.5941330279091994,
+            0.3188682922793138,
+            0.039148361470716236
+          ],
+          "exterior_tiles": 114,
+          "paper_residual": 0.10160498366457338,
+          "paper_tiles": 86
+        },
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9999552071668533,
+      "photo_support": 1.0,
+      "source": "curved-0001",
+      "source_file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9294245737583395,
+        "classical": 0.9985220533728688,
+        "crease-only": 0.005388250555967383,
+        "mixed-context": 0.005388250555967383,
+        "mixed-paper": 0.005388250555967383,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.3293249629355078,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.3293249629355078,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9985498517420311,
+      "photo_support": 1.0,
+      "source": "fold-0000",
+      "source_file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9992497105708433,
+        "classical": 0.9995124231899546,
+        "crease-only": 0.3590658117374655,
+        "mixed-context": 0.3590658117374655,
+        "mixed-paper": 0.3590658117374655,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.46584290675928397,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.46584290675928397,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.13135416666666666,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.13135416666666666,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9995124231899546,
+      "photo_support": 1.0,
+      "source": "fold-0001",
+      "source_file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9766048644338118,
+        "classical": 0.9839762759170654,
+        "crease-only": 0.09999501594896332,
+        "mixed-context": 0.09999501594896332,
+        "mixed-paper": 0.09999501594896332,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.6992025518341308,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.6992025518341308,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0179296875,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0179296875,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9846491228070176,
+      "photo_support": 1.0,
+      "source": "incomplete-0000",
+      "source_file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9697466982061896,
+        "classical": 0.9713458505815099,
+        "crease-only": 0.05642864182929233,
+        "mixed-context": 0.7878351074315001,
+        "mixed-paper": 0.7878351074315001,
+        "paper-edge": 0.7726616400551941,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.8113985807214665,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.8113985807214665,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.011048177083333333,
+          "edge": true,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.011048177083333333,
+          "edge": true,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": {
+          "analysis_hw": [
+            640,
+            480
+          ],
+          "normal": [
+            -0.9945218917410721,
+            0.10452849777816209
+          ],
+          "rho": -119.0,
+          "signed_log_step": 0.40036123991012573,
+          "strength": 3.5330786441209945,
+          "width": 4.0
+        },
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9714246993889217,
+      "photo_support": 1.0,
+      "source": "incomplete-0001",
+      "source_file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.6723585833743236,
+        "classical": 0.999382685686178,
+        "crease-only": 0.006974913920314805,
+        "mixed-context": 0.006974913920314805,
+        "mixed-paper": 0.006974913920314805,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.08525086079685194,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.08525086079685194,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0009537760416666667,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0009537760416666667,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9994810624692573,
+      "photo_support": 1.0,
+      "source": "perspective-0000",
+      "source_file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9781986449332286,
+        "classical": 0.9863658680282796,
+        "crease-only": 0.00042223095051060485,
+        "mixed-context": 0.00042223095051060485,
+        "mixed-paper": 0.00042223095051060485,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.46032501963864886,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.46032501963864886,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9866555380989788,
+      "photo_support": 1.0,
+      "source": "perspective-0001",
+      "source_file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.997680055401662,
+        "classical": 0.9983775227542541,
+        "crease-only": 0.1636748120300752,
+        "mixed-context": 0.1636748120300752,
+        "mixed-paper": 0.1636748120300752,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.7425034626038781,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.7425034626038781,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.063115234375,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.063115234375,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9983775227542541,
+      "photo_support": 1.0,
+      "source": "random-0000",
+      "source_file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9952407614781635,
+        "classical": 0.9952640910787607,
+        "crease-only": 0.1021976483762598,
+        "mixed-context": 0.1021976483762598,
+        "mixed-paper": 0.1021976483762598,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.4164193729003359,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.4164193729003359,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.02177734375,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.02177734375,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9952640910787607,
+      "photo_support": 1.0,
+      "source": "random-0001",
+      "source_file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9996192404087141,
+        "classical": 0.999624060150376,
+        "crease-only": 0.0041570271833429725,
+        "mixed-context": 0.0041570271833429725,
+        "mixed-paper": 0.0041570271833429725,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.24878301523038365,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.24878301523038365,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.999624060150376,
+      "photo_support": 1.0,
+      "source": "rotate-0000",
+      "source_file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3"
+    },
+    {
+      "altered_fraction": {
+        "bounded-classical": 0.9987649188025827,
+        "classical": 0.9988651927215809,
+        "crease-only": 0.0014992173742907455,
+        "mixed-context": 0.0014992173742907455,
+        "mixed-paper": 0.0014992173742907455,
+        "paper-edge": 0.0,
+        "paper-smooth": 0.0,
+        "raw": 0.0,
+        "relative-rgb-gated": 0.039432107219722165,
+        "shared-edge": 0.0,
+        "shared-over-relative": 0.039432107219722165,
+        "shared-smooth": 0.0
+      },
+      "components": {
+        "crease-only": {},
+        "mixed-context": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        },
+        "mixed-paper": {
+          "confirmed_plane": false,
+          "crease_fraction": 0.0,
+          "edge": false,
+          "plane": false
+        }
+      },
+      "fits": {
+        "paper-edge": null,
+        "paper-smooth": null,
+        "shared-edge": null,
+        "shared-smooth": null
+      },
+      "lighting_support": 0.9988651927215809,
+      "photo_support": 1.0,
+      "source": "rotate-0001",
+      "source_file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02"
+    }
+  ],
+  "sources_sha256": {
+    "docs/raw-v4-source-light-protocol.md": "80c2d1f129f916fe3b2d1ea6ec5f4b666d1e427a1f2f95afea760a04530f7ff5",
+    "research/raw_v4_methods/source_light.py": "8f96d512a9b6667596bed5dfc36d7ac49e44490f931b5a9a4a0b8aa501c1689a",
+    "research/raw_v4_methods/source_mixed.py": "ee27324cf7c7961f0eacdb6b874b705766742a3d4b599e4b961505d7aa6a0f07",
+    "research/raw_v4_methods/source_scenes.py": "004e0f6b0ea9540d14991580ce218e95f5e08d8a8d123e15e54e7481adc0772e",
+    "research/raw_v4_methods/source_smooth.py": "dacc9eb26b812e42e0bcae6f810c0d52c2300b22a95e0c276fb2ad6d2bb2416f",
+    "scripts/evaluate_raw_v4_source_light.py": "a257d07165f08b073813162d5b47eb2b23d507fa1d8ae733d08c959de9d5817f"
+  }
+}

@@ -64,6 +64,8 @@ The [v4 shadow-transfer study](docs/raw-v4-regional.md) tests regional lighting
 and observed-paper anchoring on UVDoc plus two external shadow-pair sets.
 See the **[complete V4 lighting gallery](docs/examples/raw-v4-full-gallery/README.md)**
 for all 65 cases: input, raw scan and four illumination corrections side by side.
+The [source-photo lighting experiments](docs/raw-v4-source-light.md) test
+surrounding context and mixed pages with folds, gradients and crease shadows.
 
 The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
 original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;
