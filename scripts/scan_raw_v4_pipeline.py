@@ -14,14 +14,20 @@ from research.raw_v4_followup.light import lighting_variants, projected_paper
 from research.raw_v4_localization.scanner import LocalizedRawScanner
 from research.raw_v4_methods.chroma import chroma_fields
 from research.raw_v4_methods.inference import apply_log_gain
+from research.raw_v4_methods.relative import relative_variants
 
-METHODS = ("classical", "chroma-global", "neutral-smoothed-gated")
+EXPERIMENTAL_METHOD = "relative-rgb-gated"
+METHODS = ("classical", "chroma-global", "neutral-smoothed-gated", EXPERIMENTAL_METHOD)
 
 
 def light_scan(result, source_mask, method):
     raw, valid = result["image"], result["valid"]
     paper = projected_paper(source_mask, result["xy"], valid.shape)
     support = paper & valid
+    if method == EXPERIMENTAL_METHOD:
+        corrected = relative_variants(raw, valid, paper, methods=(method,))[method]
+        return corrected, support
+
     variants = lighting_variants(raw, valid, paper)
     if method == "chroma-global":
         neutral = variants["neutral-smoothed"]
@@ -78,7 +84,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--light", choices=METHODS, required=True)
+    parser.add_argument(
+        "--light",
+        choices=METHODS,
+        required=True,
+        help=f"lighting method ({EXPERIMENTAL_METHOD} is experimental)",
+    )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--rotate", choices=(0, 90, 180, 270), type=int, default=0)
     parser.add_argument("--long-edge", type=int, default=2400)
