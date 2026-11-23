@@ -9,6 +9,10 @@ keine Lösung für jede Beleuchtung und bleibt optional.
 [Separates Protokoll für den Beleuchtungsschalter](raw-v4-light-gate-protocol.md) ·
 [Vergleichsbilder](examples/raw-v4-followup/gallery.md)
 
+Die [breitere Folgestudie](raw-v4-methods.md) ergänzt GPU-trainierte
+Feldmodelle, begrenzte Farbkorrektur und einen registrierten Beleuchtungsvergleich
+in UVDoc. Sie enthält auch einen direkten Foto-zu-Scan-Aufruf.
+
 ## Geometrie: V4-Rand festhalten und nur das Innere ändern
 
 Die Hypothese war, dass die stärkere Papierlokalisierung von V4 und die

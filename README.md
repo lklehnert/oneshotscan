@@ -57,6 +57,9 @@ unchanged results, rejected controls and undefined sparse scores.
 The [v4 quality follow-up](docs/raw-v4-followup.md) measures two interior-only
 geometry proposals and separate illumination corrections. The relighting
 experiment writes a derived image; it does not replace the v4 raw output.
+The [broader v4 pipeline study](docs/raw-v4-methods.md) compares 24 combinations,
+adds a registered-blank lighting check, and documents two different tradeoffs
+from the original photo to a separate illumination-corrected scan.
 
 The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
 original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;
