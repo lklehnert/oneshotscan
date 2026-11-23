@@ -45,6 +45,10 @@ and known-ratio options still apply. Use a numeric ratio, e.g. `0.70710678`,
 the projected-arc aspect estimate is foreshortening-biased, not physical metrology.
 Reading orientation is not guaranteed by the C4 geometry score or by OCR.
 
+For final RGB sampling (as distinct from `--device` for inference), see the
+[opt-in CUDA renderer and benchmark](raw-render-cuda.md). The CPU remains the
+reference and default renderer.
+
 `framed` deliberately remains an explicit option: its learned mask can be wrong
 and it worsens the UVDoc p95 compared with full-frame consensus. It does not
 silently choose the best scored result per photo. Do not combine it with the

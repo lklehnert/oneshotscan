@@ -22,6 +22,12 @@ def main(argv=None):
         "--mask-checkpoint", type=Path, default=Path("artifacts/models/mbd.pkl")
     )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument(
+        "--render-device",
+        choices=("cpu", "cuda"),
+        default="cpu",
+        help="RGB renderer (independent of the geometry inference device)",
+    )
     parser.add_argument("--long-edge", type=int, default=2400)
     parser.add_argument("--aspect-ratio", type=float)
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), default=0)
@@ -42,6 +48,7 @@ def main(argv=None):
         long_edge=args.long_edge,
         aspect_ratio=args.aspect_ratio,
         rotate=args.rotate,
+        render_device=args.render_device,
     )
     save_raw_scan(args.output, result)
     geometry = result["diagnostics"]["geometry"]

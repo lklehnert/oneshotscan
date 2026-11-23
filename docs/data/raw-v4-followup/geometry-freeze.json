@@ -1,0 +1,2148 @@
+{
+  "complete": true,
+  "references_opened": false,
+  "rows": [
+    {
+      "archived_map_sha256": {
+        "balanced": "577f74ed386fa143600a38b00771d17642977fb695d26dcca460a1f984f3a572",
+        "localized": "0a1a043eeffa31e7956319725c43839230781c9f56fd6f56141abbac5505aa05"
+      },
+      "dataset": "native",
+      "id": "08_00010_1",
+      "map": "native/08_00010_1.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0070769790374590035,
+          "max_jacobian_ratio": 1.1315587748121765,
+          "min_jacobian_ratio": 0.8361602798142085,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0032679045340622097,
+          "max_jacobian_ratio": 1.0858989176944918,
+          "min_jacobian_ratio": 0.9082419369386606,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "9771a045c2cca8a19208b6487d55d520bb109f7357353738fb9bb4ceafd2abc1",
+      "source_file_sha256": "e3c23e8433f137aa847400e8916a3ac159afd9545b91a243919e0c7ccc0aa84e",
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "841f88e5251c5b6b40bbb75ffcdea7690c8a77cc086fd7632c62c12247d28001",
+        "localized": "6bcf489831b669c05ac189ea6a7ab7f6262d2d78fdd6b970d41a81cd35968e6f"
+      },
+      "dataset": "native",
+      "id": "08_00018_1",
+      "map": "native/08_00018_1.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.008340486606219624,
+          "max_jacobian_ratio": 1.1899568485972971,
+          "min_jacobian_ratio": 0.7562682727786265,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.008565463621430633,
+          "max_jacobian_ratio": 1.1646131068805736,
+          "min_jacobian_ratio": 0.8248452163365826,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "fc3b3bbc670547d85fbc6cf813e903859cda7359e038f8e15753ecdd6ffb0200",
+      "source_file_sha256": "366b6bb6cc436193dc8820599aea1daa177411c7872b3e3f6cab4ac0c504ab3f",
+      "source_hw": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "6285c74e33232c00179e363648e910c6e821bca73c370f5248b047237e243a7b",
+        "localized": "289b62dc280622b291e1aa40025e80ab7bd841164c955e5c766a2a376aa2a107"
+      },
+      "dataset": "native",
+      "id": "10_00041_1",
+      "map": "native/10_00041_1.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0032417437830412226,
+          "max_jacobian_ratio": 1.0872471421718057,
+          "min_jacobian_ratio": 0.9365347522355474,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.002430359367176294,
+          "max_jacobian_ratio": 1.0789732682976927,
+          "min_jacobian_ratio": 0.9536839789058935,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "6c188643aff156b93abd2909043fb765d5fc5e02eb9bc8e33baede056c5bfe11",
+      "source_file_sha256": "ec44ac3f2cd05c71349f4af64b6f27501bf47dde903f106a9e72f3dcb68ad71c",
+      "source_hw": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "fdf665471a9a106165accecff71b5cca7415c8a7d31a4461c2a752edd551c8ef",
+        "localized": "fdf665471a9a106165accecff71b5cca7415c8a7d31a4461c2a752edd551c8ef"
+      },
+      "dataset": "uvdoc",
+      "id": "00000",
+      "map": "uvdoc/00000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 7.525687843629247e-17,
+          "max_jacobian_ratio": 1.0000000000000087,
+          "min_jacobian_ratio": 0.9999999999999931,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "38f724127a778f052e6129dd3147a10f649f1ddd5f455150930e00b2c5567b58",
+      "source_file_sha256": "4bb8bbda9caed7b590b5bfbd6203bc7e7e44e158c221a2f52a1c4ad74e84771b",
+      "source_hw": [
+        1330,
+        1041
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f0011874d4225d8fb1642ad09adb259c6ec09bcde42f1fe1e28252ce170ada22",
+        "localized": "f0011874d4225d8fb1642ad09adb259c6ec09bcde42f1fe1e28252ce170ada22"
+      },
+      "dataset": "uvdoc",
+      "id": "00001",
+      "map": "uvdoc/00001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 8.97613503064671e-17,
+          "max_jacobian_ratio": 1.0000000000000078,
+          "min_jacobian_ratio": 0.9999999999999929,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "d6dfe13acb1a209d68198063a0e3061cb87e30a33aa3f04805c76269eb4a3b24",
+      "source_file_sha256": "3bdb896050f97c3b1d98451b086ff772b4600ee453e96eadab7663f737ca4cb4",
+      "source_hw": [
+        1252,
+        969
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "b4af56b04d70e0aef5f9ead1cb31a91402522fc3c752109eb240c4d68d086699",
+        "localized": "b4af56b04d70e0aef5f9ead1cb31a91402522fc3c752109eb240c4d68d086699"
+      },
+      "dataset": "uvdoc",
+      "id": "00002",
+      "map": "uvdoc/00002.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5481611200375049e-16,
+          "max_jacobian_ratio": 1.0000000000000115,
+          "min_jacobian_ratio": 0.9999999999999901,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "481bd48687442835f68cf89452a926cc77be9b352b1bbd38b9e448ea38f0bb71",
+      "source_file_sha256": "aa477daf45271c982d64afd015c99e9e5d2f639cac5757115a9fab028721ec01",
+      "source_hw": [
+        1286,
+        1021
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "1e9779050488e868e1001dcea849989b4f54a95cf1969e615ce30d4ba8a0c0b2",
+        "localized": "1e9779050488e868e1001dcea849989b4f54a95cf1969e615ce30d4ba8a0c0b2"
+      },
+      "dataset": "uvdoc",
+      "id": "00003",
+      "map": "uvdoc/00003.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5991101855534922e-16,
+          "max_jacobian_ratio": 1.0000000000000149,
+          "min_jacobian_ratio": 0.9999999999999858,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "84719e68f1d3410a4a2f3f328dafff26f9ca3077cd496da0bb0ba78e99102db6",
+      "source_file_sha256": "606107333524b1bcc9e87506bd10d3588c871a8abb583e6c70d60bd635123ac7",
+      "source_hw": [
+        1221,
+        1018
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "ee066f2d9ce666068336e3cc1885ed5c1e06fa5a63be6be0c95cd90ef664fd1a",
+        "localized": "ee066f2d9ce666068336e3cc1885ed5c1e06fa5a63be6be0c95cd90ef664fd1a"
+      },
+      "dataset": "uvdoc",
+      "id": "00004",
+      "map": "uvdoc/00004.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5848818853423976e-16,
+          "max_jacobian_ratio": 1.0000000000000129,
+          "min_jacobian_ratio": 0.9999999999999858,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "7c46b2adddb8419e63553e45d9f3a2eae7265a67ab8b3c359fce4e0701d85f8b",
+      "source_file_sha256": "82cfe0391f3d3aef857fc240980b41c04899b5ef2b621f0f741de5305fb91dce",
+      "source_hw": [
+        1262,
+        990
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "33233190e37d366293245b6d55ed7eeef88ba9f31d54f215ad63dc51fc1005c5",
+        "localized": "33233190e37d366293245b6d55ed7eeef88ba9f31d54f215ad63dc51fc1005c5"
+      },
+      "dataset": "uvdoc",
+      "id": "00005",
+      "map": "uvdoc/00005.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.7020982756141133e-16,
+          "max_jacobian_ratio": 1.0000000000000104,
+          "min_jacobian_ratio": 0.9999999999999891,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "c3ec67bdca1a779cdad6ca75192afa499f75cf3953004304a700b6f2458f4b93",
+      "source_file_sha256": "948aaf153061582c0aa62770d8e6af9447fbe8a0981bad5e885876b19e1b8851",
+      "source_hw": [
+        1206,
+        881
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f93b237d52865edf1a4cac43b5b45915c6dcb4821980dacdb7056eece7163498",
+        "localized": "f93b237d52865edf1a4cac43b5b45915c6dcb4821980dacdb7056eece7163498"
+      },
+      "dataset": "uvdoc",
+      "id": "00006",
+      "map": "uvdoc/00006.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.663978612682254e-16,
+          "max_jacobian_ratio": 1.0000000000000098,
+          "min_jacobian_ratio": 0.9999999999999917,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "68a8e5bb51e905e9edeb9ecc5d19a945a65971a52abb07d51800f850dcb2c584",
+      "source_file_sha256": "6b9efb4be90ec9e7deafc4daa87391a159ea66a427df2cbc94a9a80962653ca3",
+      "source_hw": [
+        1148,
+        1008
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "c627cadb12f21d8190f5478cead27fe8a8e1cb4ac113a9e45864553700f22b27",
+        "localized": "c627cadb12f21d8190f5478cead27fe8a8e1cb4ac113a9e45864553700f22b27"
+      },
+      "dataset": "uvdoc",
+      "id": "00007",
+      "map": "uvdoc/00007.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.0376625609535714e-16,
+          "max_jacobian_ratio": 1.0000000000000095,
+          "min_jacobian_ratio": 0.9999999999999881,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "f9ef239bdb93f5e03cf1f5d7bfa02924eaed0885af12ef0def2f23b293376062",
+      "source_file_sha256": "8c5940b59aa385b94b7bc92fdf5c56166e9d5c5b8bb63e1e93681f90e890924a",
+      "source_hw": [
+        1205,
+        974
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "6114fbee4e0f0fb6262edc69490ff4be746cbd12106a6e1275a3369e09f9d403",
+        "localized": "6114fbee4e0f0fb6262edc69490ff4be746cbd12106a6e1275a3369e09f9d403"
+      },
+      "dataset": "uvdoc",
+      "id": "00008",
+      "map": "uvdoc/00008.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5714778478816065e-16,
+          "max_jacobian_ratio": 1.0000000000000102,
+          "min_jacobian_ratio": 0.9999999999999898,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "6d4d482c3fbe46c4f251828753fb8dbd368d9cb2dad6c08048d36a3cdd8991b8",
+      "source_file_sha256": "38af3b1fc51cfb25fc41e4df95f44cedc8637db572524d230dec8f3fe6de84b9",
+      "source_hw": [
+        1196,
+        891
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "2810160f6bf6080ac8112a5bc6f35a93b1054c8763f26ea17bea231c0ab024f3",
+        "localized": "2810160f6bf6080ac8112a5bc6f35a93b1054c8763f26ea17bea231c0ab024f3"
+      },
+      "dataset": "uvdoc",
+      "id": "00009",
+      "map": "uvdoc/00009.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.41861115542187e-16,
+          "max_jacobian_ratio": 1.0000000000000169,
+          "min_jacobian_ratio": 0.9999999999999879,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "9c4a634f83d9161cd825e07efb289a3f355dc03c44460230483831f73b80351c",
+      "source_file_sha256": "2571293cd76096ce4534a9067a0842c799af8287eb59296a521d32d3ac997258",
+      "source_hw": [
+        1217,
+        1043
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "52bf2848bf3c45d464808d1eede806e1f8f5db78e0b799f6801ecb7e08725952",
+        "localized": "52bf2848bf3c45d464808d1eede806e1f8f5db78e0b799f6801ecb7e08725952"
+      },
+      "dataset": "uvdoc",
+      "id": "00010",
+      "map": "uvdoc/00010.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.0971157001465998e-16,
+          "max_jacobian_ratio": 1.0000000000000093,
+          "min_jacobian_ratio": 0.999999999999992,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "4ac51c64d5f1e3c14c5b2f838ad54d3f51652cbf12c3694caee74697744986a4",
+      "source_file_sha256": "cd659ac86d3dad712912608bb636322db9f32503c9b7c715fc3448f559476eda",
+      "source_hw": [
+        1180,
+        869
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "013dbb2589812db30cbb5b291c0c4a5e930ee03c722a024b06ca4e6cf733b20b",
+        "localized": "013dbb2589812db30cbb5b291c0c4a5e930ee03c722a024b06ca4e6cf733b20b"
+      },
+      "dataset": "uvdoc",
+      "id": "00011",
+      "map": "uvdoc/00011.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4557753377157793e-16,
+          "max_jacobian_ratio": 1.000000000000014,
+          "min_jacobian_ratio": 0.9999999999999868,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "d4df17e4764f5673e0617a39ec0d67acb650c984c42be564b345fada060034b6",
+      "source_file_sha256": "b5984fc1048abe93a782f558338be48c9cc093b65b21139ed01b351cc5d9e63d",
+      "source_hw": [
+        1275,
+        983
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "e33b028a1ee6b21800cf2e67c5decfe98b3f96e9cb2655e1d5694d8639218bd7",
+        "localized": "e33b028a1ee6b21800cf2e67c5decfe98b3f96e9cb2655e1d5694d8639218bd7"
+      },
+      "dataset": "uvdoc",
+      "id": "00012",
+      "map": "uvdoc/00012.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.7068048739086024e-16,
+          "max_jacobian_ratio": 1.0000000000000109,
+          "min_jacobian_ratio": 0.9999999999999901,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "c69d2895d31e67829c421aea9a164dee96abbe8d37c1d10f99d02c200875b844",
+      "source_file_sha256": "49e25548c7bdd3a0fc31b53259463829ed2b6c99a956284f7b8f0ca12c83ff6d",
+      "source_hw": [
+        1206,
+        874
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "d4e44b968e4b08a2e61ed4f4dd16afb75c93ce6ecd7123e499b1b0ea51fb51be",
+        "localized": "d4e44b968e4b08a2e61ed4f4dd16afb75c93ce6ecd7123e499b1b0ea51fb51be"
+      },
+      "dataset": "uvdoc",
+      "id": "00013",
+      "map": "uvdoc/00013.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.580567352064341e-16,
+          "max_jacobian_ratio": 1.0000000000000107,
+          "min_jacobian_ratio": 0.9999999999999877,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "fac7e2328030f556267bd202cb0cb20edada49f3a95bd434ad153a763243b66c",
+      "source_file_sha256": "1bfc9922a418727a5f0d9c08cc7d59b8e4cfeaaf8418a5c9208a02ca91fb77fe",
+      "source_hw": [
+        1300,
+        947
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "7470ddb947a8b1c39a5aee54200711322bdbca041924ec49be6317c47fa3be92",
+        "localized": "7470ddb947a8b1c39a5aee54200711322bdbca041924ec49be6317c47fa3be92"
+      },
+      "dataset": "uvdoc",
+      "id": "00014",
+      "map": "uvdoc/00014.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.084867956597434e-16,
+          "max_jacobian_ratio": 1.0000000000000095,
+          "min_jacobian_ratio": 0.9999999999999906,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "495ab68b6f4f42bbb134e57d65e26e977aab14b19127d7983646e1422ee87218",
+      "source_file_sha256": "d121177f2bbb7c0ae2a6ea9a55eebd900157644e61776d55680e12d954246de7",
+      "source_hw": [
+        1185,
+        890
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f7ef0bf95e341d8afe0192bc439eadeac93f1c86464b49702ef1a3d12041abc0",
+        "localized": "f7ef0bf95e341d8afe0192bc439eadeac93f1c86464b49702ef1a3d12041abc0"
+      },
+      "dataset": "uvdoc",
+      "id": "00015",
+      "map": "uvdoc/00015.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5612553625271117e-16,
+          "max_jacobian_ratio": 1.0000000000000135,
+          "min_jacobian_ratio": 0.9999999999999905,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "81aaf0fb5e2263db781cf23b10fec4ade6f9ad3813c7c413652f20efe4e50c86",
+      "source_file_sha256": "d83f041c659bd64782344dd4ad686d72ab858dd6b9e91f5b28a3f105d4b71785",
+      "source_hw": [
+        1184,
+        848
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "cbdcbd8a571cb5ab4417b7b6b8844e5799b5c1a589e4f516d519f86b3a1d8e4c",
+        "localized": "cbdcbd8a571cb5ab4417b7b6b8844e5799b5c1a589e4f516d519f86b3a1d8e4c"
+      },
+      "dataset": "uvdoc",
+      "id": "00016",
+      "map": "uvdoc/00016.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.1348091484422823e-16,
+          "max_jacobian_ratio": 1.0000000000000069,
+          "min_jacobian_ratio": 0.9999999999999907,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "a516110aa2f19370c7cc11193008a1cae28e0dee1ef253d83f45545e58251bdf",
+      "source_file_sha256": "d23bc2ac89d9802a7a093bcd4c479ecd8356981f65d2470d6271e46589ca1cfa",
+      "source_hw": [
+        1161,
+        812
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "1f1e0dd383ca2d24419d575a7840fde66af861bb696ca320f2b6b471dcb6f2e1",
+        "localized": "1f1e0dd383ca2d24419d575a7840fde66af861bb696ca320f2b6b471dcb6f2e1"
+      },
+      "dataset": "uvdoc",
+      "id": "00017",
+      "map": "uvdoc/00017.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.77033944054656e-16,
+          "max_jacobian_ratio": 1.000000000000013,
+          "min_jacobian_ratio": 0.9999999999999895,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "e511c56d38574d69ce12767233479719d723bcd6cf2bc5fd4cc1203920a8229c",
+      "source_file_sha256": "1313f203f07436d85c6f758a30241e340fbd352843c3e9cccec1d2880f950c4b",
+      "source_hw": [
+        1161,
+        845
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "bc010275162f02a212e9181b02808a1a060bfe85345ac5fb1ebc5dcbbacb9f82",
+        "localized": "bc010275162f02a212e9181b02808a1a060bfe85345ac5fb1ebc5dcbbacb9f82"
+      },
+      "dataset": "uvdoc",
+      "id": "00018",
+      "map": "uvdoc/00018.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5846504991100108e-16,
+          "max_jacobian_ratio": 1.0000000000000102,
+          "min_jacobian_ratio": 0.9999999999999903,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "5984780f2570e9df27acda66d2667d4c563a7f43fc9e5e4a379302869e71ac30",
+      "source_file_sha256": "426ac3433512ccaf4492fbbc8f935961102fb87aa3a558152560d5ccc7758d9d",
+      "source_hw": [
+        1161,
+        862
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "df02a6f29ffc15938b5817493ac8cdab4d0a632c57f16e8a3529b62405be7dda",
+        "localized": "df02a6f29ffc15938b5817493ac8cdab4d0a632c57f16e8a3529b62405be7dda"
+      },
+      "dataset": "uvdoc",
+      "id": "00019",
+      "map": "uvdoc/00019.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.492736197963684e-16,
+          "max_jacobian_ratio": 1.0000000000000118,
+          "min_jacobian_ratio": 0.9999999999999896,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "0c764763fa86d9cf5b3ec35ec35e781cec5cced41c924cedd1bc98d6912fb374",
+      "source_file_sha256": "afa80e89c1245cf0cf852c0b3f2cb03c4d2e6ed40540453c99179d4104ab52e9",
+      "source_hw": [
+        1307,
+        870
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "ff6b0aff2e75899311b312896ffcdcab41ebabf52b3014d16645da61989d9778",
+        "localized": "ff6b0aff2e75899311b312896ffcdcab41ebabf52b3014d16645da61989d9778"
+      },
+      "dataset": "uvdoc",
+      "id": "00020",
+      "map": "uvdoc/00020.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5365454594087224e-16,
+          "max_jacobian_ratio": 1.0000000000000122,
+          "min_jacobian_ratio": 0.9999999999999896,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "36c5c019d7bc3ad714196b222e82cafc2ce55b9aa0a3aa8821731ea3406f068f",
+      "source_file_sha256": "238d9d6450e940e80ada6acb2005365a7c286bcbc7b29211600d1282f8e04efa",
+      "source_hw": [
+        1330,
+        984
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f3c35baa0b2fc485b58af2f2d10528f262568b1f86073fbc3c5680e9d77479b4",
+        "localized": "f3c35baa0b2fc485b58af2f2d10528f262568b1f86073fbc3c5680e9d77479b4"
+      },
+      "dataset": "uvdoc",
+      "id": "00021",
+      "map": "uvdoc/00021.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.6367950140489863e-16,
+          "max_jacobian_ratio": 1.000000000000013,
+          "min_jacobian_ratio": 0.9999999999999877,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "a2fe4e4002c59186a855697776b79baaccb2fc0a661eb9fe075e3bb1378ef495",
+      "source_file_sha256": "5fc637242b13122f3164414308adc296ddd157e4a7dc88d69a40c74b9d65caad",
+      "source_hw": [
+        1270,
+        894
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "43e399d6f6b448c7566645a698ca420e686f311853f1cdc77c84cb737a88d450",
+        "localized": "43e399d6f6b448c7566645a698ca420e686f311853f1cdc77c84cb737a88d450"
+      },
+      "dataset": "uvdoc",
+      "id": "00022",
+      "map": "uvdoc/00022.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.3304213260075955e-16,
+          "max_jacobian_ratio": 1.00000000000001,
+          "min_jacobian_ratio": 0.9999999999999903,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "ee573fb4e8ab58184d61fba710284e393729c96e5ad6b32275ee11a2cc5236f9",
+      "source_file_sha256": "953064a495c52e3410661271f13061cd78306af31b2cd8a6557a2a63c4fd9f28",
+      "source_hw": [
+        1420,
+        951
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "35b7c1ec29e319c41f9a9cb3721a23ceaa05b194c81fcf99dbc6c861cff487d2",
+        "localized": "35b7c1ec29e319c41f9a9cb3721a23ceaa05b194c81fcf99dbc6c861cff487d2"
+      },
+      "dataset": "uvdoc",
+      "id": "00023",
+      "map": "uvdoc/00023.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4660554969135747e-16,
+          "max_jacobian_ratio": 1.0000000000000087,
+          "min_jacobian_ratio": 0.9999999999999893,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "437521e4d4e83f3ee81359b21ebdb7614ac0820f999bc716784825f2da3b308f",
+      "source_file_sha256": "0b62bcf61149b1ddfd0645668df19cc8ada88fe83a109ad9874e8193655aa1b3",
+      "source_hw": [
+        1229,
+        946
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "67d71aebb796e41eb26b8be2ec3bcc3aa7dd0fa17ec1e0433acfb06e95abfccf",
+        "localized": "67d71aebb796e41eb26b8be2ec3bcc3aa7dd0fa17ec1e0433acfb06e95abfccf"
+      },
+      "dataset": "uvdoc",
+      "id": "00024",
+      "map": "uvdoc/00024.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4906225312318692e-16,
+          "max_jacobian_ratio": 1.00000000000001,
+          "min_jacobian_ratio": 0.9999999999999911,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "9c8dd1789f3783213eccc5b980eac7349e3480f273b6bcfadd558a97a8ba6a26",
+      "source_file_sha256": "361fe21e69d21bffbb5a630ccf7a435d81245c0cc70e35baab971b675afd3d9e",
+      "source_hw": [
+        1239,
+        968
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "be88f706fb2743791f23e17a8ef8b42999c29ea5c6d2233ea96a4af7f8f13854",
+        "localized": "be88f706fb2743791f23e17a8ef8b42999c29ea5c6d2233ea96a4af7f8f13854"
+      },
+      "dataset": "uvdoc",
+      "id": "00025",
+      "map": "uvdoc/00025.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.629539118218117e-16,
+          "max_jacobian_ratio": 1.000000000000016,
+          "min_jacobian_ratio": 0.999999999999987,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "0c58b3543d7996fbf9e35e148c1fe85daddfe7e030ec873a9000c5eb670a8a16",
+      "source_file_sha256": "d4771be18fabd5d65aa59cb396f2362651ac08e36077b8403a3ad2d6257b81df",
+      "source_hw": [
+        1217,
+        976
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f8aa670051546d2ab5cc03155183c76f159e17a6d8befd439a3564ed971f1a3f",
+        "localized": "f8aa670051546d2ab5cc03155183c76f159e17a6d8befd439a3564ed971f1a3f"
+      },
+      "dataset": "uvdoc",
+      "id": "00026",
+      "map": "uvdoc/00026.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 8.203196817885629e-17,
+          "max_jacobian_ratio": 1.0000000000000075,
+          "min_jacobian_ratio": 0.9999999999999929,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "69bddf9bcb247f6ca2459b23721d018e327faf2844e43bb087e97fd88452c290",
+      "source_file_sha256": "bd482e3819e786be85a9b8cbcbae6a3e6270b7aeecbe41b1f6d01feec9801b74",
+      "source_hw": [
+        1262,
+        899
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "4d497613a5a3364d0700989cc7fc93c3c2abfa60d96c08ab59aecf7b1e9530f9",
+        "localized": "4d497613a5a3364d0700989cc7fc93c3c2abfa60d96c08ab59aecf7b1e9530f9"
+      },
+      "dataset": "uvdoc",
+      "id": "00027",
+      "map": "uvdoc/00027.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5619871999538335e-16,
+          "max_jacobian_ratio": 1.0000000000000122,
+          "min_jacobian_ratio": 0.9999999999999892,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "a147c068ea5475bccbf7f7e9998559532a0da551890d58c26c9caddcd4cb567a",
+      "source_file_sha256": "3c7c4379ff404b1d5c5971e91196160393f723e59c1e1c21632310abd832e946",
+      "source_hw": [
+        1173,
+        862
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "aa0d0ff00e6c7a627271deeafc2892686c0c1c7c5f6faa2ae02503fcf29afc65",
+        "localized": "aa0d0ff00e6c7a627271deeafc2892686c0c1c7c5f6faa2ae02503fcf29afc65"
+      },
+      "dataset": "uvdoc",
+      "id": "00028",
+      "map": "uvdoc/00028.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.739865090784941e-16,
+          "max_jacobian_ratio": 1.0000000000000142,
+          "min_jacobian_ratio": 0.9999999999999857,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "09e7e39f36881cf6e58181b2ced1a0870bcdc9c25192f2f25b5b334aaf09ee0b",
+      "source_file_sha256": "e3eeb0dad3407993d5e47818a751baf7c25f49f28afd242b08e114a99de00ee2",
+      "source_hw": [
+        1179,
+        863
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "079f2ba2e83166631f90182d0c023cfd6b07c53612b982da274482395e592a59",
+        "localized": "079f2ba2e83166631f90182d0c023cfd6b07c53612b982da274482395e592a59"
+      },
+      "dataset": "uvdoc",
+      "id": "00029",
+      "map": "uvdoc/00029.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.6318245343223802e-16,
+          "max_jacobian_ratio": 1.00000000000001,
+          "min_jacobian_ratio": 0.9999999999999896,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "dccebcda59b12dcebf2c6bf2835e9530ffa320c2dc3c66156344c2971e0ecf7b",
+      "source_file_sha256": "82528b1e06e74c5eae75a628f407d159d339e190c05a0d67d4d2e8c6e577b5e5",
+      "source_hw": [
+        1184,
+        813
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "48e48f956184b3dda61bf1a023cd54f88512b1e3cd20215301a562b064aec79e",
+        "localized": "48e48f956184b3dda61bf1a023cd54f88512b1e3cd20215301a562b064aec79e"
+      },
+      "dataset": "uvdoc",
+      "id": "00030",
+      "map": "uvdoc/00030.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4452804820749405e-16,
+          "max_jacobian_ratio": 1.0000000000000144,
+          "min_jacobian_ratio": 0.9999999999999858,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "870625a2f001df0185ecaf39d461116e9d8174162e077bb8aef39cd86afb2693",
+      "source_file_sha256": "adc735247550e0d425c89111fdaae84d13cd1703dbb4ab3952cd8aad87906421",
+      "source_hw": [
+        1251,
+        974
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "eaf293d2892adfec20efffaf96e5429cd3c217becc99f75bfabc0520c38f6735",
+        "localized": "eaf293d2892adfec20efffaf96e5429cd3c217becc99f75bfabc0520c38f6735"
+      },
+      "dataset": "uvdoc",
+      "id": "00031",
+      "map": "uvdoc/00031.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.0050568672712719e-16,
+          "max_jacobian_ratio": 1.0000000000000062,
+          "min_jacobian_ratio": 0.999999999999992,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "f74b18d1e3ed935bc3e203771d420ef3d282dc41a45feb8813ca55903dcafdbc",
+      "source_file_sha256": "bb4527714f4ee9e9a688fca76b0669d053dc67740751741fb5caa910a8efd856",
+      "source_hw": [
+        1303,
+        928
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "efa34f76ba9b915e9ca57bc1188e0a2cf087d85082e1ee8e2e46fea90d5a5f2d",
+        "localized": "efa34f76ba9b915e9ca57bc1188e0a2cf087d85082e1ee8e2e46fea90d5a5f2d"
+      },
+      "dataset": "uvdoc",
+      "id": "00032",
+      "map": "uvdoc/00032.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.7253502846110967e-16,
+          "max_jacobian_ratio": 1.0000000000000095,
+          "min_jacobian_ratio": 0.9999999999999903,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "0cf15189463d5ddc9cc0e25890f9fa24a9630756516227980b8dc3e16c43f5df",
+      "source_file_sha256": "d92c1ee6323a2fef36805e9ff9e7e8f4a795e9ea98183bc0a94b81df27c8104a",
+      "source_hw": [
+        1216,
+        832
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "afbad00424e252630e792b36f1dcff0c90f9b8527391b52186b98de4309db3fb",
+        "localized": "afbad00424e252630e792b36f1dcff0c90f9b8527391b52186b98de4309db3fb"
+      },
+      "dataset": "uvdoc",
+      "id": "00033",
+      "map": "uvdoc/00033.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.6111157292902265e-16,
+          "max_jacobian_ratio": 1.0000000000000124,
+          "min_jacobian_ratio": 0.9999999999999877,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "599e98e95dd38b0c3feffa3cd735c749dc9f00866e2a131e787bd6cd2ee600b3",
+      "source_file_sha256": "f2201d5ec6312675b5190f56899b38b9e8e9ab8ad3f3bc1c041dbb901a78673b",
+      "source_hw": [
+        1309,
+        881
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "3756eb934ac4c43139ca3c533ee5f3cea0d6e86bf88724f901db972fbc1b5484",
+        "localized": "3756eb934ac4c43139ca3c533ee5f3cea0d6e86bf88724f901db972fbc1b5484"
+      },
+      "dataset": "uvdoc",
+      "id": "00034",
+      "map": "uvdoc/00034.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4584125666295724e-16,
+          "max_jacobian_ratio": 1.0000000000000093,
+          "min_jacobian_ratio": 0.9999999999999908,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "84a03afe48e21f67a7b5c487c2c42c56deb063fab04d2ad489d2f3041a0f80c9",
+      "source_file_sha256": "6b5369720001d51a8f1712a08de654a572a54418543e7659b84d1293359ef0e4",
+      "source_hw": [
+        1347,
+        785
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "89cc20c560d12774f3d9624deea6f7ccb53d21ac74f6092cae4013f1526ae08f",
+        "localized": "9a455ff2b53cab7318cc50b500f9bbf44e656042ebbbc6b9c933371835309708"
+      },
+      "dataset": "uvdoc",
+      "id": "00035",
+      "map": "uvdoc/00035.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.003635602480403328,
+          "max_jacobian_ratio": 1.0692695864431163,
+          "min_jacobian_ratio": 0.9447357680810092,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.003656358029351851,
+          "max_jacobian_ratio": 1.0559287572365714,
+          "min_jacobian_ratio": 0.9593606069609314,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "373c9793bea941e0981f17b62073e8e77b3d5bfb7fc2dc0420427571e8a0bc95",
+      "source_file_sha256": "ec2f5e3a9b3eab6811f9b5a9f4d0120deb3dd9e9e5353d6e1c2e6c28065282ac",
+      "source_hw": [
+        1309,
+        843
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "d7a07ff3934baa9697a0b31b7dacabdb6231384acf56dc1d2e9baabafa9d9226",
+        "localized": "d7a07ff3934baa9697a0b31b7dacabdb6231384acf56dc1d2e9baabafa9d9226"
+      },
+      "dataset": "uvdoc",
+      "id": "00036",
+      "map": "uvdoc/00036.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.589634735626315e-16,
+          "max_jacobian_ratio": 1.0000000000000142,
+          "min_jacobian_ratio": 0.9999999999999879,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "8358295c861f596adf2ae748b935f765e4682696ca04e8329f8369917c0d9ee7",
+      "source_file_sha256": "426ce8b95589dc8d54331c1fbf9e6c7442ee18eb6545919af3883ef211986d6c",
+      "source_hw": [
+        1091,
+        925
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "7fa0f07e69a43dee78bf37edff469dd2911e6f357dcbe945e4dc4faf3825eb0a",
+        "localized": "7fa0f07e69a43dee78bf37edff469dd2911e6f357dcbe945e4dc4faf3825eb0a"
+      },
+      "dataset": "uvdoc",
+      "id": "00037",
+      "map": "uvdoc/00037.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.577021290047518e-16,
+          "max_jacobian_ratio": 1.0000000000000115,
+          "min_jacobian_ratio": 0.9999999999999906,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "ce5edea463d3dd3938a84802aceeabc2980136faedcaf9d87df3ec2e44a03e71",
+      "source_file_sha256": "30851cf61e2097f2f81424a8b8d4858e2e1ee0bfd7d681217188a0dd1f780849",
+      "source_hw": [
+        1166,
+        867
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "581863c8ad08bc64692a994d4ebda46a5b9f03c7679f797ee2708b4fd31b4bf4",
+        "localized": "581863c8ad08bc64692a994d4ebda46a5b9f03c7679f797ee2708b4fd31b4bf4"
+      },
+      "dataset": "uvdoc",
+      "id": "00038",
+      "map": "uvdoc/00038.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.517886451187841e-16,
+          "max_jacobian_ratio": 1.0000000000000084,
+          "min_jacobian_ratio": 0.9999999999999907,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "89c849e4150053d1c94bd4ec7dc212f2dcbd5d678365348427457bba8f6d36ae",
+      "source_file_sha256": "2544e06c94ab5b6fc2ac578ae3af75114aeccf4186f403680dc27046073a6a44",
+      "source_hw": [
+        1186,
+        934
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "7ed5813f5857b150cefdf72a50618074bc32e09c7426686a3d2daff3df04d403",
+        "localized": "7ed5813f5857b150cefdf72a50618074bc32e09c7426686a3d2daff3df04d403"
+      },
+      "dataset": "uvdoc",
+      "id": "00039",
+      "map": "uvdoc/00039.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.0199019794482156e-16,
+          "max_jacobian_ratio": 1.0000000000000067,
+          "min_jacobian_ratio": 0.9999999999999932,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "c290f36cda0ed74ff88a7b146892acbc2431e0505026af4d9dd0909065a6dd11",
+      "source_file_sha256": "50e703cf5b6c24f7ee0eddbea79f1a10b68c1773be35d380096c3f75508a0662",
+      "source_hw": [
+        1198,
+        956
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "632679bf836f79588b31fae065e67b83c64e32119316726bfb2b0667606ce051",
+        "localized": "632679bf836f79588b31fae065e67b83c64e32119316726bfb2b0667606ce051"
+      },
+      "dataset": "uvdoc",
+      "id": "00040",
+      "map": "uvdoc/00040.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5250436169022902e-16,
+          "max_jacobian_ratio": 1.0000000000000115,
+          "min_jacobian_ratio": 0.9999999999999865,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "50868c39b8fba39ed58e006f1deac71eb29c2123c3c7fba6b70b970698f26fa5",
+      "source_file_sha256": "cdddeedd536db8c0335a3f0745a708d3ed235ca902a0f342751e32c872f47821",
+      "source_hw": [
+        1225,
+        928
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "bab5d73e5c6559a768fd0b5d8bbb217085a8e4d6bc78fb7ec6e03a3015c7a752",
+        "localized": "bab5d73e5c6559a768fd0b5d8bbb217085a8e4d6bc78fb7ec6e03a3015c7a752"
+      },
+      "dataset": "uvdoc",
+      "id": "00041",
+      "map": "uvdoc/00041.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5509569578683975e-16,
+          "max_jacobian_ratio": 1.0000000000000129,
+          "min_jacobian_ratio": 0.9999999999999883,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "d469841dba4f87a55ce21ffd04446e3da406bc086b40d3bfdcd02aa347f83ce7",
+      "source_file_sha256": "dfe5c8f1843385e60584043f08fc10389e3deb7aa21038ca5ee14bc87ba9e56a",
+      "source_hw": [
+        1275,
+        1030
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "27c0351520cde1512c7abb74d31abd5f781b4c65b91155291cc832eda2985735",
+        "localized": "27c0351520cde1512c7abb74d31abd5f781b4c65b91155291cc832eda2985735"
+      },
+      "dataset": "uvdoc",
+      "id": "00042",
+      "map": "uvdoc/00042.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.7702475799563014e-16,
+          "max_jacobian_ratio": 1.0000000000000155,
+          "min_jacobian_ratio": 0.9999999999999855,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "b7d96b980b97d0cba93e413007b97440e29d5fd5575247c8dcd0c25c287be8e8",
+      "source_file_sha256": "380368884918bc26b3127737ebf5be58c301b9988fcdf355599c0e6b0c2e1be9",
+      "source_hw": [
+        1144,
+        868
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "817f7351502b452e3a66dc968e7331b11d3155af54e985bea0e2a2a5d80028e5",
+        "localized": "817f7351502b452e3a66dc968e7331b11d3155af54e985bea0e2a2a5d80028e5"
+      },
+      "dataset": "uvdoc",
+      "id": "00043",
+      "map": "uvdoc/00043.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5252539283998825e-16,
+          "max_jacobian_ratio": 1.0000000000000124,
+          "min_jacobian_ratio": 0.9999999999999885,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "be66d07e3eb80fb6fe04d5d0cd886aee1d145edaf073fedb996d3f91dc301076",
+      "source_file_sha256": "c8bbdde5b7f01da1ef239392a59df19ff1caa42ffff4feffd6f2afeb6f3fb00b",
+      "source_hw": [
+        1190,
+        917
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "e8fedfbb984f021b272ad4496600f1c3d9adc5e7c80853916ab736e67e941ee8",
+        "localized": "e8fedfbb984f021b272ad4496600f1c3d9adc5e7c80853916ab736e67e941ee8"
+      },
+      "dataset": "uvdoc",
+      "id": "00044",
+      "map": "uvdoc/00044.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5138295413271088e-16,
+          "max_jacobian_ratio": 1.0000000000000127,
+          "min_jacobian_ratio": 0.9999999999999879,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "fd85410ff1b99564b58617e02708bcf03ab0170c4275f1ce7e31843f5baad02b",
+      "source_file_sha256": "7955560694f64909b8b1bdccff0aafe8026d763ed4ca487106e2d648814ac9aa",
+      "source_hw": [
+        1237,
+        931
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "17a54dafcc87dbc816f48fb7d21bd35d2fcb4dc12086b92621d6234c91f260e4",
+        "localized": "17a54dafcc87dbc816f48fb7d21bd35d2fcb4dc12086b92621d6234c91f260e4"
+      },
+      "dataset": "uvdoc",
+      "id": "00045",
+      "map": "uvdoc/00045.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.4862554745143937e-16,
+          "max_jacobian_ratio": 1.000000000000011,
+          "min_jacobian_ratio": 0.9999999999999881,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "5602527453f758d968908428c977e3152cc7612157f05f9e434f0aa6c5ef53cf",
+      "source_file_sha256": "5bcec0b7db4b9da21f1da3400e1e1b0feaff271cc84760147a6e8f3b65be418f",
+      "source_hw": [
+        1217,
+        927
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "99cd5a442ca03963a4ff4273046035a2af1d3966287726fe7138ae2c5fc05de7",
+        "localized": "99cd5a442ca03963a4ff4273046035a2af1d3966287726fe7138ae2c5fc05de7"
+      },
+      "dataset": "uvdoc",
+      "id": "00046",
+      "map": "uvdoc/00046.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 9.785138578663944e-17,
+          "max_jacobian_ratio": 1.0000000000000078,
+          "min_jacobian_ratio": 0.9999999999999903,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "e94918dac7e5b1e25543cb93677590f84cbb63f3505cb96bd412adc8ddc3734c",
+      "source_file_sha256": "dc25c9a7b29e61e073bf4832c9c53ad8eab631aeeba047817617ea11f598cb76",
+      "source_hw": [
+        1179,
+        848
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "eed6e84d10eed4763884681f12f7369c7e072851bd1430c0e39eac5829c87c71",
+        "localized": "eed6e84d10eed4763884681f12f7369c7e072851bd1430c0e39eac5829c87c71"
+      },
+      "dataset": "uvdoc",
+      "id": "00047",
+      "map": "uvdoc/00047.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 9.362798642623263e-17,
+          "max_jacobian_ratio": 1.0000000000000073,
+          "min_jacobian_ratio": 0.9999999999999934,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "f264bbb5cea1ff0417e27cd204bda73a0c658129d684f1c367ecb89056214d07",
+      "source_file_sha256": "f37926ed8619b8070eab04dfdf0205c64a93ce3a1749d87de24a15893f10b4b5",
+      "source_hw": [
+        1222,
+        861
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "a5fbd83f4ec90f44a738b32d7787202cc64a7d68a13a8ab91d9e6ddbecd6e4a2",
+        "localized": "a5fbd83f4ec90f44a738b32d7787202cc64a7d68a13a8ab91d9e6ddbecd6e4a2"
+      },
+      "dataset": "uvdoc",
+      "id": "00048",
+      "map": "uvdoc/00048.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.7173077664227952e-16,
+          "max_jacobian_ratio": 1.0000000000000147,
+          "min_jacobian_ratio": 0.9999999999999842,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "5869b13dcb79b05769e2d0be17bdb63fa6ada68861ca05b1f769893884fe3e1b",
+      "source_file_sha256": "116db6ca9a3e512bc3205a38ce1670a2ce6f4ab74cfde84038a24c9f2811b2d6",
+      "source_hw": [
+        1194,
+        875
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "ff4c9fb61762a1872cb0590265cf5226472aed0b4a95c92af07d4502fcae75e1",
+        "localized": "ff4c9fb61762a1872cb0590265cf5226472aed0b4a95c92af07d4502fcae75e1"
+      },
+      "dataset": "uvdoc",
+      "id": "00049",
+      "map": "uvdoc/00049.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0,
+          "max_jacobian_ratio": 1.0,
+          "min_jacobian_ratio": 1.0,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 1.5567395669473283e-16,
+          "max_jacobian_ratio": 1.0000000000000138,
+          "min_jacobian_ratio": 0.9999999999999866,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "151b6244ba7c7b50cc7182825c37247577b40e32d9ef83c386032fd363cca8d4",
+      "source_file_sha256": "b30ffb98420dcf2397b77efcba364a23dd74319c04b9a7b101d594944570c147",
+      "source_hw": [
+        1223,
+        878
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "310e53de39ea8dc8140c7ee64dbe15c6cb5391877db638d8ed3f1a0d48aa934e",
+        "localized": "d194f129a77ad6a11ec5233c42c8e588769cbccb341ffc98450c08f3bd4b1c8c"
+      },
+      "dataset": "warpdoc",
+      "id": "curved-0000",
+      "map": "warpdoc/curved-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.005643449306980482,
+          "max_jacobian_ratio": 1.1168956613874002,
+          "min_jacobian_ratio": 0.8609243143309967,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.005007799202284537,
+          "max_jacobian_ratio": 1.1004005152710796,
+          "min_jacobian_ratio": 0.874960984736419,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "a5eba1fa1df3418b0bc4b512cbcd12a6225b42bcd2550fcb7a40ae53cf58e0f2",
+      "source_file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "027875a2fe709f32956950ed199caa3a02f8b255b0d0d31a831ba132e50b1913",
+        "localized": "9d6b397988ee6b05d6d3d45a684634e64d73acba6dbd72cf953ec1207606b498"
+      },
+      "dataset": "warpdoc",
+      "id": "curved-0001",
+      "map": "warpdoc/curved-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.003001282791504003,
+          "max_jacobian_ratio": 1.1291734691905804,
+          "min_jacobian_ratio": 0.8941020601198568,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0029538228584506626,
+          "max_jacobian_ratio": 1.130205529627893,
+          "min_jacobian_ratio": 0.9030756402325244,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "9c411c8694b840f0e9e23bbe57ced2d107ceb265ca88c90b5cc3427bbd0b3cad",
+      "source_file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "a9306743de1ea055b3302613efc6a314a9e4c74918447bf64e50796b5395de4f",
+        "localized": "6904b8c01fe1b2399a2bd98f343dfab39ce4f5892da27edae26988394e91ee5b"
+      },
+      "dataset": "warpdoc",
+      "id": "fold-0000",
+      "map": "warpdoc/fold-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.008528620880842917,
+          "max_jacobian_ratio": 1.113843687566163,
+          "min_jacobian_ratio": 0.868749322118567,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.00826852352910247,
+          "max_jacobian_ratio": 1.113440082823323,
+          "min_jacobian_ratio": 0.873241631359651,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "0ece40597294534e11f4c1162b16ef7c547397533847ec647d6170f4c4c8f5c8",
+      "source_file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "9f525ac840b5a23792de6262fc098c042e70ce889489827cdc44a98d2102d779",
+        "localized": "624177ddcda55bf8a084ab40979fd48d95e09e763574f84834b1737f1db3fdf6"
+      },
+      "dataset": "warpdoc",
+      "id": "fold-0001",
+      "map": "warpdoc/fold-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0036852682831555145,
+          "max_jacobian_ratio": 1.117765902688238,
+          "min_jacobian_ratio": 0.7975062429250864,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.003709448866527555,
+          "max_jacobian_ratio": 1.1125199052292039,
+          "min_jacobian_ratio": 0.8039370492901361,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "791210fef8e9054a3ee97c0a7f176608c1f13bcf78334ca45c5862da47d21e0b",
+      "source_file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "6e65a2fd5d99675e0973efb0fa2f915cfcc425029f0099ecf9619d79efd5a73d",
+        "localized": "d1b4594bc101caabe45f0d9a0d090fa6271287ac09157735ab00e943269a7342"
+      },
+      "dataset": "warpdoc",
+      "id": "incomplete-0000",
+      "map": "warpdoc/incomplete-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.008878559518125162,
+          "max_jacobian_ratio": 1.1618332489132954,
+          "min_jacobian_ratio": 0.8179606759508351,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.008851618024902318,
+          "max_jacobian_ratio": 1.1399803504501815,
+          "min_jacobian_ratio": 0.8262441240655748,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "d1252ebef23a49230e6fd7dfae1e3d1f495eea28f7dca55b6cb6898578fea3e6",
+      "source_file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788",
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "a977cb9f626a6960242737eee9fc660c06ed1a71e41ddb8784d9973037c5c246",
+        "localized": "be2043960588ac02e99908ebe07bc77e64d5059c327a55f1d1e1fe2658f532e8"
+      },
+      "dataset": "warpdoc",
+      "id": "incomplete-0001",
+      "map": "warpdoc/incomplete-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.006487360047055013,
+          "max_jacobian_ratio": 1.0756508142604253,
+          "min_jacobian_ratio": 0.854445354602185,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.006632215586679848,
+          "max_jacobian_ratio": 1.075359803550342,
+          "min_jacobian_ratio": 0.8557994042532067,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "51967a380f124028187d9c7d87fa99b4245cd0a30d0660a3209ca48bb15be11d",
+      "source_file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261",
+      "source_hw": [
+        1571,
+        1179
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "c6223abb9d716f57b4a3ae4f86f952b14a107f3be4d5129cc423d65983400596",
+        "localized": "c9545e42acc32715621c3ba8e09352b3cd2f8bcf0b017b24c830483abc1f8e40"
+      },
+      "dataset": "warpdoc",
+      "id": "perspective-0000",
+      "map": "warpdoc/perspective-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.005594670206829438,
+          "max_jacobian_ratio": 1.1758033631060782,
+          "min_jacobian_ratio": 0.7784831149743434,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0038957058019827876,
+          "max_jacobian_ratio": 1.124147543368068,
+          "min_jacobian_ratio": 0.8546476202127429,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "0a4bcffe9c095a9120768c15319af420a5fa72d7c852a97f81f3facf0df24728",
+      "source_file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "4e338d5bc46d5dd3fda7b5575650870fae09a4b87ab73b906bda30bd26672bcb",
+        "localized": "25d66e800dc7739162efcebae5e5080533b3d486bd5e9cdeb7081dc6f40a31bd"
+      },
+      "dataset": "warpdoc",
+      "id": "perspective-0001",
+      "map": "warpdoc/perspective-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0037173969341242996,
+          "max_jacobian_ratio": 1.1364233567919386,
+          "min_jacobian_ratio": 0.8741459556017055,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0031567946142667435,
+          "max_jacobian_ratio": 1.1185098000397153,
+          "min_jacobian_ratio": 0.8947562127737476,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "e5d6a66b2390e25c0efb4195530698e0369752ad4cb7557cda2802ebb41f9662",
+      "source_file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "43218d76a7deb8f28d9442dca5bb8b89d3862b5ecd20eb6eab4df420271292f2",
+        "localized": "30f14cffefe1c1e46cf8581249342cdad7cc4a7888ab10f90b870770e7bf0e54"
+      },
+      "dataset": "warpdoc",
+      "id": "random-0000",
+      "map": "warpdoc/random-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0027913540516330757,
+          "max_jacobian_ratio": 1.0603200962429058,
+          "min_jacobian_ratio": 0.9486890278076977,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.0024876600864211745,
+          "max_jacobian_ratio": 1.0572908903429967,
+          "min_jacobian_ratio": 0.947655220863562,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "cecd8110e6af02e083a1b997c4bca09104bf9fd368ef6eab1f52a3dee3f8d76c",
+      "source_file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "09510a42e4c8078705ea249540d3582f073c666515e0393f8865d43f17ed9c11",
+        "localized": "06cecdaef79cbb4758b117165a07b93c43680ba6d4d019581b48061a36c997a9"
+      },
+      "dataset": "warpdoc",
+      "id": "random-0001",
+      "map": "warpdoc/random-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.00691745683933835,
+          "max_jacobian_ratio": 1.2270674256927445,
+          "min_jacobian_ratio": 0.819118475141494,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.006920693244264186,
+          "max_jacobian_ratio": 1.24017592059983,
+          "min_jacobian_ratio": 0.8200373465443622,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "dfca435d803973976aff92fc4d8ad4f74f6d6628cf2838529800ea8a3a589f83",
+      "source_file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21",
+      "source_hw": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "balanced": "f1848d6628e58571245d165890bc013d09f89d7eab0a557b29cc352929918158",
+        "localized": "7b66dd347a6870633bc4ae913cfc4418e07078def9ca5842ee6a5e0cf5247ab7"
+      },
+      "dataset": "warpdoc",
+      "id": "rotate-0000",
+      "map": "warpdoc/rotate-0000.npz",
+      "methods": {
+        "interior": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.023844138819287018,
+          "max_jacobian_ratio": 1.3277694987956605,
+          "min_jacobian_ratio": 0.6739263870708415,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        },
+        "interior-projective": {
+          "accepted": true,
+          "max_displacement_diagonal": 0.019606194080063654,
+          "max_jacobian_ratio": 1.2802920785960585,
+          "min_jacobian_ratio": 0.7316327008075452,
+          "photo_support_lost_fraction": 0.0,
+          "reason": null
+        }
+      },
+      "sha256": "e104d768b1035525f552062cd34c7329262fb53bb29a9654e75f7592349cec50",
+      "source_file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3",
+      "source_hw": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "archived_map_sha256": {
+        "localized": "72e5fcf9b60ab7a35680eb33d5a5b698bd59b41af16ca03ccf36d726b2124a27"
+      },
+      "dataset": "warpdoc",
+      "id": "rotate-0001",
+      "map": "warpdoc/rotate-0001.npz",
+      "methods": {
+        "interior": {
+          "accepted": false,
+          "reason": "no valid Balanced donor"
+        },
+        "interior-projective": {
+          "accepted": false,
+          "reason": "no valid Balanced donor"
+        }
+      },
+      "sha256": "c6b2ccdc4dfcb02cce5ca09373b02c348b7e56f0de6280da85dd69626d77e64c",
+      "source_file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02",
+      "source_hw": [
+        2048,
+        1536
+      ]
+    }
+  ],
+  "schema": "raw-v4-archived-interior-transfer-v1",
+  "sources_sha256": {
+    "/home/zentrale/project/scripts/evaluate_raw_v4_interior.py": "d67bd3493614b972ccb61c3b33fdfd87b516c59e105b7b5605c5c03971792c03",
+    "docs/raw-v4-followup-protocol.md": "ce6405a4ed2ded973c640a13cdd71656283e5f662badb314a77fffd3fc5827d7",
+    "research/raw_v4_followup/interior.py": "01594d7949b199d04c206ba4a986da68e926b0fcf372666ed928d401ab7a51fd"
+  }
+}

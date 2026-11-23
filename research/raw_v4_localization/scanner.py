@@ -18,13 +18,23 @@ class LocalizedRawScanner(RawScanner):
         self.mask_checkpoint_sha256 = framed.foreground.checkpoint_sha256
         self.predictor = LocalizedGridPredictor(framed.predictor, framed.foreground)
 
-    def scan(self, photo, *, long_edge=2400, aspect_ratio=None, rotate=0, crop="none"):
+    def scan(
+        self,
+        photo,
+        *,
+        long_edge=2400,
+        aspect_ratio=None,
+        rotate=0,
+        crop="none",
+        render_device="cpu",
+    ):
         result = super().scan(
             photo,
             long_edge=long_edge,
             aspect_ratio=aspect_ratio,
             rotate=rotate,
             crop=crop,
+            render_device=render_device,
         )
         result["diagnostics"].update(
             backend="uvdoc-localization-rescue-experimental-v4",

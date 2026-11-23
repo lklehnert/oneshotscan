@@ -17,6 +17,9 @@ def _scan(arguments):
     if output.exists() or output.is_symlink():
         raise FileExistsError("Scan output requires a fresh directory")
 
+    if arguments.backend != "raw" and arguments.render_device != "cpu":
+        raise ValueError("--render-device cuda is only supported by the raw backend")
+
     device = arguments.device
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -50,6 +53,7 @@ def _scan(arguments):
             aspect_ratio=arguments.aspect_ratio,
             rotate=arguments.rotate,
             crop=arguments.crop,
+            render_device=arguments.render_device,
         )
         save_raw_scan(output, result)
         return result["diagnostics"]
@@ -139,6 +143,12 @@ def parser() -> argparse.ArgumentParser:
         help="Experimental conservative RGB-edge coordinate refinement; can regress",
     )
     scan.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    scan.add_argument(
+        "--render-device",
+        choices=["cpu", "cuda"],
+        default="cpu",
+        help="Raw RGB renderer (independent of the geometry inference device)",
+    )
     scan.add_argument("--long-edge", type=int, default=2400)
     scan.add_argument(
         "--crop",

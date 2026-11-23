@@ -5,6 +5,10 @@ kein gelöster Falten-Scanner und kein neuer Standardmodus.** Die fünf ausdrüc
 genannten Fälle bleiben gemeinsam im Vergleich. Die bisherigen v2-/v3-Quellen,
 Messungen und Modelle werden nicht nachträglich verändert.
 
+[Weiterführende v4-Experimente](raw-v4-followup.md): Innengeometrie bei festem
+v4-Rand und eine separate, vorsichtige Beleuchtungskorrektur mit neuen
+Messungen und Bildvergleichen. Die rohe v4-Ausgabe bleibt unverändert.
+
 ## Die wichtige Korrektur zu rotate-0000
 
 Eine Verbesserung an wenigen Textkorrespondenzen kann einen Scan mit Hintergrund

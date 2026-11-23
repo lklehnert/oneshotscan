@@ -1,7 +1,7 @@
 """A small, replayable geometry-only scanner; no learned RGB output or gains.
 
 The published UVDoc model is the geometric prior, not a new trained model.
-Rendering is deliberately independent of torch and uses the original pixels.
+Rendering uses the original pixels and is independent of torch.
 """
 
 import hashlib
@@ -88,27 +88,42 @@ def sample_grid(xy, uv, *, alignment="endpoints", output_hw=None):
     """
     xy = np.asarray(xy)
     uv = np.asarray(uv, dtype=np.float64)
-    if alignment == "endpoints":
-        locations = uv * [xy.shape[1] - 1, xy.shape[0] - 1]
-    elif alignment == "opencv":
-        if output_hw is not None:
-            h, w = output_hw
-            uv = (uv * [w - 1, h - 1] + 0.5) / [w, h]
-        locations = uv * [xy.shape[1], xy.shape[0]] - 0.5
-    else:
-        raise ValueError("Grid alignment must be endpoints or opencv")
+    output_wh = None if output_hw is None else output_hw[::-1]
+    locations = _grid_locations(uv, xy.shape[:2][::-1], alignment, output_wh)
     return bilinear_samples(xy, locations)[0]
 
 
-def render_raw(photo, xy, output_hw, *, tile_rows=128, alignment="endpoints"):
+def _grid_locations(uv, grid_wh, alignment, output_wh):
+    """Convert either a single axis or both x/y axes to grid pixel centers."""
+    grid_wh = np.asarray(grid_wh)
+    if alignment == "endpoints":
+        return uv * (grid_wh - 1)
+
+    if alignment == "opencv":
+        if output_wh is not None:
+            output_wh = np.asarray(output_wh)
+            uv = (uv * (output_wh - 1) + 0.5) / output_wh
+        return uv * grid_wh - 0.5
+
+    raise ValueError("Grid alignment must be endpoints or opencv")
+
+
+def render_raw(
+    photo, xy, output_hw, *, tile_rows=128, alignment="endpoints", device="cpu"
+):
     """One bilinear source sampling pass, bounded working memory, no RGB edits.
 
     Unsupported pixels are white and explicitly false in the returned mask.
     This mask describes photo bounds, NOT page segmentation or occlusion.
+    CUDA is opt-in and never falls back silently to the CPU reference.
     """
+    if device not in {"cpu", "cuda"}:
+        raise ValueError("Render device must be cpu or cuda")
+
     photo = as_float_image(photo)
     if photo.ndim != 3 or photo.shape[-1] != 3:
         raise ValueError("Raw rendering requires RGB pixels")
+
     check_grid(xy)
     height, width = output_hw
     if (
@@ -116,11 +131,28 @@ def render_raw(photo, xy, output_hw, *, tile_rows=128, alignment="endpoints"):
         or not isinstance(width, (int, np.integer))
         or min(height, width) < 2
         or max(height, width) > 8192
+        or not isinstance(tile_rows, (int, np.integer))
         or tile_rows < 1
     ):
         raise ValueError(
             "Output sides must be integers in [2, 8192]; positive tile rows"
         )
+
+    if device == "cuda":
+        from oneshotscan.pipeline.raw_render_cuda import render_cuda_tiles
+
+        xy = np.asarray(xy)
+        if xy.dtype.kind not in "iuf" or xy.dtype.itemsize > 8:
+            raise ValueError(
+                "CUDA requires a real grid with at most 64-bit coordinates"
+            )
+
+        u = _grid_locations(np.linspace(0, 1, width), xy.shape[1], alignment, width)
+        v = _grid_locations(
+            np.arange(height) / (height - 1), xy.shape[0], alignment, height
+        )
+        return render_cuda_tiles(photo, xy, u, v, tile_rows=tile_rows)
+
     image = np.empty((height, width, 3), dtype=np.float32)
     valid = np.empty((height, width), dtype=bool)
     for start in range(0, height, tile_rows):
@@ -210,7 +242,16 @@ class RawScanner:
         else:
             raise ValueError("Unknown geometry model")
 
-    def scan(self, photo, *, long_edge=2400, aspect_ratio=None, rotate=0, crop="none"):
+    def scan(
+        self,
+        photo,
+        *,
+        long_edge=2400,
+        aspect_ratio=None,
+        rotate=0,
+        crop="none",
+        render_device="cpu",
+    ):
         """Rotate the analysis frame CCW if requested, then map to source pixels.
 
         The output follows that requested reading orientation; it is NOT rotated
@@ -248,7 +289,9 @@ class RawScanner:
             geometry = check_grid(xy)
         size = output_size(xy, long_edge, aspect_ratio)
         alignment = prediction.get("grid_alignment", "endpoints")
-        image, valid = render_raw(photo, xy, size, alignment=alignment)
+        image, valid = render_raw(
+            photo, xy, size, alignment=alignment, device=render_device
+        )
         return {
             "image": image,
             "valid": valid,
@@ -263,6 +306,7 @@ class RawScanner:
                 "source_hw": list(photo.shape[:2]),
                 "output_hw": list(size),
                 "grid_alignment": alignment,
+                "render_device": render_device,
                 "analysis_rotation_ccw": rotate,
                 "analysis_crop_xyxy_in_rotated_frame": list(box),
                 "analysis_crop_mode": crop,

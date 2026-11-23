@@ -1,0 +1,3208 @@
+{
+  "gate_protocol_sha256": "cfe3b50dfa60c077a10cc3cf68037542210d703efd94a1dd6f457116cf29590b",
+  "method_sha256": "049dbea97d64aff908e0dc5ac2043d8cfd55529869c42aaf929478acefe9bc38",
+  "protocol_sha256": "ce6405a4ed2ded973c640a13cdd71656283e5f662badb314a77fffd3fc5827d7",
+  "real_fixed_v4_geometry": [
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9991058532877233,
+          "maximum_gain": 1.70984947681427,
+          "paper_seed_p90_minus_p10": 0.05118550062179561
+        },
+        "neutral": {
+          "changed_fraction": 0.9529922082858229,
+          "maximum_gain": 1.4554119110107422,
+          "paper_seed_p90_minus_p10": 0.015922021865844682
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9543937666286583,
+          "maximum_gain": 1.5061421394348145,
+          "paper_seed_p90_minus_p10": 0.014604401588439897
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.08818680047988892
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.08818680047988892
+        }
+      },
+      "case": "curved-0000",
+      "output_hw": [
+        1200,
+        877
+      ],
+      "paper_mask_sha256": "21329ead0fcb645508f557752a0670c8c901b1d1090691ad1b15b0d78ef08047",
+      "paper_seed_fraction": 0.8599287343215507,
+      "projected_paper_fraction": 0.9991058532877233,
+      "source_file_sha256": "e0991cb3c02e68915e0548cd57600887533de62cfe32249a642b692967f3b8a1"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9999651372019793,
+          "maximum_gain": 5.5693535804748535,
+          "paper_seed_p90_minus_p10": 0.046599185466766335
+        },
+        "neutral": {
+          "changed_fraction": 0.9999651372019793,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.054363369941711426
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9999651372019793,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.0255920767784118
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.9999651372019793,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.0255920767784118
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.24183000326156612
+        }
+      },
+      "case": "curved-0001",
+      "output_hw": [
+        1200,
+        741
+      ],
+      "paper_mask_sha256": "3789eb7fcd0f37927cf7433920d7d0f23f7b81e651412c4a2935edaffea0f03a",
+      "paper_seed_fraction": 0.8812809266756635,
+      "projected_paper_fraction": 0.9999651372019793,
+      "source_file_sha256": "1b9b3eb8c4c6095c29735c93407e7bfe7461fe6cc3b212c54a276a92f59e68d4"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9987481398809523,
+          "maximum_gain": 1.4920761585235596,
+          "paper_seed_p90_minus_p10": 0.058138132095336914
+        },
+        "neutral": {
+          "changed_fraction": 0.7906370907738095,
+          "maximum_gain": 1.4308055639266968,
+          "paper_seed_p90_minus_p10": 0.055976152420043945
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9980236235119048,
+          "maximum_gain": 1.512102723121643,
+          "paper_seed_p90_minus_p10": 0.012416660785675049
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.09792530536651611
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.09792530536651611
+        }
+      },
+      "case": "fold-0000",
+      "output_hw": [
+        1200,
+        896
+      ],
+      "paper_mask_sha256": "50df88745dbb3994de5e7939f431b5ff3503b67ce861b25d12c1d4aaf814dc50",
+      "paper_seed_fraction": 0.8839667038690476,
+      "projected_paper_fraction": 0.9987481398809523,
+      "source_file_sha256": "28bf7a07af57076bfaa2599c1cef078783a7b4b3dcf92c2aa0384605f3bd8ba6"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9996034297963559,
+          "maximum_gain": 8.0,
+          "paper_seed_p90_minus_p10": 0.045332133769989014
+        },
+        "neutral": {
+          "changed_fraction": 0.9853733476241515,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.023699641227722168
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9854269381922115,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.021058261394500732
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.9854269381922115,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.021058261394500732
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.13663434982299805
+        }
+      },
+      "case": "fold-0001",
+      "output_hw": [
+        1200,
+        933
+      ],
+      "paper_mask_sha256": "375628ddca11ff0384dd03e9b7bd91b83defbf376d1491c7a3ec0e504a91ebfc",
+      "paper_seed_fraction": 0.7203027867095391,
+      "projected_paper_fraction": 0.9996034297963559,
+      "source_file_sha256": "fc2037de7ffae4f4750223072d218034f5ee02b3afa17d8b8da1afafcfe3f6a1"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9848371302957634,
+          "maximum_gain": 5.472871780395508,
+          "paper_seed_p90_minus_p10": 0.05378229618072505
+        },
+        "neutral": {
+          "changed_fraction": 0.9667016386890488,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.05922720432281492
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9840267785771383,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.0639447569847107
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.9840267785771383,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.0639447569847107
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.28901548385620124
+        }
+      },
+      "case": "incomplete-0000",
+      "output_hw": [
+        1200,
+        834
+      ],
+      "paper_mask_sha256": "071b3890bc3da762a51c33c10ca540c1bec35f89da5eba694a2c76458ba6b772",
+      "paper_seed_fraction": 0.762115307753797,
+      "projected_paper_fraction": 0.9848371302957634,
+      "source_file_sha256": "e77622bf593a861e6135b694afe70d8cbc095284a1627d6709846f689471a788"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9716419533412416,
+          "maximum_gain": 8.0,
+          "paper_seed_p90_minus_p10": 0.047939354181289695
+        },
+        "neutral": {
+          "changed_fraction": 0.9663859232898379,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.09901885390281673
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9715935152234084,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.11226647496223441
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.9715935152234084,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.11226647496223441
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.3361674368381501
+        }
+      },
+      "case": "incomplete-0001",
+      "output_hw": [
+        1200,
+        843
+      ],
+      "paper_mask_sha256": "17fbfe8e70ef3b5a088f02cc6ddc4f4bb5c57941ac3bfd44f36ec4c604946252",
+      "paper_seed_fraction": 0.7848536971134836,
+      "projected_paper_fraction": 0.9716419533412416,
+      "source_file_sha256": "b71bcbc8ea37ab3718eff8904beabc129a1739472f158437cfa26689c6aad261"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9995493096646942,
+          "maximum_gain": 8.0,
+          "paper_seed_p90_minus_p10": 0.03586556911468508
+        },
+        "neutral": {
+          "changed_fraction": 0.6157919132149902,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.02719821929931643
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.8988520710059171,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.012987244129180953
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.0484434127807617
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.0484434127807617
+        }
+      },
+      "case": "perspective-0000",
+      "output_hw": [
+        1200,
+        845
+      ],
+      "paper_mask_sha256": "e75b0e5b4c0788f11f1864e49c86c3f2c0da454bdf347c6db50bafb2893f390d",
+      "paper_seed_fraction": 0.9016222879684418,
+      "projected_paper_fraction": 0.9995493096646942,
+      "source_file_sha256": "59382f6b63c625ebe7d34eb99a048022a167cc446d4860e4d6c2ee7490748edf"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9868526170798898,
+          "maximum_gain": 6.373443603515625,
+          "paper_seed_p90_minus_p10": 0.05863851308822632
+        },
+        "neutral": {
+          "changed_fraction": 0.9619332939787485,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.05939692258834839
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9819775678866588,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.017272406816482566
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.1218864500522614
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.1218864500522614
+        }
+      },
+      "case": "perspective-0001",
+      "output_hw": [
+        1200,
+        847
+      ],
+      "paper_mask_sha256": "b0d64e46346e537e0276290dc43e652e316f11ba783021001ba26be6f5762693",
+      "paper_seed_fraction": 0.8472038567493113,
+      "projected_paper_fraction": 0.9868526170798898,
+      "source_file_sha256": "6f8108208eb12c990c6c385aeb5de97c9ef993b7a137cffaf925cecd4ba02806"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9985846245530393,
+          "maximum_gain": 8.0,
+          "paper_seed_p90_minus_p10": 0.02083420753479004
+        },
+        "neutral": {
+          "changed_fraction": 0.9785876042908224,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.02184627056121824
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9935210568136671,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.019290184974670388
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.9935210568136671,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.019290184974670388
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.25444449782371525
+        }
+      },
+      "case": "random-0000",
+      "output_hw": [
+        1200,
+        839
+      ],
+      "paper_mask_sha256": "fbabcc0bfb89102f298c35728d88bdec52991c2edd1b35b2f4e60f2cb1c7f12a",
+      "paper_seed_fraction": 0.9107886372665872,
+      "projected_paper_fraction": 0.9985846245530393,
+      "source_file_sha256": "63081dda001a2c52ebb049240545393a7c5f2fbd850e01e6ae92c630a0a214e7"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9953563411896745,
+          "maximum_gain": 8.0,
+          "paper_seed_p90_minus_p10": 0.04933170080184934
+        },
+        "neutral": {
+          "changed_fraction": 0.9806874298540965,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.013901591300964355
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9806874298540965,
+          "maximum_gain": 3.0,
+          "paper_seed_p90_minus_p10": 0.013902604579925537
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.0899407207965851
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.0899407207965851
+        }
+      },
+      "case": "random-0001",
+      "output_hw": [
+        1200,
+        891
+      ],
+      "paper_mask_sha256": "490a244b8ff70a76f1d467ca4398fc9bb6221a9cef88ac83f0a20a82fb06bf92",
+      "paper_seed_fraction": 0.8559857837635615,
+      "projected_paper_fraction": 0.9953563411896745,
+      "source_file_sha256": "1eb7e9a520ea847e5ac8a838c10f03d0f9a2e3dd17616aa203d388b5b811bb21"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9996664733178654,
+          "maximum_gain": 2.849815607070923,
+          "paper_seed_p90_minus_p10": 0.03220763206481936
+        },
+        "neutral": {
+          "changed_fraction": 0.9908768368136117,
+          "maximum_gain": 1.9829800128936768,
+          "paper_seed_p90_minus_p10": 0.014126241207122803
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9908768368136117,
+          "maximum_gain": 1.9829800128936768,
+          "paper_seed_p90_minus_p10": 0.014126241207122803
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.06797385215759277
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.06797385215759277
+        }
+      },
+      "case": "rotate-0000",
+      "output_hw": [
+        1200,
+        862
+      ],
+      "paper_mask_sha256": "3720a2493c3486dc76174f8c12042f53208418991cda9299a35945d00685184b",
+      "paper_seed_fraction": 0.8717005027068833,
+      "projected_paper_fraction": 0.9996664733178654,
+      "source_file_sha256": "c7e716ecf94b89146631e4ca44c802c8345e48418e6139dddc0aaeb5767d4ba3"
+    },
+    {
+      "arms": {
+        "classical": {
+          "changed_fraction": 0.9989232430310169,
+          "maximum_gain": 1.4802056550979614,
+          "paper_seed_p90_minus_p10": 0.031155645847320557
+        },
+        "neutral": {
+          "changed_fraction": 0.9988250883392226,
+          "maximum_gain": 1.4089982509613037,
+          "paper_seed_p90_minus_p10": 0.03117779493331907
+        },
+        "neutral-smoothed": {
+          "changed_fraction": 0.9988398115429917,
+          "maximum_gain": 1.44525945186615,
+          "paper_seed_p90_minus_p10": 0.012307465076446533
+        },
+        "neutral-smoothed-gated": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.04067012071609499
+        },
+        "raw": {
+          "changed_fraction": 0.0,
+          "maximum_gain": 1.0,
+          "paper_seed_p90_minus_p10": 0.04067012071609499
+        }
+      },
+      "case": "rotate-0001",
+      "output_hw": [
+        1200,
+        849
+      ],
+      "paper_mask_sha256": "199e0325bfb4a91896b86d0aa5978cf5b972315dbde9c3c55ebbe5c842ca2743",
+      "paper_seed_fraction": 0.860360227718885,
+      "projected_paper_fraction": 0.9989232430310169,
+      "source_file_sha256": "f7617eabcd4ec0e0279bc5a51ed29f53959b425db7be8e709f2e36deb8174a02"
+    }
+  ],
+  "scorer_sha256": "818649f886ff6b58d2d2a5b774b818bf8b969809fa8bee1305d8a311c8de329d",
+  "synthetic": {
+    "gate_changed_counts": {
+      "colored-cast": 12,
+      "diffuse": 12,
+      "hard-shadow": 12,
+      "identity": 1
+    },
+    "macro_by_profile": {
+      "colored-cast": {
+        "classical": {
+          "colored_chromaticity_mae": 0.027472973108524458,
+          "colored_mae": 0.11165451891720295,
+          "foreground_mae": 0.043872213223949075,
+          "gradient_mae": 0.002582818347339829,
+          "new_saturation": 0.0017270532496847758,
+          "paper_mae": 0.029640571679919958,
+          "rgb_mae": 0.03538416031127175
+        },
+        "neutral": {
+          "colored_chromaticity_mae": 0.02751699723303318,
+          "colored_mae": 0.07614465728402138,
+          "foreground_mae": 0.03713295686369141,
+          "gradient_mae": 0.003958411446850126,
+          "new_saturation": 0.0,
+          "paper_mae": 0.05023228221883377,
+          "rgb_mae": 0.050991663709282875
+        },
+        "neutral-smoothed": {
+          "colored_chromaticity_mae": 0.02751699723303318,
+          "colored_mae": 0.06620385721325875,
+          "foreground_mae": 0.03417053927356998,
+          "gradient_mae": 0.004352573140446718,
+          "new_saturation": 0.0,
+          "paper_mae": 0.05015346873551607,
+          "rgb_mae": 0.05023936275392771
+        },
+        "neutral-smoothed-gated": {
+          "colored_chromaticity_mae": 0.02751699723303318,
+          "colored_mae": 0.06620385721325875,
+          "foreground_mae": 0.03417053927356998,
+          "gradient_mae": 0.004352573140446718,
+          "new_saturation": 0.0,
+          "paper_mae": 0.05015346873551607,
+          "rgb_mae": 0.05023936275392771
+        },
+        "raw": {
+          "colored_chromaticity_mae": 0.02751699797809124,
+          "colored_mae": 0.13271026015281678,
+          "foreground_mae": 0.10167610459029675,
+          "gradient_mae": 0.010114535999794802,
+          "new_saturation": 0.0,
+          "paper_mae": 0.20522759978969893,
+          "rgb_mae": 0.19014258434375128
+        }
+      },
+      "diffuse": {
+        "classical": {
+          "colored_chromaticity_mae": 0.029329778606188482,
+          "colored_mae": 0.11698644012212753,
+          "foreground_mae": 0.04548516768651704,
+          "gradient_mae": 0.0026274094028243176,
+          "new_saturation": 0.0017742500733911462,
+          "paper_mae": 0.02969856917237242,
+          "rgb_mae": 0.03562524324903885
+        },
+        "neutral": {
+          "colored_chromaticity_mae": 2.50809179647149e-08,
+          "colored_mae": 0.08944177851080895,
+          "foreground_mae": 0.03459891024976969,
+          "gradient_mae": 0.0022899353643879294,
+          "new_saturation": 0.0,
+          "paper_mae": 0.029692704944560926,
+          "rgb_mae": 0.03367516413951913
+        },
+        "neutral-smoothed": {
+          "colored_chromaticity_mae": 2.490226727047684e-08,
+          "colored_mae": 0.07194259744137525,
+          "foreground_mae": 0.0271771929692477,
+          "gradient_mae": 0.0022204522974789143,
+          "new_saturation": 0.0,
+          "paper_mae": 0.027382876568784315,
+          "rgb_mae": 0.030351427849382162
+        },
+        "neutral-smoothed-gated": {
+          "colored_chromaticity_mae": 2.490226727047684e-08,
+          "colored_mae": 0.07194259744137525,
+          "foreground_mae": 0.0271771929692477,
+          "gradient_mae": 0.0022204522974789143,
+          "new_saturation": 0.0,
+          "paper_mae": 0.027382876568784315,
+          "rgb_mae": 0.030351427849382162
+        },
+        "raw": {
+          "colored_chromaticity_mae": 1.966500455807818e-08,
+          "colored_mae": 0.1080902025103569,
+          "foreground_mae": 0.08455282387634118,
+          "gradient_mae": 0.008528719694974521,
+          "new_saturation": 0.0,
+          "paper_mae": 0.16798444216450056,
+          "rgb_mae": 0.15625798950592676
+        }
+      },
+      "hard-shadow": {
+        "classical": {
+          "colored_chromaticity_mae": 0.027679151826305315,
+          "colored_mae": 0.11382200419902802,
+          "foreground_mae": 0.042068384354934096,
+          "gradient_mae": 0.0025841367023531348,
+          "new_saturation": 0.0017316456114320946,
+          "paper_mae": 0.029727160930633545,
+          "rgb_mae": 0.03512377214307586
+        },
+        "neutral": {
+          "colored_chromaticity_mae": 2.519886734830834e-08,
+          "colored_mae": 0.05668003670871258,
+          "foreground_mae": 0.02919866656884551,
+          "gradient_mae": 0.002370894556709876,
+          "new_saturation": 0.0,
+          "paper_mae": 0.039409042025605835,
+          "rgb_mae": 0.03890505681435267
+        },
+        "neutral-smoothed": {
+          "colored_chromaticity_mae": 2.512553223255054e-08,
+          "colored_mae": 0.04472603909671306,
+          "foreground_mae": 0.026469554907331865,
+          "gradient_mae": 0.0023004494238800057,
+          "new_saturation": 0.0,
+          "paper_mae": 0.03870232434322437,
+          "rgb_mae": 0.037825590620438256
+        },
+        "neutral-smoothed-gated": {
+          "colored_chromaticity_mae": 2.512553223255054e-08,
+          "colored_mae": 0.04472603909671306,
+          "foreground_mae": 0.026469554907331865,
+          "gradient_mae": 0.0023004494238800057,
+          "new_saturation": 0.0,
+          "paper_mae": 0.03870232434322437,
+          "rgb_mae": 0.037825590620438256
+        },
+        "raw": {
+          "colored_chromaticity_mae": 1.9455363897691312e-08,
+          "colored_mae": 0.16950438767671586,
+          "foreground_mae": 0.15231101773679256,
+          "gradient_mae": 0.015454835956916213,
+          "new_saturation": 0.0,
+          "paper_mae": 0.2834203988313675,
+          "rgb_mae": 0.2665121170381705
+        }
+      },
+      "identity": {
+        "classical": {
+          "colored_chromaticity_mae": 0.030188077362254262,
+          "colored_mae": 0.1185669656842947,
+          "foreground_mae": 0.04754765494726598,
+          "gradient_mae": 0.0026715684992571673,
+          "new_saturation": 0.0016355642655539505,
+          "paper_mae": 0.02983254675442974,
+          "rgb_mae": 0.03602144463608662
+        },
+        "neutral": {
+          "colored_chromaticity_mae": 1.3018129507713639e-08,
+          "colored_mae": 0.09417749308049679,
+          "foreground_mae": 0.028861357636439305,
+          "gradient_mae": 0.0010073182893393096,
+          "new_saturation": 0.0,
+          "paper_mae": 2.979518338482497e-05,
+          "rgb_mae": 0.008100092833046801
+        },
+        "neutral-smoothed": {
+          "colored_chromaticity_mae": 1.2730541154581942e-08,
+          "colored_mae": 0.07329123448580503,
+          "foreground_mae": 0.02477525496207515,
+          "gradient_mae": 0.0008631508358500165,
+          "new_saturation": 0.0,
+          "paper_mae": 4.602769553230246e-05,
+          "rgb_mae": 0.007322259779925844
+        },
+        "neutral-smoothed-gated": {
+          "colored_chromaticity_mae": 3.6874215680882117e-09,
+          "colored_mae": 0.02736596465110779,
+          "foreground_mae": 0.011093334605296453,
+          "gradient_mae": 0.0005210818101962408,
+          "new_saturation": 0.0,
+          "paper_mae": 1.9254646758781746e-05,
+          "rgb_mae": 0.004756244830787182
+        },
+        "raw": {
+          "colored_chromaticity_mae": 0.0,
+          "colored_mae": 0.0,
+          "foreground_mae": 0.0,
+          "gradient_mae": 0.0,
+          "new_saturation": 0.0,
+          "paper_mae": 0.0,
+          "rgb_mae": 0.0
+        }
+      }
+    },
+    "per_sample": [
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.016530312597751617,
+            "gradient_mae": 0.001956264255568385,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029863907024264336,
+            "rgb_mae": 0.02781987003982067
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 2.1368830857682042e-05,
+            "gradient_mae": 1.5080661796673667e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 1.1520235602802131e-05,
+            "rgb_mae": 1.2417088328220416e-05
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "curved-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "cad1ee748fe194088d895df22e1b64cc7557760f79a0aec2d309127bb11240f7"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.016118448227643967,
+            "gradient_mae": 0.001976439030840993,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029692694544792175,
+            "rgb_mae": 0.027589313685894012
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.016118448227643967,
+            "gradient_mae": 0.0019764392636716366,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029692698270082474,
+            "rgb_mae": 0.027589313685894012
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009267228655517101,
+            "gradient_mae": 0.002125158905982971,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02624080702662468,
+            "rgb_mae": 0.023344485089182854
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009267228655517101,
+            "gradient_mae": 0.002125158905982971,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02624080702662468,
+            "rgb_mae": 0.023344485089182854
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.09376455098390579,
+            "gradient_mae": 0.011193673126399517,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16739143431186676,
+            "rgb_mae": 0.15611596405506134
+          }
+        },
+        "case": "curved-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "cad1ee748fe194088d895df22e1b64cc7557760f79a0aec2d309127bb11240f7"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.016195645555853844,
+            "gradient_mae": 0.002077377401292324,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02970370091497898,
+            "rgb_mae": 0.02761032246053219
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021800445392727852,
+            "gradient_mae": 0.0027417370583862066,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03937274590134621,
+            "rgb_mae": 0.03667370602488518
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019796278327703476,
+            "gradient_mae": 0.0027397875674068928,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03828156366944313,
+            "rgb_mae": 0.035370759665966034
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019796278327703476,
+            "gradient_mae": 0.0027397875674068928,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03828156366944313,
+            "rgb_mae": 0.035370759665966034
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.16495215892791748,
+            "gradient_mae": 0.019673554226756096,
+            "new_saturation": 0.0,
+            "paper_mae": 0.28416988253593445,
+            "rgb_mae": 0.2664492428302765
+          }
+        },
+        "case": "curved-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "cad1ee748fe194088d895df22e1b64cc7557760f79a0aec2d309127bb11240f7"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015886468812823296,
+            "gradient_mae": 0.0019582111854106188,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029597299173474312,
+            "rgb_mae": 0.027464011684060097
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02358836866915226,
+            "gradient_mae": 0.00424405699595809,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04978412762284279,
+            "rgb_mae": 0.04546666890382767
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.022583479061722755,
+            "gradient_mae": 0.00495973601937294,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04967959225177765,
+            "rgb_mae": 0.04515596851706505
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.022583479061722755,
+            "gradient_mae": 0.00495973601937294,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04967959225177765,
+            "rgb_mae": 0.04515596851706505
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.11355305463075638,
+            "gradient_mae": 0.013519026339054108,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20398370921611786,
+            "rgb_mae": 0.1900804489850998
+          }
+        },
+        "case": "curved-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "cad1ee748fe194088d895df22e1b64cc7557760f79a0aec2d309127bb11240f7"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01521371677517891,
+            "gradient_mae": 0.0018596777226775885,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029887866228818893,
+            "rgb_mae": 0.028004664927721024
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 2.406812745903153e-05,
+            "gradient_mae": 1.4767320863029454e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 1.198945665237261e-05,
+            "rgb_mae": 1.3336121810425539e-05
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "curved-0001",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "7734db744a6beb8fbe6b9e3fa3faa3ceb4576505f5b6c13597e6f19d498241da"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014785892330110073,
+            "gradient_mae": 0.0018615556182339787,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0297246091067791,
+            "rgb_mae": 0.027783572673797607
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014785892330110073,
+            "gradient_mae": 0.0018615558510646224,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0297246091067791,
+            "rgb_mae": 0.027783572673797607
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008473449386656284,
+            "gradient_mae": 0.0018238166812807322,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02689982019364834,
+            "rgb_mae": 0.024239638820290565
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008473449386656284,
+            "gradient_mae": 0.0018238166812807322,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02689982019364834,
+            "rgb_mae": 0.024239638820290565
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.08755124360322952,
+            "gradient_mae": 0.010869445279240608,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16697032749652863,
+            "rgb_mae": 0.15695197880268097
+          }
+        },
+        "case": "curved-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "7734db744a6beb8fbe6b9e3fa3faa3ceb4576505f5b6c13597e6f19d498241da"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014894249849021435,
+            "gradient_mae": 0.0019440915202721953,
+            "new_saturation": 4.534993140822875e-06,
+            "paper_mae": 0.029751727357506752,
+            "rgb_mae": 0.027825022116303444
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020091285929083824,
+            "gradient_mae": 0.0025857153814285994,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03941121697425842,
+            "rgb_mae": 0.03694058209657669
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.018233537673950195,
+            "gradient_mae": 0.002527027390897274,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03855137526988983,
+            "rgb_mae": 0.03588002175092697
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.018233537673950195,
+            "gradient_mae": 0.002527027390897274,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03855137526988983,
+            "rgb_mae": 0.03588002175092697
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.1531437784433365,
+            "gradient_mae": 0.018940290436148643,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2841755151748657,
+            "rgb_mae": 0.26812565326690674
+          }
+        },
+        "case": "curved-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "7734db744a6beb8fbe6b9e3fa3faa3ceb4576505f5b6c13597e6f19d498241da"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014583294279873371,
+            "gradient_mae": 0.0018455212702974677,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029650727286934853,
+            "rgb_mae": 0.027683546766638756
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021599285304546356,
+            "gradient_mae": 0.0037959550973027945,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050018541514873505,
+            "rgb_mae": 0.04609082266688347
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020451456308364868,
+            "gradient_mae": 0.004334223922342062,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04990917816758156,
+            "rgb_mae": 0.04577656090259552
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020451456308364868,
+            "gradient_mae": 0.004334223922342062,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04990917816758156,
+            "rgb_mae": 0.04577656090259552
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.10765229165554047,
+            "gradient_mae": 0.013370058499276638,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20279371738433838,
+            "rgb_mae": 0.19080743193626404
+          }
+        },
+        "case": "curved-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "7734db744a6beb8fbe6b9e3fa3faa3ceb4576505f5b6c13597e6f19d498241da"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01609361544251442,
+            "gradient_mae": 0.0017430430743843317,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029875274747610092,
+            "rgb_mae": 0.028154773637652397
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 4.1521532693877816e-05,
+            "gradient_mae": 2.5413784896954894e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 2.0862778910668567e-05,
+            "rgb_mae": 2.3202746888273396e-05
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "fold-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "e2b495fbaa75da5b321f6da4f0d8abd0b9ad3e6b8aa1798380ee8f16b43c77bb"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015658197924494743,
+            "gradient_mae": 0.0017564252484589815,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029707832261919975,
+            "rgb_mae": 0.027929138392210007
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015658197924494743,
+            "gradient_mae": 0.001756425597704947,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029707832261919975,
+            "rgb_mae": 0.027929138392210007
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008599726483225822,
+            "gradient_mae": 0.0018746823770925403,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02651659958064556,
+            "rgb_mae": 0.023927314206957817
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008599726483225822,
+            "gradient_mae": 0.0018746823770925403,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02651659958064556,
+            "rgb_mae": 0.023927314206957817
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0903676450252533,
+            "gradient_mae": 0.009896427392959595,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16783453524112701,
+            "rgb_mae": 0.15812845528125763
+          }
+        },
+        "case": "fold-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "e2b495fbaa75da5b321f6da4f0d8abd0b9ad3e6b8aa1798380ee8f16b43c77bb"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015734506770968437,
+            "gradient_mae": 0.0018526543863117695,
+            "new_saturation": 2.310658838154523e-06,
+            "paper_mae": 0.02971934899687767,
+            "rgb_mae": 0.027951374650001526
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021109897643327713,
+            "gradient_mae": 0.0024392346385866404,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03942793980240822,
+            "rgb_mae": 0.03713783994317055
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0188638586550951,
+            "gradient_mae": 0.002415724564343691,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038390614092350006,
+            "rgb_mae": 0.035855550318956375
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0188638586550951,
+            "gradient_mae": 0.002415724564343691,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038390614092350006,
+            "rgb_mae": 0.035855550318956375
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.1587807685136795,
+            "gradient_mae": 0.017454782500863075,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2852112352848053,
+            "rgb_mae": 0.270012229681015
+          }
+        },
+        "case": "fold-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "e2b495fbaa75da5b321f6da4f0d8abd0b9ad3e6b8aa1798380ee8f16b43c77bb"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015464520081877708,
+            "gradient_mae": 0.001740435604006052,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029630398377776146,
+            "rgb_mae": 0.027827294543385506
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02291100285947323,
+            "gradient_mae": 0.0038497557397931814,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04990091919898987,
+            "rgb_mae": 0.04623161256313324
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02174190990626812,
+            "gradient_mae": 0.0046182614751160145,
+            "new_saturation": 0.0,
+            "paper_mae": 0.049785319715738297,
+            "rgb_mae": 0.045904505997896194
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02174190990626812,
+            "gradient_mae": 0.0046182614751160145,
+            "new_saturation": 0.0,
+            "paper_mae": 0.049785319715738297,
+            "rgb_mae": 0.045904505997896194
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.11069776862859726,
+            "gradient_mae": 0.0119931660592556,
+            "new_saturation": 0.0,
+            "paper_mae": 0.204200878739357,
+            "rgb_mae": 0.19239062070846558
+          }
+        },
+        "case": "fold-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "e2b495fbaa75da5b321f6da4f0d8abd0b9ad3e6b8aa1798380ee8f16b43c77bb"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.03630862385034561,
+            "colored_mae": 0.17645306885242462,
+            "foreground_mae": 0.16845844686031342,
+            "gradient_mae": 0.008971826173365116,
+            "new_saturation": 0.008338028691536993,
+            "paper_mae": 0.02943362668156624,
+            "rgb_mae": 0.08426415920257568
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 1.8366156595561733e-08,
+            "colored_mae": 0.17034249007701874,
+            "foreground_mae": 0.16181102395057678,
+            "gradient_mae": 0.007304616738110781,
+            "new_saturation": 0.0,
+            "paper_mae": 0.00018082962196785957,
+            "rgb_mae": 0.06437378376722336
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 1.8437107840441058e-08,
+            "colored_mae": 0.13682982325553894,
+            "foreground_mae": 0.13312001526355743,
+            "gradient_mae": 0.006252981722354889,
+            "new_saturation": 0.0,
+            "paper_mae": 0.00023105576110538095,
+            "rgb_mae": 0.05707493796944618
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 1.8437107840441058e-08,
+            "colored_mae": 0.13682982325553894,
+            "foreground_mae": 0.13312001526355743,
+            "gradient_mae": 0.006252981722354889,
+            "new_saturation": 0.0,
+            "paper_mae": 0.00023105576110538095,
+            "rgb_mae": 0.05707493796944618
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "fold-0001",
+        "gate_changed_output": true,
+        "profile": "identity",
+        "reference_file_sha256": "b26b64fd3850e262e8c2892cfe57d2073c07f3efdeb14aeab219c56ca21df4f4"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.036307208240032196,
+            "colored_mae": 0.17653155326843262,
+            "foreground_mae": 0.16843771934509277,
+            "gradient_mae": 0.008965515531599522,
+            "new_saturation": 0.010668317577798028,
+            "paper_mae": 0.029336508363485336,
+            "rgb_mae": 0.08419229835271835
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.4951638977199764e-08,
+            "colored_mae": 0.15112806856632233,
+            "foreground_mae": 0.14242158830165863,
+            "gradient_mae": 0.007613364141434431,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029282089322805405,
+            "rgb_mae": 0.0761101245880127
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.4587706093370798e-08,
+            "colored_mae": 0.12542234361171722,
+            "foreground_mae": 0.1200074777007103,
+            "gradient_mae": 0.00667864503338933,
+            "new_saturation": 0.0,
+            "paper_mae": 0.026924345642328262,
+            "rgb_mae": 0.06870032101869583
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.4587706093370798e-08,
+            "colored_mae": 0.12542234361171722,
+            "foreground_mae": 0.1200074777007103,
+            "gradient_mae": 0.00667864503338933,
+            "new_saturation": 0.0,
+            "paper_mae": 0.026924345642328262,
+            "rgb_mae": 0.06870032101869583
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.93996996245005e-08,
+            "colored_mae": 0.08635493367910385,
+            "foreground_mae": 0.0854005366563797,
+            "gradient_mae": 0.007384385447949171,
+            "new_saturation": 0.0,
+            "paper_mae": 0.1745404452085495,
+            "rgb_mae": 0.14355973899364471
+          }
+        },
+        "case": "fold-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "b26b64fd3850e262e8c2892cfe57d2073c07f3efdeb14aeab219c56ca21df4f4"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.02986907586455345,
+            "colored_mae": 0.16829310357570648,
+            "foreground_mae": 0.16043663024902344,
+            "gradient_mae": 0.008657311089336872,
+            "new_saturation": 0.011220167085191189,
+            "paper_mae": 0.02934519574046135,
+            "rgb_mae": 0.08197788149118423
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.4748272764441026e-08,
+            "colored_mae": 0.06991873681545258,
+            "foreground_mae": 0.06501209735870361,
+            "gradient_mae": 0.0038183426950126886,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03894299268722534,
+            "rgb_mae": 0.049943894147872925
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.4574893231488204e-08,
+            "colored_mae": 0.06118573620915413,
+            "foreground_mae": 0.057278841733932495,
+            "gradient_mae": 0.003515730844810605,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03814373537898064,
+            "rgb_mae": 0.04749959707260132
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.4574893231488204e-08,
+            "colored_mae": 0.06118573620915413,
+            "foreground_mae": 0.057278841733932495,
+            "gradient_mae": 0.003515730844810605,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03814373537898064,
+            "rgb_mae": 0.04749959707260132
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.951752359730108e-08,
+            "colored_mae": 0.17074812948703766,
+            "foreground_mae": 0.16622023284435272,
+            "gradient_mae": 0.013470581732690334,
+            "new_saturation": 0.0,
+            "paper_mae": 0.27361366152763367,
+            "rgb_mae": 0.2404581755399704
+          }
+        },
+        "case": "fold-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "b26b64fd3850e262e8c2892cfe57d2073c07f3efdeb14aeab219c56ca21df4f4"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.037449631839990616,
+            "colored_mae": 0.17846333980560303,
+            "foreground_mae": 0.16924817860126495,
+            "gradient_mae": 0.008970285765826702,
+            "new_saturation": 0.010705416704345466,
+            "paper_mae": 0.029293591156601906,
+            "rgb_mae": 0.08450087159872055
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.027158500626683235,
+            "colored_mae": 0.14878827333450317,
+            "foreground_mae": 0.14570006728172302,
+            "gradient_mae": 0.00930837169289589,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050394970923662186,
+            "rgb_mae": 0.08751770108938217
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.027158500626683235,
+            "colored_mae": 0.12491659820079803,
+            "foreground_mae": 0.12469351291656494,
+            "gradient_mae": 0.00851661991328001,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0503695122897625,
+            "rgb_mae": 0.08149512112140656
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.027158500626683235,
+            "colored_mae": 0.12491659820079803,
+            "foreground_mae": 0.12469351291656494,
+            "gradient_mae": 0.00851661991328001,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0503695122897625,
+            "rgb_mae": 0.08149512112140656
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.027158504351973534,
+            "colored_mae": 0.10069610178470612,
+            "foreground_mae": 0.09518947452306747,
+            "gradient_mae": 0.00864473544061184,
+            "new_saturation": 0.0,
+            "paper_mae": 0.22046375274658203,
+            "rgb_mae": 0.17694790661334991
+          }
+        },
+        "case": "fold-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "b26b64fd3850e262e8c2892cfe57d2073c07f3efdeb14aeab219c56ca21df4f4"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0156567320227623,
+            "gradient_mae": 0.0020276298746466637,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02984018623828888,
+            "rgb_mae": 0.02783201076090336
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 1.8615475710248575e-05,
+            "gradient_mae": 1.1789133168349508e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 8.36718209029641e-06,
+            "rgb_mae": 1.0036365893029142e-05
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "incomplete-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "fda33f40c59b914d99a993a43cb133a996bcaab8056b4df1815fadda0c7472e8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015131636522710323,
+            "gradient_mae": 0.0020304492209106684,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029566878452897072,
+            "rgb_mae": 0.027492476627230644
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015131636522710323,
+            "gradient_mae": 0.0020304499194025993,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029566878452897072,
+            "rgb_mae": 0.027492476627230644
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009724687784910202,
+            "gradient_mae": 0.0020154512021690607,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02675505541265011,
+            "rgb_mae": 0.024043550714850426
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009724687784910202,
+            "gradient_mae": 0.0020154512021690607,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02675505541265011,
+            "rgb_mae": 0.024043550714850426
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.08632012456655502,
+            "gradient_mae": 0.011288187466561794,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16872911155223846,
+            "rgb_mae": 0.1568564474582672
+          }
+        },
+        "case": "incomplete-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "fda33f40c59b914d99a993a43cb133a996bcaab8056b4df1815fadda0c7472e8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015330035239458084,
+            "gradient_mae": 0.002141261240467429,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029700107872486115,
+            "rgb_mae": 0.027644691988825798
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02052551880478859,
+            "gradient_mae": 0.0028149844147264957,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03949815407395363,
+            "rgb_mae": 0.0367969311773777
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01876278780400753,
+            "gradient_mae": 0.002744815545156598,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038562122732400894,
+            "rgb_mae": 0.03566063940525055
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01876278780400753,
+            "gradient_mae": 0.002744815545156598,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038562122732400894,
+            "rgb_mae": 0.03566063940525055
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.152564138174057,
+            "gradient_mae": 0.019983038306236267,
+            "new_saturation": 0.0,
+            "paper_mae": 0.28655490279197693,
+            "rgb_mae": 0.2677845060825348
+          }
+        },
+        "case": "incomplete-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "fda33f40c59b914d99a993a43cb133a996bcaab8056b4df1815fadda0c7472e8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014974712394177914,
+            "gradient_mae": 0.0020135606173425913,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02947750873863697,
+            "rgb_mae": 0.027384169399738312
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.022410430014133453,
+            "gradient_mae": 0.004618242383003235,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04989678040146828,
+            "rgb_mae": 0.04569316282868385
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021440010517835617,
+            "gradient_mae": 0.00525361904874444,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04979594796895981,
+            "rgb_mae": 0.045398227870464325
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021440010517835617,
+            "gradient_mae": 0.00525361904874444,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04979594796895981,
+            "rgb_mae": 0.045398227870464325
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.10565212368965149,
+            "gradient_mae": 0.01372663863003254,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20514237880706787,
+            "rgb_mae": 0.1907883733510971
+          }
+        },
+        "case": "incomplete-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "fda33f40c59b914d99a993a43cb133a996bcaab8056b4df1815fadda0c7472e8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.009940392337739468,
+            "colored_mae": 0.03352579474449158,
+            "foreground_mae": 0.020495785400271416,
+            "gradient_mae": 0.001404368318617344,
+            "new_saturation": 0.00017579467182331037,
+            "paper_mae": 0.029933907091617584,
+            "rgb_mae": 0.0290549136698246
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 5.092580579457717e-09,
+            "colored_mae": 0.016242897137999535,
+            "foreground_mae": 0.005039834883064032,
+            "gradient_mae": 0.00013026555825490505,
+            "new_saturation": 0.0,
+            "paper_mae": 1.6733074517105706e-06,
+            "rgb_mae": 0.0003992025158368051
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 6.126549489948729e-09,
+            "colored_mae": 0.007578282617032528,
+            "foreground_mae": 0.0032127026934176683,
+            "gradient_mae": 9.63369311648421e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 8.025583156268112e-06,
+            "rgb_mae": 0.0002687951491679996
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "incomplete-0001",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "ec586ac2704e5ed1fefaa03f3ffea8444f3ed60c69ced1e15e585a745c8ae710"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.010030653327703476,
+            "colored_mae": 0.033444177359342575,
+            "foreground_mae": 0.020208410918712616,
+            "gradient_mae": 0.0014168645720928907,
+            "new_saturation": 0.00019862514868348056,
+            "paper_mae": 0.029873400926589966,
+            "rgb_mae": 0.028961844742298126
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.466373238974029e-08,
+            "colored_mae": 0.024155542254447937,
+            "foreground_mae": 0.018706128001213074,
+            "gradient_mae": 0.0013822620967403054,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029869867488741875,
+            "rgb_mae": 0.02880873717367649
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.4844270640755894e-08,
+            "colored_mae": 0.014927368611097336,
+            "foreground_mae": 0.012816475704312325,
+            "gradient_mae": 0.0013931371504440904,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02827363647520542,
+            "rgb_mae": 0.026659326627850533
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.4844270640755894e-08,
+            "colored_mae": 0.014927368611097336,
+            "foreground_mae": 0.012816475704312325,
+            "gradient_mae": 0.0013931371504440904,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02827363647520542,
+            "rgb_mae": 0.026659326627850533
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.9705931109115227e-08,
+            "colored_mae": 0.09685754776000977,
+            "foreground_mae": 0.08411312103271484,
+            "gradient_mae": 0.00689970375970006,
+            "new_saturation": 0.0,
+            "paper_mae": 0.1694454699754715,
+            "rgb_mae": 0.16144943237304688
+          }
+        },
+        "case": "incomplete-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "ec586ac2704e5ed1fefaa03f3ffea8444f3ed60c69ced1e15e585a745c8ae710"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.009903603233397007,
+            "colored_mae": 0.03321319445967674,
+            "foreground_mae": 0.02016795612871647,
+            "gradient_mae": 0.0014623899478465319,
+            "new_saturation": 0.0002054742917415316,
+            "paper_mae": 0.02988511323928833,
+            "rgb_mae": 0.028972836211323738
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.5708203565955046e-08,
+            "colored_mae": 0.02232690155506134,
+            "foreground_mae": 0.021779827773571014,
+            "gradient_mae": 0.0018440965795889497,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039450474083423615,
+            "rgb_mae": 0.0378931388258934
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.5712203921557375e-08,
+            "colored_mae": 0.01950632780790329,
+            "foreground_mae": 0.020520731806755066,
+            "gradient_mae": 0.0018168449169024825,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03904769569635391,
+            "rgb_mae": 0.037370651960372925
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.5712203921557375e-08,
+            "colored_mae": 0.01950632780790329,
+            "foreground_mae": 0.020520731806755066,
+            "gradient_mae": 0.0018168449169024825,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03904769569635391,
+            "rgb_mae": 0.037370651960372925
+          },
+          "raw": {
+            "colored_chromaticity_mae": 2.0460340977024316e-08,
+            "colored_mae": 0.15607240796089172,
+            "foreground_mae": 0.17499768733978271,
+            "gradient_mae": 0.014302480965852737,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2822416126728058,
+            "rgb_mae": 0.2736750841140747
+          }
+        },
+        "case": "incomplete-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "ec586ac2704e5ed1fefaa03f3ffea8444f3ed60c69ced1e15e585a745c8ae710"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.009249906986951828,
+            "colored_mae": 0.032405778765678406,
+            "foreground_mae": 0.020108269527554512,
+            "gradient_mae": 0.0014030016027390957,
+            "new_saturation": 0.00019634210099746352,
+            "paper_mae": 0.029845021665096283,
+            "rgb_mae": 0.028921768069267273
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.024253802374005318,
+            "colored_mae": 0.027504516765475273,
+            "foreground_mae": 0.024624047800898552,
+            "gradient_mae": 0.003053817432373762,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05056925117969513,
+            "rgb_mae": 0.04799601808190346
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.024253802374005318,
+            "colored_mae": 0.023410914465785027,
+            "foreground_mae": 0.023237645626068115,
+            "gradient_mae": 0.0034691651817411184,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050502873957157135,
+            "rgb_mae": 0.047775305807590485
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.024253802374005318,
+            "colored_mae": 0.023410914465785027,
+            "foreground_mae": 0.023237645626068115,
+            "gradient_mae": 0.0034691651817411184,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050502873957157135,
+            "rgb_mae": 0.047775305807590485
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.024253802374005318,
+            "colored_mae": 0.14594747126102448,
+            "foreground_mae": 0.08929815143346786,
+            "gradient_mae": 0.007213803939521313,
+            "new_saturation": 0.0,
+            "paper_mae": 0.209548681974411,
+            "rgb_mae": 0.19750165939331055
+          }
+        },
+        "case": "incomplete-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "ec586ac2704e5ed1fefaa03f3ffea8444f3ed60c69ced1e15e585a745c8ae710"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01492850761860609,
+            "gradient_mae": 0.0012866387842223048,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029934033751487732,
+            "rgb_mae": 0.028641752898693085
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 2.032304291788023e-05,
+            "gradient_mae": 1.0835361536010168e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 7.763379471725784e-06,
+            "rgb_mae": 8.745366358198225e-06
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "perspective-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "fedd1333561eb9152a6c469c2d2fc8b0c5a88b1778ae1e9d487f00d75fb0716a"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014535953290760517,
+            "gradient_mae": 0.0012906906194984913,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029847702011466026,
+            "rgb_mae": 0.028511324897408485
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014535954222083092,
+            "gradient_mae": 0.0012906910851597786,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029847702011466026,
+            "rgb_mae": 0.028511324897408485
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008679516613483429,
+            "gradient_mae": 0.0012845209566876292,
+            "new_saturation": 0.0,
+            "paper_mae": 0.028197942301630974,
+            "rgb_mae": 0.026283392682671547
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008679516613483429,
+            "gradient_mae": 0.0012845209566876292,
+            "new_saturation": 0.0,
+            "paper_mae": 0.028197942301630974,
+            "rgb_mae": 0.026283392682671547
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.08572667092084885,
+            "gradient_mae": 0.007578665390610695,
+            "new_saturation": 0.0,
+            "paper_mae": 0.1675664782524109,
+            "rgb_mae": 0.16064977645874023
+          }
+        },
+        "case": "perspective-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "fedd1333561eb9152a6c469c2d2fc8b0c5a88b1778ae1e9d487f00d75fb0716a"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014654122292995453,
+            "gradient_mae": 0.0013510480057448149,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029850732535123825,
+            "rgb_mae": 0.028527749702334404
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01974790170788765,
+            "gradient_mae": 0.0018004177836701274,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039566028863191605,
+            "rgb_mae": 0.03785689175128937
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.017995519563555717,
+            "gradient_mae": 0.001776304212398827,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03906535357236862,
+            "rgb_mae": 0.037186913192272186
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.017995519563555717,
+            "gradient_mae": 0.001776304212398827,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03906535357236862,
+            "rgb_mae": 0.037186913192272186
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.15020187199115753,
+            "gradient_mae": 0.013262095861136913,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2858343720436096,
+            "rgb_mae": 0.2745162844657898
+          }
+        },
+        "case": "perspective-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "fedd1333561eb9152a6c469c2d2fc8b0c5a88b1778ae1e9d487f00d75fb0716a"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01432117074728012,
+            "gradient_mae": 0.001275339163839817,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029795007780194283,
+            "rgb_mae": 0.028436295688152313
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.021176662296056747,
+            "gradient_mae": 0.0025764459278434515,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050453126430511475,
+            "rgb_mae": 0.04772862792015076
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019839845597743988,
+            "gradient_mae": 0.0029315294232219458,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05036866292357445,
+            "rgb_mae": 0.04747717082500458
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019839845597743988,
+            "gradient_mae": 0.0029315294232219458,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05036866292357445,
+            "rgb_mae": 0.04747717082500458
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.11121644079685211,
+            "gradient_mae": 0.00973493792116642,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20214997231960297,
+            "rgb_mae": 0.19488070905208588
+          }
+        },
+        "case": "perspective-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "fedd1333561eb9152a6c469c2d2fc8b0c5a88b1778ae1e9d487f00d75fb0716a"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01590828225016594,
+            "gradient_mae": 0.001913925283588469,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029510224238038063,
+            "rgb_mae": 0.027687905356287956
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 7.371692481683567e-05,
+            "gradient_mae": 3.857662159134634e-05,
+            "new_saturation": 0.0,
+            "paper_mae": 6.370161281665787e-05,
+            "rgb_mae": 6.495288835139945e-05
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "perspective-0001",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "657f43e505adc42f6d7f5736c1660ada6ffc9f7291b5177ad5dcc70bd8f5996c"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015543860383331776,
+            "gradient_mae": 0.0019296485697850585,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02937036007642746,
+            "rgb_mae": 0.027495646849274635
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015543860383331776,
+            "gradient_mae": 0.0019296485697850585,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02937036007642746,
+            "rgb_mae": 0.027495646849274635
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008804424665868282,
+            "gradient_mae": 0.0020643204916268587,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02625216729938984,
+            "rgb_mae": 0.02356143109500408
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.008804424665868282,
+            "gradient_mae": 0.0020643204916268587,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02625216729938984,
+            "rgb_mae": 0.02356143109500408
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.09013055264949799,
+            "gradient_mae": 0.010840058326721191,
+            "new_saturation": 0.0,
+            "paper_mae": 0.167436420917511,
+            "rgb_mae": 0.15711569786071777
+          }
+        },
+        "case": "perspective-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "657f43e505adc42f6d7f5736c1660ada6ffc9f7291b5177ad5dcc70bd8f5996c"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015586446970701218,
+            "gradient_mae": 0.0020340625196695328,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029364628717303276,
+            "rgb_mae": 0.027496451511979103
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020885899662971497,
+            "gradient_mae": 0.002653153846040368,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03928915783762932,
+            "rgb_mae": 0.03680296242237091
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01882137730717659,
+            "gradient_mae": 0.0026400629431009293,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0383027158677578,
+            "rgb_mae": 0.03557683899998665
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01882137730717659,
+            "gradient_mae": 0.0026400629431009293,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0383027158677578,
+            "rgb_mae": 0.03557683899998665
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.15683488547801971,
+            "gradient_mae": 0.018892977386713028,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2853083610534668,
+            "rgb_mae": 0.2684735059738159
+          }
+        },
+        "case": "perspective-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "657f43e505adc42f6d7f5736c1660ada6ffc9f7291b5177ad5dcc70bd8f5996c"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015355926938354969,
+            "gradient_mae": 0.0019077877514064312,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02932480350136757,
+            "rgb_mae": 0.027417855337262154
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02278175763785839,
+            "gradient_mae": 0.004064193461090326,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04978401958942413,
+            "rgb_mae": 0.045825812965631485
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02167891338467598,
+            "gradient_mae": 0.00480172922834754,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04967254772782326,
+            "rgb_mae": 0.04550229385495186
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02167891338467598,
+            "gradient_mae": 0.00480172922834754,
+            "new_saturation": 0.0,
+            "paper_mae": 0.04967254772782326,
+            "rgb_mae": 0.04550229385495186
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.11121300607919693,
+            "gradient_mae": 0.013234077021479607,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20321933925151825,
+            "rgb_mae": 0.19103780388832092
+          }
+        },
+        "case": "perspective-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "657f43e505adc42f6d7f5736c1660ada6ffc9f7291b5177ad5dcc70bd8f5996c"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.05575104057788849,
+            "colored_mae": 0.15857137739658356,
+            "foreground_mae": 0.13867370784282684,
+            "gradient_mae": 0.00418510939925909,
+            "new_saturation": 0.006148620952157873,
+            "paper_mae": 0.030018489807844162,
+            "rgb_mae": 0.04939896613359451
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.1809759331858913e-08,
+            "colored_mae": 0.11063345521688461,
+            "foreground_mae": 0.10057506710290909,
+            "gradient_mae": 0.0027755280025303364,
+            "new_saturation": 0.0,
+            "paper_mae": 0.00015535729471594095,
+            "rgb_mae": 0.018584949895739555
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.1834402730291913e-08,
+            "colored_mae": 0.10940985381603241,
+            "foreground_mae": 0.1024080440402031,
+            "gradient_mae": 0.002445960883051157,
+            "new_saturation": 0.0,
+            "paper_mae": 0.00012872549996245652,
+            "rgb_mae": 0.019219977781176567
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "random-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "71a4f4aabfb3c4ee6652a4d47e38b2b2c54e45f4e012faef271b807634d72a49"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.055773407220840454,
+            "colored_mae": 0.15794990956783295,
+            "foreground_mae": 0.12653297185897827,
+            "gradient_mae": 0.003747376846149564,
+            "new_saturation": 0.005842316025603488,
+            "paper_mae": 0.03000890649855137,
+            "rgb_mae": 0.047832243144512177
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.5746800247361534e-08,
+            "colored_mae": 0.10756566375494003,
+            "foreground_mae": 0.07277989387512207,
+            "gradient_mae": 0.002340290928259492,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029998157173395157,
+            "rgb_mae": 0.03962006792426109
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.5736587971891822e-08,
+            "colored_mae": 0.10688289254903793,
+            "foreground_mae": 0.07443924993276596,
+            "gradient_mae": 0.0021476976107805967,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029321007430553436,
+            "rgb_mae": 0.03963223844766617
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.5736587971891822e-08,
+            "colored_mae": 0.10688289254903793,
+            "foreground_mae": 0.07443924993276596,
+            "gradient_mae": 0.0021476976107805967,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029321007430553436,
+            "rgb_mae": 0.03963223844766617
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.9792537386820186e-08,
+            "colored_mae": 0.18267078697681427,
+            "foreground_mae": 0.05061563104391098,
+            "gradient_mae": 0.002594590187072754,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16372156143188477,
+            "rgb_mae": 0.14999693632125854
+          }
+        },
+        "case": "random-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "71a4f4aabfb3c4ee6652a4d47e38b2b2c54e45f4e012faef271b807634d72a49"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.05576323717832565,
+            "colored_mae": 0.15873199701309204,
+            "foreground_mae": 0.11786580830812454,
+            "gradient_mae": 0.003412825521081686,
+            "new_saturation": 0.005761235309750857,
+            "paper_mae": 0.029998553916811943,
+            "rgb_mae": 0.04678315669298172
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.7216168874133473e-08,
+            "colored_mae": 0.03788942098617554,
+            "foreground_mae": 0.055654652416706085,
+            "gradient_mae": 0.0014655687846243382,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03982257470488548,
+            "rgb_mae": 0.04232259467244148
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.7185089734871326e-08,
+            "colored_mae": 0.03800024464726448,
+            "foreground_mae": 0.05719626322388649,
+            "gradient_mae": 0.0013369417283684015,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039655253291130066,
+            "rgb_mae": 0.042389750480651855
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.7185089734871326e-08,
+            "colored_mae": 0.03800024464726448,
+            "foreground_mae": 0.05719626322388649,
+            "gradient_mae": 0.0013369417283684015,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039655253291130066,
+            "rgb_mae": 0.042389750480651855
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.9049803512416474e-08,
+            "colored_mae": 0.28280213475227356,
+            "foreground_mae": 0.07428822666406631,
+            "gradient_mae": 0.004364196211099625,
+            "new_saturation": 0.0,
+            "paper_mae": 0.28769978880882263,
+            "rgb_mae": 0.261138916015625
+          }
+        },
+        "case": "random-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "71a4f4aabfb3c4ee6652a4d47e38b2b2c54e45f4e012faef271b807634d72a49"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.05565597862005234,
+            "colored_mae": 0.15823830664157867,
+            "foreground_mae": 0.11536343395709991,
+            "gradient_mae": 0.003453843994066119,
+            "new_saturation": 0.0055495245516912085,
+            "paper_mae": 0.02999182417988777,
+            "rgb_mae": 0.046407803893089294
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.030796624720096588,
+            "colored_mae": 0.08656514436006546,
+            "foreground_mae": 0.04499860852956772,
+            "gradient_mae": 0.0018607674865052104,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05099836364388466,
+            "rgb_mae": 0.05211665853857994
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.030796624720096588,
+            "colored_mae": 0.08575063198804855,
+            "foreground_mae": 0.04554131627082825,
+            "gradient_mae": 0.0019252878846600652,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050976138561964035,
+            "rgb_mae": 0.05242574214935303
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.030796624720096588,
+            "colored_mae": 0.08575063198804855,
+            "foreground_mae": 0.04554131627082825,
+            "gradient_mae": 0.0019252878846600652,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050976138561964035,
+            "rgb_mae": 0.05242574214935303
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.030796624720096588,
+            "colored_mae": 0.14883941411972046,
+            "foreground_mae": 0.07493764907121658,
+            "gradient_mae": 0.003292165696620941,
+            "new_saturation": 0.0,
+            "paper_mae": 0.19272680580615997,
+            "rgb_mae": 0.17797134816646576
+          }
+        },
+        "case": "random-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "71a4f4aabfb3c4ee6652a4d47e38b2b2c54e45f4e012faef271b807634d72a49"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.0488564670085907,
+            "colored_mae": 0.206781268119812,
+            "foreground_mae": 0.11783333867788315,
+            "gradient_mae": 0.003920669201761484,
+            "new_saturation": 0.004964326871129228,
+            "paper_mae": 0.02986999787390232,
+            "rgb_mae": 0.044417910277843475
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 1.9822151031689828e-08,
+            "colored_mae": 0.17366862297058105,
+            "foreground_mae": 0.07891036570072174,
+            "gradient_mae": 0.0018774091731756926,
+            "new_saturation": 0.0,
+            "paper_mae": 1.9681976482388563e-05,
+            "rgb_mae": 0.013843177817761898
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 1.7254645712228012e-08,
+            "colored_mae": 0.1126382127404213,
+            "foreground_mae": 0.05834513157606125,
+            "gradient_mae": 0.0014340935740619898,
+            "new_saturation": 0.0,
+            "paper_mae": 5.175908881938085e-05,
+            "rgb_mae": 0.011161016300320625
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "random-0001",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "4b46d18da0896492182559766637ad6ac361e5a28548be7c89be53a11f773b33"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.044456981122493744,
+            "colored_mae": 0.20006535947322845,
+            "foreground_mae": 0.1090899333357811,
+            "gradient_mae": 0.003747982671484351,
+            "new_saturation": 0.00458174212860876,
+            "paper_mae": 0.029761962592601776,
+            "rgb_mae": 0.04317579045891762
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.5676062165302938e-08,
+            "colored_mae": 0.14740832149982452,
+            "foreground_mae": 0.059725772589445114,
+            "gradient_mae": 0.002492181258276105,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029760289937257767,
+            "rgb_mae": 0.03622223809361458
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.527158393661466e-08,
+            "colored_mae": 0.1003810465335846,
+            "foreground_mae": 0.04512795805931091,
+            "gradient_mae": 0.0023970440961420536,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02716144174337387,
+            "rgb_mae": 0.03171192854642868
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.527158393661466e-08,
+            "colored_mae": 0.1003810465335846,
+            "foreground_mae": 0.04512795805931091,
+            "gradient_mae": 0.0023970440961420536,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02716144174337387,
+            "rgb_mae": 0.03171192854642868
+          },
+          "raw": {
+            "colored_chromaticity_mae": 2.0641198972271013e-08,
+            "colored_mae": 0.09328646212816238,
+            "foreground_mae": 0.08227238804101944,
+            "gradient_mae": 0.007322521414607763,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16741041839122772,
+            "rgb_mae": 0.15465033054351807
+          }
+        },
+        "case": "random-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "4b46d18da0896492182559766637ad6ac361e5a28548be7c89be53a11f773b33"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.04255640134215355,
+            "colored_mae": 0.19242434203624725,
+            "foreground_mae": 0.08369185775518417,
+            "gradient_mae": 0.0031603341922163963,
+            "new_saturation": 0.0035499226715081027,
+            "paper_mae": 0.02973053976893425,
+            "rgb_mae": 0.039925724267959595
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.346691019283753e-08,
+            "colored_mae": 0.1313869059085846,
+            "foreground_mae": 0.04172579571604729,
+            "gradient_mae": 0.002295566024258733,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039330821484327316,
+            "rgb_mae": 0.03921837359666824
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.3296946594086876e-08,
+            "colored_mae": 0.0839008167386055,
+            "foreground_mae": 0.030238833278417587,
+            "gradient_mae": 0.002140488475561142,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038498781621456146,
+            "rgb_mae": 0.03691738098859787
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.3296946594086876e-08,
+            "colored_mae": 0.0839008167386055,
+            "foreground_mae": 0.030238833278417587,
+            "gradient_mae": 0.002140488475561142,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038498781621456146,
+            "rgb_mae": 0.03691738098859787
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.8481806307590887e-08,
+            "colored_mae": 0.06508313864469528,
+            "foreground_mae": 0.13793864846229553,
+            "gradient_mae": 0.014019411988556385,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2828627824783325,
+            "rgb_mae": 0.2636609673500061
+          }
+        },
+        "case": "random-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "4b46d18da0896492182559766637ad6ac361e5a28548be7c89be53a11f773b33"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.03476940840482712,
+            "colored_mae": 0.17259393632411957,
+            "foreground_mae": 0.10168202221393585,
+            "gradient_mae": 0.003646666184067726,
+            "new_saturation": 0.00427335563918317,
+            "paper_mae": 0.02970377914607525,
+            "rgb_mae": 0.04217346012592316
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.02562539279460907,
+            "colored_mae": 0.09013719856739044,
+            "foreground_mae": 0.05190090462565422,
+            "gradient_mae": 0.003785807406529784,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05020963028073311,
+            "rgb_mae": 0.052473485469818115
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.02562539279460907,
+            "colored_mae": 0.0704088807106018,
+            "foreground_mae": 0.04677930474281311,
+            "gradient_mae": 0.004263598006218672,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05012558773159981,
+            "rgb_mae": 0.051585521548986435
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.02562539279460907,
+            "colored_mae": 0.0704088807106018,
+            "foreground_mae": 0.04677930474281311,
+            "gradient_mae": 0.004263598006218672,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05012558773159981,
+            "rgb_mae": 0.051585521548986435
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.02562539093196392,
+            "colored_mae": 0.15312302112579346,
+            "foreground_mae": 0.10066325217485428,
+            "gradient_mae": 0.008269207552075386,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20626696944236755,
+            "rgb_mae": 0.1887841373682022
+          }
+        },
+        "case": "random-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "4b46d18da0896492182559766637ad6ac361e5a28548be7c89be53a11f773b33"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.015110041946172714,
+            "gradient_mae": 0.0013432800769805908,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02990981563925743,
+            "rgb_mae": 0.028453221544623375
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 9.676283298176713e-06,
+            "gradient_mae": 5.052997039456386e-06,
+            "new_saturation": 0.0,
+            "paper_mae": 3.294116368124378e-06,
+            "rgb_mae": 3.974485480284784e-06
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "rotate-0000",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "9cb3c5d4d1a8f10fefc38be9895e46fc0d0906f284ee28378e03e186a39a66ff"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014625824987888336,
+            "gradient_mae": 0.0013472986174747348,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029761308804154396,
+            "rgb_mae": 0.02824903279542923
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014625824987888336,
+            "gradient_mae": 0.0013472989667207003,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029761308804154396,
+            "rgb_mae": 0.02824903279542923
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009811737574636936,
+            "gradient_mae": 0.0013423726195469499,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02816479280591011,
+            "rgb_mae": 0.026130855083465576
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.009811737574636936,
+            "gradient_mae": 0.0013423726195469499,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02816479280591011,
+            "rgb_mae": 0.026130855083465576
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.08448340743780136,
+            "gradient_mae": 0.007677885703742504,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16821657121181488,
+            "rgb_mae": 0.15982215106487274
+          }
+        },
+        "case": "rotate-0000",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "9cb3c5d4d1a8f10fefc38be9895e46fc0d0906f284ee28378e03e186a39a66ff"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.01483948528766632,
+            "gradient_mae": 0.0014069272438064218,
+            "new_saturation": 2.3186954092149593e-06,
+            "paper_mae": 0.029840964823961258,
+            "rgb_mae": 0.028351178392767906
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020760370418429375,
+            "gradient_mae": 0.001938377507030964,
+            "new_saturation": 0.0,
+            "paper_mae": 0.039369408041238785,
+            "rgb_mae": 0.037582073360681534
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019771039485931396,
+            "gradient_mae": 0.0019135255133733153,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038988176733255386,
+            "rgb_mae": 0.0370979942381382
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.019771039485931396,
+            "gradient_mae": 0.0019135255133733153,
+            "new_saturation": 0.0,
+            "paper_mae": 0.038988176733255386,
+            "rgb_mae": 0.0370979942381382
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.16880489885807037,
+            "gradient_mae": 0.01529986783862114,
+            "new_saturation": 0.0,
+            "paper_mae": 0.28080302476882935,
+            "rgb_mae": 0.27123868465423584
+          }
+        },
+        "case": "rotate-0000",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "9cb3c5d4d1a8f10fefc38be9895e46fc0d0906f284ee28378e03e186a39a66ff"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.014501756988465786,
+            "gradient_mae": 0.0013351044617593288,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029709314927458763,
+            "rgb_mae": 0.028183482587337494
+          },
+          "neutral": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.02153807319700718,
+            "gradient_mae": 0.002965080551803112,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050433311611413956,
+            "rgb_mae": 0.047360263764858246
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020600609481334686,
+            "gradient_mae": 0.0033346505369991064,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050370603799819946,
+            "rgb_mae": 0.04716196283698082
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.020600609481334686,
+            "gradient_mae": 0.0033346505369991064,
+            "new_saturation": 0.0,
+            "paper_mae": 0.050370603799819946,
+            "rgb_mae": 0.04716196283698082
+          },
+          "raw": {
+            "colored_chromaticity_mae": null,
+            "colored_mae": null,
+            "foreground_mae": 0.0900854766368866,
+            "gradient_mae": 0.008159352466464043,
+            "new_saturation": 0.0,
+            "paper_mae": 0.20828093588352203,
+            "rgb_mae": 0.19561809301376343
+          }
+        },
+        "case": "rotate-0000",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "9cb3c5d4d1a8f10fefc38be9895e46fc0d0906f284ee28378e03e186a39a66ff"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 8.386303670704365e-05,
+            "colored_mae": 0.017503319308161736,
+            "foreground_mae": 0.01566937193274498,
+            "gradient_mae": 0.001446389826014638,
+            "new_saturation": 0.0,
+            "paper_mae": 0.02991323173046112,
+            "rgb_mae": 0.028527187183499336
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 7.875753908592742e-06,
+            "gradient_mae": 6.921038675500313e-06,
+            "new_saturation": 0.0,
+            "paper_mae": 5.267651431495324e-06,
+            "rgb_mae": 5.7250958889198955e-06
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.0,
+            "colored_mae": 0.0,
+            "foreground_mae": 0.0,
+            "gradient_mae": 0.0,
+            "new_saturation": 0.0,
+            "paper_mae": 0.0,
+            "rgb_mae": 0.0
+          }
+        },
+        "case": "rotate-0001",
+        "gate_changed_output": false,
+        "profile": "identity",
+        "reference_file_sha256": "285a9e10578bcb7eba220dbd12790b74ac67e072b5d39acc894997d8b4040ae8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 8.064311987254769e-05,
+            "colored_mae": 0.01694120094180107,
+            "foreground_mae": 0.015153163112699986,
+            "gradient_mae": 0.0014586662873625755,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029730666428804398,
+            "rgb_mae": 0.028290236368775368
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.4366356043969972e-08,
+            "colored_mae": 0.016951296478509903,
+            "foreground_mae": 0.015153725631535053,
+            "gradient_mae": 0.0014586166944354773,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029730666428804398,
+            "rgb_mae": 0.028290295973420143
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.407118770975103e-08,
+            "colored_mae": 0.01209933590143919,
+            "foreground_mae": 0.010374383069574833,
+            "gradient_mae": 0.0014985804446041584,
+            "new_saturation": 0.0,
+            "paper_mae": 0.027886902913451195,
+            "rgb_mae": 0.025982651859521866
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.407118770975103e-08,
+            "colored_mae": 0.01209933590143919,
+            "foreground_mae": 0.010374383069574833,
+            "gradient_mae": 0.0014985804446041584,
+            "new_saturation": 0.0,
+            "paper_mae": 0.027886902913451195,
+            "rgb_mae": 0.025982651859521866
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.878565569768398e-08,
+            "colored_mae": 0.08128128200769424,
+            "foreground_mae": 0.09388801455497742,
+            "gradient_mae": 0.008799092844128609,
+            "new_saturation": 0.0,
+            "paper_mae": 0.16655053198337555,
+            "rgb_mae": 0.15979896485805511
+          }
+        },
+        "case": "rotate-0001",
+        "gate_changed_output": true,
+        "profile": "diffuse",
+        "reference_file_sha256": "285a9e10578bcb7eba220dbd12790b74ac67e072b5d39acc894997d8b4040ae8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.0003034415130969137,
+            "colored_mae": 0.016447383910417557,
+            "foreground_mae": 0.015423867851495743,
+            "gradient_mae": 0.0015093573601916432,
+            "new_saturation": 3.3783631605263037e-05,
+            "paper_mae": 0.02983531728386879,
+            "rgb_mae": 0.028418876230716705
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 2.4854781344174626e-08,
+            "colored_mae": 0.02187821827828884,
+            "foreground_mae": 0.021290306001901627,
+            "gradient_mae": 0.0020535399671643972,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03942698985338211,
+            "rgb_mae": 0.037691693753004074
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 2.485852768074892e-08,
+            "colored_mae": 0.021037070080637932,
+            "foreground_mae": 0.020155590027570724,
+            "gradient_mae": 0.002038139384239912,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03894050419330597,
+            "rgb_mae": 0.03710098937153816
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 2.485852768074892e-08,
+            "colored_mae": 0.021037070080637932,
+            "foreground_mae": 0.020155590027570724,
+            "gradient_mae": 0.002038139384239912,
+            "new_saturation": 0.0,
+            "paper_mae": 0.03894050419330597,
+            "rgb_mae": 0.03710098937153816
+          },
+          "raw": {
+            "colored_chromaticity_mae": 1.976734509412381e-08,
+            "colored_mae": 0.17281612753868103,
+            "foreground_mae": 0.1690049171447754,
+            "gradient_mae": 0.015794754028320312,
+            "new_saturation": 0.0,
+            "paper_mae": 0.28256964683532715,
+            "rgb_mae": 0.27261215448379517
+          }
+        },
+        "case": "rotate-0001",
+        "gate_changed_output": true,
+        "profile": "hard-shadow",
+        "reference_file_sha256": "285a9e10578bcb7eba220dbd12790b74ac67e072b5d39acc894997d8b4040ae8"
+      },
+      {
+        "arms": {
+          "classical": {
+            "colored_chromaticity_mae": 0.0002399396908003837,
+            "colored_mae": 0.016571233049035072,
+            "foreground_mae": 0.0149768041446805,
+            "gradient_mae": 0.0014440625673159957,
+            "new_saturation": 0.0,
+            "paper_mae": 0.029667584225535393,
+            "rgb_mae": 0.028209364041686058
+          },
+          "neutral": {
+            "colored_chromaticity_mae": 0.02975066564977169,
+            "colored_mae": 0.02772815339267254,
+            "foreground_mae": 0.022366274148225784,
+            "gradient_mae": 0.0033784431871026754,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05034434422850609,
+            "rgb_mae": 0.0473991297185421
+          },
+          "neutral-smoothed": {
+            "colored_chromaticity_mae": 0.02975066564977169,
+            "colored_mae": 0.026532260701060295,
+            "foreground_mae": 0.021458467468619347,
+            "gradient_mae": 0.003822457045316696,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05028565973043442,
+            "rgb_mae": 0.047213971614837646
+          },
+          "neutral-smoothed-gated": {
+            "colored_chromaticity_mae": 0.02975066564977169,
+            "colored_mae": 0.026532260701060295,
+            "foreground_mae": 0.021458467468619347,
+            "gradient_mae": 0.003822457045316696,
+            "new_saturation": 0.0,
+            "paper_mae": 0.05028565973043442,
+            "rgb_mae": 0.047213971614837646
+          },
+          "raw": {
+            "colored_chromaticity_mae": 0.02975066751241684,
+            "colored_mae": 0.11494529247283936,
+            "foreground_mae": 0.10995456576347351,
+            "gradient_mae": 0.01021726243197918,
+            "new_saturation": 0.0,
+            "paper_mae": 0.2039540559053421,
+            "rgb_mae": 0.1949024796485901
+          }
+        },
+        "case": "rotate-0001",
+        "gate_changed_output": true,
+        "profile": "colored-cast",
+        "reference_file_sha256": "285a9e10578bcb7eba220dbd12790b74ac67e072b5d39acc894997d8b4040ae8"
+      }
+    ]
+  }
+}

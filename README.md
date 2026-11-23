@@ -54,6 +54,15 @@ crease fix or a new default. See the
 [all-five comparison gallery](docs/examples/raw-scanner-v4/gallery.md), including
 unchanged results, rejected controls and undefined sparse scores.
 
+The [v4 quality follow-up](docs/raw-v4-followup.md) measures two interior-only
+geometry proposals and separate illumination corrections. The relighting
+experiment writes a derived image; it does not replace the v4 raw output.
+
+The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
+original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;
+`--device` still controls geometry inference separately. CPU rendering remains
+the default. This changes rendering time, not localization or dewarping.
+
 For full-frame modes, photograph/crop the page closely. The old optional
 `--crop auto` helps some large-background inputs but is **experimental and can fail
 badly**. Use `--rotate 90` for a sideways page (CCW), and
