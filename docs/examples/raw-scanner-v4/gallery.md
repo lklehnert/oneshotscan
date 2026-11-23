@@ -1,5 +1,7 @@
 # Alle fünf Problemfälle: Lokalisierungsversuch
 
+[Zur vollständigen V4-Galerie mit Beleuchtungskorrektur](../raw-v4-full-gallery/README.md)
+
 **Kein Nachweis, dass alle fünf Fälle gelöst sind.** Links öffnen die vollständigen,
 verlustfreien Ergebnis-PNGs. Die kleine Eingangsansicht ist ein JPEG-Diagnosebild
 mit vorhergesagter Papiermaske und Gitter, keine unabhängig annotierte Wahrheit.

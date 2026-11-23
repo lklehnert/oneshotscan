@@ -8,6 +8,8 @@ Messungen und Modelle werden nicht nachträglich verändert.
 [Weiterführende v4-Experimente](raw-v4-followup.md): Innengeometrie bei festem
 v4-Rand und eine separate, vorsichtige Beleuchtungskorrektur mit neuen
 Messungen und Bildvergleichen. Die rohe v4-Ausgabe bleibt unverändert.
+[Vollständige V4-Galerie mit Beleuchtungskorrektur](examples/raw-v4-full-gallery/README.md):
+alle 65 Eingaben, Rohscans und vier Lichtvarianten auf demselben V4-Gitter.
 
 ## Die wichtige Korrektur zu rotate-0000
 

@@ -7,6 +7,10 @@ the other changes the target itself, using the brighter paper in the same scan.
 Neither family generates or replaces pixels in the raw scan. See the
 [protocol](raw-v4-regional-protocol.md) for the fixed parameters and controls.
 
+The [complete V4 gallery](examples/raw-v4-full-gallery/README.md) shows the
+65 archived inputs, raw scans and four lighting treatments, including failures
+of the historical geometry comparison where relevant.
+
 ## Datasets and reproduction
 
 - **UVDoc**: all 50 previously reported registered blank replays, with the
