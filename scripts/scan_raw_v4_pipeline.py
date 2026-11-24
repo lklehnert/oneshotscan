@@ -1,6 +1,7 @@
 """Original photograph to a raw v4 scan and a separate corrected scan."""
 
 import argparse
+import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,10 +15,25 @@ from research.raw_v4_followup.light import lighting_variants, projected_paper
 from research.raw_v4_localization.scanner import LocalizedRawScanner
 from research.raw_v4_methods.chroma import chroma_fields
 from research.raw_v4_methods.inference import apply_log_gain
+from research.raw_v4_methods.intrinsic import (
+    calibrate_relative,
+    infer_field,
+    load_intrinsic,
+    project_field,
+    render_field,
+    uses_context,
+)
 from research.raw_v4_methods.relative import relative_variants
 
 EXPERIMENTAL_METHOD = "relative-rgb-gated"
-METHODS = ("classical", "chroma-global", "neutral-smoothed-gated", EXPERIMENTAL_METHOD)
+INTRINSIC_METHOD = "intrinsic-experimental"
+METHODS = (
+    "classical",
+    "chroma-global",
+    "neutral-smoothed-gated",
+    EXPERIMENTAL_METHOD,
+    INTRINSIC_METHOD,
+)
 
 
 def light_scan(result, source_mask, method):
@@ -39,9 +55,54 @@ def light_scan(result, source_mask, method):
     return corrected, support
 
 
+def intrinsic_scan(result, photo, source_mask, model, edge, mode):
+    raw, valid, xy = result["image"], result["valid"], result["xy"]
+    paper = projected_paper(source_mask, xy, valid.shape)
+    support = paper & valid
+
+    field = infer_field(
+        model, photo, source_mask >= 128, edge, context=uses_context(mode)
+    )
+    warped_field = project_field(field, xy, photo.shape[:2], valid.shape)
+    return render_field(raw, support, calibrate_relative(warped_field)), support
+
+
+def save_illumination(output, field, support):
+    transmission = np.exp(-field.requested_log_gain)
+    np.savez_compressed(
+        output / "illumination.npz",
+        support=support,
+        requested_transmission=transmission,
+        applied_transmission=1 / field.applied_gain,
+    )
+
+    # Show relative attenuation directly, with unavailable pixels in magenta.
+    preview = transmission.copy()
+    preview[~support] = (1, 0, 1)
+    write_rgb(output / "illumination.png", preview)
+
+
 def run(args):
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(args.output)
+
+    intrinsic = args.light == INTRINSIC_METHOD
+    if intrinsic != (args.light_weights is not None):
+        raise ValueError(f"--light-weights is required only with {INTRINSIC_METHOD}")
+
+    field_metadata = {}
+    if intrinsic:
+        model, edge, mode = load_intrinsic(args.light_weights, args.device)
+        field_metadata = {
+            "illumination_schema": 1,
+            "illumination_units": "dimensionless linear RGB relative transmission",
+            "illumination_validity": "only where illumination.npz support is true",
+            "context": uses_context(mode),
+            "lighting_analysis_edge": edge,
+            "light_weights_sha256": hashlib.sha256(
+                args.light_weights.read_bytes()
+            ).hexdigest(),
+        }
 
     scanner = LocalizedRawScanner(
         args.checkpoint, args.mask_checkpoint, device=args.device
@@ -55,17 +116,24 @@ def run(args):
         return mask
 
     scanner.predictor.foreground = SimpleNamespace(predict=capture_mask)
-    result = scanner.scan(
-        read_rgb(args.image), long_edge=args.long_edge, rotate=args.rotate
-    )
+    photo = read_rgb(args.image)
+    result = scanner.scan(photo, long_edge=args.long_edge, rotate=args.rotate)
     (mask,) = masks
-    corrected, support = light_scan(
-        result, np.rot90(mask, -(args.rotate // 90)), args.light
-    )
+    source_mask = np.rot90(mask, -(args.rotate // 90))
+
+    if intrinsic:
+        field, support = intrinsic_scan(result, photo, source_mask, model, edge, mode)
+        corrected = field.corrected
+    else:
+        corrected, support = light_scan(result, source_mask, args.light)
+
     np.testing.assert_array_equal(corrected[~support], result["image"][~support])
 
     save_raw_scan(args.output, result)
     write_rgb(args.output / "corrected.png", corrected)
+    if intrinsic:
+        save_illumination(args.output, field, support)
+
     write_json(
         args.output / "pipeline.json",
         {
@@ -76,6 +144,7 @@ def run(args):
                 np.any(corrected != result["image"], axis=-1).mean()
             ),
             "lighting_support_fraction": float(support.mean()),
+            **field_metadata,
         },
     )
 
@@ -88,8 +157,9 @@ def main():
         "--light",
         choices=METHODS,
         required=True,
-        help=f"lighting method ({EXPERIMENTAL_METHOD} is experimental)",
+        help="lighting correction method",
     )
+    parser.add_argument("--light-weights", type=Path, help="intrinsic model checkpoint")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--rotate", choices=(0, 90, 180, 270), type=int, default=0)
     parser.add_argument("--long-edge", type=int, default=2400)

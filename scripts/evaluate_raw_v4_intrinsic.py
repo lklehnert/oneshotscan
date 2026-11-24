@@ -1,0 +1,426 @@
+"""Measure reflectance restoration and exposure-independent spatial error."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile
+
+import cv2
+import numpy as np
+import torch
+
+from oneshotscan.data.io import read_rgb, write_json
+from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
+from oneshotscan.pipeline.raw_scan import output_size, render_raw
+from research.raw_v4_followup.light import projected_paper
+from research.raw_v4_methods.intrinsic import (
+    calibrate_relative,
+    infer_field,
+    load_intrinsic,
+    project_field,
+    render_field,
+    uses_context,
+    white_exposure,
+)
+from research.raw_v4_methods.intrinsic_scenes import KINDS, intrinsic_scene
+from research.raw_v4_methods.regional import regional_variants
+from research.raw_v4_methods.relative import relative_variants
+from research.raw_v4_methods.source_scenes import PROFILES, scene
+from scripts.evaluate_raw_v4_fields import source_photo
+from scripts.evaluate_raw_v4_interior import ARCHIVE, archive_rows, read_map
+from scripts.evaluate_raw_v4_lighting import comparison
+from scripts.evaluate_raw_v4_regional import EXTERNAL, _fit, _read, score, sha256
+
+
+BASELINES = ("raw", "classical", "bounded-classical", "chroma-global")
+
+
+def restoration(photo, paper, raw, valid, support, xy, models):
+    output, gains = {}, {}
+    for name, (model, edge, mode) in models.items():
+        context_modes = (True, False) if uses_context(mode) else (False,)
+        for context in context_modes:
+            arm = name if context or mode == "masked" else name + "-ablated"
+            field = infer_field(model, photo, paper, edge, context=context)
+            log_gain = calibrate_relative(
+                project_field(field, xy, photo.shape[:2], valid.shape)
+            )
+            restored = render_field(raw, support, log_gain)
+            output[arm] = restored.corrected
+            gains[arm] = restored.requested_log_gain
+            if context:
+                output[arm + "-white"] = white_exposure(
+                    raw, restored.corrected, support, log_gain
+                ).corrected
+
+    return output, gains
+
+
+def evaluate_image(photo, mask, xy, raw_shape, models, *, full_rectangle=False):
+    if full_rectangle:
+        raw, valid = photo, np.ones(photo.shape[:2], dtype=bool)
+        paper = valid
+    else:
+        raw, valid = render_raw(photo, xy, raw_shape)
+        paper = projected_paper(np.uint8(mask) * 255, xy, raw_shape)
+
+    classical, _ = regional_variants(raw, valid, paper)
+    compared = {name: classical[name] for name in BASELINES} | relative_variants(
+        raw, valid, paper, methods=("relative-rgb-gated",)
+    )
+    support = valid & paper
+    learned, fields = restoration(photo, mask, raw, valid, support, xy, models)
+    for restored in learned.values():
+        np.testing.assert_array_equal(restored[~support], raw[~support])
+
+    return compared | learned, fields, valid, support
+
+
+def measures(images, target, eligible, shadow=None):
+    truth = srgb_to_linear(target[eligible])
+    out = {}
+    for name, image in images.items():
+        entry = score(images["raw"], image, target, eligible, shadow)
+        estimate = srgb_to_linear(image[eligible])
+        # For analysis only: give every arm the same scalar exposure oracle,
+        # estimated on bright nonclipped pixels. Does not adjust published RGB.
+        credible = (truth.mean(axis=-1) > 0.1) & (estimate.mean(axis=-1) > 0.035)
+        if credible.any():
+            gain = np.exp(
+                np.median(
+                    np.log(truth[credible].mean(axis=-1))
+                    - np.log(estimate[credible].mean(axis=-1))
+                )
+            )
+            aligned = linear_to_srgb(np.clip(estimate * gain, 0, 1))
+            entry["exposure_aligned_mae"] = float(
+                np.abs(aligned - target[eligible]).mean()
+            )
+            entry["exposure_aligned_gain"] = float(gain)
+        else:
+            entry["exposure_aligned_mae"] = entry["exposure_aligned_gain"] = None
+
+        out[name] = entry
+
+    return out
+
+
+def archive_cases(args, models):
+    records = []
+    if args.split == "uvdoc":
+        blank_hashes = json.loads((args.blank / "receipt.json").read_text())["sha256"]
+
+    for row in archive_rows():
+        if row["dataset"] != args.split:
+            continue
+
+        case = row["id"]
+        photo = source_photo(row, args.warpdoc, args.uvdoc)
+        xy, _ = read_map(row, "localized")
+        shape = output_size(xy, 760)
+        source_mask = cv2.imread(
+            str(ARCHIVE / args.split / case / "paper-mask.png"), cv2.IMREAD_GRAYSCALE
+        )
+        if source_mask is None or source_mask.shape != photo.shape[:2]:
+            raise ValueError(f"Wrong source mask for {case}")
+
+        outputs, fields, valid, support = evaluate_image(
+            photo, source_mask >= 128, xy, shape, models
+        )
+        record = {
+            "case": case,
+            "source_sha256": row["file_sha256"],
+            "gain_p90": {
+                k: float(np.percentile(v[support], 90)) if support.any() else None
+                for k, v in fields.items()
+            },
+        }
+        if args.split == "uvdoc":
+            names = json.loads(
+                (args.uvdoc / "metadata_sample" / f"{case}.json").read_text()
+            )
+            path = args.blank / (names["geom_name"] + ".png")
+            if sha256(path) != blank_hashes[path.name]:
+                raise ValueError(f"Unexpected blank reference: {path}")
+
+            flat, blank_valid = render_raw(read_rgb(path), xy, shape)
+            eligible = (
+                valid
+                & blank_valid
+                & (flat.min(axis=-1) > 0.08)
+                & (flat.max(axis=-1) < 0.995)
+            )
+            target = np.clip(0.97 * outputs["raw"] / np.maximum(flat, 0.08), 0, 1)
+            record.update(
+                scores=measures(outputs, target, eligible),
+                scored_fraction=float(eligible.mean()),
+            )
+
+        if case in {
+            "00015",
+            "00041",
+            "fold-0000",
+            "fold-0001",
+            "rotate-0000",
+            "rotate-0001",
+        }:
+            chosen = [
+                "raw",
+                "bounded-classical",
+                "relative-rgb-gated",
+                *[k for k in models if k in outputs],
+            ]
+            comparison(
+                args.output / f"{case}.png",
+                [("Photo", photo), *[(k, outputs[k]) for k in chosen]],
+                width=235,
+            )
+
+        records.append(record)
+        print(case, flush=True)
+
+    return records
+
+
+def paired(args, models):
+    dataset = args.split
+    count, expected = EXTERNAL[dataset]
+    path = args.pairs / (dataset.lower() + ".zip")
+    if sha256(path) != expected:
+        raise ValueError(f"Unexpected {dataset} archive")
+
+    records = []
+    with ZipFile(path) as archive:
+        roles = {}
+        for role in ("input", "target", "mask"):
+            names = [
+                n
+                for n in archive.namelist()
+                if n.startswith(f"{dataset}/test/{role}/") and not n.endswith("/")
+            ]
+            roles[role] = {Path(n).stem: n for n in names}
+            if len(names) != count or len(roles[role]) != count:
+                raise ValueError(f"Invalid {dataset}/{role} member list")
+
+        if not all(roles["input"].keys() == group.keys() for group in roles.values()):
+            raise ValueError("Missing paired reference")
+
+        for case in sorted(roles["input"]):
+            raw, orientation = _read(archive, roles["input"][case], "RGB")
+            photo = _fit(raw)
+            h, w = photo.shape[:2]
+            mask = np.ones((h, w), dtype=bool)
+            xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
+            images, _, _, _ = evaluate_image(
+                photo, mask, xy, (h, w), models, full_rectangle=True
+            )
+
+            target, target_orientation = _read(archive, roles["target"][case], "RGB")
+            flags, flags_orientation = _read(archive, roles["mask"][case], "L")
+            if (
+                target.shape != raw.shape
+                or flags.shape != raw.shape[:2]
+                or len({orientation, target_orientation, flags_orientation}) != 1
+            ):
+                raise ValueError(f"Unregistered {dataset}/{case}")
+
+            target = _fit(target)
+            shadow = _fit(flags, mask=True) >= 0.5
+            clean, _, _, _ = evaluate_image(
+                target, mask, xy, (h, w), models, full_rectangle=True
+            )
+            records.append(
+                {
+                    "case": case,
+                    "scores": measures(images, target, mask, shadow),
+                    "clean": measures(clean, target, mask),
+                }
+            )
+
+    return records
+
+
+def synthetic(args, models):
+    fresh = args.split != "mixed-stress"
+    surface = args.split == "surface-stress"
+    records = []
+    for kind in KINDS if fresh else PROFILES:
+        for index in range(12):
+            if fresh:
+                photo, paper, known_gain, target, homography = intrinsic_scene(
+                    index,
+                    edge=256,
+                    seed=173729 if surface else 108973,
+                    kind=kind,
+                    family="surface" if surface else "analytic",
+                )
+                u, v = np.meshgrid(np.linspace(4, 251, 17), np.linspace(4, 251, 23))
+                points = np.float32(np.stack((u, v), -1))
+                xy = cv2.perspectiveTransform(
+                    points.reshape(-1, 1, 2), homography
+                ).reshape(points.shape)
+                shape = (256, 256)
+            else:
+                photo, target, paper, xy = scene(index, kind)
+                shape = (382, 302)
+
+            outputs, fields, valid, support = evaluate_image(
+                photo, paper, xy, shape, models
+            )
+            flat, target_valid = render_raw(target, xy, shape)
+            case = f"{kind}-{index:02d}"
+            eligible = valid & support & target_valid
+            record = {
+                "case": case,
+                "profile": kind,
+                "scores": measures(outputs, flat, eligible),
+            }
+            if fresh:
+                oracle = project_field(known_gain, xy, photo.shape[:2], shape)
+                record["light_field"] = {
+                    name: {
+                        "log_mae": float(
+                            np.abs(estimate[eligible] - oracle[eligible]).mean()
+                        ),
+                        "transmission_mae": float(
+                            np.abs(
+                                np.exp(-estimate[eligible]) - np.exp(-oracle[eligible])
+                            ).mean()
+                        ),
+                    }
+                    for name, estimate in fields.items()
+                }
+
+            records.append(record)
+            if index in (1, 2) and kind in (
+                "mixed-internal",
+                "printed-band",
+                "mixed",
+                "crease",
+                "cast",
+            ):
+                chosen = [
+                    "raw",
+                    "bounded-classical",
+                    "relative-rgb-gated",
+                    *[k for k in models if k in outputs],
+                ]
+                comparison(
+                    args.output / f"{case}.png",
+                    [
+                        ("Photo", photo),
+                        ("Reference", flat),
+                        *[(k, outputs[k]) for k in chosen],
+                        *(
+                            [("Transmission (reference)", np.exp(-oracle))]
+                            if fresh
+                            else []
+                        ),
+                        *[(f"Light: {k}", np.exp(-fields[k])) for k in models],
+                    ],
+                    width=196,
+                )
+
+        print(kind, flush=True)
+
+    return records
+
+
+def summarize(rows, key):
+    seen = [r[key] for r in rows if r.get(key)]
+    if not seen:
+        return {}
+
+    result = {}
+    for arm, metrics in seen[0].items():
+        result[arm] = {}
+        for metric in metrics:
+            values = [row[arm][metric] for row in seen if row[arm][metric] is not None]
+            result[arm][metric] = {
+                "count": len(values),
+                "mean": float(np.mean(values)) if values else None,
+            }
+
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "split",
+        choices=(
+            "procedural",
+            "surface-stress",
+            "mixed-stress",
+            "uvdoc",
+            "warpdoc",
+            *EXTERNAL,
+        ),
+    )
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--weights", nargs="+", type=Path, required=True)
+    parser.add_argument(
+        "--labels", nargs="+", help="One experiment label per weight file"
+    )
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--uvdoc", type=Path, default=Path("data/raw-scan-benchmark"))
+    parser.add_argument(
+        "--blank", type=Path, default=Path("data/raw-v4-registered-blank")
+    )
+    parser.add_argument("--warpdoc", type=Path, default=Path("data/warpdoc-check-v2"))
+    parser.add_argument(
+        "--pairs", type=Path, default=Path("data/paired-shadow-research")
+    )
+    args = parser.parse_args()
+    if args.device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA requested but unavailable")
+
+    labels = args.labels or [None] * len(args.weights)
+    if len(labels) != len(args.weights) or any(
+        label is not None and not re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", label)
+        for label in labels
+    ):
+        parser.error(
+            "Provide one lowercase alphanumeric, dash-separated label per weight file"
+        )
+
+    args.output.mkdir(parents=True, exist_ok=False)
+    cv2.setNumThreads(2)
+    torch.set_num_threads(2)
+    models = {}
+    for path, label in zip(args.weights, labels, strict=True):
+        loaded = load_intrinsic(path, args.device)
+        name = "learned-" + (label or loaded[2])
+        if name in models or name.endswith(("-ablated", "-white")):
+            raise ValueError(f"Repeated or reserved model variant: {name}")
+
+        models[name] = loaded
+
+    if args.split in ("uvdoc", "warpdoc"):
+        records = archive_cases(args, models)
+    elif args.split in EXTERNAL:
+        records = paired(args, models)
+    else:
+        records = synthetic(args, models)
+
+    profiles = sorted({r["profile"] for r in records if "profile" in r})
+    write_json(
+        args.output / "report.json",
+        {
+            "split": args.split,
+            "weights": {str(path): sha256(path) for path in args.weights},
+            "macro": summarize(records, "scores"),
+            "clean": summarize(records, "clean"),
+            "light_field": summarize(records, "light_field"),
+            "profiles": {
+                p: summarize([r for r in records if r["profile"] == p], "scores")
+                for p in profiles
+            },
+            "per_case": records,
+        },
+    )
+
+
+if __name__ == "__main__":
+    main()

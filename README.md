@@ -66,6 +66,8 @@ See the **[complete V4 lighting gallery](docs/examples/raw-v4-full-gallery/READM
 for all 65 cases: input, raw scan and four illumination corrections side by side.
 The [source-photo lighting experiments](docs/raw-v4-source-light.md) test
 surrounding context and mixed pages with folds, gradients and crease shadows.
+The [learned illumination study](docs/raw-v4-intrinsic.md) compares field
+prediction with and without context and adds an experimental light-only export.
 
 The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
 original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;
