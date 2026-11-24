@@ -1,10 +1,9 @@
+/target/
+/models/
+/.venv/
+/artifacts/
+/data/
+/doc3d_subset/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-*.egg-info/
-.venv/
-build/
-dist/
-artifacts/
-/data/
-/doc3d_subset/

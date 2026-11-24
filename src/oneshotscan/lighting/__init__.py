@@ -1,1 +1,0 @@
-"""Lighting components for oneshotscan."""

@@ -1,1 +1,0 @@
-"""Roi components for oneshotscan."""

@@ -1,8 +1,0 @@
-......................................................                   [100%]
-=============================== warnings summary ===============================
-tests/test_ordinal_geometry.py::test_comparator_and_ordinal_realization_cuda
-  /proj/ciptmp/at69yvos/oneshotscan-training/gpu-venv/lib/python3.13/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
-    warnings.warn("Can't initialize NVML")
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-54 passed, 1 warning in 3.36s
