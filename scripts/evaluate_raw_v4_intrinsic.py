@@ -358,14 +358,13 @@ def paired_brighten_bound(raw, target, shadow):
     }
 
 
-def paired(args, models):
-    dataset = args.split
+def paired_inputs(dataset, pairs, *, selected=None):
+    """Read the registered, pinned paired test inputs for any comparison arm."""
     count, expected = EXTERNAL[dataset]
-    path = args.pairs / (dataset.lower() + ".zip")
+    path = pairs / (dataset.lower() + ".zip")
     if sha256(path) != expected:
         raise ValueError(f"Unexpected {dataset} archive")
 
-    records = []
     with ZipFile(path) as archive:
         roles = {}
         for role in ("input", "target", "mask"):
@@ -382,7 +381,7 @@ def paired(args, models):
             raise ValueError("Missing paired reference")
 
         for case in sorted(roles["input"]):
-            if args.audit_only and case not in args.audit_case:
+            if selected is not None and case not in selected:
                 continue
 
             raw, orientation = _read(archive, roles["input"][case], "RGB")
@@ -397,47 +396,42 @@ def paired(args, models):
 
             photo, target = _fit(raw), _fit(target)
             shadow = _fit(flags, mask=True) >= 0.5
-            bound = paired_brighten_bound(photo, target, shadow)
-            record = {"case": case, "constraints": {"brighten_only": bound}}
-            if args.bounds_only:
-                records.append(record)
-                continue
+            yield case, photo, target, shadow
 
-            h, w = photo.shape[:2]
-            mask = np.ones((h, w), dtype=bool)
-            xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
-            images, _, _, _ = evaluate_image(
-                photo,
-                mask,
-                xy,
-                (h, w),
-                models,
-                full_rectangle=True,
-                refine=args.refine_envelope,
-                glyphs=args.refine_glyphs,
-                directional=args.refine_crease,
-                anchored=args.fuse_anchor,
-            )
-            clean, _, _, _ = evaluate_image(
-                target,
-                mask,
-                xy,
-                (h, w),
-                models,
-                full_rectangle=True,
-                refine=args.refine_envelope,
-                glyphs=args.refine_glyphs,
-                directional=args.refine_crease,
-                anchored=args.fuse_anchor,
-            )
-            write_audit(args, case, images, target, mask)
-            write_audit(args, case, clean, target, mask, clean=True)
-            record.update(
-                scores=measures(images, target, mask, shadow),
-                clean=measures(clean, target, mask),
-            )
+
+def paired(args, models):
+    records = []
+    selected = set(args.audit_case) if args.audit_only else None
+    for case, photo, target, shadow in paired_inputs(
+        args.split, args.pairs, selected=selected
+    ):
+        bound = paired_brighten_bound(photo, target, shadow)
+        record = {"case": case, "constraints": {"brighten_only": bound}}
+        if args.bounds_only:
             records.append(record)
-            print(case, flush=True)
+            continue
+
+        h, w = photo.shape[:2]
+        mask = np.ones((h, w), dtype=bool)
+        xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
+        options = {
+            "full_rectangle": True,
+            "refine": args.refine_envelope,
+            "glyphs": args.refine_glyphs,
+            "directional": args.refine_crease,
+            "anchored": args.fuse_anchor,
+        }
+        images, _, _, _ = evaluate_image(photo, mask, xy, (h, w), models, **options)
+        clean, _, _, _ = evaluate_image(target, mask, xy, (h, w), models, **options)
+
+        write_audit(args, case, images, target, mask)
+        write_audit(args, case, clean, target, mask, clean=True)
+        record.update(
+            scores=measures(images, target, mask, shadow),
+            clean=measures(clean, target, mask),
+        )
+        records.append(record)
+        print(case, flush=True)
 
     return records
 

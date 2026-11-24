@@ -303,6 +303,51 @@ for recipe in context material; do
 done
 ```
 
+## Equivariance transfer and an independent comparator
+
+The [transfer receipt](data/raw-v4-light-detail/equivariance-transfer-summary.json)
+extends the V7 evaluation beyond the pairs. On the 192-case mixed stress set,
+the mean RGB MAE is .04617 for V7, .04286 with exposure-locked anchors and
+.04132 with gated anchors. V2 with exposure-locked anchors remains better
+in absolute RGB (.03989), including the page-internal mixed subset
+(.06389 vs .08681 for V7 with the same anchors). V7 with gated anchors is
+better in exposure-aligned mixed stress error (.01706 vs .01823 for V2 with
+exposure-locked anchors). These differences do not support a V7 default.
+On UVDoc50 the bounded classical reference is still far ahead on the
+composition target (.05230 vs .14628 for V2 gated and .15485 for V7 gated).
+The WarpDoc12 scan tests have no RGB target; their field magnitudes are
+recorded but are not accuracy scores.
+
+[DocShadow-ONNX-TensorRT v1.0.0](https://github.com/fabio-sim/DocShadow-ONNX-TensorRT/releases/tag/v1.0.0)
+provides a public SD7K-trained comparator (not the Jung/Kligler fine-tuned
+exports). Use `docshadow_sd7k.onnx`, release asset `123980214`, 120041674
+bytes, SHA-256 `8c09b9320a0fb3c53806cdf9cb8410b3706c77caed81f4ec1cb0bf2cbd14b049`.
+No checkpoint is redistributed here. This comparison uses ONNX Runtime
+1.23.2 CPU, a long edge of at most 512 px and edge padding to stride 16;
+it is not a reproduction of the author's full-resolution benchmarks.
+The direct arm upsamples the proposed RGB and can change print. The field
+arm estimates a smoothed log-ratio, weighting bright samples, then applies
+it with our non-darkening renderer to the unchanged benchmark input.
+
+| Real pairs | Raw MAE | DocShadow direct | DocShadow field | Direct / field clean replay | Best prior comparison |
+|---|---:|---:|---:|---:|---:|
+| Jung20 | .21443 | .14024 | .13572 | .04059 / .01677 | .08941 classical |
+| Kligler28 | .15240 | .12432 | .13318 | .04052 / .03479 | .07052 V7 gated |
+
+Both external arms leave a large Jung `rect_6` residual (.29625/.30258),
+and the Kligler direct arm's p95 is worse than raw (.20691 vs .20136)
+despite its improved mean. See the [pair receipt](data/raw-v4-light-detail/docshadow-summary.json)
+for foreground, saturation, aligned-error and worst-case statistics.
+
+```sh
+root=artifacts/raw-v4-intrinsic
+for split in Jung Kligler; do
+  PYTHONPATH=src:. python -m scripts.evaluate_raw_v4_docshadow "$split" \
+    --edge 512 --model "$root/third-party-baselines/docshadow_sd7k.onnx" \
+    --output "$root/eval-docshadow-safe-512/$split"
+done
+```
+
 ## Inspect the classical baseline from photo to scan
 
 For approximately white paper the bounded classical baseline is now

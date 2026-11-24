@@ -109,6 +109,18 @@ def compact(path, arms, baseline):
         for arm in arms
         if arm in data.get("light_field", {})
     }
+    # Archives without a reflectance target can still report the magnitude
+    # and provenance of the requested field, not its restoration accuracy.
+    if data.get("split") == "warpdoc" and all("gain_p90" in row for row in rows):
+        result["requested_log_gain_p90_by_case"] = {
+            row["case"]: {
+                "source_sha256": row["source_sha256"],
+                "p90": {
+                    arm: row["gain_p90"][arm] for arm in arms if arm in row["gain_p90"]
+                },
+            }
+            for row in rows
+        }
     return result
 
 
