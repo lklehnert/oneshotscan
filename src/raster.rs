@@ -27,12 +27,31 @@ pub fn read_photo(path: &Path) -> Result<Mat> {
 }
 
 pub fn write_rgb(path: &Path, height: usize, width: usize, rgb: &[Rgb]) -> Result<()> {
+    fs::write(
+        path,
+        encode_rgb(".png", height, width, rgb, &Vector::new())?,
+    )?;
+    Ok(())
+}
+
+pub fn encode_rgb(
+    extension: &str,
+    height: usize,
+    width: usize,
+    rgb: &[Rgb],
+    parameters: &Vector<i32>,
+) -> Result<Vec<u8>> {
     let bgr: Vec<_> = rgb
         .iter()
         .map(|&[r, g, b]| Vec3b::from([byte(b), byte(g), byte(r)]))
         .collect();
     let mat = Mat::new_rows_cols_with_data(height as i32, width as i32, &bgr)?;
-    write_png(path, &mat)
+    let mut bytes = Vector::new();
+    ensure!(
+        imgcodecs::imencode(extension, &mat, &mut bytes, parameters)?,
+        "could not encode {extension}"
+    );
+    Ok(bytes.to_vec())
 }
 
 pub fn write_mask(path: &Path, height: usize, width: usize, mask: &[bool]) -> Result<()> {

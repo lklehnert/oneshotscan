@@ -1,4 +1,7 @@
 /target/
+/.build/
+/oneshotscan
+/oneshotscan.tmp
 /models/
 /.venv/
 /artifacts/

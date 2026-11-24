@@ -2,52 +2,71 @@
 
 ## Build the scanner
 
-Install Rust, OpenCV 4 development headers (`core`, `imgproc`, `imgcodecs`),
-`pkg-config`, libclang, and a C++ toolchain. For example, on Fedora:
+On Linux x86-64, install stable Rust, Python 3.12 with `venv`, GNU Make 4.3 or
+newer, CMake, Ninja, pkg-config, libclang, and a C/C++ toolchain with static
+glibc and libstdc++. For example, on Ubuntu 24.04 (with Rust installed via rustup):
 
 ```sh
-sudo dnf install rust cargo gcc-c++ clang-devel opencv-devel pkgconf-pkg-config
-cargo build --release --locked
+sudo apt-get install git curl make binutils cmake ninja-build pkg-config \
+  libclang-dev g++ libc6-dev python3.12-venv
+git clone https://github.com/lehlud/oneshotscan.git
+cd oneshotscan
+make
 ```
 
-Use the CPU shared library from an [ONNX Runtime release](https://github.com/microsoft/onnxruntime/releases)
-(1.22 or newer in the 1.x series; tested with 1.23.2). Pass its path to the CLI
-as `--ort-library`.
+The first build downloads the verified native libraries and checkpoint inputs,
+creates a training environment, and downloads just the required RGB images and
+annotations from the UVDoc training archive. It fine-tunes the two prediction
+heads starting from the upstream weights, exports ONNX graphs, and links them
+into `./oneshotscan`. Allow several GB of free build space and an internet
+connection for the first build. You can copy the executable elsewhere and scan
+offline without installing any libraries or model files for CPU use.
 
-## Prepare the models once
+## Train and build again
 
-The model checkpoints are not bundled. The conversion tool downloads the pinned
-upstream model definitions and verifies the SHA-256 of each definition and of
-the local checkpoint before loading it. Scanning itself is offline and does not
-require Python or PyTorch.
+An unchanged second `make` does not retrain or rebuild. `make train` stops
+after producing the models and `.build/models/training.json`, which records
+the subset, optimization steps, validation scores, and model hashes. Use
+`make TRAIN_SAMPLES=128 TRAIN_EPOCHS=2` to change the training budget. The
+default is 64 samples and one epoch. Dataset byte ranges and checkpoint
+downloads are cached in `.build/training-data/`.
 
-The conversion was tested with Python 3.12, PyTorch 2.7.1, and ONNX 1.18.0.
-Run these commands from the repository root:
+To train with CUDA, use an environment with CUDA-enabled PyTorch and the
+packages in `tools/training-requirements.txt`, then run
+`make TRAIN_PYTHON=/path/to/python TRAIN_DEVICE=cuda`. The environment built
+automatically by Make uses CPU PyTorch. `make test` checks the Rust code without
+running training. Push to `deploy` to train and package a release; the build
+identifier uses the first 10 SHA characters and the commit date (`YYYY-MM-DD`).
 
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install onnx==1.18.0
+## Scan with a GPU
 
-mkdir -p models
-curl -fL --max-filesize 32158393 -o models/uvdoc.pkl \
-  https://raw.githubusercontent.com/tanguymagne/UVDoc/4c9b82b537057aff2526e6dd118a847cdd072e82/model/best_model.pkl
-curl -fL --max-filesize 712981585 -o models/mbd.pkl \
-  https://huggingface.co/spaces/qubvel-hf/documents-restoration/resolve/e9d734906ea26ec569a8daeac0bfd14f495990ab/data/MBD/checkpoint/mbd.pkl
+The Linux executable needs no GPU drivers for CPU use. In automatic mode it
+can use an NVIDIA GPU with an installed CUDA build of ONNX Runtime (API 22,
+ONNX Runtime 1.22 or compatible newer 1.x), plus that build's required driver,
+CUDA and cuDNN libraries. The standalone executable carries a dynamically
+linked worker for this optional path. GPU mode stages the worker and embedded
+models in a private temporary directory; use an executable `TMPDIR` with at
+least 300 MB free. If the worker is unavailable or CUDA inference fails,
+`auto` retries with the static CPU runtime.
 
-python tools/export-models.py uvdoc models/uvdoc.pkl models/uvdoc.onnx
-python tools/export-models.py mbd models/mbd.pkl models/mbd.onnx
-```
-
-The scanner looks in `models/` by default. Use `--models` to point to another
-folder. Use only trusted model and runtime files.
+Use `--device cpu` to skip GPU discovery, or `--device gpu` to require CUDA
+instead of falling back. Set `--gpu-library /path/to/libonnxruntime.so` (or
+`ONESHOTSCAN_GPU_LIBRARY`) if the trusted runtime is not on the library path.
 
 ## Output files
 
-The CLI creates a new output directory; it never overwrites an existing one.
-The default long edge is 2400 pixels. `--rotate` applies a counterclockwise
-reading-orientation adjustment after EXIF rotation.
+Given a JPEG or PNG photo, the scanner saves `<image stem>.scan.pdf` beside
+the input. It embeds a JPEG at quality 88 by default; use `--jpeg-quality` to
+adjust it and `--dpi` to set its physical size without resampling. `--long-edge`
+controls the pixel resolution (default 2400). `--rotate` applies a
+counterclockwise reading-orientation adjustment after EXIF rotation.
+
+Use `--raw-output` to save `<image stem>.scan.png` instead, with the same
+geometry and light correction but lossless encoding. Use `--output PATH` for
+a custom location. Existing files are protected unless you pass `--overwrite`;
+the input is always protected.
+
+For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 
 | File | Contents |
 | --- | --- |
@@ -57,7 +76,7 @@ reading-orientation adjustment after EXIF rotation.
 | `lighting-support.png` | White where valid pixels also project onto predicted paper. |
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
-| `pipeline.json` | Dimensions, rotation, pose-rescue decision and support counts. |
+| `pipeline.json` | Inference device, dimensions, rotation, pose-rescue decision and support counts. |
 
 The correction operates on the linearized source samples before PNG
 quantization. It assumes mostly neutral paper. Tinted stock and large dark

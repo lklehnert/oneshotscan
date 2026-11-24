@@ -1,6 +1,8 @@
+mod device;
 mod geometry;
 mod illumination;
 mod models;
+mod pdf;
 mod raster;
 
 use std::{
@@ -18,6 +20,7 @@ use opencv::{
 use serde::Serialize;
 
 use crate::{
+    device::Device,
     geometry::Grid,
     raster::{Bilinear, Rgb, unit_position},
 };
@@ -35,23 +38,47 @@ enum Rotation {
 }
 
 #[derive(Parser)]
-#[command(version, about)]
+#[command(version = option_env!("ONESHOTSCAN_BUILD_ID").unwrap_or("development build"), about)]
 struct Args {
     /// Original document photograph (single EXIF-oriented RGB image).
-    #[arg(long)]
+    #[arg(value_name = "IMAGE")]
     image: PathBuf,
 
-    /// Create a new directory for the corrected scan and diagnostics.
-    #[arg(long)]
-    output: PathBuf,
+    /// Output path (default: <image stem>.scan.pdf beside the input).
+    #[arg(short, long)]
+    output: Option<PathBuf>,
 
-    /// Directory containing uvdoc.onnx and mbd.onnx.
-    #[arg(long, default_value = "models")]
-    models: PathBuf,
-
-    /// Path to the ONNX Runtime shared library (1.22 or newer in the 1.x series).
+    /// Write a lossless corrected PNG instead of PDF.
     #[arg(long)]
-    ort_library: PathBuf,
+    raw_output: bool,
+
+    /// JPEG quality in the PDF (1–100).
+    #[arg(long, default_value_t = 88, value_parser = clap::value_parser!(u8).range(1..=100))]
+    jpeg_quality: u8,
+
+    /// Also write the PNGs, masks, illumination field and metadata here.
+    #[arg(long)]
+    artifacts: Option<PathBuf>,
+
+    /// Replace an existing output (never the input image).
+    #[arg(long)]
+    overwrite: bool,
+
+    /// Resolution for PDF placement, without resampling the scan.
+    #[arg(long, default_value_t = 300, value_parser = clap::value_parser!(u16).range(36..=2400))]
+    dpi: u16,
+
+    /// Use an external pair of ONNX models instead of the embedded pair.
+    #[arg(long)]
+    models: Option<PathBuf>,
+
+    /// Select automatic, CPU-only, or required CUDA inference.
+    #[arg(long, value_enum, default_value = "auto")]
+    device: Device,
+
+    /// Path to an installed CUDA ONNX Runtime library, if needed.
+    #[arg(long)]
+    gpu_library: Option<PathBuf>,
 
     /// Counterclockwise reading-orientation adjustment after EXIF orientation.
     #[arg(long, value_enum, default_value = "0")]
@@ -71,6 +98,7 @@ struct Receipt {
     schema: u32,
     geometry: &'static str,
     light: &'static str,
+    inference_device: &'static str,
     source_hw: [usize; 2],
     output_hw: [usize; 2],
     grid_hw: [usize; 2],
@@ -94,11 +122,46 @@ fn main() -> Result<()> {
     run(Args::parse())
 }
 
-fn run(args: Args) -> Result<()> {
-    match fs::symlink_metadata(&args.output) {
-        Ok(_) => anyhow::bail!("output already exists: {}", args.output.display()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => return Err(e.into()),
+fn run(mut args: Args) -> Result<()> {
+    let worker = device::worker_mode();
+    ensure!(
+        !cfg!(feature = "cuda-worker") || worker,
+        "invoke the standalone oneshotscan executable, not its CUDA worker"
+    );
+
+    if worker {
+        args.device = Device::Gpu;
+        args.models = args.models.or_else(device::worker_models);
+        args.output = Some(device::worker_output().context("missing CUDA worker staging path")?);
+        args.artifacts = device::worker_artifacts();
+        args.overwrite = false;
+    }
+
+    let output = match args.output {
+        Some(ref output) => output.clone(),
+        None => default_output(&args.image, args.raw_output)?,
+    };
+
+    check_output(&args.image, &output, args.overwrite)?;
+    if let Some(directory) = &args.artifacts {
+        ensure!(
+            directory != &output,
+            "scan output and diagnostic directory must differ"
+        );
+        check_output(&args.image, directory, false)?;
+    }
+
+    if !worker
+        && device::delegate(
+            args.device,
+            args.gpu_library.as_deref(),
+            args.models.as_deref(),
+            &output,
+            args.artifacts.as_deref(),
+            args.overwrite,
+        )?
+    {
+        return Ok(());
     }
 
     core::set_num_threads(i32::from(args.threads))?;
@@ -107,11 +170,30 @@ fn run(args: Args) -> Result<()> {
     let turns = args.rotate as usize;
     let oriented = raster::rotate(&photo, turns)?;
 
-    let mut models =
-        models::Models::load(&args.models, usize::from(args.threads), &args.ort_library)?;
-    let mask = models.predict_mask(&oriented)?;
-    let prediction = geometry::localized(&mut models, &float_rgb(&oriented)?, &mask)?;
-    drop(models);
+    let oriented_float = float_rgb(&oriented)?;
+    let infer = |gpu| -> Result<_> {
+        let mut models =
+            models::Models::load(args.models.as_deref(), usize::from(args.threads), gpu)?;
+        let mask = models.predict_mask(&oriented)?;
+        let prediction = geometry::localized(&mut models, &oriented_float, &mask)?;
+        Ok((mask, prediction))
+    };
+
+    let mut gpu = match device::initialize(args.device, args.gpu_library.as_deref()) {
+        Err(error) if worker => device::worker_failure(error),
+        result => result?,
+    };
+    let (mask, prediction) = match infer(gpu) {
+        Err(error) if worker => device::worker_failure(error),
+        Err(error) if gpu && matches!(args.device, Device::Auto) => {
+            eprintln!("GPU scan failed; retrying on CPU ({error:#})");
+            gpu = false;
+            infer(false)?
+        }
+        result => result?,
+    };
+
+    drop(oriented_float);
     drop(oriented);
 
     let (grid, source_mask) = geometry::source_coordinates(prediction.grid, &photo, &mask, turns)?;
@@ -124,10 +206,44 @@ fn run(args: Args) -> Result<()> {
 
     let raw = render(&grid, &float_rgb(&photo)?, &source_mask, width, height)?;
     let correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
+
+    let written = if args.raw_output {
+        pdf::publish(&output, args.overwrite, |file| {
+            let png = raster::encode_rgb(
+                ".png",
+                height,
+                width,
+                &correction.image,
+                &core::Vector::new(),
+            )?;
+            file.write_all(&png)?;
+            Ok(())
+        })
+    } else {
+        let options = pdf::PdfOptions {
+            dpi: args.dpi,
+            quality: args.jpeg_quality,
+        };
+        pdf::save(
+            &output,
+            width,
+            height,
+            options,
+            &correction.image,
+            args.overwrite,
+        )
+    };
+    written.with_context(|| format!("writing {}", output.display()))?;
+    println!("{}", output.display());
+
+    let Some(artifacts) = args.artifacts else {
+        return Ok(());
+    };
     let receipt = Receipt {
         schema: 1,
         geometry: "localized-uvdoc",
         light: "classical",
+        inference_device: if gpu { "cuda" } else { "cpu" },
         source_hw: [photo.rows() as usize, photo.cols() as usize],
         output_hw: [height, width],
         grid_hw: [grid.height, grid.width],
@@ -141,8 +257,8 @@ fn run(args: Args) -> Result<()> {
         illumination_units: "dimensionless linear RGB effective transmission, reciprocal applied gain",
     };
 
-    fs::create_dir(&args.output).with_context(|| format!("creating {}", args.output.display()))?;
-    let path = |name: &str| args.output.join(name);
+    fs::create_dir(&artifacts).with_context(|| format!("creating {}", artifacts.display()))?;
+    let path = |name: &str| artifacts.join(name);
     raster::write_rgb(&path("corrected.png"), height, width, &correction.image)?;
     raster::write_rgb(&path("scan.png"), height, width, &raw.image)?;
     raster::write_mask(&path("valid.png"), height, width, &raw.valid)?;
@@ -167,6 +283,34 @@ fn run(args: Args) -> Result<()> {
         path("pipeline.json"),
         serde_json::to_string_pretty(&receipt)? + "\n",
     )?;
+    Ok(())
+}
+
+fn default_output(input: &Path, png: bool) -> Result<PathBuf> {
+    let mut name = input
+        .file_stem()
+        .context("input path has no filename")?
+        .to_os_string();
+    name.push(if png { ".scan.png" } else { ".scan.pdf" });
+    Ok(input.with_file_name(name))
+}
+
+fn check_output(input: &Path, output: &Path, overwrite: bool) -> Result<()> {
+    match fs::symlink_metadata(output) {
+        Ok(meta) => {
+            ensure!(
+                overwrite && meta.is_file(),
+                "output already exists: {}",
+                output.display()
+            );
+            ensure!(
+                fs::canonicalize(output)? != fs::canonicalize(input)?,
+                "cannot overwrite the input image"
+            );
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(e.into()),
+    }
     Ok(())
 }
 

@@ -12,8 +12,12 @@ The runtime uses OpenCV and ONNX Runtime. Model assets are obtained separately:
   are used.
 
 The original [UVDoc], [DocRes], and [DeepLab] copyright and license texts are
-retained in `licenses/`. Model weights and benchmark images are not distributed
-with the scanner. The README examples use synthetic inputs created for this repo.
+retained in `licenses/`. The release executable embeds ONNX weights fine-tuned
+on a subset of the UVDoc training release, with details in `training.json`.
+Release archives also contain notices for the linked runtime libraries. To
+rebuild from source, see `tools/README.md` in the repository at the release tag.
+Training captures and benchmark images are not included in releases. The README
+examples use synthetic inputs created for this repo.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt

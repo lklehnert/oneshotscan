@@ -24,16 +24,19 @@ see it full size.
 
 *A crease and a brightness gradient in the same shot.* [Try this input](docs/examples/crease-input.jpg)
 
-## Make your first scan
+## From photo to PDF in one command
 
-[Build the Rust CLI and prepare the models](tools/README.md), then run:
+Grab the Linux x86-64 binary from [Releases](https://github.com/lehlud/oneshotscan/releases),
+or install the [build dependencies](tools/README.md), clone the repo and run
+`make`. The models are built into the executable. No Python, model downloads,
+or internet connection when you scan.
 
 ```sh
-target/release/oneshotscan \
-  --image photo.jpg --output my-scan \
-  --ort-library /path/to/libonnxruntime.so
+./oneshotscan photo.jpg               # photo.scan.pdf
+./oneshotscan photo.jpg --raw-output  # photo.scan.png (lossless)
 ```
 
-Open `my-scan/corrected.png`. You also get the uncorrected scan and the
-estimated illumination field as separate files. For a sideways page, add
-`--rotate 90`. To reproduce the previews, add `--long-edge 1200`.
+Both files go beside the original photo. The PDF uses JPEG compression to
+save space; the PNG keeps every scan pixel. Add `--rotate 90` for a sideways
+page, `--jpeg-quality 95` for a higher-quality PDF, or `--help` for all options.
+To reproduce the preview dimensions, use `--long-edge 1200`.

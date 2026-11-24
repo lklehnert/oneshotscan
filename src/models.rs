@@ -6,7 +6,7 @@ use opencv::{
     imgproc,
     prelude::*,
 };
-use ort::{session::Session, value::Tensor};
+use ort::{execution_providers::CUDAExecutionProvider, session::Session, value::Tensor};
 
 use crate::geometry::Grid;
 
@@ -20,20 +20,27 @@ pub struct Models {
 }
 
 impl Models {
-    pub fn load(models: &Path, threads: usize, runtime: &Path) -> Result<Self> {
-        ensure!(
-            runtime.is_file(),
-            "ONNX Runtime library not found at {}",
-            runtime.display()
-        );
-        ort::init_from(runtime.display().to_string()).commit()?;
-
+    pub fn load(models: Option<&Path>, threads: usize, gpu: bool) -> Result<Self> {
         let load = |file: &str| -> Result<_> {
-            let path = models.join(file);
-            Session::builder()?
-                .with_intra_threads(threads)?
-                .commit_from_file(&path)
-                .with_context(|| format!("could not load {}", path.display()))
+            let mut session = Session::builder()?.with_intra_threads(threads)?;
+            if gpu {
+                let cuda = CUDAExecutionProvider::default()
+                    .with_tf32(false)
+                    .build()
+                    .error_on_failure();
+                session = session.with_execution_providers([cuda])?;
+            }
+
+            if let Some(directory) = models {
+                let path = directory.join(file);
+                return session
+                    .commit_from_file(&path)
+                    .with_context(|| format!("could not load {}", path.display()));
+            }
+
+            session
+                .commit_from_memory(embedded(file)?)
+                .with_context(|| format!("could not load embedded {file}"))
         };
 
         Ok(Self {
@@ -156,6 +163,30 @@ impl Models {
         }
         Ok(closed)
     }
+}
+
+#[cfg(feature = "embedded-models")]
+include!(concat!(env!("OUT_DIR"), "/model_symbols.rs"));
+
+#[cfg(feature = "embedded-models")]
+pub(crate) fn embedded(file: &str) -> Result<&'static [u8]> {
+    // build.rs generates matching declarations and immutable ELF data symbols.
+    Ok(match file {
+        "uvdoc.onnx" => unsafe { &ONESHOTSCAN_GRID },
+        "mbd.onnx" => unsafe { &ONESHOTSCAN_PAPER },
+        _ => anyhow::bail!("unknown model {file}"),
+    })
+}
+
+#[cfg(feature = "embedded-cuda-worker")]
+pub(crate) fn worker_image() -> &'static [u8] {
+    // This immutable ELF symbol is emitted and sized by build.rs.
+    unsafe { &ONESHOTSCAN_WORKER }
+}
+
+#[cfg(not(feature = "embedded-models"))]
+fn embedded(_file: &str) -> Result<&'static [u8]> {
+    anyhow::bail!("this development build has no embedded models; pass --models or build with make")
 }
 
 fn planar<T: Copy>(pixels: &[VecN<T, 3>], convert: impl Fn(T) -> f32) -> Vec<f32> {
