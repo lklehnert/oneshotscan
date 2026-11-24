@@ -126,7 +126,7 @@ fn run(args: Args) -> Result<()> {
     let correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
     let receipt = Receipt {
         schema: 1,
-        geometry: "v4-localized",
+        geometry: "localized-uvdoc",
         light: "classical",
         source_hw: [photo.rows() as usize, photo.cols() as usize],
         output_hw: [height, width],

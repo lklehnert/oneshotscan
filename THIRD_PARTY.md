@@ -12,8 +12,8 @@ The runtime uses OpenCV and ONNX Runtime. Model assets are obtained separately:
   are used.
 
 The original [UVDoc], [DocRes], and [DeepLab] copyright and license texts are
-retained in `licenses/` and in the pinned snapshot used for conversion. No model
-weights or dataset images are distributed in the current tree.
+retained in `licenses/`. Model weights and benchmark images are not distributed
+with the scanner. The README examples use synthetic inputs created for this repo.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
