@@ -20,7 +20,10 @@ from oneshotscan.pipeline.raw_scan import output_size, render_raw
 from research.raw_v4_followup.light import projected_paper
 from research.raw_v4_methods.anchor_fusion import fuse_anchored
 from research.raw_v4_methods.crease_ridge import ridge_residual
-from research.raw_v4_methods.directional_crease import crease_detail
+from research.raw_v4_methods.directional_crease import (
+    compare_crease_detail,
+    crease_detail,
+)
 from research.raw_v4_methods.envelope_refine import refine_envelope
 from research.raw_v4_methods.glyph_light import refine_glyphs
 from research.raw_v4_methods.intrinsic import (
@@ -45,6 +48,14 @@ from scripts.evaluate_raw_v4_regional import EXTERNAL, _fit, _read, score, sha25
 BASELINES = ("raw", "classical", "bounded-classical", "chroma-global")
 
 
+def crease_arms(corrected, support, *, verify_contrast):
+    if verify_contrast:
+        shape, checked = compare_crease_detail(corrected, support)
+        return {"directional": shape, "directional-contrast": checked}
+
+    return {"directional": crease_detail(corrected, support)}
+
+
 def restoration(
     photo,
     paper,
@@ -57,11 +68,20 @@ def restoration(
     refine=False,
     glyphs=False,
     directional=False,
+    verify_contrast=False,
     anchored=False,
 ):
     output, gains = {}, {}
     evidence = normalize_illumination(raw, support) if refine or anchored else None
     no_exterior = bool(np.all(paper))
+
+    def add_crease(name, corrected, prior):
+        for suffix, residual in crease_arms(
+            corrected, support, verify_contrast=verify_contrast
+        ).items():
+            fitted = render_field(raw, support, prior + residual[..., None])
+            output[f"{name}-{suffix}"] = fitted.corrected
+            gains[f"{name}-{suffix}"] = fitted.requested_log_gain
 
     for name, (model, edge, mode) in models.items():
         context_modes = (True, False) if uses_context(mode) else (False,)
@@ -90,11 +110,8 @@ def restoration(
                     output[f"{arm}-glyphs"] = fitted.corrected
                     gains[f"{arm}-glyphs"] = fitted.requested_log_gain
 
-                if directional:
-                    residual = crease_detail(restored.corrected, support)
-                    fitted = render_field(raw, support, log_gain + residual[..., None])
-                    output[f"{arm}-directional"] = fitted.corrected
-                    gains[f"{arm}-directional"] = fitted.requested_log_gain
+                if directional or verify_contrast:
+                    add_crease(arm, restored.corrected, log_gain)
 
                 if anchored:
                     fused = fuse_anchored(raw, support, log_gain, evidence=evidence)
@@ -103,13 +120,11 @@ def restoration(
                         output[f"{arm}-{suffix}"] = fitted.corrected
                         gains[f"{arm}-{suffix}"] = fitted.requested_log_gain
 
-                    if directional:
+                    if directional or verify_contrast:
                         name_fused = f"{arm}-anchored-spatial"
-                        residual = crease_detail(output[name_fused], support)
-                        prior = fused["anchored-spatial"] + residual[..., None]
-                        fitted = render_field(raw, support, prior)
-                        output[f"{name_fused}-directional"] = fitted.corrected
-                        gains[f"{name_fused}-directional"] = fitted.requested_log_gain
+                        add_crease(
+                            name_fused, output[name_fused], fused["anchored-spatial"]
+                        )
 
                 if refine:
                     variants = refine_envelope(
@@ -142,6 +157,7 @@ def evaluate_image(
     refine=False,
     glyphs=False,
     directional=False,
+    verify_contrast=False,
     anchored=False,
 ):
     if full_rectangle:
@@ -167,6 +183,7 @@ def evaluate_image(
         refine=refine,
         glyphs=glyphs,
         directional=directional,
+        verify_contrast=verify_contrast,
         anchored=anchored,
     )
     for restored in learned.values():
@@ -287,6 +304,7 @@ def archive_cases(args, models):
             refine=args.refine_envelope,
             glyphs=args.refine_glyphs,
             directional=args.refine_crease,
+            verify_contrast=args.verify_crease_contrast,
             anchored=args.fuse_anchor,
         )
         record = {
@@ -358,9 +376,14 @@ def paired_brighten_bound(raw, target, shadow):
     }
 
 
-def paired_inputs(dataset, pairs, *, selected=None):
-    """Read the registered, pinned paired test inputs for any comparison arm."""
+def paired_inputs(dataset, pairs, *, selected=None, partition="test", edge=760):
+    """Read registered inputs from a pinned test or Kligler training split."""
     count, expected = EXTERNAL[dataset]
+    if (dataset, partition) == ("Kligler", "train"):
+        count = 272
+    elif partition != "test":
+        raise ValueError("Only the Kligler training partition is supported")
+
     path = pairs / (dataset.lower() + ".zip")
     if sha256(path) != expected:
         raise ValueError(f"Unexpected {dataset} archive")
@@ -371,7 +394,8 @@ def paired_inputs(dataset, pairs, *, selected=None):
             names = [
                 n
                 for n in archive.namelist()
-                if n.startswith(f"{dataset}/test/{role}/") and not n.endswith("/")
+                if n.startswith(f"{dataset}/{partition}/{role}/")
+                and not n.endswith("/")
             ]
             roles[role] = {Path(n).stem: n for n in names}
             if len(names) != count or len(roles[role]) != count:
@@ -394,8 +418,8 @@ def paired_inputs(dataset, pairs, *, selected=None):
             ):
                 raise ValueError(f"Unregistered {dataset}/{case}")
 
-            photo, target = _fit(raw), _fit(target)
-            shadow = _fit(flags, mask=True) >= 0.5
+            photo, target = _fit(raw, edge), _fit(target, edge)
+            shadow = _fit(flags, edge, mask=True) >= 0.5
             yield case, photo, target, shadow
 
 
@@ -419,6 +443,7 @@ def paired(args, models):
             "refine": args.refine_envelope,
             "glyphs": args.refine_glyphs,
             "directional": args.refine_crease,
+            "verify_contrast": args.verify_crease_contrast,
             "anchored": args.fuse_anchor,
         }
         images, _, _, _ = evaluate_image(photo, mask, xy, (h, w), models, **options)
@@ -473,6 +498,7 @@ def synthetic(args, models):
                 refine=args.refine_envelope,
                 glyphs=args.refine_glyphs,
                 directional=args.refine_crease,
+                verify_contrast=args.verify_crease_contrast,
                 anchored=args.fuse_anchor,
             )
             flat, target_valid = render_raw(target, xy, shape)
@@ -575,6 +601,7 @@ def main():
     parser.add_argument("--refine-envelope", action="store_true")
     parser.add_argument("--refine-glyphs", action="store_true")
     parser.add_argument("--refine-crease", action="store_true")
+    parser.add_argument("--verify-crease-contrast", action="store_true")
     parser.add_argument("--fuse-anchor", action="store_true")
     parser.add_argument(
         "--audit-case",
@@ -646,6 +673,7 @@ def main():
             "-ridge",
             "-glyphs",
             "-directional",
+            "-directional-contrast",
             "-anchored-detail",
             "-anchored-spatial",
             "-anchored-budget",
@@ -679,6 +707,7 @@ def main():
                 "envelope": args.refine_envelope,
                 "glyphs": args.refine_glyphs,
                 "directional": args.refine_crease,
+                "verify_contrast": args.verify_crease_contrast,
                 "anchored": args.fuse_anchor,
                 **({"bounds_only": True} if args.bounds_only else {}),
                 **({"audit_only": sorted(args.audit_case)} if args.audit_only else {}),

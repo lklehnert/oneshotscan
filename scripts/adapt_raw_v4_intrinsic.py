@@ -209,15 +209,25 @@ def main():
     parser.add_argument("--steps", type=int, default=1800)
     parser.add_argument(
         "--recipe",
-        choices=("paired", "relight", "capture", "context", "material"),
+        choices=(
+            "paired",
+            "relight",
+            "capture",
+            "context",
+            "material",
+            "material-paired",
+        ),
         default="paired",
     )
     parser.add_argument("--captures", type=Path)
     args = parser.parse_args()
-    captures_recipe = args.recipe in ("capture", "context", "material")
+    context_recipe = args.recipe in ("context", "material", "material-paired")
+    material_recipe = args.recipe in ("material", "material-paired")
+    augment_real_material = args.recipe == "material-paired"
+    captures_recipe = args.recipe == "capture" or context_recipe
     if captures_recipe != (args.captures is not None):
         parser.error(
-            "Specify --captures exactly for the capture, context, or material recipe"
+            "Specify --captures for capture, context, and material recipes only"
         )
 
     if not torch.cuda.is_available():
@@ -270,12 +280,12 @@ def main():
             replays=4,
         )
 
-    context_recipe = args.recipe in ("context", "material")
-    material_recipe = args.recipe == "material"
     if context_recipe:
         intervention_rng = torch.Generator().manual_seed(21871)
     if material_recipe:
         material_rng = torch.Generator().manual_seed(40457)
+    if augment_real_material:
+        real_material_rng = torch.Generator().manual_seed(40501)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=1.2e-4, weight_decay=4e-4)
     scheduler = (
@@ -327,15 +337,28 @@ def main():
                 output.float(), changed, depth, image, mask
             )
 
-        if material_recipe and source is not train and step % 4 in (1, 2):
-            depth = material_depth(mask, generator=material_rng)
+        material_step = step % 4 in (1, 2) and (
+            (material_recipe and source is not train)
+            or (augment_real_material and source is train)
+        )
+        if material_step:
+            # On real pairs (including clean replays), a reflectance edit
+            # must not alter the light ratio. Keep the synthetic RNG stream
+            # unchanged for comparison with the original material recipe.
+            generator = real_material_rng if source is train else material_rng
+            depth = material_depth(mask, generator=generator)
             printed = material_view(presented, depth)
             target_printed = material_view(target, depth)
             with torch.autocast("cuda"):
                 changed = model(printed, mask).float()
 
             objective = training_objective(
-                changed, gain, printed, target_printed, mask, detail_weight=0.20
+                changed,
+                gain,
+                printed,
+                target_printed,
+                mask,
+                detail_weight=detail_weight,
             )
             invariant = differential_loss(
                 output.float(), changed, torch.zeros_like(mask), printed, mask

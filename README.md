@@ -73,6 +73,9 @@ and simulated surface lighting, including mixed and isolated crease failures.
 The [light refinement study](docs/raw-v4-light-refinement.md) separates spatial
 shadow correction from the choice of a paper exposure and tests finer evidence
 from the original photograph and its unwarped scan.
+The [print-preservation experiments](docs/raw-v4-light-material.md) test whether
+the light field stays stable when the page material changes, alongside real
+shadow-pair results and a separate signed exposure adjustment.
 The [mixed-light tests](docs/raw-v4-light-detail.md) measure response to
 known light changes on original photographs, including the center of narrow
 creases; they also document the opt-in bounded classical field export.

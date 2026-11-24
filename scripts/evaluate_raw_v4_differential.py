@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--no-refine-envelope", action="store_true")
     parser.add_argument("--refine-crease", action="store_true")
+    parser.add_argument("--verify-crease-contrast", action="store_true")
     parser.add_argument("--fuse-anchor", action="store_true")
     parser.add_argument("--warpdoc", type=Path, default=Path("data/warpdoc-check-v2"))
     args = parser.parse_args()
@@ -93,6 +94,7 @@ def main():
     options = {
         "refine": not args.no_refine_envelope,
         "directional": args.refine_crease,
+        "verify_contrast": args.verify_crease_contrast,
         "anchored": args.fuse_anchor,
     }
     args.output.mkdir(parents=True, exist_ok=False)
@@ -145,8 +147,10 @@ def main():
 
             if kind == "mixed" and case in {"fold-0001", "rotate-0000"}:
                 selected = ["raw", "bounded-classical", "relative-rgb-gated", *models]
-                if args.refine_crease:
+                if args.refine_crease or args.verify_crease_contrast:
                     selected.extend(f"{name}-directional" for name in models)
+                if args.verify_crease_contrast:
+                    selected.extend(f"{name}-directional-contrast" for name in models)
                 comparison(
                     args.output / f"{case}-{kind}.png",
                     [
