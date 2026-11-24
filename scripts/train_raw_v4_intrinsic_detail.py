@@ -42,17 +42,16 @@ def cache_prior(model, dataset, context):
 def cache_relighting(model, dataset, context, seed):
     count, _, edge, _ = dataset[0].shape
     generator = torch.Generator().manual_seed(seed)
-    photo = torch.empty_like(dataset[0])
-    prior = torch.empty_like(dataset[-1])
-    depth = torch.empty(
-        (count, 1, edge, edge), device=photo.device, dtype=torch.float16
-    )
+    # Keep the second view on the host; only the active crops need VRAM.
+    photo = torch.empty_like(dataset[0], device="cpu")
+    prior = torch.empty_like(dataset[-1], device="cpu")
+    depth = torch.empty((count, 1, edge, edge), dtype=torch.float16)
 
-    for start in range(0, count, 8):
-        selection = slice(start, start + 8)
+    for start in range(0, count, 4):
+        selection = slice(start, start + 4)
         image, mask, _, _ = batch(dataset[:4], selection)
         field = attenuation_fields(
-            len(image), edge, generator=generator, device=photo.device
+            len(image), edge, generator=generator, device=image.device
         )
         relit = (darken(image, field) * 255).round().to(torch.uint8)
         presented = with_context(relit.float() / 255, mask, enabled=context)
@@ -134,7 +133,10 @@ def validate_relighting(model, dataset, augmentation, context):
     for start in range(0, len(dataset[0]), 4):
         ids = slice(start, start + 4)
         image, mask, _, _, prior = subset(dataset, ids)
-        photo, depth, relit_prior = (a[ids].float() for a in augmentation)
+        photo, depth, relit_prior = (
+            array[ids].to(device=image.device, dtype=torch.float32)
+            for array in augmentation
+        )
         original = with_context(image, mask, enabled=context)
         relit = with_context(photo / 255, mask, enabled=context)
         with torch.autocast("cuda"):
@@ -249,8 +251,9 @@ def main():
                 (output - gain).abs(), detail_weights(gain, mask)
             )
         elif args.equivariance:
-            photo, depth, relit_prior = crop_arrays(
-                interventions, indices, origins, 128
+            photo, depth, relit_prior = (
+                array.to(image.device)
+                for array in crop_arrays(interventions, indices, origins, 128)
             )
             if axes:
                 photo, depth, relit_prior = (

@@ -19,6 +19,9 @@ METRICS = (
     "nonshadow_mae",
     "crease_rgb_mae",
     "unshaded_rgb_mae",
+    "changed_rgb_mae",
+    "unchanged_rgb_mae",
+    "delta_log_mae",
     "new_saturation",
 )
 

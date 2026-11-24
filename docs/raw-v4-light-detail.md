@@ -105,6 +105,13 @@ but the raw scan still has lower *exposure-aligned* error on those surfaces
 (.03129 vs .04666), and V6 leaves more shadow on the internal three-way mix.
 Neither is a general upgrade. The [compact report](data/raw-v4-light-detail/capture-resolution-summary.json)
 includes checkpoint hashes, per-profile numbers, p95 and named regressions.
+On UVDoc50, v2, v5 and v6 score .14723, .15725 and .16153 respectively,
+versus .05230 for bounded classical. V6 improves the exposure-aligned score
+over v2 (.08873 vs .09336), not the absolute score. The UVDoc target is a
+composition using a blank capture, not a measurement of physical reflectance.
+The [archive report](data/raw-v4-light-detail/capture-resolution-archive-summary.json)
+does not rank the twelve original WarpDoc photos by RGB error: there is no
+registered reflectance measurement for those photos.
 
 ### Crease tracing and exposure-anchored fusion
 
@@ -127,6 +134,68 @@ An isolated printed gray band can still look like a shadow. The unit tests
 cover warm paper under mixed attenuation and identity on flat tint, not
 generalization. Neither of these research flags changes the live pipeline.
 
+The `anchored-budget` arm redistributes the prior's mean log gain instead of
+letting the envelope change that mean. A scalar offset solves a constrained
+balance on the active paper support; gains may not fall below one, and the
+offset does not alter prior chroma. The conserved budget is before rendering:
+headroom and gain limits can change the mean of the applied field.
+
+| Test set (sRGB MAE) | v2 | Anchored spatial | Anchored budget |
+| --- | ---: | ---: | ---: |
+| Kligler, 28 real pairs | .08594 | .07168 | — |
+| Jung, 20 real pairs | .10094 | .09653 | .10113 |
+| Mixed stress, 192 | .04142 | .04170 | .03989 |
+| Internal step + gradient + crease | .06901 | .07693 | .06389 |
+| Shared step + gradient + crease | .06755 | .08423 | .06289 |
+| Matched materials, no lighting change | .13500 | .13446 | .13642 |
+
+On internal mixed lighting, the budget arm reduces the exposure-aligned
+MAE from .04231 to .01861. The same arm does not recover the clean
+matched-materials case (raw error is zero). Spatial fusion improves both
+sets of real shadowed pairs but increases clean-replay changes, from near
+zero to .01325 on Kligler and from .01514 to .04747 on Jung. Clean Jung
+foreground error also increases for the budget arm (.01595 to .02023), even
+though overall clean error falls slightly. See [per-profile and p95 results](data/raw-v4-light-detail/anchor-summary.json).
+The separate `anchored-gated` experiment requires prior evidence for added
+gain and allows less borrowing far from the prior shadow. It is not a live
+mode or a claim that ambiguous materials can be identified.
+
+### Does the original photo's surroundings help?
+
+`scripts.evaluate_raw_v4_context_counterfactual` uses the same twelve real
+WarpDoc photos, four known attenuation profiles, and the same V4 grids. It
+compares applying the profile everywhere, applying it only to the page and
+a small collar, masking the context at inference, and changing only the
+exterior. The evaluator asserts that the relevant pairs have identical
+bilinear page samples. Each change is scored against that arm's own unrelit
+output. This is a response test, not a claim about the physically correct
+light on the unrelit photograph.
+
+| Injection | Shared | Page/collar only | Masked | Exterior only |
+| --- | ---: | ---: | ---: | ---: |
+| Hard edge | .04454 | .04428 | .03846 | .00976 |
+| Gradient | .04694 | .04412 | .04221 | .01056 |
+| Crease | .01714 | .01710 | .01725 | .00015 |
+| Mixed | .05462 | .05700 | .05878 | .01241 |
+
+Shared context helps the full-page mixed score, but the unchanged part of
+those pages moves more than with the masked input (.05141 vs .02659). It
+also increases gradient error. On the crease center, context beats masking
+(.11494 vs .12660), but virtually the same improvement occurs when the
+applied crease doesn't extend beyond the page/collar (.11468). Exterior-only
+change ought to give zero in this experiment; the nonzero results measure
+spillover into the page, not a gain from observing the surroundings. The
+[counterfactual summary](data/raw-v4-light-detail/context-counterfactual-summary.json)
+contains per-profile worst cases and field errors.
+
+```sh
+PYTHONPATH=src:. python -m scripts.evaluate_raw_v4_context_counterfactual \
+  --device cpu --weights artifacts/raw-v4-intrinsic/train-v2-paired/best.pt \
+  --labels paired --output artifacts/raw-v4-intrinsic/eval-context-counterfactual
+```
+
+### Learned response to changes on the same print
+
 The next learned arm `--equivariance` adds a relative loss on the *same* real
 training photograph under known extra attenuation, including clean replays.
 The base image still supplies absolute/clean supervision. The fine head must
@@ -134,6 +203,9 @@ change its gain by the injected step, gradient, crease, or mixture, without
 changing its prediction where no extra light was removed. Validation uses a
 separate seed and held-out training documents. The real paired crops used for
 this loss do not contain room context; the other simulator examples do.
+The second view is cached in host RAM, and only the active patches or
+validation batches are sent to CUDA. Keeping both views resident exceeded
+the 8 GiB GPU's available memory.
 
 ## Inspect the classical baseline from photo to scan
 

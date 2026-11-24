@@ -1,7 +1,11 @@
 import numpy as np
 
 from oneshotscan.lighting.illumination import linear_to_srgb
-from research.raw_v4_methods.anchor_fusion import fuse_anchored
+from research.raw_v4_methods.anchor_fusion import (
+    _gate_spatial,
+    _lock_exposure,
+    fuse_anchored,
+)
 from research.raw_v4_methods.intrinsic import render_field
 
 
@@ -37,3 +41,36 @@ def test_anchored_stays_identity_on_flat_tinted_paper():
 
     for field in fields.values():
         np.testing.assert_allclose(field, 0, atol=1e-6)
+
+
+def test_exposure_lock_moves_scalar_gain_without_global_or_chromatic_change():
+    prior = np.float32([[[0.1, 0.2, 0.3], [0.3, 0.4, 0.5], [0.2, 0.3, 0.4]]])
+    candidate = np.float32([[0.7, -0.2, 0]])
+    confidence = np.float32([[1, 0.5, 0]])
+
+    locked = _lock_exposure(prior, candidate, confidence)
+    refined = prior + locked[..., None]
+
+    assert locked[0, 0] > 0.17
+    assert locked[0, 1] < -0.17
+    assert locked[0, 2] == 0
+    assert refined.min() >= 0
+    np.testing.assert_allclose(refined.mean(), prior.mean(), atol=1e-5)
+    np.testing.assert_allclose(np.diff(refined), np.diff(prior), atol=1e-6)
+
+
+def test_spatial_gate_rejects_unsupported_gain_on_clean_page():
+    support = np.ones((80, 100), dtype=bool)
+    prior = np.zeros(support.shape, dtype=np.float32)
+    residual = np.full_like(prior, 0.35)
+    residual[30:50, 40:60] = -0.1
+
+    np.testing.assert_array_equal(
+        _gate_spatial(prior, residual, support), np.minimum(residual, 0)
+    )
+
+    prior[:, :25] = 0.35
+    gated = _gate_spatial(prior, residual, support)
+    assert gated[10, 15] == residual[10, 15]
+    assert 0 < gated[10, 95] < 0.30 * residual[10, 95]
+    assert gated[40, 50] == residual[40, 50]

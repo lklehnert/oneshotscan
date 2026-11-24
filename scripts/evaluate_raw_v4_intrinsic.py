@@ -532,6 +532,8 @@ def main():
             "-directional",
             "-anchored-detail",
             "-anchored-spatial",
+            "-anchored-budget",
+            "-anchored-gated",
         )
         if name in models or name.endswith(reserved):
             raise ValueError(f"Repeated or reserved model variant: {name}")
