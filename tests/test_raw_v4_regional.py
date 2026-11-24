@@ -1,6 +1,7 @@
 import numpy as np
 
-from research.raw_v4_followup.light import lighting_variants
+from oneshotscan.lighting.illumination import srgb_to_linear
+from research.raw_v4_followup.light import lighting_variants, projected_paper
 from research.raw_v4_methods.chroma import chroma_fields
 from research.raw_v4_methods.inference import apply_log_gain
 from research.raw_v4_methods.regional import (
@@ -10,7 +11,7 @@ from research.raw_v4_methods.regional import (
 )
 from research.raw_v4_methods.relative import relative_fields, relative_variants
 from scripts.evaluate_raw_v4_regional import _fit, score
-from scripts.scan_raw_v4_pipeline import EXPERIMENTAL_METHOD, light_scan
+from scripts.scan_raw_v4_pipeline import EXPERIMENTAL_METHOD, bounded_scan, light_scan
 
 
 def test_paper_selector_distinguishes_light_neutral_paper_from_dark_or_color():
@@ -145,3 +146,33 @@ def test_lighting_cli_arm_preserves_clean_tinted_page_and_live_support():
     assert not np.any(
         (np.rint(corrected.max(axis=-1) * 255) == 255) & ~original_clipping
     )
+
+
+def test_bounded_scan_exports_the_benchmarked_multiplicative_correction():
+    h, w = 90, 110
+    raw = np.full((h, w, 3), 0.78, np.float32)
+    raw[:, :49] *= 0.66
+    raw[30:38, 18:53] *= 0.5
+    valid = np.ones((h, w), bool)
+    valid[-3:] = False
+    xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
+    source_mask = np.full((h, w), 255, np.uint8)
+    source_mask[:, :5] = 0
+
+    field, support = bounded_scan({"image": raw, "valid": valid, "xy": xy}, source_mask)
+    predicted = projected_paper(source_mask, xy, (h, w))
+    baselines, _ = regional_variants(raw, valid, predicted)
+
+    assert support.any() and (~support).any()
+    np.testing.assert_array_equal(support, predicted & valid)
+    np.testing.assert_array_equal(field.corrected[~support], raw[~support])
+    np.testing.assert_allclose(
+        field.corrected, baselines["bounded-classical"], atol=2e-7
+    )
+    np.testing.assert_allclose(
+        srgb_to_linear(field.corrected),
+        srgb_to_linear(raw) * field.applied_gain,
+        atol=4e-7,
+    )
+    assert np.max(field.requested_log_gain) <= np.log(4) + 1e-6
+    assert np.max(field.applied_gain) > 1

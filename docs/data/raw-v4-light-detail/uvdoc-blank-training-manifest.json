@@ -1,0 +1,1212 @@
+{
+  "url": "https://igl.ethz.ch/projects/uvdoc/UVDoc_final.zip",
+  "etag": "\"6e09eed01-60872f2f7b8c9\"",
+  "charged_bytes": 58104971,
+  "seed": 996013,
+  "excluded_test_sessions": [
+    "09",
+    "11"
+  ],
+  "sources": [
+    {
+      "capture": "00_00008_1_0_0",
+      "split": "train",
+      "file": "00_00008_1_0_0.npz",
+      "sha256": "13af1b67dae10f56debf4d88eadd3a9bccf218c252c14007f15aa95bb5aade19",
+      "source": {
+        "UVDoc_final/img_geom/00_00008_1_0_0.png": "870ba5b30153774e7066c11985540a2b2979c93ad5e3d40ba970e69047816559",
+        "UVDoc_final/seg/00_00008_1_0_0.mat": "e37477683ec7e76ede52d54d2f3f1ff4fa4a737b44b6ed044b9c6d3d1056cb3f"
+      }
+    },
+    {
+      "capture": "00_00018_1_0_0",
+      "split": "train",
+      "file": "00_00018_1_0_0.npz",
+      "sha256": "0eb49dcd0333480a93ebd6bfcbad914cb3193af5e504e4e9c355fb7c5eff01c6",
+      "source": {
+        "UVDoc_final/img_geom/00_00018_1_0_0.png": "9d56a5ee8c99ff772d30bc5ed1d98017cdc87828ec366e8576ac2a65c4bdc4bc",
+        "UVDoc_final/seg/00_00018_1_0_0.mat": "369b408232592f0c20b5ce853bff8e0b7c510d812987b825f7a5ddf10105a301"
+      }
+    },
+    {
+      "capture": "00_00024_1_0_0",
+      "split": "train",
+      "file": "00_00024_1_0_0.npz",
+      "sha256": "66f5e6676268d6cfdafe832b669ef210a4597b3409b767232ec7967b38df5016",
+      "source": {
+        "UVDoc_final/img_geom/00_00024_1_0_0.png": "cd39bafc14014327b101518c5357f5078811a72e60d088c515715dd6935d6bbe",
+        "UVDoc_final/seg/00_00024_1_0_0.mat": "7f1f02670d4b04db5ab78a9aea5c1ffce087403593b4b6b6419d1fbd5125ad4e"
+      }
+    },
+    {
+      "capture": "00_00031_1_0_0",
+      "split": "train",
+      "file": "00_00031_1_0_0.npz",
+      "sha256": "026de123bbaa4642d182e78d3cef4af9deb4bd41eebc0fc5383ad5875063ff8c",
+      "source": {
+        "UVDoc_final/img_geom/00_00031_1_0_0.png": "0f11cd533a23dacb6077208047b67ff10d5453efea943755fa424d191667ca75",
+        "UVDoc_final/seg/00_00031_1_0_0.mat": "b2b429a105da016cc7338f813dc2bf8a33fc2010b158468e909b7d3c32358f0a"
+      }
+    },
+    {
+      "capture": "00_00034_1_0_0",
+      "split": "train",
+      "file": "00_00034_1_0_0.npz",
+      "sha256": "14cf96b7dcf23db59ebabdedba8f126ecd970e4973a3e1432a62b1789dc06102",
+      "source": {
+        "UVDoc_final/img_geom/00_00034_1_0_0.png": "3b3f25deb06cede3adc844781ca991e014bddba5714667fce9ce6e46787451c3",
+        "UVDoc_final/seg/00_00034_1_0_0.mat": "950d4945749e1889e48cf426ad7b072a278ca16d718b7a4f2ec81d11faa46b49"
+      }
+    },
+    {
+      "capture": "00_00051_1_0_0",
+      "split": "train",
+      "file": "00_00051_1_0_0.npz",
+      "sha256": "9bfa7b51e13ac603ae13dd882afa763cf7cfa3e9aa15ae1840503a328a86b4d7",
+      "source": {
+        "UVDoc_final/img_geom/00_00051_1_0_0.png": "1127c4496b6e493c4357d9c3a57bb156f0c5d7062491948b1ffdc05f101cfff3",
+        "UVDoc_final/seg/00_00051_1_0_0.mat": "0b841000eac5f4520be2687cf1fb0b45192b0f2b4cb2ff44e93cd5ad288f05a6"
+      }
+    },
+    {
+      "capture": "00_00058_1_0_0",
+      "split": "train",
+      "file": "00_00058_1_0_0.npz",
+      "sha256": "8c06836df8ea6dfb91f71e0497ab1474aaa4e488daffce946d7b3bb388088ee1",
+      "source": {
+        "UVDoc_final/img_geom/00_00058_1_0_0.png": "a60722bcb09b96114b326d875cb92891095bb1bb5d05644f7410544f8cc34537",
+        "UVDoc_final/seg/00_00058_1_0_0.mat": "5969ffbe53fea8179a79c9885c15db199e033e17b36a3b3e6704cad1d5c462f2"
+      }
+    },
+    {
+      "capture": "00_00066_1_0_0",
+      "split": "train",
+      "file": "00_00066_1_0_0.npz",
+      "sha256": "2490e890f1c0f54730c369a4eaf3cf36cb84d57ab3f68deb7dcb08954cdfb493",
+      "source": {
+        "UVDoc_final/img_geom/00_00066_1_0_0.png": "6d98bbf4c1fee91d5fbf91a05bb293ae2fb12dc467396ee5c90bc686bd0c492e",
+        "UVDoc_final/seg/00_00066_1_0_0.mat": "7311ffd23a6383530c90ee708df2384020a3586eb9f2c6e8258153c8b92eb1f5"
+      }
+    },
+    {
+      "capture": "00_00068_1_0_0",
+      "split": "train",
+      "file": "00_00068_1_0_0.npz",
+      "sha256": "0faede111dabaa6d8e14485f49564cab0c4fab5c7b9964a6ed456506367df101",
+      "source": {
+        "UVDoc_final/img_geom/00_00068_1_0_0.png": "8ca3faa3c701764cb3aa1f6ae19d5496780786da596fb0bed5a165d7ac1730d9",
+        "UVDoc_final/seg/00_00068_1_0_0.mat": "ff62aad12f4dd229e0deed3b15469e86c5fe2a5a488d51d45238b9b7386f9264"
+      }
+    },
+    {
+      "capture": "00_00070_1_0_0",
+      "split": "train",
+      "file": "00_00070_1_0_0.npz",
+      "sha256": "bb03f0e3e588c8c28e90c701ed47bcf7b9786878ff51d1cbb78fc5a7e8fd1e00",
+      "source": {
+        "UVDoc_final/img_geom/00_00070_1_0_0.png": "4125deda523d5e1402ce72369a5718a85030ad286327fb822d0e9f1c651b2730",
+        "UVDoc_final/seg/00_00070_1_0_0.mat": "71d381d0179395f75456a18e76a323c07927f387d0cccb5d19ebfbbcb81bd04d"
+      }
+    },
+    {
+      "capture": "00_00071_1_0_0",
+      "split": "train",
+      "file": "00_00071_1_0_0.npz",
+      "sha256": "8e5cd37c16d11803722c01798a75faf962a37eeb2122b3401ac97019dedf0147",
+      "source": {
+        "UVDoc_final/img_geom/00_00071_1_0_0.png": "4ca403bb260348dc29c403f861531efe0019a9157ea027be6410ed004ee80fca",
+        "UVDoc_final/seg/00_00071_1_0_0.mat": "faa089a89dcd3e2699b762a9ee098c7dc83af414d08706408e2d541f76d08605"
+      }
+    },
+    {
+      "capture": "00_00086_1_0_0",
+      "split": "train",
+      "file": "00_00086_1_0_0.npz",
+      "sha256": "1cd3d9716063cc25f203509c01dfe3bd8a2f88858360019fce7786b30d48853a",
+      "source": {
+        "UVDoc_final/img_geom/00_00086_1_0_0.png": "7f355bae276728d88bb3cd0a7461764dd524908ac9bf76dfaa0beeed6138e1a1",
+        "UVDoc_final/seg/00_00086_1_0_0.mat": "29aa8e96960dd12ded27bf60690c614024385879674bb028305a5fade5b9f81b"
+      }
+    },
+    {
+      "capture": "00_00094_1_0_0",
+      "split": "train",
+      "file": "00_00094_1_0_0.npz",
+      "sha256": "c9e21795a635908fa136976e020595a6003373cf4044cea57143910ae31854d7",
+      "source": {
+        "UVDoc_final/img_geom/00_00094_1_0_0.png": "abac2cfae9a4afacc892d144659f8768d97ecf9234fb70f7ca2714a534e03bec",
+        "UVDoc_final/seg/00_00094_1_0_0.mat": "3a53d8b33e34f2777be8a56752fd260fe24275d14c58f109aba0e431290eca3d"
+      }
+    },
+    {
+      "capture": "00_00098_1_0_0",
+      "split": "train",
+      "file": "00_00098_1_0_0.npz",
+      "sha256": "13f0d6179ff1df86f21d2aa8982e48ffe9b55ddcf7068e1d037059cd92422b8d",
+      "source": {
+        "UVDoc_final/img_geom/00_00098_1_0_0.png": "cb11352958e4dcf8c9c3f7797ef4cd6a4e493689f13b1fbfe6a55c5436936733",
+        "UVDoc_final/seg/00_00098_1_0_0.mat": "85b43613e0056257654d2e87ba27fe667fd214fc6faf5e4cc9d0b2545a32262e"
+      }
+    },
+    {
+      "capture": "00_00101_1_0_0",
+      "split": "train",
+      "file": "00_00101_1_0_0.npz",
+      "sha256": "6e18f11413ca617716876577f6aabf58ad59ed11b70d65c5cd5483c99600e646",
+      "source": {
+        "UVDoc_final/img_geom/00_00101_1_0_0.png": "7ebb691968aef0ae471683b2578e4d9a9e7409d325b816155dcba6070e4d6e66",
+        "UVDoc_final/seg/00_00101_1_0_0.mat": "752030ae6d268d11354c9b623fe1825fec5a9b7ba1452a754e08e06ed899aef1"
+      }
+    },
+    {
+      "capture": "00_00103_1_0_0",
+      "split": "train",
+      "file": "00_00103_1_0_0.npz",
+      "sha256": "cafa534ebd93626a74ff74624064f0e99755dc16d20a168319975c4496ee3440",
+      "source": {
+        "UVDoc_final/img_geom/00_00103_1_0_0.png": "9bdd1abf1fde30056a8b9d70d7d481148f05bbfc94b7a34b7eaca5268f939601",
+        "UVDoc_final/seg/00_00103_1_0_0.mat": "092821e7ab44d07b844948ab7c6749695351883703f47ce7c86a880af75013df"
+      }
+    },
+    {
+      "capture": "00_00104_1_0_0",
+      "split": "train",
+      "file": "00_00104_1_0_0.npz",
+      "sha256": "fec644cac2285099e1cb286a59777c411b15c96e0976118ec706d33aa1a84d56",
+      "source": {
+        "UVDoc_final/img_geom/00_00104_1_0_0.png": "6b854d0c6530ef099f30d3d8b467f0a18a969f034661eb0201b0f691ae001b81",
+        "UVDoc_final/seg/00_00104_1_0_0.mat": "4d64463a46be37b5b850fef7aec74e315d72b5763521eb5be1eb0cc92d059e9f"
+      }
+    },
+    {
+      "capture": "00_00108_1_0_0",
+      "split": "train",
+      "file": "00_00108_1_0_0.npz",
+      "sha256": "f954a4e40c58ec3b72b0e1d854fecec168b8496bcbafc8a7202976e5b41503ea",
+      "source": {
+        "UVDoc_final/img_geom/00_00108_1_0_0.png": "44cff2e2dd411c22cc2865f24c4c25cadfc17a3a350f19aa40d2675075694a69",
+        "UVDoc_final/seg/00_00108_1_0_0.mat": "38f2aa3fe75d7a2fe868dd0803ba04a16c3e77657872550992823a8399319126"
+      }
+    },
+    {
+      "capture": "00_00111_1_0_0",
+      "split": "train",
+      "file": "00_00111_1_0_0.npz",
+      "sha256": "79b5ce0f6d76e52e157f614cb945387683cbe1a7963ec8865354e834d1fab86b",
+      "source": {
+        "UVDoc_final/img_geom/00_00111_1_0_0.png": "3e6dbad106de432616edefb6e5cf521061ddf37bdd3abea4d21d28ebb3d1ebaf",
+        "UVDoc_final/seg/00_00111_1_0_0.mat": "8e5f9bbf59f324e3a4890d4329b5eba99eecf582f5f75a4897583252922b5388"
+      }
+    },
+    {
+      "capture": "00_00137_1_0_0",
+      "split": "train",
+      "file": "00_00137_1_0_0.npz",
+      "sha256": "3991d9fa53ab566fb1497f2d2df9b80f986c6d01965f4643d8e3f1ecede65b34",
+      "source": {
+        "UVDoc_final/img_geom/00_00137_1_0_0.png": "6aa1ca460b2813b86dfce2f611f43dbba715adde53d835dc69eef3dabef5c892",
+        "UVDoc_final/seg/00_00137_1_0_0.mat": "0eec15b546ce170bb65db7a96fa77a1f5d8bb5e5aa497a971cf48545ee37a582"
+      }
+    },
+    {
+      "capture": "00_00143_1_0_0",
+      "split": "train",
+      "file": "00_00143_1_0_0.npz",
+      "sha256": "761cbcf1cb23f33823cb656674d3ea7e46629394d6ecb604898b6b93dd0145fe",
+      "source": {
+        "UVDoc_final/img_geom/00_00143_1_0_0.png": "5f50bdc50b8dae6fa2a6a4c2a3fede604ef6d80beff7b9d3213f6590e1de3b1e",
+        "UVDoc_final/seg/00_00143_1_0_0.mat": "cb0fedf87bdba4db3e463cae8707b89fe672eb8f4a46aa651c616cc8032ac407"
+      }
+    },
+    {
+      "capture": "00_00147_1_0_0",
+      "split": "train",
+      "file": "00_00147_1_0_0.npz",
+      "sha256": "06365e425647636b5b71572c89dc3b966c824e419a0471190bed3c78c9bd427e",
+      "source": {
+        "UVDoc_final/img_geom/00_00147_1_0_0.png": "5daf657f4bc647c6f57d3970bba40d98f1318dd6da1b696a7815aede29d056d4",
+        "UVDoc_final/seg/00_00147_1_0_0.mat": "ec9493906bdd31508c074384c1d2f1f9cacbc6892289bc9859cd5737cbbf7f2e"
+      }
+    },
+    {
+      "capture": "00_00159_1_0_0",
+      "split": "train",
+      "file": "00_00159_1_0_0.npz",
+      "sha256": "30e6f90ec92ddbe203e26b051fcb6efa872427e674290638b4e03565d1ade1b0",
+      "source": {
+        "UVDoc_final/img_geom/00_00159_1_0_0.png": "acf8837aa41172e329313f446302d569740ea35b63229ad377044fa21b06d330",
+        "UVDoc_final/seg/00_00159_1_0_0.mat": "9a490d9f87541fb999103331241e9effe5138bbd01a8d1f32125c4dc5b81f89e"
+      }
+    },
+    {
+      "capture": "00_00165_1_0_0",
+      "split": "train",
+      "file": "00_00165_1_0_0.npz",
+      "sha256": "2dcc8a2d86237b37f5f2c0685f802e0f9cdea53400303996fa27d536bc92fb52",
+      "source": {
+        "UVDoc_final/img_geom/00_00165_1_0_0.png": "7b2944665e45ceb0e831120193a638f3e505926386afe21f4c93ab714a318362",
+        "UVDoc_final/seg/00_00165_1_0_0.mat": "0ff0208d2805c32780063f4a0ca8044defb59641f490540659fd24a637ae06df"
+      }
+    },
+    {
+      "capture": "00_00209_1_0_0",
+      "split": "train",
+      "file": "00_00209_1_0_0.npz",
+      "sha256": "029b6c1f604f8accc568039d4938845fb1b3aa2d4ec705dcea2604a73342acf9",
+      "source": {
+        "UVDoc_final/img_geom/00_00209_1_0_0.png": "60030fa05b2d31815ca7789ec81e1b4790dd0dcec72c14463811e189bd4a3f94",
+        "UVDoc_final/seg/00_00209_1_0_0.mat": "d1fef702b66c066d88b6ec41948dd00728a346459792aaf5b9ff0e170ef470a3"
+      }
+    },
+    {
+      "capture": "00_00212_1_0_0",
+      "split": "train",
+      "file": "00_00212_1_0_0.npz",
+      "sha256": "b8e61e8d6a581b053252b38451b90411f8802dc7f8a863b23de5daf41588740e",
+      "source": {
+        "UVDoc_final/img_geom/00_00212_1_0_0.png": "b67d00a98d1e62c2b843205f3ab044d577202697e7353e3c8b04c5d733e95f49",
+        "UVDoc_final/seg/00_00212_1_0_0.mat": "c3e8645be743b29521f256dc695ea0e04943be0e36716e2e6630796fb71f9333"
+      }
+    },
+    {
+      "capture": "00_00220_1_0_0",
+      "split": "train",
+      "file": "00_00220_1_0_0.npz",
+      "sha256": "ce140a85379b5831613fa8220214405d283dad851f0c3cb9ad7859657e8b209b",
+      "source": {
+        "UVDoc_final/img_geom/00_00220_1_0_0.png": "615a224805affee3b98536cd68f02aebe5a5715640a278600c53281658192e20",
+        "UVDoc_final/seg/00_00220_1_0_0.mat": "882e468dea71411b38069b46115e495b9829bc5d1283c239903a9800f49393e0"
+      }
+    },
+    {
+      "capture": "00_00240_1_0_0",
+      "split": "train",
+      "file": "00_00240_1_0_0.npz",
+      "sha256": "78627a51f3fe0c3199757f069de16e061de311ae0857ffd1102c04addb0d8f88",
+      "source": {
+        "UVDoc_final/img_geom/00_00240_1_0_0.png": "a24aedbdb8ad5677f58ca7f50d939d7cd6fdbd680c063c3fd6f084c010874bcb",
+        "UVDoc_final/seg/00_00240_1_0_0.mat": "8f102bb6bcf52024ebd25b0303ec2fa53477e695da89c2d34fd84e74938edbde"
+      }
+    },
+    {
+      "capture": "00_00245_1_0_0",
+      "split": "train",
+      "file": "00_00245_1_0_0.npz",
+      "sha256": "e7976925cbe3a18a6295b0a0d40e37f0fb2b3f793a6e10525ff5f418027a3ace",
+      "source": {
+        "UVDoc_final/img_geom/00_00245_1_0_0.png": "648a0bb1c7cf537801eae804062c485e5919aa073221ce41f0ba1e25334d5880",
+        "UVDoc_final/seg/00_00245_1_0_0.mat": "03a8f7e6037cb152631fbf1e1090705dfb8ec6a4150258e6f5f4e9065859981d"
+      }
+    },
+    {
+      "capture": "00_00252_1_0_0",
+      "split": "train",
+      "file": "00_00252_1_0_0.npz",
+      "sha256": "dac50292b6d94fb2e0b316429c640aff0a8bc6b6a348d2a93f0a48ea55b7b664",
+      "source": {
+        "UVDoc_final/img_geom/00_00252_1_0_0.png": "a7002477089799c7b175cdcbdd681af43e258205ce5751d06a8808bf47441d8c",
+        "UVDoc_final/seg/00_00252_1_0_0.mat": "4f3504f0fe1b2d46079a75ad7f9aeab6737de5dad12be6dfbe963c69abecb83e"
+      }
+    },
+    {
+      "capture": "00_00269_1_0_0",
+      "split": "train",
+      "file": "00_00269_1_0_0.npz",
+      "sha256": "676d1a69b5d4e0daba9e3e36f34582a93ef749d5468a2bba61f3696c7b5120a1",
+      "source": {
+        "UVDoc_final/img_geom/00_00269_1_0_0.png": "c4050b8f0c7790d1dd1e5b46f7d5eb2853eb8c5f7917a2eda28477639b5b51b8",
+        "UVDoc_final/seg/00_00269_1_0_0.mat": "bd0247ec597fa527a6007a7e9dcc337251770a55fdf52fe69f97124066d88d38"
+      }
+    },
+    {
+      "capture": "00_00276_1_0_0",
+      "split": "train",
+      "file": "00_00276_1_0_0.npz",
+      "sha256": "4101583ac507fb8bac446270deb53b06e3a47ea8b74e4245542b1d1d79178a8a",
+      "source": {
+        "UVDoc_final/img_geom/00_00276_1_0_0.png": "e7476a27fedeb7a1f4fb58f9bc30e93c0ab6f936d4896cb314f710be6f6977aa",
+        "UVDoc_final/seg/00_00276_1_0_0.mat": "d8911ff5af724d7bceb63fa55fdb3575b04f3fa0b450bfdc80137b6d5960c52c"
+      }
+    },
+    {
+      "capture": "00_00277_1_0_0",
+      "split": "train",
+      "file": "00_00277_1_0_0.npz",
+      "sha256": "10a2c382d8366c0b814b472ff1560a68963320668ea52e241de83db9990969cb",
+      "source": {
+        "UVDoc_final/img_geom/00_00277_1_0_0.png": "3206106e7963c4a676fd34e4d0e7e58d298366a3ed493c7052031b69c8a15852",
+        "UVDoc_final/seg/00_00277_1_0_0.mat": "731296cb22ab536265c8e384b4c18e76ebb4f4c259d884a55b0d0e878eb874bb"
+      }
+    },
+    {
+      "capture": "00_00282_1_0_0",
+      "split": "train",
+      "file": "00_00282_1_0_0.npz",
+      "sha256": "1694e0773d1363c58e6c89acfdd2a707c2c28e3485746d6a8c189119ebe5085a",
+      "source": {
+        "UVDoc_final/img_geom/00_00282_1_0_0.png": "04a5126fbfc6729fa352c641f8adcd4229e79b3b78a881ac0218818b743a4805",
+        "UVDoc_final/seg/00_00282_1_0_0.mat": "a8274014de6394b161fc4233837dad64a0362a41c9f123af07ac6d98d4827219"
+      }
+    },
+    {
+      "capture": "00_00283_1_0_0",
+      "split": "train",
+      "file": "00_00283_1_0_0.npz",
+      "sha256": "6ab3739a748339504327a672064b0474a6516caf932e94ba6cbf150cfe966009",
+      "source": {
+        "UVDoc_final/img_geom/00_00283_1_0_0.png": "5cac8abfda789eef178a6404598bf4f4a06fe6a5e31a222b277d62d0d51c696c",
+        "UVDoc_final/seg/00_00283_1_0_0.mat": "9f44d0a30c58584f0eef12a72d9a2a2cb97d21d43691aa122f9e6ddb5aa5abb1"
+      }
+    },
+    {
+      "capture": "00_00286_1_0_0",
+      "split": "train",
+      "file": "00_00286_1_0_0.npz",
+      "sha256": "875392dde2a4d9ea1d6f0f61a06fe9f731ebdbd0e529e8f8bc3f17f5bacc0057",
+      "source": {
+        "UVDoc_final/img_geom/00_00286_1_0_0.png": "98525ecc811f4c38934937dc3e1aed399a14e54b990b82ddeb9483c3a66ac7df",
+        "UVDoc_final/seg/00_00286_1_0_0.mat": "6cf5d5639d558e4d578c35460c552315b5431178c7f810c739815def865d6fb5"
+      }
+    },
+    {
+      "capture": "00_00287_1_0_0",
+      "split": "train",
+      "file": "00_00287_1_0_0.npz",
+      "sha256": "972b04cc26a71713d36a9ac1c8bc25c161a2f13e7baf37d809e6eda5c13df52d",
+      "source": {
+        "UVDoc_final/img_geom/00_00287_1_0_0.png": "b5003e8e92f62c20b8ce92481e92ca51e76d86071429452439809304193e5da7",
+        "UVDoc_final/seg/00_00287_1_0_0.mat": "b875cb499ead7115a3b7ed2010449258d43cd9f4b12be85d5a9775b6cb6cedd1"
+      }
+    },
+    {
+      "capture": "00_00288_1_0_0",
+      "split": "train",
+      "file": "00_00288_1_0_0.npz",
+      "sha256": "99749650b3fc1ad9c84b98ac0d5b4731a0e22a6a0e4f6477a378e45cb7a3897e",
+      "source": {
+        "UVDoc_final/img_geom/00_00288_1_0_0.png": "88aae54680c402369c4ccf6f48051ab44e780fe9bbe5cdf35917bffb505d0209",
+        "UVDoc_final/seg/00_00288_1_0_0.mat": "197249aaf3578ce66b3fed792b9cc4d75a07d1cfc1163af7880cf9dd72438c7b"
+      }
+    },
+    {
+      "capture": "00_00291_1_0_0",
+      "split": "train",
+      "file": "00_00291_1_0_0.npz",
+      "sha256": "4c5c53a3fdbb0b3fef58969faf4aef760133c2b7dc6d6f3bc0764197fb1ba358",
+      "source": {
+        "UVDoc_final/img_geom/00_00291_1_0_0.png": "ad1594e9413eea054438bd310a63c9b98de7dc85a8415f68815f77f71a74c434",
+        "UVDoc_final/seg/00_00291_1_0_0.mat": "872be9c8e3512fff2ccd1b6383f9de351cdec67629b87e8a2aa08846c9beda46"
+      }
+    },
+    {
+      "capture": "00_00297_1_0_0",
+      "split": "train",
+      "file": "00_00297_1_0_0.npz",
+      "sha256": "f7a205f8dddd311f7b677e669ae2aeed86f4ff691d3993211d8f62a15fcb23f9",
+      "source": {
+        "UVDoc_final/img_geom/00_00297_1_0_0.png": "a63b3d2950eee9dc796ecdc8a1d1ea939ea1c85a26e62681609b821d129cd8fe",
+        "UVDoc_final/seg/00_00297_1_0_0.mat": "8385b7c2a07a523eba0364ea751b5330b9c9e7ba3eaedb501d685e048c12ebeb"
+      }
+    },
+    {
+      "capture": "01_00006_1_0_0",
+      "split": "train",
+      "file": "01_00006_1_0_0.npz",
+      "sha256": "6a30a8630a781fa817274ecdbf9d4a9472e3ff8b4275bed13959a7aa71bea962",
+      "source": {
+        "UVDoc_final/img_geom/01_00006_1_0_0.png": "bb09ee573518afa8bdd819a0210eaf9c7c7e86f8090022ae45239496c33858cf",
+        "UVDoc_final/seg/01_00006_1_0_0.mat": "0be7bef5246edf3a3b0ca9b22672362267abd75eb8d72042baf03fd3b71ed09d"
+      }
+    },
+    {
+      "capture": "01_00007_1_0_0",
+      "split": "train",
+      "file": "01_00007_1_0_0.npz",
+      "sha256": "7e91360b0c9bfcf9776bab16c65a24c94cffa6b09bd9dc2e3cb1d81e1f8bc70b",
+      "source": {
+        "UVDoc_final/img_geom/01_00007_1_0_0.png": "756aeddd1f48d0229e0d3d230b2c14738e774de245cd70add06f8fd843925663",
+        "UVDoc_final/seg/01_00007_1_0_0.mat": "8c679d23a5defe20a0be66c8ce40a904ffeda1f3e54165a998d0bddd3747bb27"
+      }
+    },
+    {
+      "capture": "01_00008_1_0_0",
+      "split": "train",
+      "file": "01_00008_1_0_0.npz",
+      "sha256": "bee0a021e15b22ea28d1105ecde4d974461abb0377cb2525ef6e97a1c352d633",
+      "source": {
+        "UVDoc_final/img_geom/01_00008_1_0_0.png": "6455ac8154e6ce53250a0ec3fda2d632f6f81735eff6ca9abb811c6d890d000d",
+        "UVDoc_final/seg/01_00008_1_0_0.mat": "e2af5f6ef1d0ab17101ee22938acf1683a0f62e01baba37627def9b1d079f107"
+      }
+    },
+    {
+      "capture": "01_00010_1_0_0",
+      "split": "train",
+      "file": "01_00010_1_0_0.npz",
+      "sha256": "2d2bc6b690bb4edd3f7e83eb567e0e86452b8a0a9e5cbdab109eb2ca2228d98c",
+      "source": {
+        "UVDoc_final/img_geom/01_00010_1_0_0.png": "312d0db283d36353e47c3730109e7c282fb74286c6b2272a11290e9434167a08",
+        "UVDoc_final/seg/01_00010_1_0_0.mat": "d816c3d89794ba19f3d0f8e348b17562c52cb101de0352dcbb4b67ff6cf61cbc"
+      }
+    },
+    {
+      "capture": "01_00021_1_0_0",
+      "split": "train",
+      "file": "01_00021_1_0_0.npz",
+      "sha256": "bb280ff82108f80e18fd16e2db9abe58ae2d6be27228ef0835de90aac3b0a069",
+      "source": {
+        "UVDoc_final/img_geom/01_00021_1_0_0.png": "9940515678e71aa9610c4f8d1b22a5483cd0512ba73739e45cc49b56890f3499",
+        "UVDoc_final/seg/01_00021_1_0_0.mat": "79ee560e8f1a3a61c0a28b6e9b964687aa700dd08a28877c07224bcbc5628c26"
+      }
+    },
+    {
+      "capture": "01_00044_1_0_0",
+      "split": "train",
+      "file": "01_00044_1_0_0.npz",
+      "sha256": "f50b9ebe27fa3123b41c030d0d0ae165923512b3262111dea49d339130b96921",
+      "source": {
+        "UVDoc_final/img_geom/01_00044_1_0_0.png": "408d0e6337cea57466b1258bc9f700709879823f1d932b0fa9128d491378c039",
+        "UVDoc_final/seg/01_00044_1_0_0.mat": "da50ea1173c60c2c3500ceb2aa24cd3c420a2f5001627caa795f456f7d8984d9"
+      }
+    },
+    {
+      "capture": "01_00060_1_0_0",
+      "split": "train",
+      "file": "01_00060_1_0_0.npz",
+      "sha256": "9b3503d72d10b0df8cba8f067b6f4a99060c774f645ed5295b8923c778c195fd",
+      "source": {
+        "UVDoc_final/img_geom/01_00060_1_0_0.png": "b15078cffedb32ee2ca73853b8da5f6e904f81877e87647eab7c04e8762255fe",
+        "UVDoc_final/seg/01_00060_1_0_0.mat": "de2a326c55847ea6ed8c36d54f23a4e1ccf42ba1e2b8372b251425da8248915b"
+      }
+    },
+    {
+      "capture": "01_00069_1_0_0",
+      "split": "train",
+      "file": "01_00069_1_0_0.npz",
+      "sha256": "e851df2c61718d6ff80d44577a1bf8f28147b7bd374546f19635e78d44016b73",
+      "source": {
+        "UVDoc_final/img_geom/01_00069_1_0_0.png": "543090c150ba890f791e91d2168942775622a346e65c08d1698984ec1ae166d4",
+        "UVDoc_final/seg/01_00069_1_0_0.mat": "a6c819f167c09ec1a883678fa513c92352dd02d10bffe7e237506863537f7d90"
+      }
+    },
+    {
+      "capture": "01_00075_1_0_0",
+      "split": "train",
+      "file": "01_00075_1_0_0.npz",
+      "sha256": "fad93d91c415b578405f15dee07812478210d2cf11b8e6fc4839ab929ab20cd5",
+      "source": {
+        "UVDoc_final/img_geom/01_00075_1_0_0.png": "22f93a366fc593619a8e7cd95771ff0a5a60e61d9ad7a92ce7082083542e69d4",
+        "UVDoc_final/seg/01_00075_1_0_0.mat": "010f53efb03874d48af34692b68c6f442bdc2b6e810337ecb281d2d251361504"
+      }
+    },
+    {
+      "capture": "01_00106_1_0_0",
+      "split": "train",
+      "file": "01_00106_1_0_0.npz",
+      "sha256": "65b9b46795026d112ee62cae0162d1575deb7c9f555e19b8be545d2c1a55433d",
+      "source": {
+        "UVDoc_final/img_geom/01_00106_1_0_0.png": "60fe07db0411c6b2c52038eb4a847905d70abd25214a6b91130b9f33878af0bc",
+        "UVDoc_final/seg/01_00106_1_0_0.mat": "b774653d0f506abece4c8ff82d88093a442c96cac17b2f4bc7c8157e087501fb"
+      }
+    },
+    {
+      "capture": "01_00109_1_0_0",
+      "split": "train",
+      "file": "01_00109_1_0_0.npz",
+      "sha256": "fc193d7da10d023a4d02080a2fc904e34cfddd3a55a2ba2990d6425e086eaf66",
+      "source": {
+        "UVDoc_final/img_geom/01_00109_1_0_0.png": "841d17d5cb43871be0ce5e3dc1f6aae9fa892363ba4dee2634a949be83d41b59",
+        "UVDoc_final/seg/01_00109_1_0_0.mat": "82f1042a27445b37f3659aba12a3fe19c85f5c963c53da373ba800496bd08308"
+      }
+    },
+    {
+      "capture": "01_00116_1_0_0",
+      "split": "train",
+      "file": "01_00116_1_0_0.npz",
+      "sha256": "e41709272e2a945ffc920569ccdfa1a611c44ed42b6fdfb47df63b2b5e85ec58",
+      "source": {
+        "UVDoc_final/img_geom/01_00116_1_0_0.png": "789192a76481efee022f4dba0e798905e7d3087f3aaf20d43589d1c96a711ab4",
+        "UVDoc_final/seg/01_00116_1_0_0.mat": "06ed25bb0a065a98c1b5e68cd0331a1fa6f35a4a5295fd44a3872f00ec98fb23"
+      }
+    },
+    {
+      "capture": "01_00125_1_0_0",
+      "split": "train",
+      "file": "01_00125_1_0_0.npz",
+      "sha256": "9407bad35fba6a2cca0b866a1490bed98ccbd03d415af687ec6f5eed3a6dbcce",
+      "source": {
+        "UVDoc_final/img_geom/01_00125_1_0_0.png": "037d1c39272abf85cf52889d2e8ba86c664c01c7afa0327ba96064e0e6f9f548",
+        "UVDoc_final/seg/01_00125_1_0_0.mat": "7be43c7ba07975abf1b4a799b81899cbc61acc493fcbd7778c6fd26cde0e2e90"
+      }
+    },
+    {
+      "capture": "01_00142_1_0_0",
+      "split": "train",
+      "file": "01_00142_1_0_0.npz",
+      "sha256": "16501185f9b42cbb95857e4392aa8e6a9e95a9b57fe665d5b7104bf554a07114",
+      "source": {
+        "UVDoc_final/img_geom/01_00142_1_0_0.png": "fa23b5ecaebbdbc2b1af78ff43235a1adfbd92a4ac286752b40337445fae2760",
+        "UVDoc_final/seg/01_00142_1_0_0.mat": "576451487de8b610d034c1665461af99943d333119436437fe471dd592e681a8"
+      }
+    },
+    {
+      "capture": "01_00146_1_0_0",
+      "split": "train",
+      "file": "01_00146_1_0_0.npz",
+      "sha256": "05222e0c1b8306709d5e8ab90962049a77afa5d36ef165bd8598186a48993a53",
+      "source": {
+        "UVDoc_final/img_geom/01_00146_1_0_0.png": "97cceac2b122b5c5d362823b65cd7662954e4ef7cab5004b5557685e0bcb2734",
+        "UVDoc_final/seg/01_00146_1_0_0.mat": "0eb913c20119b0d855b0f0b7567c5b67980e792aaa9eb532223543e6e4657893"
+      }
+    },
+    {
+      "capture": "02_00000_1_0_0",
+      "split": "train",
+      "file": "02_00000_1_0_0.npz",
+      "sha256": "64cbfb51f9da2b3168dfc061798c1cf5783385409dd5ca7a5487ce545d2c62b4",
+      "source": {
+        "UVDoc_final/img_geom/02_00000_1_0_0.png": "7914b281b87e549dbb46aa3d1d5a431fd7ce4856caf91188e50de076903d1f1e",
+        "UVDoc_final/seg/02_00000_1_0_0.mat": "9fe52cf897949a1069b7f96bd41b1baa98d4d1c54fe0be466524037ed2f3b4c6"
+      }
+    },
+    {
+      "capture": "02_00008_1_0_0",
+      "split": "train",
+      "file": "02_00008_1_0_0.npz",
+      "sha256": "d0842ba4de6da703b25274bea0f7398e1f166d98eab7438edf154648c54e6093",
+      "source": {
+        "UVDoc_final/img_geom/02_00008_1_0_0.png": "2c078c0ce3e4905debc088a46d000f0a80080a6270ca31e98bd32513467f90e5",
+        "UVDoc_final/seg/02_00008_1_0_0.mat": "d299a0bc089d893b67c109d76e03e8c8b864d863dab4b1fba06b218ff7d8d958"
+      }
+    },
+    {
+      "capture": "02_00009_1_0_0",
+      "split": "train",
+      "file": "02_00009_1_0_0.npz",
+      "sha256": "fd07702a99b6a80f6aa4f7f1c96471eaced27e5863cb0763f204c80566df7561",
+      "source": {
+        "UVDoc_final/img_geom/02_00009_1_0_0.png": "ca52c21f01c34582ec020cc9a811995a2ed68aed607e9451ab6ec228688909fd",
+        "UVDoc_final/seg/02_00009_1_0_0.mat": "0349dbeb33fa1d7730e5d856a9acd1b00ee190a492d1cfcbb5517f0bb3a2f477"
+      }
+    },
+    {
+      "capture": "03_00013_1_0_0",
+      "split": "train",
+      "file": "03_00013_1_0_0.npz",
+      "sha256": "1768d4f5621a58bfbf2f524b23d92edd4ddc2484e4d7fd19a3d2ec439e79a785",
+      "source": {
+        "UVDoc_final/img_geom/03_00013_1_0_0.png": "8ab9f8b1aec3be5fc4958528452e5592586a8a5d9906c17100b9dc2897857f57",
+        "UVDoc_final/seg/03_00013_1_0_0.mat": "482a3922ba92385413f3571160b03791869294f1d2190df9e4a1a966cc192016"
+      }
+    },
+    {
+      "capture": "04_00007_1_0_0",
+      "split": "train",
+      "file": "04_00007_1_0_0.npz",
+      "sha256": "fa983f0e0ed0b69e2f1af5b6b05c960c90db1a20909177ee5caeb12934477117",
+      "source": {
+        "UVDoc_final/img_geom/04_00007_1_0_0.png": "71e88c367d032e69bd8552132f51322be9ef3327cdc5f3538d98e8724d0ea128",
+        "UVDoc_final/seg/04_00007_1_0_0.mat": "88502900afc57fd38c4eaa09e0ddc694574177a8bd9371c95c215862e49d3abc"
+      }
+    },
+    {
+      "capture": "04_00009_1_0_0",
+      "split": "train",
+      "file": "04_00009_1_0_0.npz",
+      "sha256": "da84f07ee65d38db4083e123c655b3206be88dceb8ffeb48da98d00afafdda71",
+      "source": {
+        "UVDoc_final/img_geom/04_00009_1_0_0.png": "71d3361bf16db275b9ab7c746c743bee904b97a41607368e0d7ab5ff84e48717",
+        "UVDoc_final/seg/04_00009_1_0_0.mat": "e9f5642a06592b4ec253d7051afe2510f970a1ef9bd2b8796f6780113a33d2b4"
+      }
+    },
+    {
+      "capture": "04_00011_1_0_0",
+      "split": "train",
+      "file": "04_00011_1_0_0.npz",
+      "sha256": "59b8f7a967207776a39672d623eca48668c2a46aa55c87d944d391e2ac49e792",
+      "source": {
+        "UVDoc_final/img_geom/04_00011_1_0_0.png": "8b85bde677a6316a2802deed5e720d19fe80d93be1df8a229944811e2d230f98",
+        "UVDoc_final/seg/04_00011_1_0_0.mat": "4f2798108875753f4246851bd425e39786c46caf1c4b77f6cbaa4a38d5a2e133"
+      }
+    },
+    {
+      "capture": "04_00023_1_0_0",
+      "split": "train",
+      "file": "04_00023_1_0_0.npz",
+      "sha256": "e2dbf5d889cab0d57324b11df7c3f6cb86ff29aac889c79e0974dd9bda34b786",
+      "source": {
+        "UVDoc_final/img_geom/04_00023_1_0_0.png": "3d9513ae695cf03314fa211500223b9ad914612b23ff222b036dbf0f17483e44",
+        "UVDoc_final/seg/04_00023_1_0_0.mat": "f155641f623e4db8f57f882e15a2d73e28dab176f4e292df2ce0c043a012bda9"
+      }
+    },
+    {
+      "capture": "04_00033_1_0_0",
+      "split": "train",
+      "file": "04_00033_1_0_0.npz",
+      "sha256": "27175469a73cdde13151ac8c83eaf1751017b2dfd0a3cf237f3cdb1287320901",
+      "source": {
+        "UVDoc_final/img_geom/04_00033_1_0_0.png": "e51d897982f71d83f921a5e28b05fc782830626950aaec8968917d054cf85d04",
+        "UVDoc_final/seg/04_00033_1_0_0.mat": "3e8fdd101a8efc6b4bec2fe11adb90b67ce2c195458609d2e9aba9814d8fc53f"
+      }
+    },
+    {
+      "capture": "04_00036_1_0_0",
+      "split": "train",
+      "file": "04_00036_1_0_0.npz",
+      "sha256": "740bfbbcc4bfbd8adc8405857a3274ac907402fda87cdca0d9abb0274a6fa3fa",
+      "source": {
+        "UVDoc_final/img_geom/04_00036_1_0_0.png": "aac61d88bd3873f0acd20e1cb2f01dc0d8363313de159556ca985e437084d639",
+        "UVDoc_final/seg/04_00036_1_0_0.mat": "6fa5a0dd73e191dff6d03b0b1e119e981c2cc8109f06874fd990d019eef6c89c"
+      }
+    },
+    {
+      "capture": "04_00042_1_0_0",
+      "split": "train",
+      "file": "04_00042_1_0_0.npz",
+      "sha256": "144893f4b43239fd52f13bc94f26744fecdcf670011abf61ecf23844d9a902a3",
+      "source": {
+        "UVDoc_final/img_geom/04_00042_1_0_0.png": "a8f686103fc3971b57aab87e2c3ea847b8c2c850369209be0b6d0be24b71be48",
+        "UVDoc_final/seg/04_00042_1_0_0.mat": "75b27809699989038947046357b24cd4d17f21f39db83ba9080d3fe41fbc4be5"
+      }
+    },
+    {
+      "capture": "05_00000_1_0_0",
+      "split": "train",
+      "file": "05_00000_1_0_0.npz",
+      "sha256": "5c599d548cacfc8cea3566b27a518412260a69050f59b373ca6e3c9593d63b01",
+      "source": {
+        "UVDoc_final/img_geom/05_00000_1_0_0.png": "64161a8ca38906f2d5dc4d866ae3058c4bb01bbe9f0598636ece05f8fde81fdc",
+        "UVDoc_final/seg/05_00000_1_0_0.mat": "8301e91fdaee4d0d28912520c6e7b10d9b3095838b57f414d69ee00abb8c8b58"
+      }
+    },
+    {
+      "capture": "05_00004_1_0_0",
+      "split": "train",
+      "file": "05_00004_1_0_0.npz",
+      "sha256": "0dfc8274abe739b20293aa1df3e7b0bcf2171d4796de12c78cfc91b5f1f9e662",
+      "source": {
+        "UVDoc_final/img_geom/05_00004_1_0_0.png": "0607ef88ed1ac6948abcab4a67828e4c9f5a59838d9243d7fda767f1402d12d1",
+        "UVDoc_final/seg/05_00004_1_0_0.mat": "f70b88952346020aceb0018b4dbebebfc7c03571afe0ab2f44441f1a177c29df"
+      }
+    },
+    {
+      "capture": "05_00011_1_0_0",
+      "split": "train",
+      "file": "05_00011_1_0_0.npz",
+      "sha256": "bf573fb384da4f9a16268b9e32fb90861d635c75c2ef566c874f3ab01a27369d",
+      "source": {
+        "UVDoc_final/img_geom/05_00011_1_0_0.png": "7ebdf1c716ac229a2b46788eb4045ca3e586b54106e256e3d55fd295b4f015f9",
+        "UVDoc_final/seg/05_00011_1_0_0.mat": "34c4260cd6ef2471149db7a9ad9c89fb0537b7c71be96f14905c6570b1f3f691"
+      }
+    },
+    {
+      "capture": "05_00017_1_0_0",
+      "split": "train",
+      "file": "05_00017_1_0_0.npz",
+      "sha256": "1b5e5f5e70df2624186680814ca8a3fe08143bc3284016771b3958e0f006f3dd",
+      "source": {
+        "UVDoc_final/img_geom/05_00017_1_0_0.png": "2cfbe836278a3d9f3cd2b83de26d6e054c17ab06ce190aa79ca27bbadc1a4327",
+        "UVDoc_final/seg/05_00017_1_0_0.mat": "a10feeab748dcdaa3ee009f99c4b50d95cbdcb4f592106aed299eedeb95db374"
+      }
+    },
+    {
+      "capture": "06_00003_1_0_0",
+      "split": "train",
+      "file": "06_00003_1_0_0.npz",
+      "sha256": "0b251ee5774b67acc4bc91dff373c2062c760cb20acc993acfe8212aa4a389ac",
+      "source": {
+        "UVDoc_final/img_geom/06_00003_1_0_0.png": "3618fb4427424bed0104dc30b54305c264883b5b1f7c863146b34b83c60ba375",
+        "UVDoc_final/seg/06_00003_1_0_0.mat": "3822597f414048acc21cc12f1fec4efb9f81c014e3fd62b8a7e26e33ebfeef15"
+      }
+    },
+    {
+      "capture": "06_00019_1_0_0",
+      "split": "train",
+      "file": "06_00019_1_0_0.npz",
+      "sha256": "9eb857104127d07778cdcbb3233d2728e92bbfdc4bc4762bbba088a475ebd73e",
+      "source": {
+        "UVDoc_final/img_geom/06_00019_1_0_0.png": "ab76e4877153d0f89aae8fda36d2b5d1745403a0e9d3372cccf19a801bd6a76f",
+        "UVDoc_final/seg/06_00019_1_0_0.mat": "c3967d0486a8c393ca0b8d0379bbae44b7bd9c0e0a406b20939b0f8e64beac9f"
+      }
+    },
+    {
+      "capture": "06_00039_1_0_0",
+      "split": "train",
+      "file": "06_00039_1_0_0.npz",
+      "sha256": "008eff842372e7efc93c769dbc451c8950d3df4e1af75132a16321b6a30cbb24",
+      "source": {
+        "UVDoc_final/img_geom/06_00039_1_0_0.png": "a798dcb7df3dd819082c3bebd8e66d205d87abc8945cadb376718299d80d4f8e",
+        "UVDoc_final/seg/06_00039_1_0_0.mat": "5d4dd698338e4c8b583bf47567b178f6cb79b9a209343318b05ceee31f0a364d"
+      }
+    },
+    {
+      "capture": "06_00043_1_0_0",
+      "split": "train",
+      "file": "06_00043_1_0_0.npz",
+      "sha256": "07c115be821ad96478cdcd9ada960138f77cbb4f0049a6a8ff36841a4dc81727",
+      "source": {
+        "UVDoc_final/img_geom/06_00043_1_0_0.png": "fc92f27367d518f1e5791651b1300f6801fb67f71086097314c5374ca065b128",
+        "UVDoc_final/seg/06_00043_1_0_0.mat": "2cde28915e7d172ceb6df98a712d0e707e92cbda35035312e845f7c2226433be"
+      }
+    },
+    {
+      "capture": "06_00050_1_0_0",
+      "split": "train",
+      "file": "06_00050_1_0_0.npz",
+      "sha256": "ec38eb329d60531af9b3313e07e3a7b8e3d07cf99a9fd3b81688dcaee857d5de",
+      "source": {
+        "UVDoc_final/img_geom/06_00050_1_0_0.png": "2205c6ece3c7f34e66f3d1e0833262a121ecc499558d5d9709a2b8cf6ea0855a",
+        "UVDoc_final/seg/06_00050_1_0_0.mat": "73d9647de7f1cd5909b8a1a22245a5765e06ab672cc32bbf550d2beb3cda996f"
+      }
+    },
+    {
+      "capture": "06_00063_1_0_0",
+      "split": "train",
+      "file": "06_00063_1_0_0.npz",
+      "sha256": "e7fe126569bec84f27fb58578f34dd9b4e828f6806724037e4569d13bbd124ee",
+      "source": {
+        "UVDoc_final/img_geom/06_00063_1_0_0.png": "199499624e1f8b8d20f7806d51c4e9ea61c9a452dd6fdcf58d246771df80d86f",
+        "UVDoc_final/seg/06_00063_1_0_0.mat": "e7ae762bdaf521503e9916322113f70804bf9ae39f8018b4e8b202fee1c0f25c"
+      }
+    },
+    {
+      "capture": "06_00086_1_0_0",
+      "split": "train",
+      "file": "06_00086_1_0_0.npz",
+      "sha256": "dbffa28cb1a3347183909557b38b0b0d9f901df73e8ddb579a9f82311004e609",
+      "source": {
+        "UVDoc_final/img_geom/06_00086_1_0_0.png": "3983abc8a5af9706d4a5a2aaea2bf03f835d2a519d44f4aa11b68f9ca68be21f",
+        "UVDoc_final/seg/06_00086_1_0_0.mat": "d52028302fef51029a35c2a48c4bb4d7df8f0b8dd5be354072f79ea3ec25ef40"
+      }
+    },
+    {
+      "capture": "06_00095_1_0_0",
+      "split": "train",
+      "file": "06_00095_1_0_0.npz",
+      "sha256": "3be79a782e19484f9f651fe281bba97bd0faddf7b6773f66819dd25d7ae61b34",
+      "source": {
+        "UVDoc_final/img_geom/06_00095_1_0_0.png": "138453b1303794d6ed2fab3e677d468ef3889d9a416d4968baba301aa9e7da08",
+        "UVDoc_final/seg/06_00095_1_0_0.mat": "71b15582a50babb66ddd24c46d2a1e1fc0836a5b15ff1a40564416d8e2d31fbc"
+      }
+    },
+    {
+      "capture": "06_00099_1_0_0",
+      "split": "train",
+      "file": "06_00099_1_0_0.npz",
+      "sha256": "77dc365077595b8e32f929348f3e31530053ded9be29f5c67d51bbbb469a9446",
+      "source": {
+        "UVDoc_final/img_geom/06_00099_1_0_0.png": "d159ca6cb3dc9cf119f11b5ea9aba3ca63c835ddd53f3a9dedc6e9b95a14a472",
+        "UVDoc_final/seg/06_00099_1_0_0.mat": "74592bfa90348a32ef11a16919854c9ced4faa856d03b0571aa1f895ecc0de3d"
+      }
+    },
+    {
+      "capture": "07_00001_1_0_0",
+      "split": "train",
+      "file": "07_00001_1_0_0.npz",
+      "sha256": "a730eece1e797f9827176abffb37189933e3affc9351d3c4cc0294e13dbabd70",
+      "source": {
+        "UVDoc_final/img_geom/07_00001_1_0_0.png": "f40e8589d2530de3387c96a3cca8ecafa3f7a26c06756d97f22d6182c629fb08",
+        "UVDoc_final/seg/07_00001_1_0_0.mat": "abe8a04395039d83087817d7166185859f83fa3d3371e100ef8b342da516473f"
+      }
+    },
+    {
+      "capture": "07_00006_1_0_0",
+      "split": "train",
+      "file": "07_00006_1_0_0.npz",
+      "sha256": "dabc8999680f8ea57c41424178fe79c0a26f5a24ba3aa5c728d32c8a4515b247",
+      "source": {
+        "UVDoc_final/img_geom/07_00006_1_0_0.png": "0ad0d8878a69fa952fcb9f949fcd146232eb9fa0d45d36a0645a467526089695",
+        "UVDoc_final/seg/07_00006_1_0_0.mat": "57de828e7ca523292f2f1d12f2e31fa4a480e7dd93904745e6d837af91b003b4"
+      }
+    },
+    {
+      "capture": "07_00016_1_0_0",
+      "split": "train",
+      "file": "07_00016_1_0_0.npz",
+      "sha256": "52f90ab3973bb5e53b358925be2378d81eb16514112dc26a40a9ccb015900b05",
+      "source": {
+        "UVDoc_final/img_geom/07_00016_1_0_0.png": "1844ff668fcdfd909e824884027f310e2e2a494c89560e680338947d96f90ded",
+        "UVDoc_final/seg/07_00016_1_0_0.mat": "8eac6a26271f911125d8b9d0a112d7459571f94f9f985cbcfbdcc9b7c717352f"
+      }
+    },
+    {
+      "capture": "07_00025_1_0_0",
+      "split": "train",
+      "file": "07_00025_1_0_0.npz",
+      "sha256": "7aded9fbcf69ea911b17cdb321bb6cd28c294d675ebbe7b0199b1353eec4b478",
+      "source": {
+        "UVDoc_final/img_geom/07_00025_1_0_0.png": "453de75e48a2ccb3fd12489145fac9868487d98b5a872a92423e828b72d14614",
+        "UVDoc_final/seg/07_00025_1_0_0.mat": "e96acebca794f785af27bbb1f4d3ca7ca9d7d553c016d34a4731b5c20ba8cc50"
+      }
+    },
+    {
+      "capture": "07_00050_1_0_0",
+      "split": "train",
+      "file": "07_00050_1_0_0.npz",
+      "sha256": "c299d2bd313934917a8631d891cc31ee42ad3118751bd6715487a77fff651435",
+      "source": {
+        "UVDoc_final/img_geom/07_00050_1_0_0.png": "16244c31f7494dee50ec7802d3920a4e6f6b7b11a070847da72cc8a3a68cca44",
+        "UVDoc_final/seg/07_00050_1_0_0.mat": "28fcb870e789157917f2591644b4d69dcd7bc888f579308d60650b719929de33"
+      }
+    },
+    {
+      "capture": "07_00055_1_0_0",
+      "split": "train",
+      "file": "07_00055_1_0_0.npz",
+      "sha256": "d65b250a211d91251230f7666dcedf2dce5058f5a96b9356fdc5f2417439b301",
+      "source": {
+        "UVDoc_final/img_geom/07_00055_1_0_0.png": "b04c72f22179f7a325794e493ac886fd9f515c84d4d125985840f0392f290f86",
+        "UVDoc_final/seg/07_00055_1_0_0.mat": "9fef08ed07361bfe2bec535d95ecb873043c8285c459af5ddcbc0eba4e962d90"
+      }
+    },
+    {
+      "capture": "07_00062_1_0_0",
+      "split": "train",
+      "file": "07_00062_1_0_0.npz",
+      "sha256": "1990c673f1786227e31efefd0885e97ff897d832f7404d2775d2b2f8b49ea6b3",
+      "source": {
+        "UVDoc_final/img_geom/07_00062_1_0_0.png": "bbd346ff293d895480371c4d396c1732f6d7682aff9e8913015f1067c6005334",
+        "UVDoc_final/seg/07_00062_1_0_0.mat": "a1ce557d153c4fae3d0f624846b4bdcaeca165e0de2d3cf29b27ecef819f7a09"
+      }
+    },
+    {
+      "capture": "07_00064_1_0_0",
+      "split": "train",
+      "file": "07_00064_1_0_0.npz",
+      "sha256": "b65680ea39b9d4799990e72bbac476ae5abe603e2d9e80b46d5c6201e8b88aad",
+      "source": {
+        "UVDoc_final/img_geom/07_00064_1_0_0.png": "fb0b56ab60186c0cca90f25b766ea7fe076433b3eedd967be2c7f9c785813427",
+        "UVDoc_final/seg/07_00064_1_0_0.mat": "feca8b838f8555eef7640f77fdf4c320ec5399c4fad15ebe60736df01c77264e"
+      }
+    },
+    {
+      "capture": "07_00075_1_0_0",
+      "split": "train",
+      "file": "07_00075_1_0_0.npz",
+      "sha256": "61a818f13db4122ee790d0f5c5b319d76753d697c71caa63259aa949039f8a4b",
+      "source": {
+        "UVDoc_final/img_geom/07_00075_1_0_0.png": "2cf4f4740cb989bf927a1908afc42a1070f9ded15b5fd250cb6bb5782ea69008",
+        "UVDoc_final/seg/07_00075_1_0_0.mat": "49bc145e3099a584e7cef4925bc75268614e49c5a12a055d2ab6cdfeecb7838e"
+      }
+    },
+    {
+      "capture": "07_00093_1_0_0",
+      "split": "train",
+      "file": "07_00093_1_0_0.npz",
+      "sha256": "00810d1098184f726028153f0bca8ea54bebfec41275909c9ff5a9bf9b00edb0",
+      "source": {
+        "UVDoc_final/img_geom/07_00093_1_0_0.png": "b05328482e37e13192e7f6e4cd2424a73510474bfcfe979601932d2daf131847",
+        "UVDoc_final/seg/07_00093_1_0_0.mat": "492faa2759bdeab5f1c286d3165d13cec08845d376de3a316df7460cf7c81fbf"
+      }
+    },
+    {
+      "capture": "07_00098_1_0_0",
+      "split": "train",
+      "file": "07_00098_1_0_0.npz",
+      "sha256": "6735e6089a92abe73b2efb1085a7b5e34af21fa9480e8adcd43c4bffec41bbf7",
+      "source": {
+        "UVDoc_final/img_geom/07_00098_1_0_0.png": "98588777600960bb5383a5a4d2f7b2a2dd6d2c4cac075b8fd1c5a65064c42fb3",
+        "UVDoc_final/seg/07_00098_1_0_0.mat": "4faf0ed126f710cd3167420f41a683933fefaa4feef73bc0c7a3fb0df4f9d467"
+      }
+    },
+    {
+      "capture": "07_00124_1_0_0",
+      "split": "train",
+      "file": "07_00124_1_0_0.npz",
+      "sha256": "888618e57fc73502c838be1e657193cd7e3451d71e0c323cc994dc88ffdb29cd",
+      "source": {
+        "UVDoc_final/img_geom/07_00124_1_0_0.png": "563cfe2f341d1cc2db07c578c0b7de8f6f131f8510db8ea81bbdac0d4242075b",
+        "UVDoc_final/seg/07_00124_1_0_0.mat": "0100782cce0526a21823885c0656c5c5f08262989263767d5e2b95f91783cd18"
+      }
+    },
+    {
+      "capture": "07_00126_1_0_0",
+      "split": "train",
+      "file": "07_00126_1_0_0.npz",
+      "sha256": "036ae84810baa204bce7151306419ce6bb00aeb6e67c0a204e47c880c3dfbc7e",
+      "source": {
+        "UVDoc_final/img_geom/07_00126_1_0_0.png": "dcfb68d799cf22d713111d7ec5ada06e3d9b941058d1b34c4ec770e9301d9e1e",
+        "UVDoc_final/seg/07_00126_1_0_0.mat": "32b18b5b109631a0e05a6babc01e8ba1a68586310853618a3c726c95faf930d7"
+      }
+    },
+    {
+      "capture": "07_00128_1_0_0",
+      "split": "train",
+      "file": "07_00128_1_0_0.npz",
+      "sha256": "635a60bde15ca8f76a381bf23945672b7380f0e5cad565e2cbf5a8f43165f9e9",
+      "source": {
+        "UVDoc_final/img_geom/07_00128_1_0_0.png": "193455e40269e666d0bf94825ef2bdd2a6a25022b1c65d8f106816956f2e5920",
+        "UVDoc_final/seg/07_00128_1_0_0.mat": "83adad60b92a1796f32e53868ae40dc8387ce36c6ee4efcc43e51cc79c0425c2"
+      }
+    },
+    {
+      "capture": "07_00138_1_0_0",
+      "split": "train",
+      "file": "07_00138_1_0_0.npz",
+      "sha256": "e0128fff817d6c2db19ab47e1568c04a8f77290e050b4c831c71d9b1f3e4f88e",
+      "source": {
+        "UVDoc_final/img_geom/07_00138_1_0_0.png": "d73f52c8886e817227ce4e881bf0a884f46e9c9a0f335f744939a8698be06c66",
+        "UVDoc_final/seg/07_00138_1_0_0.mat": "02575099e45de4625c8e014c6e601d1ed71e9adf29b416261ce9c35c8ba1818d"
+      }
+    },
+    {
+      "capture": "07_00145_1_0_0",
+      "split": "train",
+      "file": "07_00145_1_0_0.npz",
+      "sha256": "f952557e6b952d9f1a22edc3c0ae2708216231d98be21b02c601501001b15fc2",
+      "source": {
+        "UVDoc_final/img_geom/07_00145_1_0_0.png": "f5f2b2884daac4feefd1185f78fe7513f09bc700a4ef39f5fd868348c43cbb71",
+        "UVDoc_final/seg/07_00145_1_0_0.mat": "d070ca8f707f58e95d124dca8fabdc7553fe46ba6ce4eb06a4ee4c9345f71459"
+      }
+    },
+    {
+      "capture": "07_00149_1_0_0",
+      "split": "train",
+      "file": "07_00149_1_0_0.npz",
+      "sha256": "6ab7418027357af1523cfc281798bb630c091e29dea7e4e99183ce59e942ac4f",
+      "source": {
+        "UVDoc_final/img_geom/07_00149_1_0_0.png": "da6e1fcad15d5ff5eb58fc540bab8ba58b7cc3dd33f18336ce8531071cc9f2e6",
+        "UVDoc_final/seg/07_00149_1_0_0.mat": "4359ddcfb95049daf8527f8d55befb3231d25d444e3ec6b01e12b5464d3a934f"
+      }
+    },
+    {
+      "capture": "08_00000_1_0_0",
+      "split": "dev",
+      "file": "08_00000_1_0_0.npz",
+      "sha256": "c8b2d1c2c2711398773194ba9749340c0c321bd872f030b90db4f4c6c286afd6",
+      "source": {
+        "UVDoc_final/img_geom/08_00000_1_0_0.png": "f1e1044d138dd787cbe8c0955fc3f027cc5bc8ead14611257e44fc4df83dffb3",
+        "UVDoc_final/seg/08_00000_1_0_0.mat": "7ff93eabe66874d4e4fa99a55c215ba52ca93a3968dc359aae2b3fa528bb693e"
+      }
+    },
+    {
+      "capture": "08_00004_1_0_0",
+      "split": "dev",
+      "file": "08_00004_1_0_0.npz",
+      "sha256": "f0e03c3fab6f6418d07e23738b9e688b0e0c659a6a6c99fcca2c36145c71c83c",
+      "source": {
+        "UVDoc_final/img_geom/08_00004_1_0_0.png": "be74cb1023f7dcbd5fd240eb93974fdf21ea2f0a2334ae865c3c7b4b82e07331",
+        "UVDoc_final/seg/08_00004_1_0_0.mat": "a8578d3d05c857641a6b3fa1ad0f70a16a2384a15e2be6e1a33a67707640bfe5"
+      }
+    },
+    {
+      "capture": "08_00020_1_0_0",
+      "split": "dev",
+      "file": "08_00020_1_0_0.npz",
+      "sha256": "20236943861b6fb999b63267d7191599c318882a9b34a2575b95fdb32914c052",
+      "source": {
+        "UVDoc_final/img_geom/08_00020_1_0_0.png": "4a282d19df4a2bc11f25ba766a7e2341132ce973e4bb283faaca74e1f1a942d8",
+        "UVDoc_final/seg/08_00020_1_0_0.mat": "e62ae2b4542c657880b67549d69e6c792e400ee8d9d2ed38e2c28f47d57c8009"
+      }
+    },
+    {
+      "capture": "08_00023_1_0_0",
+      "split": "dev",
+      "file": "08_00023_1_0_0.npz",
+      "sha256": "a17748c3e83c1746f88fa4267ffc21d9033ec2514a584a96f2efacf7fe774a7f",
+      "source": {
+        "UVDoc_final/img_geom/08_00023_1_0_0.png": "81fdd47626cd5d9f163561dd70ffb043984e07de30638096477e771a9ab16709",
+        "UVDoc_final/seg/08_00023_1_0_0.mat": "d508ca49796a36da7b9ad7224692e3234b4698e6cd95fd7dd985036275ed3c81"
+      }
+    },
+    {
+      "capture": "08_00026_1_0_0",
+      "split": "dev",
+      "file": "08_00026_1_0_0.npz",
+      "sha256": "0ceeef152ad353f778dc0c571d8f7bbc65be7fbbed95d23b04214d92ec7257d2",
+      "source": {
+        "UVDoc_final/img_geom/08_00026_1_0_0.png": "325cd5618da161ec2c6db9040015964a8ff176598f6932d43e9e6218dc5684b3",
+        "UVDoc_final/seg/08_00026_1_0_0.mat": "1eb795636734f778021b8247b9abc68961a840ea754537afa4a1560005f99fba"
+      }
+    },
+    {
+      "capture": "08_00030_1_0_0",
+      "split": "dev",
+      "file": "08_00030_1_0_0.npz",
+      "sha256": "5ad1a880bc7cffa6e435dc979e973b7cad1f1fb0403cb474ac9f3edb4186188d",
+      "source": {
+        "UVDoc_final/img_geom/08_00030_1_0_0.png": "369e1f93a199a0dbb130625b3d1a90132dad734e46f93974de0efe9da132a64e",
+        "UVDoc_final/seg/08_00030_1_0_0.mat": "a4c6484b861127d412eab06ad9a78a3f7613f7203c2ec46c5b937684365bc646"
+      }
+    },
+    {
+      "capture": "08_00036_1_0_0",
+      "split": "dev",
+      "file": "08_00036_1_0_0.npz",
+      "sha256": "d3d3636265bb523e84add0ffffc44be79d9049ccce8e053ae31cc3d24e503d34",
+      "source": {
+        "UVDoc_final/img_geom/08_00036_1_0_0.png": "f8276f2166ac270ce90f346dc85ca184dd99bb1244322b11117c479dae472048",
+        "UVDoc_final/seg/08_00036_1_0_0.mat": "a918ec639d7654425f9b1375ddb7c915b72cd92897fadabc2e9849502715e823"
+      }
+    },
+    {
+      "capture": "08_00050_1_0_0",
+      "split": "dev",
+      "file": "08_00050_1_0_0.npz",
+      "sha256": "35e3b486e40de83f2dc89a75bcc3cd36d788511ad15d6278d490a9dde99cec57",
+      "source": {
+        "UVDoc_final/img_geom/08_00050_1_0_0.png": "62080864310bbcdaa18ad31d6c19c24343d51d9fb4fc62f1e4f89531215e8124",
+        "UVDoc_final/seg/08_00050_1_0_0.mat": "9f6eeb37323dfde803d27e2d65d2abc3cfd97dbc40eea5769ead0550936b3ffd"
+      }
+    },
+    {
+      "capture": "08_00055_1_0_0",
+      "split": "dev",
+      "file": "08_00055_1_0_0.npz",
+      "sha256": "94aa712db1a354db52d98cf6695b41c3e3a86a75e49faf359c1de84800682b20",
+      "source": {
+        "UVDoc_final/img_geom/08_00055_1_0_0.png": "67eb0a140bf4312831f21de1d7a4ba1aa39149c123d12940ba0de6c7202c0017",
+        "UVDoc_final/seg/08_00055_1_0_0.mat": "2dde3c991ccd5cf5fd35a92718cc7615a7d278fec9200750fc20a1592daca60b"
+      }
+    },
+    {
+      "capture": "08_00070_1_0_0",
+      "split": "dev",
+      "file": "08_00070_1_0_0.npz",
+      "sha256": "4c847f30a34a760081b37ddab5cba86a0428ab1583eea72f19ed4a88ffa19d70",
+      "source": {
+        "UVDoc_final/img_geom/08_00070_1_0_0.png": "1239eec2ed25d80c998f065569bd3a2b60159cc89754f9bf7de8626685ca52bb",
+        "UVDoc_final/seg/08_00070_1_0_0.mat": "d585dc4296ef07def695937e396f98ef4b50878f49a69581777eed2e6843a2d9"
+      }
+    },
+    {
+      "capture": "08_00077_1_0_0",
+      "split": "dev",
+      "file": "08_00077_1_0_0.npz",
+      "sha256": "d3260a4703e030f24a054cbb36cf2ee86ffd518f6d7be4eaeba49cf35caadebf",
+      "source": {
+        "UVDoc_final/img_geom/08_00077_1_0_0.png": "a8490709e612d4f876555f1c8456d28b15424421863ac7ce75428515fb9bbe2c",
+        "UVDoc_final/seg/08_00077_1_0_0.mat": "779d1215d65b7ba0cbf28ff1baf69da9df312ec38e8bc3b9c698c8d8afa44a8f"
+      }
+    },
+    {
+      "capture": "08_00078_1_0_0",
+      "split": "dev",
+      "file": "08_00078_1_0_0.npz",
+      "sha256": "ea89d94de710864db534d2c3eb2c2c1ed9d7e6e89d6dee28a97dbfe78eaf8f7e",
+      "source": {
+        "UVDoc_final/img_geom/08_00078_1_0_0.png": "4e84d6362ea98ab6d14c36d2d25bad45d5f4b8753329d83a535ae224eafd0d21",
+        "UVDoc_final/seg/08_00078_1_0_0.mat": "c7e76aa44074489e650924df93a50e39ec65a1e0f0276d73be3188b2f86ce4f2"
+      }
+    },
+    {
+      "capture": "10_00004_1_0_0",
+      "split": "dev",
+      "file": "10_00004_1_0_0.npz",
+      "sha256": "19ce5ce5b99c6fc1d1bc1e827ec22f79e74147bee976d0e0b9b59d4e5ea42447",
+      "source": {
+        "UVDoc_final/img_geom/10_00004_1_0_0.png": "94772dff0f5359f0d7df428fee587c3e2d2c2ab8765074d1d1b77f5426d662ca",
+        "UVDoc_final/seg/10_00004_1_0_0.mat": "3002fe30d578a7195f5fd007ea60ff73a53204d806285fa8947c8c7fb81f1402"
+      }
+    },
+    {
+      "capture": "10_00006_1_0_0",
+      "split": "dev",
+      "file": "10_00006_1_0_0.npz",
+      "sha256": "4747bac15c25e98a3f328611fb8f7d3df4713d99f41180d1fe006df2061a9861",
+      "source": {
+        "UVDoc_final/img_geom/10_00006_1_0_0.png": "b341426c56b82512395216be101b8098289312981ebbf2647a9579a9e91a21ee",
+        "UVDoc_final/seg/10_00006_1_0_0.mat": "26cd6d163ad59606d0a0dc9713242e3106175bf10bf1713ac34788c0f7687fd8"
+      }
+    },
+    {
+      "capture": "10_00010_1_0_0",
+      "split": "dev",
+      "file": "10_00010_1_0_0.npz",
+      "sha256": "88290673de5d1a1d2127bde057107074f763414a8d0ae73608682055ee49f613",
+      "source": {
+        "UVDoc_final/img_geom/10_00010_1_0_0.png": "2c681cc0a09184f9ad7adc1bb4a054b74cbd0a3ca7cfd7f18d33cb88daf5c2ac",
+        "UVDoc_final/seg/10_00010_1_0_0.mat": "1a03bf7a8f8915dff39eac5852ffaa1081479e074d9294cdd5568b0745d041dd"
+      }
+    },
+    {
+      "capture": "10_00012_1_0_0",
+      "split": "dev",
+      "file": "10_00012_1_0_0.npz",
+      "sha256": "b7c7ce5c3d795cf94de6fb14d569f45524977176c1d2a48011775e15eb2fca0d",
+      "source": {
+        "UVDoc_final/img_geom/10_00012_1_0_0.png": "366ed43d12d268f036aca460eabfda7fb1d757d2fa920a86dfd5c24f06602604",
+        "UVDoc_final/seg/10_00012_1_0_0.mat": "cf9e2b3011712b25127754806bc7e136df37f246e167bffb28fc0c756fa60ffd"
+      }
+    },
+    {
+      "capture": "10_00014_1_0_0",
+      "split": "dev",
+      "file": "10_00014_1_0_0.npz",
+      "sha256": "405e2b9ff4c4f87698d10e8eabef1ec3496baa9b4adecc84b14b967f7c2174b7",
+      "source": {
+        "UVDoc_final/img_geom/10_00014_1_0_0.png": "8748ae5a59eb86c1e788b3211289d344827fc670bc44c29a488516aef6fb6159",
+        "UVDoc_final/seg/10_00014_1_0_0.mat": "7b3e46eb79e56398917adbb309b0bc09fa2fe89459d3981ab8f9d109e3794011"
+      }
+    },
+    {
+      "capture": "10_00019_1_0_0",
+      "split": "dev",
+      "file": "10_00019_1_0_0.npz",
+      "sha256": "b8006b717620342e8787758e66920112b67bbbe82c30d3b81e13b052d637764f",
+      "source": {
+        "UVDoc_final/img_geom/10_00019_1_0_0.png": "0bf3aeae59dd3072ee72bed1720057dc399fac404cd1e0780494605385c3fa90",
+        "UVDoc_final/seg/10_00019_1_0_0.mat": "7b4a76a00ac33f504b6cd7284469e983a47b85ddd865d26b5cf3bb52bfa4dbfe"
+      }
+    },
+    {
+      "capture": "10_00025_1_0_0",
+      "split": "dev",
+      "file": "10_00025_1_0_0.npz",
+      "sha256": "2b68ec672207b2930524099b32854baa2945795ddc71fbdc154874da549707a0",
+      "source": {
+        "UVDoc_final/img_geom/10_00025_1_0_0.png": "4d3560728d186081289bc15007aa20cf319ea7b7985347245affd05a07e4d453",
+        "UVDoc_final/seg/10_00025_1_0_0.mat": "93b0bcb99b5a607deb9bec52fb5d5eb2190bcf0e76c5a85bb312717aa1334efe"
+      }
+    },
+    {
+      "capture": "10_00035_1_0_0",
+      "split": "dev",
+      "file": "10_00035_1_0_0.npz",
+      "sha256": "e3620226fce28537f13d2ca3a894e821da0b4f614a2e7923f2ae983afabe3c33",
+      "source": {
+        "UVDoc_final/img_geom/10_00035_1_0_0.png": "dbbe26cbc99542b40ad388fa2ced315d1a724ea5c3a5a8df4f2be58dd3223e42",
+        "UVDoc_final/seg/10_00035_1_0_0.mat": "60da0f8cca7b1e34581d25e89b0ee29db648e8fb8f73b5df8efadeab6b5e3d32"
+      }
+    },
+    {
+      "capture": "10_00044_1_0_0",
+      "split": "dev",
+      "file": "10_00044_1_0_0.npz",
+      "sha256": "82ea249c28be13a38adfe62cc627eb4f35f74e1527b9b597418cb27a9cb8ec90",
+      "source": {
+        "UVDoc_final/img_geom/10_00044_1_0_0.png": "061646fc92089523c6e2b9a327b0ad87230344d8fa866250aa898608247c33f0",
+        "UVDoc_final/seg/10_00044_1_0_0.mat": "67d82d44f311e4d5a4cac45f96cd0cf6b92d1c3019c536c1ea2cc4760fb6b429"
+      }
+    },
+    {
+      "capture": "10_00047_1_0_0",
+      "split": "dev",
+      "file": "10_00047_1_0_0.npz",
+      "sha256": "9bbd65c8052a40ed12efaf8c2d386ff7887c186177d28568cd6bb0a2bd40905d",
+      "source": {
+        "UVDoc_final/img_geom/10_00047_1_0_0.png": "d5d2357d06c1824e3880c12e089cc44ab07efb8a0fdaf9cc4c3cfd387d49cb5c",
+        "UVDoc_final/seg/10_00047_1_0_0.mat": "f4f593f64745ce47ce6b07e3ff535f8a037ecd6353b5b395465835f4057f7b25"
+      }
+    },
+    {
+      "capture": "10_00051_1_0_0",
+      "split": "dev",
+      "file": "10_00051_1_0_0.npz",
+      "sha256": "bc37f4b7625e6d6db6e68fe8e2175fd2256887a7fb10e2879fb7ae0548c82825",
+      "source": {
+        "UVDoc_final/img_geom/10_00051_1_0_0.png": "b92f876796b01e7ac0c8bffd414391880a82156aabb486dcd4f61dfb2c9dbdf8",
+        "UVDoc_final/seg/10_00051_1_0_0.mat": "1faaff808527a2d6a591bdaf11018931db0bddc4c0b5c3bea279f748c080772d"
+      }
+    },
+    {
+      "capture": "10_00056_1_0_0",
+      "split": "dev",
+      "file": "10_00056_1_0_0.npz",
+      "sha256": "dc69382d225f4a86b2f67191c57160a49c2a14d063195900924bb957ea3f1552",
+      "source": {
+        "UVDoc_final/img_geom/10_00056_1_0_0.png": "726175382716a55ad42ddbe2919d167e8db4f17ec0cda410b9b1db16fbf2adfb",
+        "UVDoc_final/seg/10_00056_1_0_0.mat": "ce32ccb4146ead8219319e40baef61a4fed604092f1fd1fde58ccb0ec2005a0f"
+      }
+    }
+  ]
+}

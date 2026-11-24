@@ -51,8 +51,6 @@ def training_data(path, edge):
     if sha256(path) != EXTERNAL["Kligler"][1]:
         raise ValueError("Expected the pinned Kligler archive")
 
-    training, validation = [], []
-    groups = set()
     with ZipFile(path) as archive:
         roles = {}
         for role in ("input", "target", "mask"):
@@ -65,12 +63,36 @@ def training_data(path, edge):
             if len(found) != 272 or len(roles[role]) != 272:
                 raise ValueError("Unexpected Kligler train set")
 
-        for case, member in sorted(roles["input"].items()):
-            group = case.rsplit("_", 1)[0]
-            if group in FORBIDDEN_GROUPS:
-                raise ValueError(f"Test document in training manifest: {case}")
+        cases = [
+            (case, member, case.rsplit("_", 1)[0])
+            for case, member in sorted(roles["input"].items())
+        ]
+        groups = {group for _, _, group in cases}
+        if groups & FORBIDDEN_GROUPS:
+            raise ValueError("A test document was found in the training manifest")
 
-            groups.add(group)
+        def allocate(count):
+            rgb_shape = (2 * count, 3, edge, edge)
+            return (
+                torch.empty(rgb_shape, dtype=torch.uint8, device="cuda"),
+                torch.ones(
+                    (2 * count, 1, edge, edge), dtype=torch.uint8, device="cuda"
+                ),
+                torch.empty(rgb_shape, dtype=torch.float16, device="cuda"),
+                torch.empty(rgb_shape, dtype=torch.uint8, device="cuda"),
+            )
+
+        # Allocate the final compact tensors, rather than retaining and then
+        # repacking every float32 image/label in the guest. At detail resolution
+        # the latter can exceed guest RAM before the first training step.
+        val_count = sum(group in VALIDATION_GROUPS for _, _, group in cases)
+        packs = (allocate(len(cases) - val_count), allocate(val_count))
+        positions = [0, 0]
+
+        def quantize(rgb):
+            return torch.from_numpy(np.uint8(np.rint(rgb.transpose(2, 0, 1) * 255)))
+
+        for case, member, group in cases:
             image, orientation = _read(archive, member, "RGB")
             target, target_orientation = _read(archive, roles["target"][case], "RGB")
             mask, mask_orientation = _read(archive, roles["mask"][case], "L")
@@ -91,23 +113,24 @@ def training_data(path, edge):
                 cv2.resize(mask, (edge, edge), interpolation=cv2.INTER_NEAREST) >= 0.5
             )
             reference, gain = adapted_pair(image, target, shadow)
-            group_data = validation if group in VALIDATION_GROUPS else training
-            group_data.append((image, gain, reference))
-            group_data.append((reference, np.zeros_like(gain), reference))
+            split = int(group in VALIDATION_GROUPS)
+            x, _, log_gain, target_rgb = packs[split]
+            slot = positions[split]
+            clean = quantize(reference)
+            x[slot].copy_(quantize(image))
+            x[slot + 1].copy_(clean)
+            log_gain[slot].copy_(
+                torch.from_numpy(gain.transpose(2, 0, 1).astype(np.float16))
+            )
+            log_gain[slot + 1].zero_()
+            target_rgb[slot : slot + 2].copy_(clean.expand(2, -1, -1, -1))
+            positions[split] += 2
 
-    def pack(data):
-        x, log, r = (
-            np.float32(a).transpose(0, 3, 1, 2) for a in zip(*data, strict=True)
-        )
-        mask = torch.ones((len(x), 1, edge, edge), device="cuda")
-        return (
-            torch.from_numpy(np.uint8(np.rint(x * 255))).cuda(),
-            mask,
-            torch.from_numpy(log.astype(np.float16)).cuda(),
-            torch.from_numpy(np.uint8(np.rint(r * 255))).cuda(),
-        )
+    return packs[0], packs[1], sorted(groups - VALIDATION_GROUPS)
 
-    return pack(training), pack(validation), sorted(groups - VALIDATION_GROUPS)
+
+def document_replays(dataset):
+    return dataset[3][1::2].cpu().numpy().transpose(0, 2, 3, 1) / np.float32(255)
 
 
 def main():
@@ -118,8 +141,14 @@ def main():
         "--archive", type=Path, default=Path("data/paired-shadow-research/kligler.zip")
     )
     parser.add_argument("--steps", type=int, default=1800)
-    parser.add_argument("--recipe", choices=("paired", "relight"), default="paired")
+    parser.add_argument(
+        "--recipe", choices=("paired", "relight", "capture"), default="paired"
+    )
+    parser.add_argument("--captures", type=Path)
     args = parser.parse_args()
+    if (args.recipe == "capture") != (args.captures is not None):
+        parser.error("Specify --captures exactly when using the capture recipe")
+
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA GPU is required")
 
@@ -130,24 +159,44 @@ def main():
     model, edge, _ = load_intrinsic(args.initial, "cuda")
     print("Loading document-disjoint training pairs", flush=True)
     train, valid, groups = training_data(args.archive, edge)
-    relight = args.recipe == "relight"
+    relight = args.recipe != "paired"
     family = "hybrid" if relight else "analytic"
     artificial = corpus(640 if relight else 512, edge, 88013, "cuda", family=family)
     artificial_valid = corpus(96 if relight else 80, edge, 61019, "cuda", family=family)
     relit, relit_valid = None, None
-    if relight:
+    if args.recipe == "relight":
         print("Relighting clean training documents with procedural light", flush=True)
-
-        def documents(dataset):
-            return dataset[3][1::2].cpu().numpy().transpose(0, 2, 3, 1) / np.float32(
-                255
-            )
-
         relit = corpus(
-            768, edge, 44737, "cuda", family=family, documents=documents(train)
+            768, edge, 44737, "cuda", family=family, documents=document_replays(train)
         )
         relit_valid = corpus(
-            96, edge, 44741, "cuda", family=family, documents=documents(valid)
+            96, edge, 44741, "cuda", family=family, documents=document_replays(valid)
+        )
+    elif args.recipe == "capture":
+        from research.raw_v4_methods.capture_relighting import (
+            capture_corpus,
+            read_captures,
+        )
+
+        print(
+            "Relighting clean documents with disjoint captured blank fields", flush=True
+        )
+        captures = read_captures(args.captures)
+        relit = capture_corpus(
+            captures["train"],
+            edge,
+            44737,
+            "cuda",
+            documents=document_replays(train),
+            replays=8,
+        )
+        relit_valid = capture_corpus(
+            captures["dev"],
+            edge,
+            44741,
+            "cuda",
+            documents=document_replays(valid),
+            replays=4,
         )
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=1.2e-4, weight_decay=4e-4)

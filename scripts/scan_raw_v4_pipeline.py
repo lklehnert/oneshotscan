@@ -27,8 +27,10 @@ from research.raw_v4_methods.relative import relative_variants
 
 EXPERIMENTAL_METHOD = "relative-rgb-gated"
 INTRINSIC_METHOD = "intrinsic-experimental"
+BOUNDED_METHOD = "bounded-classical"
 METHODS = (
     "classical",
+    BOUNDED_METHOD,
     "chroma-global",
     "neutral-smoothed-gated",
     EXPERIMENTAL_METHOD,
@@ -53,6 +55,15 @@ def light_scan(result, source_mask, method):
         corrected = variants[method].image
 
     return corrected, support
+
+
+def bounded_scan(result, source_mask):
+    raw, valid = result["image"], result["valid"]
+    paper = projected_paper(source_mask, result["xy"], valid.shape)
+    support = paper & valid
+    classical = lighting_variants(raw, valid, paper)["classical"]
+    field = np.log(np.clip(classical.gain, 1, 4))
+    return render_field(raw, support, field), support
 
 
 def intrinsic_scan(result, photo, source_mask, model, edge, mode):
@@ -90,19 +101,29 @@ def run(args):
     if intrinsic != (args.light_weights is not None):
         raise ValueError(f"--light-weights is required only with {INTRINSIC_METHOD}")
 
+    exports_field = intrinsic or args.light == BOUNDED_METHOD
     field_metadata = {}
-    if intrinsic:
-        model, edge, mode = load_intrinsic(args.light_weights, args.device)
+    if exports_field:
         field_metadata = {
             "illumination_schema": 1,
             "illumination_units": "dimensionless linear RGB relative transmission",
             "illumination_validity": "only where illumination.npz support is true",
-            "context": uses_context(mode),
-            "lighting_analysis_edge": edge,
-            "light_weights_sha256": hashlib.sha256(
-                args.light_weights.read_bytes()
-            ).hexdigest(),
+            "context": False,
         }
+
+    if intrinsic:
+        model, edge, mode = load_intrinsic(args.light_weights, args.device)
+        field_metadata.update(
+            {
+                "context": uses_context(mode),
+                "lighting_analysis_edge": edge,
+                "light_weights_sha256": hashlib.sha256(
+                    args.light_weights.read_bytes()
+                ).hexdigest(),
+            }
+        )
+    elif exports_field:
+        field_metadata["exposure_assumption"] = "approximately white paper"
 
     scanner = LocalizedRawScanner(
         args.checkpoint, args.mask_checkpoint, device=args.device
@@ -124,6 +145,9 @@ def run(args):
     if intrinsic:
         field, support = intrinsic_scan(result, photo, source_mask, model, edge, mode)
         corrected = field.corrected
+    elif args.light == BOUNDED_METHOD:
+        field, support = bounded_scan(result, source_mask)
+        corrected = field.corrected
     else:
         corrected, support = light_scan(result, source_mask, args.light)
 
@@ -131,7 +155,7 @@ def run(args):
 
     save_raw_scan(args.output, result)
     write_rgb(args.output / "corrected.png", corrected)
-    if intrinsic:
+    if exports_field:
         save_illumination(args.output, field, support)
 
     write_json(
