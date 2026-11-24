@@ -26,6 +26,13 @@ PANELS = (
     ("chroma-global", "5  Chroma global"),
     ("relative-rgb-gated", "6  Relativ: Papierton erhalten"),
 )
+LEARNED_PANELS = (
+    *PANELS[:2],
+    ("bounded-classical", "3  Klassisch, begrenzt"),
+    ("paired", "4  V2: aus dem Originalfoto"),
+    ("equivariance-gated", "5  V7: mit Papierankern"),
+    ("transmission", "6  V7: Lichtfeld (Transmission)"),
+)
 
 
 def source_path(row, uvdoc_data, warpdoc_data):
@@ -48,11 +55,11 @@ def pixel_digest(pixels):
     return hashlib.sha256(pixels.tobytes()).hexdigest()
 
 
-def montage(path, images):
+def montage(path, images, panels=PANELS):
     """Two rows of three, keeping full frames and their original aspect ratios."""
     width, padding, header = 380, 10, 32
     prepared = []
-    for name, label in PANELS:
+    for name, label in panels:
         thumb = Image.fromarray(images[name])
         thumb.thumbnail((width, 516), Image.Resampling.LANCZOS)
         prepared.append((label, thumb))
@@ -91,7 +98,30 @@ def archived_pixels(map_path, raw, valid):
     return True
 
 
-def export_case(row, photo_path, output, *, lossless=False):
+def learned_fields(models, photo, mask, xy, raw, support):
+    from research.raw_v4_methods.anchor_fusion import fuse_anchored
+    from research.raw_v4_methods.intrinsic import (
+        calibrate_relative,
+        infer_field,
+        project_field,
+        render_field,
+        uses_context,
+    )
+
+    results = {}
+    for name, (net, edge, mode) in models.items():
+        coarse = infer_field(net, photo, mask, edge, context=uses_context(mode))
+        projected = project_field(coarse, xy, photo.shape[:2], support.shape)
+        prior = calibrate_relative(projected)
+        if name == "equivariance-gated":
+            prior = fuse_anchored(raw, support, prior)["anchored-gated"]
+
+        results[name] = render_field(raw, support, prior)
+
+    return results
+
+
+def export_case(row, photo_path, output, *, lossless=False, models=None):
     dataset, case = row["dataset"], row["id"]
     if digest(photo_path) != row["file_sha256"]:
         raise ValueError(f"Photo hash does not match the V4 record: {photo_path}")
@@ -129,11 +159,25 @@ def export_case(row, photo_path, output, *, lossless=False):
     verified = archived_pixels(map_path, raw_rgb, valid_png)
 
     regional, _ = regional_variants(raw, valid, paper)
-    relative = relative_variants(raw, valid, paper, methods=("relative-rgb-gated",))
-    variants = regional | relative
+    fields = None
+    if models is not None:
+        panels = LEARNED_PANELS
+        fields = learned_fields(models, photo, mask >= 128, xy, raw, support)
+        variants = regional | {name: field.corrected for name, field in fields.items()}
+    else:
+        panels = PANELS
+        relative = relative_variants(raw, valid, paper, methods=("relative-rgb-gated",))
+        variants = regional | relative
+
     images = {"photo": encoded(photo), "raw": raw_rgb}
     changed = {}
-    for name, _ in PANELS[2:]:
+    for name, _ in panels[2:]:
+        if name == "transmission":
+            transmission = np.exp(-fields["equivariance-gated"].requested_log_gain)
+            transmission[~support] = (1, 0, 1)
+            images[name] = encoded(transmission)
+            continue
+
         corrected = variants[name]
         np.testing.assert_array_equal(corrected[~support], raw[~support])
         images[name] = encoded(corrected)
@@ -141,7 +185,7 @@ def export_case(row, photo_path, output, *, lossless=False):
 
     preview = Path("images") / dataset / f"{case}.jpg"
     (output / preview).parent.mkdir(parents=True, exist_ok=True)
-    montage(output / preview, images)
+    montage(output / preview, images, panels)
     if lossless:
         full = output / "full" / dataset / case
         full.mkdir(parents=True)
@@ -154,6 +198,15 @@ def export_case(row, photo_path, output, *, lossless=False):
             if name != "photo":
                 Image.fromarray(pixels).save(
                     full / ("scan.png" if name == "raw" else f"{name}.png")
+                )
+
+        if fields is not None:
+            for name, field in fields.items():
+                np.savez_compressed(
+                    full / f"{name}-illumination.npz",
+                    support=support,
+                    requested_transmission=np.exp(-field.requested_log_gain),
+                    applied_transmission=1 / field.applied_gain,
                 )
 
     record.update(
@@ -171,6 +224,11 @@ def export_case(row, photo_path, output, *, lossless=False):
         lighting_support_fraction=float(support.mean()),
         changed_rgb8_fraction=changed,
     )
+    if fields is not None:
+        record["transmission_preview_rgb8_sha256"] = pixel_digest(
+            images["transmission"]
+        )
+
     return record
 
 
@@ -198,7 +256,12 @@ def preview_line(row):
     if photo is None:
         return "**Kein V4-Ergebnis:** " + row["failures"]["localized"]
 
-    alt = f"{row['id']}: Eingangsbild, V4-Rohscan und vier Lichtkorrekturen"
+    extras = (
+        "drei Lichtkorrekturen und V7-Lichtfeld"
+        if "transmission_preview_rgb8_sha256" in row
+        else "vier Lichtkorrekturen"
+    )
+    alt = f"{row['id']}: Eingangsbild, V4-Rohscan, {extras}"
     return f"[![{alt}]({photo})]({photo})"
 
 
@@ -229,7 +292,7 @@ def write_chapter(output, chapter):
     (output / filename).write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_index(output, records, chapters):
+def write_index(output, records, chapters, *, weights=None):
     def link(path):
         return Path(relpath(path, output)).as_posix()
 
@@ -250,6 +313,38 @@ def write_index(output, records, chapters):
         for row in records
         if (row["dataset"], row["id"]) == ("warpdoc", "rotate-0000")
     )
+    if weights is None:
+        comparisons = """3. **Klassisch:** kanalweise Korrektur in Richtung eines hellen Papierweiß.
+4. **Klassisch, begrenzt:** nur Aufhellung, maximal vierfacher linearer Gain,
+   ohne neue 8-Bit-Sättigung. Bessere Erhaltung des Vordergrunds ist nicht garantiert.
+5. **Chroma global:** sanftere Korrektur aus einem neutralen Gain-Feld und einem
+   global geschätzten Farbstich.
+6. **Relativ:** Aufhellung in Richtung der helleren Papierstellen derselben
+   Seite; eine Schwelle unterdrückt Eingriffe bei schwacher Variation."""
+        count = "vier"
+        checkpoint_args = ""
+        optional_files = ""
+    else:
+        classical = link("docs/examples/raw-v4-full-gallery/README.md")
+        evaluation = link("docs/raw-v4-light-detail.md")
+        comparisons = f"""3. **Klassisch, begrenzt:** bis zu vierfache lineare Aufhellung für ungefähr weißes Papier.
+4. **V2:** Feld aus dem unbeschnittenen Originalfoto mit Papiermaske.
+5. **V7 + Papieranker:** Feld aus dem Originalfoto, lokal nachgeführt,
+   sofern das Modell und die hellen Papierstellen die Korrektur stützen.
+6. **V7-Lichtfeld:** angefragte lineare relative Transmission pro RGB-Kanal.
+   Dunkel bedeutet stärkere geschätzte Abschattung; Magenta heißt „kein Support“.
+   Einheitlicher Maßstab über alle Bilder. Kein gemessener Lichtwert.
+
+Zum Vergleich: [klassische Vollgalerie]({classical}) · [Messungen und Gegenbeispiele]({evaluation})."""
+        count = "drei"
+        checkpoint_args = (
+            f" \\\n  --paired-weights {weights['paired']['path']} \\\n"
+            f"  --equivariance-weights {weights['equivariance-gated']['path']}"
+        )
+        optional_files = (
+            " Bei den zwei gelernten Armen werden angefragte und angewandte\n"
+            "Transmission in separaten NPZ-Dateien exportiert."
+        )
 
     (output / "README.md").write_text(
         f"""# V4 Localized: vom Eingangsbild zum beleuchtungskorrigierten Scan
@@ -275,15 +370,9 @@ Die Zeilen werden von links nach rechts gelesen:
    veröffentlichte Kompositionen, keine neuen unberührten Handyfotos.
 2. **V4 Localized roh:** einmal aus dem EXIF-orientierten Original gerendert,
    auf dem archivierten V4-Gitter und mit 1.200 Pixeln an der langen Kante.
-3. **Klassisch:** kanalweise Korrektur in Richtung eines hellen Papierweiß.
-4. **Klassisch, begrenzt:** nur Aufhellung, maximal vierfacher linearer Gain,
-   ohne neue 8-Bit-Sättigung. Bessere Erhaltung des Vordergrunds ist nicht garantiert.
-5. **Chroma global:** sanftere Korrektur aus einem neutralen Gain-Feld und einem
-   global geschätzten Farbstich.
-6. **Relativ:** Aufhellung in Richtung der helleren Papierstellen derselben
-   Seite; eine Schwelle unterdrückt Eingriffe bei schwacher Variation.
+{comparisons}
 
-Alle vier Lichtkorrekturen verwenden exakt denselben Rohscan. Sie ändern weder
+Alle {count} Lichtkorrekturen verwenden exakt denselben Rohscan. Sie ändern weder
 Gitter noch Fotogültigkeit. Außerhalb von Foto-Support UND projizierter
 **vorhergesagter** Papiermaske bleiben die Pixel vor der JPEG-Vorschau exakt
 unverändert. Die {verified} bereits veröffentlichten V4-Rohscans und Masken
@@ -306,13 +395,13 @@ MIT-Lizenz der Modellimplementierung lizenziert.
 
 ```sh
 PYTHONPATH=src:. python -m scripts.export_raw_v4_gallery \\
-  --output artifacts/raw-v4-gallery-replay --lossless
+  --output artifacts/raw-v4-gallery-replay --lossless{checkpoint_args}
 ```
 
 Erwartet `data/raw-scan-benchmark` und `data/warpdoc-check-v2`; abweichende Pfade
 sind über die CLI einstellbar. `--lossless` schreibt pro Fall zusätzlich
-`scan.png`, vier PNG-Korrekturen, `valid.png`, `lighting-support.png` und
-`backward-map.npz` nach `full/`. Ohne den Schalter entstehen nur die Webseiten,
+`scan.png`, {count} PNG-Korrekturen, `valid.png`, `lighting-support.png` und
+`backward-map.npz` nach `full/`.{optional_files} Ohne den Schalter entstehen nur die Webseiten,
 Vorschauen und die [Prüfliste](manifest.json) mit Quellen-, Gitter- und
 Pixelhashes (unkomprimierte 8-Bit-Arrays vor dem JPEG), Korrekturanteilen und
 aufgezeichneten Ablehnungen. Nur die kompakten Vorschauen liegen im Repo.
@@ -335,16 +424,44 @@ def main():
         action="store_true",
         help="also save full-resolution PNGs and maps",
     )
+    parser.add_argument(
+        "--paired-weights", type=Path, help="V2 source-photo checkpoint"
+    )
+    parser.add_argument("--equivariance-weights", type=Path, help="V7 checkpoint")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
 
+    if (args.paired_weights is None) != (args.equivariance_weights is None):
+        parser.error("Specify both checkpoints to add source-photo lighting")
+
     cv2.setNumThreads(2)
+    models, weights = None, None
+    if args.paired_weights is not None:
+        import torch
+        from research.raw_v4_methods.intrinsic import load_intrinsic
+
+        torch.set_num_threads(2)
+        paths = {
+            "paired": args.paired_weights,
+            "equivariance-gated": args.equivariance_weights,
+        }
+        models = {
+            name: load_intrinsic(path, args.device) for name, path in paths.items()
+        }
+        weights = {
+            name: {"path": str(path), "sha256": digest(path)}
+            for name, path in paths.items()
+        }
+
     args.output.mkdir(parents=True, exist_ok=False)
     rows = archive_rows()
     records = []
     for row in rows:
         photo_path = source_path(row, args.uvdoc_data, args.warpdoc_data)
         records.append(
-            export_case(row, photo_path, args.output, lossless=args.lossless)
+            export_case(
+                row, photo_path, args.output, lossless=args.lossless, models=models
+            )
         )
         print(f"{row['dataset']}/{row['id']}", flush=True)
 
@@ -352,11 +469,12 @@ def main():
     for chapter in chapters:
         write_chapter(args.output, chapter)
 
-    write_index(args.output, records, chapters)
-    write_json(
-        args.output / "manifest.json",
-        {"schema": "raw-v4-full-lighting-gallery-v1", "cases": records},
-    )
+    write_index(args.output, records, chapters, weights=weights)
+    manifest = {"schema": "raw-v4-full-lighting-gallery-v1", "cases": records}
+    if weights is not None:
+        manifest.update(schema="raw-v4-source-lighting-gallery-v1", weights=weights)
+
+    write_json(args.output / "manifest.json", manifest)
 
 
 if __name__ == "__main__":

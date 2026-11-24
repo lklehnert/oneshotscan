@@ -62,8 +62,11 @@ adds a registered-blank lighting check, and documents two different tradeoffs
 from the original photo to a separate illumination-corrected scan.
 The [v4 shadow-transfer study](docs/raw-v4-regional.md) tests regional lighting
 and observed-paper anchoring on UVDoc plus two external shadow-pair sets.
-See the **[complete V4 lighting gallery](docs/examples/raw-v4-full-gallery/README.md)**
-for all 65 cases: input, raw scan and four illumination corrections side by side.
+See the **[complete V4 source-light gallery](docs/examples/raw-v4-source-light-gallery/README.md)**
+for all 65 cases: input, raw scan, bounded classical correction, two learned
+corrections and a separate light-field preview. The
+[classical gallery](docs/examples/raw-v4-full-gallery/README.md) preserves the
+original four-method comparison on the same scans.
 The [source-photo lighting experiments](docs/raw-v4-source-light.md) test
 surrounding context and mixed pages with folds, gradients and crease shadows.
 The [learned illumination study](docs/raw-v4-intrinsic.md) compares field
