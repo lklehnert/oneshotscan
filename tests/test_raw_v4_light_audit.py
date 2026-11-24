@@ -58,3 +58,27 @@ def test_context_ablation_is_only_reused_if_the_crop_has_no_exterior(monkeypatch
     images, _ = evaluator.restoration(raw, paper, raw, paper, paper, xy, models)
     assert calls == [True, False]
     assert not np.allclose(images["learned"], images["learned-ablated"])
+
+
+def test_consensus_uses_requested_fields_and_preserves_support(monkeypatch):
+    def constant_field(model, photo, paper, edge, *, context):
+        return np.full((edge, edge, 3), model if context else 0, dtype=np.float32)
+
+    monkeypatch.setattr(evaluator, "infer_field", constant_field)
+    raw = np.full((12, 10, 3), 0.5, dtype=np.float32)
+    valid = np.ones(raw.shape[:2], dtype=bool)
+    support = valid.copy()
+    support[0] = False
+    xy = np.float32([[[0, 0], [9, 0]], [[0, 11], [9, 11]]])
+    models = {
+        name: (gain, 8, "paired")
+        for name, gain in [("a", 0.15), ("b", 0.3), ("c", 0.9)]
+    }
+
+    images, fields = evaluator.restoration(
+        raw, support, raw, valid, support, xy, models, consensus=True
+    )
+
+    np.testing.assert_array_equal(fields["consensus-median"], fields["b"])
+    np.testing.assert_allclose(fields["consensus-mean"][support], 0.45, atol=1e-6)
+    np.testing.assert_array_equal(images["consensus-median"][~support], raw[~support])

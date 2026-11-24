@@ -109,3 +109,22 @@ def differential_loss(base, relit, log_depth, photo, support):
     reliable = ((photo.mean(dim=1, keepdim=True) - 0.06) / 0.17).clamp(0, 1)
     error = difference_error(base.detach(), relit, log_depth)
     return masked_mean(error, support * reliable * (0.25 + log_depth))
+
+
+def crossed_loss(printed, relit, both, light, material, photo, support):
+    """Supervise both edges into the view with changed print *and* light.
+
+    Balance overlap separately; a narrow crease on printed material should
+    matter even when it occupies very little of the training crop.
+    """
+    light_error = difference_error(printed.detach(), both, light)
+    material_error = (relit.detach() - both).abs()
+    reliable = ((photo.mean(dim=1, keepdim=True) - 0.06) / 0.17).clamp(0, 1)
+    observed = support * reliable
+    changed_light = (light / 0.15).clamp(0, 1)
+    changed_material = (material.mean(dim=1, keepdim=True) / 0.15).clamp(0, 1)
+
+    overlap = observed * changed_light * changed_material
+    full = masked_mean(light_error + material_error, observed)
+    local = masked_mean(light_error + material_error, overlap)
+    return 0.5 * full + 0.5 * local

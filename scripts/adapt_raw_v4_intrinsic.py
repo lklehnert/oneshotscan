@@ -19,6 +19,8 @@ from research.raw_v4_methods.intrinsic_model import (
 from research.raw_v4_methods.light_equivariance import (
     attenuation_fields,
     context_view,
+    crossed_loss,
+    darken,
     differential_loss,
     difference_error,
     material_depth,
@@ -216,14 +218,22 @@ def main():
             "context",
             "material",
             "material-paired",
+            "material-crossed",
         ),
         default="paired",
     )
+    parser.add_argument(
+        "--selection",
+        choices=("recipe", "common"),
+        default="recipe",
+        help="Common selects all capture-based runs by the same dev objective",
+    )
     parser.add_argument("--captures", type=Path)
     args = parser.parse_args()
-    context_recipe = args.recipe in ("context", "material", "material-paired")
-    material_recipe = args.recipe in ("material", "material-paired")
-    augment_real_material = args.recipe == "material-paired"
+    crossed_recipe = args.recipe == "material-crossed"
+    augment_real_material = args.recipe in ("material-paired", "material-crossed")
+    material_recipe = args.recipe == "material" or augment_real_material
+    context_recipe = args.recipe == "context" or material_recipe
     captures_recipe = args.recipe == "capture" or context_recipe
     if captures_recipe != (args.captures is not None):
         parser.error(
@@ -286,6 +296,8 @@ def main():
         material_rng = torch.Generator().manual_seed(40457)
     if augment_real_material:
         real_material_rng = torch.Generator().manual_seed(40501)
+    if crossed_recipe:
+        crossed_rng = torch.Generator().manual_seed(40523)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=1.2e-4, weight_decay=4e-4)
     scheduler = (
@@ -349,21 +361,49 @@ def main():
             depth = material_depth(mask, generator=generator)
             printed = material_view(presented, depth)
             target_printed = material_view(target, depth)
-            with torch.autocast("cuda"):
-                changed = model(printed, mask).float()
+            if crossed_recipe and step % 8 in (1, 2):
+                light = attenuation_fields(
+                    len(image), edge, generator=crossed_rng, device=image.device
+                )
+                # Darken the originally presented context too. The clean
+                # printed target retains the material edit but not the light.
+                light_only = darken(presented, light)
+                both = darken(printed, light)
+                with torch.autocast("cuda"), torch.no_grad():
+                    print_teacher = model(printed, mask).float()
+                    light_teacher = model(light_only, mask).float()
+                with torch.autocast("cuda"):
+                    changed = model(both, mask).float()
 
-            objective = training_objective(
-                changed,
-                gain,
-                printed,
-                target_printed,
-                mask,
-                detail_weight=detail_weight,
-            )
-            invariant = differential_loss(
-                output.float(), changed, torch.zeros_like(mask), printed, mask
-            )
-            loss += 0.60 * objective + 1.20 * invariant
+                objective = training_objective(
+                    changed,
+                    (gain + light).clamp(max=MAX_LOG_GAIN),
+                    both,
+                    target_printed,
+                    mask,
+                    detail_weight=max(0.20, detail_weight),
+                    clean_weight=clean_weight,
+                )
+                agreement = crossed_loss(
+                    print_teacher, light_teacher, changed, light, depth, both, mask
+                )
+                loss += 0.60 * objective + 1.20 * agreement
+            else:
+                with torch.autocast("cuda"):
+                    changed = model(printed, mask).float()
+
+                objective = training_objective(
+                    changed,
+                    gain,
+                    printed,
+                    target_printed,
+                    mask,
+                    detail_weight=detail_weight,
+                )
+                invariant = differential_loss(
+                    output.float(), changed, torch.zeros_like(mask), printed, mask
+                )
+                loss += 0.60 * objective + 1.20 * invariant
 
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
@@ -388,6 +428,7 @@ def main():
                 combined += 0.25 * relit_scores["loss"]
                 record["relit"] = relit_scores
 
+            record["common_criterion"] = combined
             if context_recipe:
                 context_scores = validate_context_changes(model, relit_valid)
                 record["context_changes"] = context_scores
@@ -399,6 +440,10 @@ def main():
                 if material_recipe:
                     combined += 0.20 * material_scores["edited_log_mae"]
                     combined += 0.10 * material_scores["untouched_log_mae"]
+
+            record["recipe_criterion"] = combined
+            if args.selection == "common":
+                combined = record["common_criterion"]
 
             record["criterion"] = combined
             print(json.dumps(record), flush=True)
@@ -415,6 +460,7 @@ def main():
                         "edge": edge,
                         "mode": "paired",
                         "step": step,
+                        "selection": args.selection,
                         **({"recipe": args.recipe} if relight else {}),
                         "training_groups": groups,
                         "validation_groups": sorted(VALIDATION_GROUPS),

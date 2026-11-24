@@ -79,6 +79,9 @@ from the original photograph and its unwarped scan.
 The [print-preservation experiments](docs/raw-v4-light-material.md) test whether
 the light field stays stable when the page material changes, alongside real
 shadow-pair results and a separate signed exposure adjustment.
+The [paper-color study](docs/raw-v4-paper-color.md) isolates the blue-violet
+cast and remaining shadow in UVDoc `00002`, and compares signed color fields
+against the strongest classical correction on the same V4 pixels.
 The [mixed-light tests](docs/raw-v4-light-detail.md) measure response to
 known light changes on original photographs, including the center of narrow
 creases; they also document the opt-in bounded classical field export.

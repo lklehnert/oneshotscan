@@ -45,9 +45,9 @@ def inject(photo, kind, case_index, *, return_crease=False):
     return photo, field
 
 
-def stability(base, relit, region, unchanged, crease=None):
+def stability(base, relit, region, unchanged, crease=None, *, paper_color=False):
     raw = relit["raw"]
-    return {
+    scores = {
         name: {
             "rgb_mae": float(np.abs(image[region] - base[name][region]).mean()),
             "unshaded_rgb_mae": (
@@ -66,6 +66,22 @@ def stability(base, relit, region, unchanged, crease=None):
         }
         for name, image in relit.items()
     }
+    if paper_color:
+        # Exclude near-black camera values identically for every arm. A
+        # scalar exposure difference should not count as a chromatic change.
+        observed = region & (np.minimum(raw, base["raw"]).min(axis=-1) > 0.08)
+        for name, image in relit.items():
+            if not observed.any():
+                scores[name]["delta_chroma_log_mae"] = None
+                continue
+
+            original = np.log(np.maximum(srgb_to_linear(base[name][observed]), 1e-4))
+            changed = np.log(np.maximum(srgb_to_linear(image[observed]), 1e-4))
+            delta = changed - original
+            chroma = delta - delta.mean(axis=-1, keepdims=True)
+            scores[name]["delta_chroma_log_mae"] = float(np.abs(chroma).mean())
+
+    return scores
 
 
 def main():
@@ -78,6 +94,8 @@ def main():
     parser.add_argument("--refine-crease", action="store_true")
     parser.add_argument("--verify-crease-contrast", action="store_true")
     parser.add_argument("--fuse-anchor", action="store_true")
+    parser.add_argument("--fuse-consensus", action="store_true")
+    parser.add_argument("--paper-color", action="store_true")
     parser.add_argument("--warpdoc", type=Path, default=Path("data/warpdoc-check-v2"))
     args = parser.parse_args()
     if len(args.weights) != len(args.labels) or len(set(args.labels)) != len(
@@ -96,6 +114,8 @@ def main():
         "directional": args.refine_crease,
         "verify_contrast": args.verify_crease_contrast,
         "anchored": args.fuse_anchor,
+        "consensus": args.fuse_consensus,
+        "paper_color": args.paper_color,
     }
     args.output.mkdir(parents=True, exist_ok=False)
     records = []
@@ -130,7 +150,14 @@ def main():
                     "case": case,
                     "profile": kind,
                     "source_sha256": row["file_sha256"],
-                    "scores": stability(base, relit, support, unchanged, crease_region),
+                    "scores": stability(
+                        base,
+                        relit,
+                        support,
+                        unchanged,
+                        crease_region,
+                        paper_color=args.paper_color,
+                    ),
                     "crease_pixels": int(crease_region.sum()),
                     "light_field": {
                         name: {
@@ -151,6 +178,10 @@ def main():
                     selected.extend(f"{name}-directional" for name in models)
                 if args.verify_crease_contrast:
                     selected.extend(f"{name}-directional-contrast" for name in models)
+                if args.paper_color:
+                    selected.extend(
+                        ("paper-white-signed", "bounded-classical-paper-neutral")
+                    )
                 comparison(
                     args.output / f"{case}-{kind}.png",
                     [

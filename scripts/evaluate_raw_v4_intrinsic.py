@@ -38,6 +38,7 @@ from research.raw_v4_methods.intrinsic import (
 from research.raw_v4_methods.intrinsic_scenes import KINDS, intrinsic_scene
 from research.raw_v4_methods.regional import regional_variants
 from research.raw_v4_methods.relative import relative_variants
+from research.raw_v4_methods.paper_color import paper_color_arms, paper_color_scores
 from research.raw_v4_methods.source_scenes import PROFILES, scene
 from scripts.evaluate_raw_v4_fields import source_photo
 from scripts.evaluate_raw_v4_interior import ARCHIVE, archive_rows, read_map
@@ -70,6 +71,7 @@ def restoration(
     directional=False,
     verify_contrast=False,
     anchored=False,
+    consensus=False,
 ):
     output, gains = {}, {}
     evidence = normalize_illumination(raw, support) if refine or anchored else None
@@ -143,6 +145,25 @@ def restoration(
                     output[f"{arm}-ridge"] = fitted.corrected
                     gains[f"{arm}-ridge"] = fitted.requested_log_gain
 
+    if consensus:
+        if len(models) != 3 or not all(
+            uses_context(mode) for _, _, mode in models.values()
+        ):
+            raise ValueError("Consensus requires three source-photo models")
+
+        fields = np.stack([gains[name] for name in models])
+        average = np.mean(fields, axis=0)
+        median = np.median(fields, axis=0)
+        ensemble = {"consensus-mean": average, "consensus-median": median}
+        if anchored:
+            ensemble["consensus-median-anchored-gated"] = fuse_anchored(
+                raw, support, median, evidence=evidence
+            )["anchored-gated"]
+
+        for name, field in ensemble.items():
+            fitted = render_field(raw, support, field)
+            output[name], gains[name] = fitted.corrected, fitted.requested_log_gain
+
     return output, gains
 
 
@@ -159,6 +180,8 @@ def evaluate_image(
     directional=False,
     verify_contrast=False,
     anchored=False,
+    consensus=False,
+    paper_color=False,
 ):
     if full_rectangle:
         raw, valid = photo, np.ones(photo.shape[:2], dtype=bool)
@@ -185,15 +208,27 @@ def evaluate_image(
         directional=directional,
         verify_contrast=verify_contrast,
         anchored=anchored,
+        consensus=consensus,
     )
+    if paper_color:
+        priors = {
+            name: field
+            for name, field in fields.items()
+            if name in models or name.endswith("-anchored-gated")
+        }
+        for name, fitted in paper_color_arms(raw, support, priors).items():
+            learned[name] = fitted.corrected
+            fields[name] = fitted.requested_log_gain
+
     for restored in learned.values():
         np.testing.assert_array_equal(restored[~support], raw[~support])
 
     return compared | learned, fields, valid, support
 
 
-def measures(images, target, eligible, shadow=None):
-    truth = srgb_to_linear(target[eligible])
+def measures(images, target, eligible, shadow=None, *, paper_color=False):
+    reference = target[eligible]
+    truth = srgb_to_linear(reference)
     out = {}
     measured = {}
 
@@ -222,6 +257,11 @@ def measures(images, target, eligible, shadow=None):
             entry["exposure_aligned_gain"] = float(gain)
         else:
             entry["exposure_aligned_mae"] = entry["exposure_aligned_gain"] = None
+
+        if paper_color:
+            entry.update(
+                paper_color_scores(image[eligible], reference, truth, estimate)
+            )
 
         out[name] = entry
         measured[raster] = entry
@@ -306,6 +346,8 @@ def archive_cases(args, models):
             directional=args.refine_crease,
             verify_contrast=args.verify_crease_contrast,
             anchored=args.fuse_anchor,
+            consensus=args.fuse_consensus,
+            paper_color=args.paper_color,
         )
         record = {
             "case": case,
@@ -332,7 +374,9 @@ def archive_cases(args, models):
             )
             target = np.clip(0.97 * outputs["raw"] / np.maximum(flat, 0.08), 0, 1)
             record.update(
-                scores=measures(outputs, target, eligible),
+                scores=measures(
+                    outputs, target, eligible, paper_color=args.paper_color
+                ),
                 scored_fraction=float(eligible.mean()),
             )
             write_audit(args, case, outputs, target, eligible)
@@ -445,6 +489,8 @@ def paired(args, models):
             "directional": args.refine_crease,
             "verify_contrast": args.verify_crease_contrast,
             "anchored": args.fuse_anchor,
+            "consensus": args.fuse_consensus,
+            "paper_color": args.paper_color,
         }
         images, _, _, _ = evaluate_image(photo, mask, xy, (h, w), models, **options)
         clean, _, _, _ = evaluate_image(target, mask, xy, (h, w), models, **options)
@@ -452,8 +498,8 @@ def paired(args, models):
         write_audit(args, case, images, target, mask)
         write_audit(args, case, clean, target, mask, clean=True)
         record.update(
-            scores=measures(images, target, mask, shadow),
-            clean=measures(clean, target, mask),
+            scores=measures(images, target, mask, shadow, paper_color=args.paper_color),
+            clean=measures(clean, target, mask, paper_color=args.paper_color),
         )
         records.append(record)
         print(case, flush=True)
@@ -500,13 +546,17 @@ def synthetic(args, models):
                 directional=args.refine_crease,
                 verify_contrast=args.verify_crease_contrast,
                 anchored=args.fuse_anchor,
+                consensus=args.fuse_consensus,
+                paper_color=args.paper_color,
             )
             flat, target_valid = render_raw(target, xy, shape)
             eligible = valid & support & target_valid
             record = {
                 "case": case,
                 "profile": kind,
-                "scores": measures(outputs, flat, eligible),
+                "scores": measures(
+                    outputs, flat, eligible, paper_color=args.paper_color
+                ),
             }
             write_audit(args, case, outputs, flat, eligible)
             if fresh:
@@ -603,6 +653,8 @@ def main():
     parser.add_argument("--refine-crease", action="store_true")
     parser.add_argument("--verify-crease-contrast", action="store_true")
     parser.add_argument("--fuse-anchor", action="store_true")
+    parser.add_argument("--fuse-consensus", action="store_true")
+    parser.add_argument("--paper-color", action="store_true")
     parser.add_argument(
         "--audit-case",
         action="append",
@@ -642,7 +694,7 @@ def main():
     if args.bounds_only:
         if args.split not in EXTERNAL or args.weights or args.audit_case:
             parser.error("--bounds-only requires a paired split and no models or crops")
-    elif not args.weights:
+    elif not args.weights and not args.paper_color:
         parser.error("--weights is required for model evaluation")
 
     if not args.bounds_only and args.device == "cuda" and not torch.cuda.is_available():
@@ -678,6 +730,8 @@ def main():
             "-anchored-spatial",
             "-anchored-budget",
             "-anchored-gated",
+            "-paper-consistent",
+            "-paper-neutral",
         )
         if name in models or name.endswith(reserved):
             raise ValueError(f"Repeated or reserved model variant: {name}")
@@ -709,6 +763,8 @@ def main():
                 "directional": args.refine_crease,
                 "verify_contrast": args.verify_crease_contrast,
                 "anchored": args.fuse_anchor,
+                "consensus": args.fuse_consensus,
+                "paper_color": args.paper_color,
                 **({"bounds_only": True} if args.bounds_only else {}),
                 **({"audit_only": sorted(args.audit_case)} if args.audit_only else {}),
             },

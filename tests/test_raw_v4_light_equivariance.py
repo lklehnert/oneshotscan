@@ -4,6 +4,7 @@ from research.raw_v4_methods.intrinsic_model import MAX_LOG_GAIN, srgb_linear
 from research.raw_v4_methods.light_equivariance import (
     attenuation_fields,
     context_view,
+    crossed_loss,
     darken,
     differential_loss,
     difference_error,
@@ -87,3 +88,25 @@ def test_printing_changes_only_interior_reflectance_not_known_light():
     modified_target = material_view(target, depth)
     assert torch.equal(modified[depth == 0], input_rgb[depth == 0])
     torch.testing.assert_close(modified, darken(modified_target, light))
+
+
+def test_crossed_loss_rejects_erasing_ink_or_ignoring_added_light():
+    photo = torch.full((1, 3, 12, 12), 0.45)
+    light = torch.zeros_like(photo[:, :1])
+    light[..., 2:4, :] = 0.4
+    material = torch.zeros_like(photo)
+    material[..., :, 3:6] = 0.5
+    support = torch.ones_like(light)
+    printed = torch.full_like(photo, 0.2, requires_grad=True)
+    relit = (printed.detach() + light).requires_grad_()
+
+    def evaluate(both):
+        return crossed_loss(printed, relit, both, light, material, photo, support)
+
+    assert evaluate(relit) == 0
+    missed = printed.detach().clone().requires_grad_()
+    assert evaluate(missed) > 0.3
+    assert evaluate(relit.detach() + material) > 0.4
+    evaluate(missed).backward()
+    assert printed.grad is None and relit.grad is None
+    assert missed.grad.abs().sum() > 0
