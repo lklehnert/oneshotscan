@@ -11,7 +11,11 @@ import torch
 
 from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
 from research.raw_v4_methods.intrinsic import load_intrinsic
-from research.raw_v4_methods.intrinsic_model import MAX_LOG_GAIN, training_objective
+from research.raw_v4_methods.intrinsic_model import (
+    MAX_LOG_GAIN,
+    training_objective,
+    with_context,
+)
 from scripts.evaluate_raw_v4_regional import EXTERNAL, _read, sha256
 from scripts.train_raw_v4_intrinsic import batch, corpus, validate
 
@@ -114,6 +118,7 @@ def main():
         "--archive", type=Path, default=Path("data/paired-shadow-research/kligler.zip")
     )
     parser.add_argument("--steps", type=int, default=1800)
+    parser.add_argument("--recipe", choices=("paired", "relight"), default="paired")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA GPU is required")
@@ -125,14 +130,39 @@ def main():
     model, edge, _ = load_intrinsic(args.initial, "cuda")
     print("Loading document-disjoint training pairs", flush=True)
     train, valid, groups = training_data(args.archive, edge)
-    artificial = corpus(512, edge, 88013, "cuda")
-    artificial_valid = corpus(80, edge, 61019, "cuda")
+    relight = args.recipe == "relight"
+    family = "hybrid" if relight else "analytic"
+    artificial = corpus(640 if relight else 512, edge, 88013, "cuda", family=family)
+    artificial_valid = corpus(96 if relight else 80, edge, 61019, "cuda", family=family)
+    relit, relit_valid = None, None
+    if relight:
+        print("Relighting clean training documents with procedural light", flush=True)
+
+        def documents(dataset):
+            return dataset[3][1::2].cpu().numpy().transpose(0, 2, 3, 1) / np.float32(
+                255
+            )
+
+        relit = corpus(
+            768, edge, 44737, "cuda", family=family, documents=documents(train)
+        )
+        relit_valid = corpus(
+            96, edge, 44741, "cuda", family=family, documents=documents(valid)
+        )
+
     optimizer = torch.optim.AdamW(model.parameters(), lr=1.2e-4, weight_decay=4e-4)
+    scheduler = (
+        torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.steps, eta_min=2e-5)
+        if relight
+        else None
+    )
     scaler = torch.amp.GradScaler("cuda")
+    clean_weight = 0.38 if relight else 0.17
     best = float("inf")
     for step in range(1, args.steps + 1):
         model.train()
-        source = artificial if step % 3 == 0 else train
+        cycle = (train, artificial, relit) if relight else (artificial, train, train)
+        source = cycle[step % 3]
         ids = torch.randint(len(source[0]), (8,), device="cuda")
         image, mask, gain, target = batch(source, ids)
 
@@ -141,32 +171,49 @@ def main():
                 a.flip(-1) for a in (image, mask, gain, target)
             )
 
+        presented = with_context(image, mask, enabled=not relight or step % 5 != 0)
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast("cuda"):
-            output = model(image, mask)
+            output = model(presented, mask)
 
-        loss = training_objective(output.float(), gain, image, target, mask)
+        detail_weight = 0.20 if relight and source is not train else 0
+        loss = training_objective(
+            output.float(),
+            gain,
+            image,
+            target,
+            mask,
+            detail_weight=detail_weight,
+            clean_weight=clean_weight,
+        )
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         scaler.step(optimizer)
         scaler.update()
+        if scheduler is not None:
+            scheduler.step()
 
         if step % 200 == 0 or step == args.steps:
-            real = validate(model, valid, True, 8)
-            synthetic = validate(model, artificial_valid, True, 8)
-            combined = 0.60 * real["loss"] + 0.40 * synthetic["loss"]
-            print(
-                json.dumps(
-                    {
-                        "step": step,
-                        "real": real,
-                        "synthetic": synthetic,
-                        "criterion": combined,
-                    }
-                ),
-                flush=True,
+            real = validate(model, valid, True, 8, clean_weight=clean_weight)
+            synthetic = validate(
+                model, artificial_valid, True, 8, clean_weight=clean_weight
             )
+            combined = 0.60 * real["loss"] + 0.40 * synthetic["loss"]
+            record = {"step": step, "real": real, "synthetic": synthetic}
+            if relit_valid is not None:
+                relit_scores = validate(
+                    model, relit_valid, True, 8, clean_weight=clean_weight
+                )
+                combined = 0.45 * real["loss"] + 0.30 * synthetic["loss"]
+                combined += 0.25 * relit_scores["loss"]
+                record["relit"] = relit_scores
+
+            record["criterion"] = combined
+            print(json.dumps(record), flush=True)
+            with (args.output / "metrics.jsonl").open("a") as stream:
+                stream.write(json.dumps(record) + "\n")
+
             if combined < best:
                 best = combined
                 width = model.gain.in_channels
@@ -177,6 +224,7 @@ def main():
                         "edge": edge,
                         "mode": "paired",
                         "step": step,
+                        **({"recipe": args.recipe} if relight else {}),
                         "training_groups": groups,
                         "validation_groups": sorted(VALIDATION_GROUPS),
                         "initial_sha256": sha256(args.initial),

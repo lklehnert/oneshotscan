@@ -45,7 +45,20 @@ def infer_field(model, photo, paper, edge, *, context):
     device = next(model.parameters()).device
     x = torch.from_numpy(np.ascontiguousarray(data.transpose(2, 0, 1)[None])).to(device)
     m = torch.from_numpy(mask[None, None]).to(device)
-    y = model(with_context(x, m, enabled=context), m)
+    inputs = with_context(x, m, enabled=context)
+
+    # In a CPU VM without AVX, oneDNN may be built and enabled but cannot
+    # construct these convolution primitives. Keep the ATen fallback scoped
+    # to the field predictor so it cannot change any geometry computation.
+    no_avx = (
+        device.type == "cpu" and torch.backends.cpu.get_cpu_capability() == "NO AVX"
+    )
+    if no_avx and torch.backends.mkldnn.enabled:
+        with torch.backends.mkldnn.flags(enabled=False):
+            y = model(inputs, m)
+    else:
+        y = model(inputs, m)
+
     return y[0].cpu().numpy().transpose(1, 2, 0)
 
 

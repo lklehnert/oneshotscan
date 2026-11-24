@@ -85,7 +85,9 @@ def srgb_linear(value):
     )
 
 
-def training_objective(prediction, truth, photo, target, paper, *, detail_weight=0):
+def training_objective(
+    prediction, truth, photo, target, paper, *, detail_weight=0, clean_weight=0.17
+):
     attenuation = masked_mean((prediction - truth).abs(), paper)
     # Penalize leaked illumination edges across true print and discourage
     # blur at known cast-shadow borders. Use both fine and broad differences.
@@ -101,7 +103,9 @@ def training_objective(prediction, truth, photo, target, paper, *, detail_weight
     reflected = masked_mean((light_removed - srgb_linear(target)).abs(), paper)
     clean = paper * (truth.max(dim=1, keepdim=True).values < 0.018)
     false_gain = masked_mean(prediction, clean)
-    loss = attenuation + 0.17 * derivative + 0.55 * reflected + 0.17 * false_gain
+    loss = (
+        attenuation + 0.17 * derivative + 0.55 * reflected + clean_weight * false_gain
+    )
 
     if detail_weight:
         # Narrow creases occupy little area. Give known local deficits their

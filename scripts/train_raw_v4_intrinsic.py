@@ -18,19 +18,27 @@ from research.raw_v4_methods.intrinsic_model import (
 from research.raw_v4_methods.intrinsic_scenes import intrinsic_scene
 
 
-def corpus(count, edge, seed, device, family="analytic"):
+def corpus(count, edge, seed, device, family="analytic", *, documents=None):
     photos = np.empty((count, 3, edge, edge), dtype=np.uint8)
     targets = np.empty_like(photos)
     masks = np.empty((count, 1, edge, edge), dtype=np.uint8)
     gains = np.empty(photos.shape, dtype=np.float16)
+    document_rng = np.random.default_rng(seed)
     for index in range(count):
         use_family = (
             ("surface" if (index // 8) % 3 else "analytic")
             if family == "hybrid"
             else family
         )
+        document = None
+        if documents is not None:
+            document = documents[document_rng.integers(len(documents))]
+            document = np.rot90(document, int(document_rng.integers(4)))
+            if document_rng.random() < 0.5:
+                document = document[:, ::-1]
+
         photo, mask, gain, target, _ = intrinsic_scene(
-            index, edge=edge, seed=seed, family=use_family
+            index, edge=edge, seed=seed, family=use_family, document=document
         )
         photos[index] = np.uint8(np.rint(photo.transpose(2, 0, 1) * 255))
         targets[index] = np.uint8(np.rint(target.transpose(2, 0, 1) * 255))
@@ -48,7 +56,7 @@ def batch(dataset, ids):
 
 
 @torch.inference_mode()
-def validate(model, data, context, batch_size, *, detail_weight=0):
+def validate(model, data, context, batch_size, *, detail_weight=0, clean_weight=0.17):
     model.eval()
     logs, clean, losses = [], [], []
     for start in range(0, len(data[0]), batch_size):
@@ -64,7 +72,13 @@ def validate(model, data, context, batch_size, *, detail_weight=0):
             )
         )
         objective = training_objective(
-            output, gain, photo, target, mask, detail_weight=detail_weight
+            output,
+            gain,
+            photo,
+            target,
+            mask,
+            detail_weight=detail_weight,
+            clean_weight=clean_weight,
         )
         losses.append(float(objective))
 

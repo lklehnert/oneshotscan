@@ -6,6 +6,7 @@ from oneshotscan.data.io import read_rgb
 from oneshotscan.lighting.illumination import srgb_to_linear
 from research.raw_v4_methods.intrinsic import (
     calibrate_relative,
+    infer_field,
     project_field,
     render_field,
     uses_context,
@@ -111,3 +112,15 @@ def test_clean_pair_and_one_forward_backward_pass():
 
     assert predicted.shape == x.shape and torch.isfinite(loss)
     assert torch.isfinite(model.gain.weight.grad).all()
+
+
+def test_cpu_field_inference_keeps_backend_state():
+    model = IntrinsicNet(8).eval()
+    photo = np.full((42, 64, 3), 0.7, dtype=np.float32)
+    paper = np.ones(photo.shape[:2], dtype=bool)
+    before = torch.backends.mkldnn.enabled
+
+    field = infer_field(model, photo, paper, 48, context=True)
+
+    assert field.shape == (48, 48, 3) and np.isfinite(field).all()
+    assert torch.backends.mkldnn.enabled == before

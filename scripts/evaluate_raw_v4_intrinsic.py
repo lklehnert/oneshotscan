@@ -11,9 +11,15 @@ import numpy as np
 import torch
 
 from oneshotscan.data.io import read_rgb, write_json
-from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
+from oneshotscan.lighting.illumination import (
+    linear_to_srgb,
+    normalize_illumination,
+    srgb_to_linear,
+)
 from oneshotscan.pipeline.raw_scan import output_size, render_raw
 from research.raw_v4_followup.light import projected_paper
+from research.raw_v4_methods.crease_ridge import ridge_residual
+from research.raw_v4_methods.envelope_refine import refine_envelope
 from research.raw_v4_methods.intrinsic import (
     calibrate_relative,
     infer_field,
@@ -36,8 +42,9 @@ from scripts.evaluate_raw_v4_regional import EXTERNAL, _fit, _read, score, sha25
 BASELINES = ("raw", "classical", "bounded-classical", "chroma-global")
 
 
-def restoration(photo, paper, raw, valid, support, xy, models):
+def restoration(photo, paper, raw, valid, support, xy, models, *, refine=False):
     output, gains = {}, {}
+    evidence = normalize_illumination(raw, support) if refine else None
     for name, (model, edge, mode) in models.items():
         context_modes = (True, False) if uses_context(mode) else (False,)
         for context in context_modes:
@@ -54,10 +61,29 @@ def restoration(photo, paper, raw, valid, support, xy, models):
                     raw, restored.corrected, support, log_gain
                 ).corrected
 
+                if evidence is not None:
+                    variants = refine_envelope(
+                        raw, support, log_gain, paper_evidence=evidence
+                    )
+                    for suffix, refined in variants.items():
+                        fitted = render_field(raw, support, refined)
+                        output[f"{arm}-{suffix}"] = fitted.corrected
+                        gains[f"{arm}-{suffix}"] = fitted.requested_log_gain
+
+                    detail = output[f"{arm}-detail"]
+                    ridge = ridge_residual(detail, support)
+                    fitted = render_field(
+                        raw, support, variants["detail"] + ridge[..., None]
+                    )
+                    output[f"{arm}-ridge"] = fitted.corrected
+                    gains[f"{arm}-ridge"] = fitted.requested_log_gain
+
     return output, gains
 
 
-def evaluate_image(photo, mask, xy, raw_shape, models, *, full_rectangle=False):
+def evaluate_image(
+    photo, mask, xy, raw_shape, models, *, full_rectangle=False, refine=False
+):
     if full_rectangle:
         raw, valid = photo, np.ones(photo.shape[:2], dtype=bool)
         paper = valid
@@ -70,7 +96,9 @@ def evaluate_image(photo, mask, xy, raw_shape, models, *, full_rectangle=False):
         raw, valid, paper, methods=("relative-rgb-gated",)
     )
     support = valid & paper
-    learned, fields = restoration(photo, mask, raw, valid, support, xy, models)
+    learned, fields = restoration(
+        photo, mask, raw, valid, support, xy, models, refine=refine
+    )
     for restored in learned.values():
         np.testing.assert_array_equal(restored[~support], raw[~support])
 
@@ -126,7 +154,7 @@ def archive_cases(args, models):
             raise ValueError(f"Wrong source mask for {case}")
 
         outputs, fields, valid, support = evaluate_image(
-            photo, source_mask >= 128, xy, shape, models
+            photo, source_mask >= 128, xy, shape, models, refine=args.refine_envelope
         )
         record = {
             "case": case,
@@ -213,7 +241,13 @@ def paired(args, models):
             mask = np.ones((h, w), dtype=bool)
             xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
             images, _, _, _ = evaluate_image(
-                photo, mask, xy, (h, w), models, full_rectangle=True
+                photo,
+                mask,
+                xy,
+                (h, w),
+                models,
+                full_rectangle=True,
+                refine=args.refine_envelope,
             )
 
             target, target_orientation = _read(archive, roles["target"][case], "RGB")
@@ -228,7 +262,13 @@ def paired(args, models):
             target = _fit(target)
             shadow = _fit(flags, mask=True) >= 0.5
             clean, _, _, _ = evaluate_image(
-                target, mask, xy, (h, w), models, full_rectangle=True
+                target,
+                mask,
+                xy,
+                (h, w),
+                models,
+                full_rectangle=True,
+                refine=args.refine_envelope,
             )
             records.append(
                 {
@@ -266,7 +306,7 @@ def synthetic(args, models):
                 shape = (382, 302)
 
             outputs, fields, valid, support = evaluate_image(
-                photo, paper, xy, shape, models
+                photo, paper, xy, shape, models, refine=args.refine_envelope
             )
             flat, target_valid = render_raw(target, xy, shape)
             case = f"{kind}-{index:02d}"
@@ -360,6 +400,7 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--weights", nargs="+", type=Path, required=True)
+    parser.add_argument("--refine-envelope", action="store_true")
     parser.add_argument(
         "--labels", nargs="+", help="One experiment label per weight file"
     )
@@ -392,7 +433,15 @@ def main():
     for path, label in zip(args.weights, labels, strict=True):
         loaded = load_intrinsic(path, args.device)
         name = "learned-" + (label or loaded[2])
-        if name in models or name.endswith(("-ablated", "-white")):
+        reserved = (
+            "-ablated",
+            "-white",
+            "-envelope",
+            "-detail",
+            "-white-paper",
+            "-ridge",
+        )
+        if name in models or name.endswith(reserved):
             raise ValueError(f"Repeated or reserved model variant: {name}")
 
         models[name] = loaded

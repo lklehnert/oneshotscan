@@ -68,6 +68,8 @@ The [source-photo lighting experiments](docs/raw-v4-source-light.md) test
 surrounding context and mixed pages with folds, gradients and crease shadows.
 The [learned illumination study](docs/raw-v4-intrinsic.md) compares field
 prediction with and without context and adds an experimental light-only export.
+The [follow-up](docs/raw-v4-intrinsic-followup.md) compares real-pair adaptation
+and simulated surface lighting, including mixed and isolated crease failures.
 
 The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
 original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;

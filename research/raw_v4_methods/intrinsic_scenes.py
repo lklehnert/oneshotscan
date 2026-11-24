@@ -3,7 +3,7 @@
 import cv2
 import numpy as np
 
-from oneshotscan.lighting.illumination import linear_to_srgb
+from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
 
 
 KINDS = ("clean", "printed", "hard", "gradient", "crease", "mixed", "cast", "color")
@@ -98,10 +98,13 @@ def _document(rng, n, kind):
     return document
 
 
-def _attenuation(rng, x, y, kind):
+def _attenuation(rng, x, y, kind, *, return_crease=False):
     height, width = x.shape
     field = np.zeros((height, width, 3), dtype=np.float32)
     if kind in {"clean", "printed"}:
+        if return_crease:
+            return field, field.copy(), field.copy()
+
         return field, field.copy()
 
     direction = rng.uniform(0, 2 * np.pi)
@@ -155,6 +158,10 @@ def _attenuation(rng, x, y, kind):
     backdrop = ambient * rng.choice([0.0, 1.0, 1.0])
     if rng.random() < (0.76 if kind == "cast" else 0.43):
         backdrop += cast
+
+    if return_crease:
+        crease_effect = actual - np.minimum(ambient + cast, np.log(6))
+        return actual, backdrop, crease_effect
 
     return actual, backdrop
 
@@ -229,14 +236,23 @@ def _surface_light(rng, x, y, paper, kind):
     return tuple(np.float32(np.clip(a, 0, np.log(6))) for a in (neutral_cast, backdrop))
 
 
-def intrinsic_scene(index, *, edge=192, seed=75611, kind=None, family="analytic"):
+def intrinsic_scene(
+    index, *, edge=192, seed=75611, kind=None, family="analytic", document=None
+):
     if family not in {"analytic", "surface"}:
         raise ValueError(f"Unknown scene family: {family}")
 
     rng = np.random.default_rng(np.random.SeedSequence([seed, index]))
     kind = KINDS[index % len(KINDS)] if kind is None else kind
-    sheet = _document(rng, edge, kind)
-    if family == "surface":
+    if document is None:
+        sheet = _document(rng, edge, kind)
+    else:
+        if document.shape != (edge, edge, 3):
+            raise ValueError("A relit document must match the simulated raster")
+
+        sheet = srgb_to_linear(document)
+
+    if family == "surface" and document is None:
         # Learn that wide gray blocks and gradients can be part of the print.
         if rng.random() < 0.32:
             alpha = rng.uniform(0.27, 0.87)
