@@ -14,7 +14,7 @@ def _line_kernel(dx, dy, radius):
 
 
 def _shift(image, dx, dy):
-    h, w = image.shape
+    h, w = image.shape[:2]
     matrix = np.float32([[1, 0, dx], [0, 1, dy]])
     return cv2.warpAffine(
         image, matrix, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP

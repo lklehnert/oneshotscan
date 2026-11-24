@@ -18,7 +18,9 @@ from oneshotscan.lighting.illumination import (
 )
 from oneshotscan.pipeline.raw_scan import output_size, render_raw
 from research.raw_v4_followup.light import projected_paper
+from research.raw_v4_methods.anchor_fusion import fuse_anchored
 from research.raw_v4_methods.crease_ridge import ridge_residual
+from research.raw_v4_methods.directional_crease import crease_detail
 from research.raw_v4_methods.envelope_refine import refine_envelope
 from research.raw_v4_methods.glyph_light import refine_glyphs
 from research.raw_v4_methods.intrinsic import (
@@ -44,10 +46,21 @@ BASELINES = ("raw", "classical", "bounded-classical", "chroma-global")
 
 
 def restoration(
-    photo, paper, raw, valid, support, xy, models, *, refine=False, glyphs=False
+    photo,
+    paper,
+    raw,
+    valid,
+    support,
+    xy,
+    models,
+    *,
+    refine=False,
+    glyphs=False,
+    directional=False,
+    anchored=False,
 ):
     output, gains = {}, {}
-    evidence = normalize_illumination(raw, support) if refine else None
+    evidence = normalize_illumination(raw, support) if refine or anchored else None
     for name, (model, edge, mode) in models.items():
         context_modes = (True, False) if uses_context(mode) else (False,)
         for context in context_modes:
@@ -70,7 +83,28 @@ def restoration(
                     output[f"{arm}-glyphs"] = fitted.corrected
                     gains[f"{arm}-glyphs"] = fitted.requested_log_gain
 
-                if evidence is not None:
+                if directional:
+                    residual = crease_detail(restored.corrected, support)
+                    fitted = render_field(raw, support, log_gain + residual[..., None])
+                    output[f"{arm}-directional"] = fitted.corrected
+                    gains[f"{arm}-directional"] = fitted.requested_log_gain
+
+                if anchored:
+                    fused = fuse_anchored(raw, support, log_gain, evidence=evidence)
+                    for suffix, prior in fused.items():
+                        fitted = render_field(raw, support, prior)
+                        output[f"{arm}-{suffix}"] = fitted.corrected
+                        gains[f"{arm}-{suffix}"] = fitted.requested_log_gain
+
+                    if directional:
+                        name_fused = f"{arm}-anchored-spatial"
+                        residual = crease_detail(output[name_fused], support)
+                        prior = fused["anchored-spatial"] + residual[..., None]
+                        fitted = render_field(raw, support, prior)
+                        output[f"{name_fused}-directional"] = fitted.corrected
+                        gains[f"{name_fused}-directional"] = fitted.requested_log_gain
+
+                if refine:
                     variants = refine_envelope(
                         raw, support, log_gain, paper_evidence=evidence
                     )
@@ -100,6 +134,8 @@ def evaluate_image(
     full_rectangle=False,
     refine=False,
     glyphs=False,
+    directional=False,
+    anchored=False,
 ):
     if full_rectangle:
         raw, valid = photo, np.ones(photo.shape[:2], dtype=bool)
@@ -114,7 +150,17 @@ def evaluate_image(
     )
     support = valid & paper
     learned, fields = restoration(
-        photo, mask, raw, valid, support, xy, models, refine=refine, glyphs=glyphs
+        photo,
+        mask,
+        raw,
+        valid,
+        support,
+        xy,
+        models,
+        refine=refine,
+        glyphs=glyphs,
+        directional=directional,
+        anchored=anchored,
     )
     for restored in learned.values():
         np.testing.assert_array_equal(restored[~support], raw[~support])
@@ -178,6 +224,8 @@ def archive_cases(args, models):
             models,
             refine=args.refine_envelope,
             glyphs=args.refine_glyphs,
+            directional=args.refine_crease,
+            anchored=args.fuse_anchor,
         )
         record = {
             "case": case,
@@ -272,6 +320,8 @@ def paired(args, models):
                 full_rectangle=True,
                 refine=args.refine_envelope,
                 glyphs=args.refine_glyphs,
+                directional=args.refine_crease,
+                anchored=args.fuse_anchor,
             )
 
             target, target_orientation = _read(archive, roles["target"][case], "RGB")
@@ -294,6 +344,8 @@ def paired(args, models):
                 full_rectangle=True,
                 refine=args.refine_envelope,
                 glyphs=args.refine_glyphs,
+                directional=args.refine_crease,
+                anchored=args.fuse_anchor,
             )
             records.append(
                 {
@@ -338,6 +390,8 @@ def synthetic(args, models):
                 models,
                 refine=args.refine_envelope,
                 glyphs=args.refine_glyphs,
+                directional=args.refine_crease,
+                anchored=args.fuse_anchor,
             )
             flat, target_valid = render_raw(target, xy, shape)
             case = f"{kind}-{index:02d}"
@@ -433,6 +487,8 @@ def main():
     parser.add_argument("--weights", nargs="+", type=Path, required=True)
     parser.add_argument("--refine-envelope", action="store_true")
     parser.add_argument("--refine-glyphs", action="store_true")
+    parser.add_argument("--refine-crease", action="store_true")
+    parser.add_argument("--fuse-anchor", action="store_true")
     parser.add_argument(
         "--labels", nargs="+", help="One experiment label per weight file"
     )
@@ -472,6 +528,10 @@ def main():
             "-detail",
             "-white-paper",
             "-ridge",
+            "-glyphs",
+            "-directional",
+            "-anchored-detail",
+            "-anchored-spatial",
         )
         if name in models or name.endswith(reserved):
             raise ValueError(f"Repeated or reserved model variant: {name}")
@@ -491,6 +551,12 @@ def main():
         {
             "split": args.split,
             "weights": {str(path): sha256(path) for path in args.weights},
+            "options": {
+                "envelope": args.refine_envelope,
+                "glyphs": args.refine_glyphs,
+                "directional": args.refine_crease,
+                "anchored": args.fuse_anchor,
+            },
             "macro": summarize(records, "scores"),
             "clean": summarize(records, "clean"),
             "light_field": summarize(records, "light_field"),

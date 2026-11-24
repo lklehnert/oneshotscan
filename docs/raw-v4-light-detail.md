@@ -88,6 +88,53 @@ These commands need h5py for acquisition and CUDA for training. We publish
 the metrics and input receipts, not images from external real-pair archives
 or models derived from them.
 
+### Held-out results: more detail is not enough
+
+| Test set (sRGB MAE) | v2 paired | v5 high-resolution head | v6 capture replay |
+| --- | ---: | ---: | ---: |
+| Kligler, 28 real pairs | .08594 | .08504 | .09302 |
+| Jung, 20 real pairs | .10094 | .10701 | .10652 |
+| Procedural, 96 | .03291 | .03803 | .04243 |
+| Surface stress, 96 | .07390 | .06976 | .05520 |
+| Mixed stress, 192 | .04142 | .04296 | .04822 |
+| Mixed stress, only internal step + gradient + crease | .06901 | .07618 | .14338 |
+
+V5 changes Kligler's clean replays by about .00001 MAE, but fails to
+transfer its small improvement to Jung. V6 improves surface stress,
+but the raw scan still has lower *exposure-aligned* error on those surfaces
+(.03129 vs .04666), and V6 leaves more shadow on the internal three-way mix.
+Neither is a general upgrade. The [compact report](data/raw-v4-light-detail/capture-resolution-summary.json)
+includes checkpoint hashes, per-profile numbers, p95 and named regressions.
+
+### Crease tracing and exposure-anchored fusion
+
+The opt-in evaluation arm `--refine-crease` searches for tapered valleys
+along eight orientations after applying the learned gain. It closes along
+the trace (to suppress text crossings), not across it, and estimates the
+central deficit relative to the two flanks. On the differential WarpDoc test,
+the v2 RGB error on crease centers moves from .10839 to .10281 (isolated)
+and .08329 to .07972 (mixed), still far above classical. On Jung it reduces
+RGB MAE .10094 → .09964 but increases foreground (.08447 → .08634) and clean
+error (.01514 → .02314). On Kligler it increases both test and clean error;
+the p95 test error rises from .11981 to .12831. A directional filter is not
+enough to distinguish creases from print. See the [report](data/raw-v4-light-detail/directional-summary.json).
+
+`--fuse-anchor` tests adding envelope-derived luminance detail or full spatial
+structure to the source-photo prior. It estimates exposure from the bright
+paper *as predicted by that prior*, not by setting the page to white. It
+limits extrapolation away from samples that have consistent paper chroma.
+An isolated printed gray band can still look like a shadow. The unit tests
+cover warm paper under mixed attenuation and identity on flat tint, not
+generalization. Neither of these research flags changes the live pipeline.
+
+The next learned arm `--equivariance` adds a relative loss on the *same* real
+training photograph under known extra attenuation, including clean replays.
+The base image still supplies absolute/clean supervision. The fine head must
+change its gain by the injected step, gradient, crease, or mixture, without
+changing its prediction where no extra light was removed. Validation uses a
+separate seed and held-out training documents. The real paired crops used for
+this loss do not contain room context; the other simulator examples do.
+
 ## Inspect the classical baseline from photo to scan
 
 For approximately white paper the bounded classical baseline is now

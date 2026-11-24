@@ -73,6 +73,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--weights", nargs="+", type=Path, required=True)
     parser.add_argument("--labels", nargs="+", required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--no-refine-envelope", action="store_true")
+    parser.add_argument("--refine-crease", action="store_true")
+    parser.add_argument("--fuse-anchor", action="store_true")
     parser.add_argument("--warpdoc", type=Path, default=Path("data/warpdoc-check-v2"))
     args = parser.parse_args()
     if len(args.weights) != len(args.labels) or len(set(args.labels)) != len(
@@ -83,8 +87,13 @@ def main():
     cv2.setNumThreads(2)
     torch.set_num_threads(2)
     models = {
-        f"learned-{label}": load_intrinsic(path, "cuda")
+        f"learned-{label}": load_intrinsic(path, args.device)
         for label, path in zip(args.labels, args.weights, strict=True)
+    }
+    options = {
+        "refine": not args.no_refine_envelope,
+        "directional": args.refine_crease,
+        "anchored": args.fuse_anchor,
     }
     args.output.mkdir(parents=True, exist_ok=False)
     records = []
@@ -102,12 +111,12 @@ def main():
 
         paper = mask >= 128
         base, base_fields, _, support = evaluate_image(
-            photo, paper, xy, shape, models, refine=True
+            photo, paper, xy, shape, models, **options
         )
         for kind in PROFILES:
             image, field, crease = inject(photo, kind, case_index, return_crease=True)
             relit, fields, _, relit_support = evaluate_image(
-                image, paper, xy, shape, models, refine=True
+                image, paper, xy, shape, models, **options
             )
             np.testing.assert_array_equal(support, relit_support)
             projected = project_field(field, xy, photo.shape[:2], shape)
@@ -136,6 +145,8 @@ def main():
 
             if kind == "mixed" and case in {"fold-0001", "rotate-0000"}:
                 selected = ["raw", "bounded-classical", "relative-rgb-gated", *models]
+                if args.refine_crease:
+                    selected.extend(f"{name}-directional" for name in models)
                 comparison(
                     args.output / f"{case}-{kind}.png",
                     [
@@ -154,6 +165,7 @@ def main():
         {
             "evaluation": "differential stability, not absolute reflectance",
             "weights": {str(path): sha256(path) for path in args.weights},
+            "options": options,
             "macro": summarize(records, "scores"),
             "light_field": summarize(records, "light_field"),
             "profiles": {
