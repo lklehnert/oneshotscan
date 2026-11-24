@@ -9,6 +9,7 @@ import torch
 from oneshotscan.geometry.resample import bilinear_samples
 from oneshotscan.lighting.illumination import linear_to_srgb, srgb_to_linear
 from oneshotscan.pipeline.raw_scan import sample_grid
+from research.raw_v4_methods.intrinsic_detail import DetailHead, RefinedIntrinsic
 from research.raw_v4_methods.intrinsic_model import (
     MAX_LOG_GAIN,
     IntrinsicNet,
@@ -33,7 +34,16 @@ def uses_context(mode):
 def load_intrinsic(path, device):
     checkpoint = torch.load(path, weights_only=True, map_location="cpu")
     model = IntrinsicNet(int(checkpoint["width"]))
-    model.load_state_dict(checkpoint["weights"], strict=True)
+    if "detail_width" not in checkpoint:
+        model.load_state_dict(checkpoint["weights"], strict=True)
+    else:
+        model = RefinedIntrinsic(
+            model,
+            int(checkpoint["base_edge"]),
+            DetailHead(int(checkpoint["detail_width"])),
+        )
+        model.load_state_dict(checkpoint["weights"], strict=True)
+
     return model.to(device).eval(), int(checkpoint["edge"]), checkpoint["mode"]
 
 

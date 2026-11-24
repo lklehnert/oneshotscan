@@ -70,6 +70,9 @@ The [learned illumination study](docs/raw-v4-intrinsic.md) compares field
 prediction with and without context and adds an experimental light-only export.
 The [follow-up](docs/raw-v4-intrinsic-followup.md) compares real-pair adaptation
 and simulated surface lighting, including mixed and isolated crease failures.
+The [light refinement study](docs/raw-v4-light-refinement.md) separates spatial
+shadow correction from the choice of a paper exposure and tests finer evidence
+from the original photograph and its unwarped scan.
 
 The [optional CUDA renderer](docs/raw-render-cuda.md) accelerates the final
 original-RGB sampling on NVIDIA GPUs. Enable it with `--render-device cuda`;

@@ -20,6 +20,7 @@ from oneshotscan.pipeline.raw_scan import output_size, render_raw
 from research.raw_v4_followup.light import projected_paper
 from research.raw_v4_methods.crease_ridge import ridge_residual
 from research.raw_v4_methods.envelope_refine import refine_envelope
+from research.raw_v4_methods.glyph_light import refine_glyphs
 from research.raw_v4_methods.intrinsic import (
     calibrate_relative,
     infer_field,
@@ -42,7 +43,9 @@ from scripts.evaluate_raw_v4_regional import EXTERNAL, _fit, _read, score, sha25
 BASELINES = ("raw", "classical", "bounded-classical", "chroma-global")
 
 
-def restoration(photo, paper, raw, valid, support, xy, models, *, refine=False):
+def restoration(
+    photo, paper, raw, valid, support, xy, models, *, refine=False, glyphs=False
+):
     output, gains = {}, {}
     evidence = normalize_illumination(raw, support) if refine else None
     for name, (model, edge, mode) in models.items():
@@ -60,6 +63,12 @@ def restoration(photo, paper, raw, valid, support, xy, models, *, refine=False):
                 output[arm + "-white"] = white_exposure(
                     raw, restored.corrected, support, log_gain
                 ).corrected
+
+                if glyphs:
+                    verified, _ = refine_glyphs(raw, support, log_gain)
+                    fitted = render_field(raw, support, verified)
+                    output[f"{arm}-glyphs"] = fitted.corrected
+                    gains[f"{arm}-glyphs"] = fitted.requested_log_gain
 
                 if evidence is not None:
                     variants = refine_envelope(
@@ -82,7 +91,15 @@ def restoration(photo, paper, raw, valid, support, xy, models, *, refine=False):
 
 
 def evaluate_image(
-    photo, mask, xy, raw_shape, models, *, full_rectangle=False, refine=False
+    photo,
+    mask,
+    xy,
+    raw_shape,
+    models,
+    *,
+    full_rectangle=False,
+    refine=False,
+    glyphs=False,
 ):
     if full_rectangle:
         raw, valid = photo, np.ones(photo.shape[:2], dtype=bool)
@@ -97,7 +114,7 @@ def evaluate_image(
     )
     support = valid & paper
     learned, fields = restoration(
-        photo, mask, raw, valid, support, xy, models, refine=refine
+        photo, mask, raw, valid, support, xy, models, refine=refine, glyphs=glyphs
     )
     for restored in learned.values():
         np.testing.assert_array_equal(restored[~support], raw[~support])
@@ -154,7 +171,13 @@ def archive_cases(args, models):
             raise ValueError(f"Wrong source mask for {case}")
 
         outputs, fields, valid, support = evaluate_image(
-            photo, source_mask >= 128, xy, shape, models, refine=args.refine_envelope
+            photo,
+            source_mask >= 128,
+            xy,
+            shape,
+            models,
+            refine=args.refine_envelope,
+            glyphs=args.refine_glyphs,
         )
         record = {
             "case": case,
@@ -248,6 +271,7 @@ def paired(args, models):
                 models,
                 full_rectangle=True,
                 refine=args.refine_envelope,
+                glyphs=args.refine_glyphs,
             )
 
             target, target_orientation = _read(archive, roles["target"][case], "RGB")
@@ -269,6 +293,7 @@ def paired(args, models):
                 models,
                 full_rectangle=True,
                 refine=args.refine_envelope,
+                glyphs=args.refine_glyphs,
             )
             records.append(
                 {
@@ -306,7 +331,13 @@ def synthetic(args, models):
                 shape = (382, 302)
 
             outputs, fields, valid, support = evaluate_image(
-                photo, paper, xy, shape, models, refine=args.refine_envelope
+                photo,
+                paper,
+                xy,
+                shape,
+                models,
+                refine=args.refine_envelope,
+                glyphs=args.refine_glyphs,
             )
             flat, target_valid = render_raw(target, xy, shape)
             case = f"{kind}-{index:02d}"
@@ -401,6 +432,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--weights", nargs="+", type=Path, required=True)
     parser.add_argument("--refine-envelope", action="store_true")
+    parser.add_argument("--refine-glyphs", action="store_true")
     parser.add_argument(
         "--labels", nargs="+", help="One experiment label per weight file"
     )
