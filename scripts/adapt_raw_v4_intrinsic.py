@@ -16,6 +16,14 @@ from research.raw_v4_methods.intrinsic_model import (
     training_objective,
     with_context,
 )
+from research.raw_v4_methods.light_equivariance import (
+    attenuation_fields,
+    context_view,
+    differential_loss,
+    difference_error,
+    material_depth,
+    material_view,
+)
 from scripts.evaluate_raw_v4_regional import EXTERNAL, _read, sha256
 from scripts.train_raw_v4_intrinsic import batch, corpus, validate
 
@@ -133,6 +141,64 @@ def document_replays(dataset):
     return dataset[3][1::2].cpu().numpy().transpose(0, 2, 3, 1) / np.float32(255)
 
 
+@torch.inference_mode()
+def validate_context_changes(model, data):
+    model.eval()
+    rng = torch.Generator().manual_seed(21893)
+    sums = torch.zeros(2, device="cuda", dtype=torch.float64)
+    mass = torch.zeros((), device="cuda", dtype=torch.float64)
+
+    for start in range(0, len(data[0]), 8):
+        photo, paper, _, _ = batch(data, slice(start, start + 8))
+        field = attenuation_fields(
+            len(photo), photo.shape[-1], generator=rng, device=photo.device
+        )
+        reliable = paper * (photo.mean(dim=1, keepdim=True) > 0.10)
+        mass += reliable.sum()
+
+        with torch.autocast("cuda"):
+            base = model(photo, paper).float()
+            for index, exterior in enumerate((False, True)):
+                view, expected = context_view(
+                    photo, paper, field, exterior_only=exterior
+                )
+                changed = model(view, paper).float()
+                error = difference_error(base, changed, expected).mean(
+                    dim=1, keepdim=True
+                )
+                sums[index] += (error * reliable).sum()
+
+    shared, exterior = (sums / mass.clamp_min(1)).tolist()
+    return {"shared_log_mae": shared, "exterior_log_mae": exterior}
+
+
+@torch.inference_mode()
+def validate_material_changes(model, data):
+    model.eval()
+    rng = torch.Generator().manual_seed(40481)
+    totals = torch.zeros(2, device="cuda", dtype=torch.float64)
+    counts = torch.zeros_like(totals)
+
+    for start in range(0, len(data[0]), 8):
+        photo, paper, _, _ = batch(data, slice(start, start + 8))
+        depth = material_depth(paper, generator=rng)
+        modified = material_view(photo, depth)
+        with torch.autocast("cuda"):
+            original = model(photo, paper).float()
+            changed = model(modified, paper).float()
+
+        error = (changed - original).abs().mean(dim=1, keepdim=True)
+        readable = (paper > 0) & (modified.mean(dim=1, keepdim=True) > 0.10)
+        altered = depth[:, :1] > 0
+        for idx, region in enumerate((altered, ~altered)):
+            eligible = readable & region
+            totals[idx] += (error * eligible).sum()
+            counts[idx] += eligible.sum()
+
+    edited, untouched = (totals / counts.clamp_min(1)).tolist()
+    return {"edited_log_mae": edited, "untouched_log_mae": untouched}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--initial", type=Path, required=True)
@@ -142,12 +208,17 @@ def main():
     )
     parser.add_argument("--steps", type=int, default=1800)
     parser.add_argument(
-        "--recipe", choices=("paired", "relight", "capture"), default="paired"
+        "--recipe",
+        choices=("paired", "relight", "capture", "context", "material"),
+        default="paired",
     )
     parser.add_argument("--captures", type=Path)
     args = parser.parse_args()
-    if (args.recipe == "capture") != (args.captures is not None):
-        parser.error("Specify --captures exactly when using the capture recipe")
+    captures_recipe = args.recipe in ("capture", "context", "material")
+    if captures_recipe != (args.captures is not None):
+        parser.error(
+            "Specify --captures exactly for the capture, context, or material recipe"
+        )
 
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA GPU is required")
@@ -172,7 +243,7 @@ def main():
         relit_valid = corpus(
             96, edge, 44741, "cuda", family=family, documents=document_replays(valid)
         )
-    elif args.recipe == "capture":
+    elif captures_recipe:
         from research.raw_v4_methods.capture_relighting import (
             capture_corpus,
             read_captures,
@@ -198,6 +269,13 @@ def main():
             documents=document_replays(valid),
             replays=4,
         )
+
+    context_recipe = args.recipe in ("context", "material")
+    material_recipe = args.recipe == "material"
+    if context_recipe:
+        intervention_rng = torch.Generator().manual_seed(21871)
+    if material_recipe:
+        material_rng = torch.Generator().manual_seed(40457)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=1.2e-4, weight_decay=4e-4)
     scheduler = (
@@ -235,6 +313,35 @@ def main():
             detail_weight=detail_weight,
             clean_weight=clean_weight,
         )
+        if context_recipe and source is not train and step % 5 != 0:
+            field = attenuation_fields(
+                len(image), edge, generator=intervention_rng, device=image.device
+            )
+            exterior = step % 2 == 0
+            view, depth = context_view(image, mask, field, exterior_only=exterior)
+            with torch.autocast("cuda"):
+                changed = model(view, mask).float()
+
+            weight = 1.5 if exterior else 0.7
+            loss += weight * differential_loss(
+                output.float(), changed, depth, image, mask
+            )
+
+        if material_recipe and source is not train and step % 4 in (1, 2):
+            depth = material_depth(mask, generator=material_rng)
+            printed = material_view(presented, depth)
+            target_printed = material_view(target, depth)
+            with torch.autocast("cuda"):
+                changed = model(printed, mask).float()
+
+            objective = training_objective(
+                changed, gain, printed, target_printed, mask, detail_weight=0.20
+            )
+            invariant = differential_loss(
+                output.float(), changed, torch.zeros_like(mask), printed, mask
+            )
+            loss += 0.60 * objective + 1.20 * invariant
+
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -257,6 +364,18 @@ def main():
                 combined = 0.45 * real["loss"] + 0.30 * synthetic["loss"]
                 combined += 0.25 * relit_scores["loss"]
                 record["relit"] = relit_scores
+
+            if context_recipe:
+                context_scores = validate_context_changes(model, relit_valid)
+                record["context_changes"] = context_scores
+                combined += 0.20 * context_scores["shared_log_mae"]
+                combined += 0.32 * context_scores["exterior_log_mae"]
+
+                material_scores = validate_material_changes(model, relit_valid)
+                record["material_changes"] = material_scores
+                if material_recipe:
+                    combined += 0.20 * material_scores["edited_log_mae"]
+                    combined += 0.10 * material_scores["untouched_log_mae"]
 
             record["criterion"] = combined
             print(json.dumps(record), flush=True)

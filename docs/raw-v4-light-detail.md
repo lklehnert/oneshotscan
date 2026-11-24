@@ -207,6 +207,102 @@ The second view is cached in host RAM, and only the active patches or
 validation batches are sent to CUDA. Keeping both views resident exceeded
 the 8 GiB GPU's available memory.
 
+```sh
+root=artifacts/raw-v4-intrinsic
+PYTHONPATH=src:. python -m scripts.train_raw_v4_intrinsic_detail --equivariance \
+  --initial "$root/train-v2-paired/best.pt" --output "$root/train-v7-equivariance-host-cache"
+```
+
+The V7 detail checkpoint selected step 1800. The held-out replay log-gain
+delta MAE falls from .09584 to .07218 (.20385 → .14467 on changed pixels),
+but the latter is not an absolute reflectance score. On held-out real pairs:
+
+| sRGB MAE | V2 | V2 gated anchor | V7 | V7 gated anchor |
+| --- | ---: | ---: | ---: | ---: |
+| Kligler | .08594 | .07229 | .07437 | .07052 |
+| Jung | .10094 | .09833 | .10949 | .10103 |
+| Jung, clean replay | .01514 | .01427 | .01476 | .01725 |
+| Worst Kligler, `natiCHW02_08` | .15905 | .17538 | .16178 | .17919 |
+| Worst Jung, `rect_6` | .31638 | .31789 | .28647 | .29257 |
+
+Gating keeps Kligler clean changes small, but it does not improve the worst
+Kligler case. Absolute Jung error for V7 rises even as its exposure-aligned
+error drops (.06506 → .05946). All four learned arms above introduce no new
+saturation in these pair tests. V2 gated fusion worsens RGB error on the
+synthetic internal mix (.06901 → .07757) and the shared mix (.06755 → .08667),
+where the budget-locked arm instead scores .06389 and .06289. On UVDoc50,
+V2 gated fusion scores .14628 overall and .09347 on foreground, versus
+.05230 and .06504 for bounded classical. See the
+[gated fusion results](data/raw-v4-light-detail/gated-anchor-summary.json).
+
+On the original WarpDoc geometries with *injected* illumination, the isolated
+crease-center RGB error falls from .10839 (V2) to .08030 (V7) or .05038
+(V7 with gating); bounded classical already scores .01596. On the mixture,
+full-page error rises from .05462 (V2) to .06431 (V7). Gated V7 scores .05382,
+versus .04670 for budget-locked V2 or .02575 for bounded classical. When a
+digital reference is used only to select white paper on four registered
+WarpDoc pages, V7 with the budget lock reduces the average log-lightness
+spread from .37278 (raw) to .18364; bounded classical gives .04255 but moves
+median paper sRGB from .81018 to .96400. Neither test measures absolute
+physical reflectance. See the [V7 summary](data/raw-v4-light-detail/equivariance-summary.json)
+and [white-zone receipt](data/raw-v4-light-detail/anchored-flatness-summary.json).
+
+### Interpret the worst cases before changing the exposure rule
+
+An attenuation-only renderer cannot darken pixels. Its channelwise sRGB
+MAE to a paired reference is at least `mean(max(raw - reference, 0))`, even
+with an oracle that knows the reference. On Kligler this lower bound averages
+.01263 (.00185 in shadow, .01735 outside), but reaches **.11609** on
+`natiCHW02_08`, where two thirds of the pixels exceed the reference by more
+than .025 in all three channels. On Jung the average bound is only .00115;
+it cannot explain the large residual in `rect_6`. These are constraints on
+matching the reference RGB, not evidence that the brighter observations
+are physically wrong. Exposure differences, registration and highlights can
+all contribute. The [bounds receipt](data/raw-v4-light-detail/brightening-bound-summary.json)
+records the source reports and individual floors. `--bounds-only` computes
+this diagnostic without loading any network or outputting corrected RGB.
+
+Generate full-page and matched worst-region crops for local inspection, with
+the same crop for every arm. Select cases explicitly, because a crop selected
+for one arm need not be the worst region of another:
+
+```sh
+root=artifacts/raw-v4-intrinsic
+PYTHONPATH=src:. python -m scripts.evaluate_raw_v4_intrinsic Kligler \
+  --device cpu --fuse-anchor --audit-only \
+  --audit-case natiCHW02_08 --audit-case natiCHW02_06 \
+  --weights "$root/train-v2-paired/best.pt" "$root/train-v7-equivariance-host-cache/best.pt" \
+  --labels paired equiv --audit-arms learned-paired-anchored-gated learned-paired \
+  learned-equiv-anchored-gated bounded-classical --output "$root/inspection-Kligler"
+```
+
+The external pair images are not published. The local crops are supplied for
+visual review; they do not constitute that review. An `--audit-only` report
+describes only its explicitly selected subset.
+
+### Follow-up interventions: change the room or change the print
+
+Two follow-up recipes keep the same network. `--recipe context` adapts the
+source prior on procedural and captured-blank replays: changing only the
+outside, with a pixel-identical page and collar, should leave the field on
+the page unchanged. Shared attenuation should add its known log-depth.
+`--recipe material` also adds independently drawn neutral and tinted
+two-column print regions, with flat tone and tone gradients. The same linear
+RGB reflectance multiplier is applied to both input and target; the correct
+illumination stays fixed. The images inside the page change, unlike in the
+exterior-only experiment. Separate validation seeds record errors on edited
+and untouched portions; none of this augmentation is applied to real test
+pairs. These are training hypotheses, not accepted pipelines.
+
+```sh
+root=artifacts/raw-v4-intrinsic
+for recipe in context material; do
+  PYTHONPATH=src:. python -m scripts.adapt_raw_v4_intrinsic --recipe "$recipe" \
+    --captures data/raw-v4-blank-training --initial "$root/train-v2-paired/best.pt" \
+    --output "$root/train-$recipe"
+done
+```
+
 ## Inspect the classical baseline from photo to scan
 
 For approximately white paper the bounded classical baseline is now

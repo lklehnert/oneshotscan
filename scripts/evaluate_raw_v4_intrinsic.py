@@ -61,10 +61,17 @@ def restoration(
 ):
     output, gains = {}, {}
     evidence = normalize_illumination(raw, support) if refine or anchored else None
+    no_exterior = bool(np.all(paper))
+
     for name, (model, edge, mode) in models.items():
         context_modes = (True, False) if uses_context(mode) else (False,)
         for context in context_modes:
             arm = name if context or mode == "masked" else name + "-ablated"
+            if not context and mode != "masked" and no_exterior:
+                # Cropped pair datasets have no surrounding pixels to ablate.
+                output[arm], gains[arm] = output[name], gains[name]
+                continue
+
             field = infer_field(model, photo, paper, edge, context=context)
             log_gain = calibrate_relative(
                 project_field(field, xy, photo.shape[:2], valid.shape)
@@ -171,7 +178,14 @@ def evaluate_image(
 def measures(images, target, eligible, shadow=None):
     truth = srgb_to_linear(target[eligible])
     out = {}
+    measured = {}
+
     for name, image in images.items():
+        raster = id(image)
+        if raster in measured:
+            out[name] = measured[raster]
+            continue
+
         entry = score(images["raw"], image, target, eligible, shadow)
         estimate = srgb_to_linear(image[eligible])
         # For analysis only: give every arm the same scalar exposure oracle,
@@ -193,8 +207,53 @@ def measures(images, target, eligible, shadow=None):
             entry["exposure_aligned_mae"] = entry["exposure_aligned_gain"] = None
 
         out[name] = entry
+        measured[raster] = entry
 
     return out
+
+
+def audit_crop(reference, candidate, eligible):
+    """Pick one worst sustained error patch for all arms, not a single pixel."""
+    height, width = eligible.shape
+    side = max(1, round(min(height, width) * 0.22)) | 1
+    error = np.abs(candidate - reference).mean(axis=-1).astype(np.float32)
+    coverage = cv2.boxFilter(
+        eligible.astype(np.float32), -1, (side, side), borderType=cv2.BORDER_CONSTANT
+    )
+    mass = cv2.boxFilter(
+        error * eligible, -1, (side, side), borderType=cv2.BORDER_CONSTANT
+    )
+    priority = np.where(coverage >= 0.8, mass / np.maximum(coverage, 0.1), -1)
+    y, x = np.unravel_index(np.argmax(priority), eligible.shape)
+    if priority[y, x] < 0:
+        y, x = height // 2, width // 2
+
+    y0 = int(np.clip(y - side // 2, 0, max(0, height - side)))
+    x0 = int(np.clip(x - side // 2, 0, max(0, width - side)))
+    return np.s_[y0 : y0 + side, x0 : x0 + side]
+
+
+def write_audit(args, case, outputs, reference, eligible, *, clean=False):
+    if case not in args.audit_case:
+        return
+
+    directory = args.output / "inspection"
+    directory.mkdir(exist_ok=True)
+    arms = args.audit_arms
+    missing = set(arms) - outputs.keys()
+    if missing:
+        raise ValueError(f"Unavailable audit arms: {', '.join(sorted(missing))}")
+
+    region = audit_crop(reference, outputs[arms[0]], eligible)
+    suffix = "clean" if clean else "shadowed"
+    panels = [("Reference", reference), ("Raw", outputs["raw"])]
+    panels.extend((name.removeprefix("learned-"), outputs[name]) for name in arms)
+    comparison(directory / f"{case}-{suffix}.png", panels, width=240)
+    comparison(
+        directory / f"{case}-{suffix}-detail.png",
+        [(label, image[region]) for label, image in panels],
+        width=240,
+    )
 
 
 def archive_cases(args, models):
@@ -207,6 +266,9 @@ def archive_cases(args, models):
             continue
 
         case = row["id"]
+        if args.audit_only and case not in args.audit_case:
+            continue
+
         photo = source_photo(row, args.warpdoc, args.uvdoc)
         xy, _ = read_map(row, "localized")
         shape = output_size(xy, 760)
@@ -255,6 +317,7 @@ def archive_cases(args, models):
                 scores=measures(outputs, target, eligible),
                 scored_fraction=float(eligible.mean()),
             )
+            write_audit(args, case, outputs, target, eligible)
 
         if case in {
             "00015",
@@ -282,6 +345,19 @@ def archive_cases(args, models):
     return records
 
 
+def paired_brighten_bound(raw, target, shadow):
+    """An sRGB MAE lower bound for *any* pixelwise non-darkening renderer."""
+    excess = np.maximum(raw - target, 0)
+    return {
+        "rgb_mae_floor": float(excess.mean()),
+        "shadow_mae_floor": float(excess[shadow].mean()) if shadow.any() else None,
+        "nonshadow_mae_floor": (
+            float(excess[~shadow].mean()) if (~shadow).any() else None
+        ),
+        "rgb_over_0_025_fraction": float((excess.min(axis=-1) > 0.025).mean()),
+    }
+
+
 def paired(args, models):
     dataset = args.split
     count, expected = EXTERNAL[dataset]
@@ -306,8 +382,27 @@ def paired(args, models):
             raise ValueError("Missing paired reference")
 
         for case in sorted(roles["input"]):
+            if args.audit_only and case not in args.audit_case:
+                continue
+
             raw, orientation = _read(archive, roles["input"][case], "RGB")
-            photo = _fit(raw)
+            target, target_orientation = _read(archive, roles["target"][case], "RGB")
+            flags, flags_orientation = _read(archive, roles["mask"][case], "L")
+            if (
+                target.shape != raw.shape
+                or flags.shape != raw.shape[:2]
+                or len({orientation, target_orientation, flags_orientation}) != 1
+            ):
+                raise ValueError(f"Unregistered {dataset}/{case}")
+
+            photo, target = _fit(raw), _fit(target)
+            shadow = _fit(flags, mask=True) >= 0.5
+            bound = paired_brighten_bound(photo, target, shadow)
+            record = {"case": case, "constraints": {"brighten_only": bound}}
+            if args.bounds_only:
+                records.append(record)
+                continue
+
             h, w = photo.shape[:2]
             mask = np.ones((h, w), dtype=bool)
             xy = np.float32([[[0, 0], [w - 1, 0]], [[0, h - 1], [w - 1, h - 1]]])
@@ -323,18 +418,6 @@ def paired(args, models):
                 directional=args.refine_crease,
                 anchored=args.fuse_anchor,
             )
-
-            target, target_orientation = _read(archive, roles["target"][case], "RGB")
-            flags, flags_orientation = _read(archive, roles["mask"][case], "L")
-            if (
-                target.shape != raw.shape
-                or flags.shape != raw.shape[:2]
-                or len({orientation, target_orientation, flags_orientation}) != 1
-            ):
-                raise ValueError(f"Unregistered {dataset}/{case}")
-
-            target = _fit(target)
-            shadow = _fit(flags, mask=True) >= 0.5
             clean, _, _, _ = evaluate_image(
                 target,
                 mask,
@@ -347,13 +430,14 @@ def paired(args, models):
                 directional=args.refine_crease,
                 anchored=args.fuse_anchor,
             )
-            records.append(
-                {
-                    "case": case,
-                    "scores": measures(images, target, mask, shadow),
-                    "clean": measures(clean, target, mask),
-                }
+            write_audit(args, case, images, target, mask)
+            write_audit(args, case, clean, target, mask, clean=True)
+            record.update(
+                scores=measures(images, target, mask, shadow),
+                clean=measures(clean, target, mask),
             )
+            records.append(record)
+            print(case, flush=True)
 
     return records
 
@@ -364,6 +448,10 @@ def synthetic(args, models):
     records = []
     for kind in KINDS if fresh else PROFILES:
         for index in range(12):
+            case = f"{kind}-{index:02d}"
+            if args.audit_only and case not in args.audit_case:
+                continue
+
             if fresh:
                 photo, paper, known_gain, target, homography = intrinsic_scene(
                     index,
@@ -394,13 +482,13 @@ def synthetic(args, models):
                 anchored=args.fuse_anchor,
             )
             flat, target_valid = render_raw(target, xy, shape)
-            case = f"{kind}-{index:02d}"
             eligible = valid & support & target_valid
             record = {
                 "case": case,
                 "profile": kind,
                 "scores": measures(outputs, flat, eligible),
             }
+            write_audit(args, case, outputs, flat, eligible)
             if fresh:
                 oracle = project_field(known_gain, xy, photo.shape[:2], shape)
                 record["light_field"] = {
@@ -484,11 +572,33 @@ def main():
         ),
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--weights", nargs="+", type=Path, required=True)
+    parser.add_argument("--weights", nargs="+", type=Path, default=[])
+    parser.add_argument(
+        "--bounds-only",
+        action="store_true",
+        help="Measure the paired-reference brightening bound without running models",
+    )
     parser.add_argument("--refine-envelope", action="store_true")
     parser.add_argument("--refine-glyphs", action="store_true")
     parser.add_argument("--refine-crease", action="store_true")
     parser.add_argument("--fuse-anchor", action="store_true")
+    parser.add_argument(
+        "--audit-case",
+        action="append",
+        default=[],
+        help="Save local inspection images for a named case",
+    )
+    parser.add_argument(
+        "--audit-arms",
+        nargs="+",
+        default=["bounded-classical"],
+        help="Inspection arms; the first determines the common worst-error crop",
+    )
+    parser.add_argument(
+        "--audit-only",
+        action="store_true",
+        help="Skip cases not selected for inspection",
+    )
     parser.add_argument(
         "--labels", nargs="+", help="One experiment label per weight file"
     )
@@ -502,7 +612,19 @@ def main():
         "--pairs", type=Path, default=Path("data/paired-shadow-research")
     )
     args = parser.parse_args()
-    if args.device == "cuda" and not torch.cuda.is_available():
+    if args.audit_case and args.split == "warpdoc":
+        parser.error("Audit crops require a registered RGB reference")
+
+    if args.audit_only and not args.audit_case:
+        parser.error("--audit-only requires selection with --audit-case")
+
+    if args.bounds_only:
+        if args.split not in EXTERNAL or args.weights or args.audit_case:
+            parser.error("--bounds-only requires a paired split and no models or crops")
+    elif not args.weights:
+        parser.error("--weights is required for model evaluation")
+
+    if not args.bounds_only and args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
 
     labels = args.labels or [None] * len(args.weights)
@@ -547,6 +669,12 @@ def main():
     else:
         records = synthetic(args, models)
 
+    missing_cases = set(args.audit_case) - {record["case"] for record in records}
+    if missing_cases:
+        raise ValueError(
+            f"Unknown inspection cases: {', '.join(sorted(missing_cases))}"
+        )
+
     profiles = sorted({r["profile"] for r in records if "profile" in r})
     write_json(
         args.output / "report.json",
@@ -558,9 +686,12 @@ def main():
                 "glyphs": args.refine_glyphs,
                 "directional": args.refine_crease,
                 "anchored": args.fuse_anchor,
+                **({"bounds_only": True} if args.bounds_only else {}),
+                **({"audit_only": sorted(args.audit_case)} if args.audit_only else {}),
             },
             "macro": summarize(records, "scores"),
             "clean": summarize(records, "clean"),
+            "constraints": summarize(records, "constraints"),
             "light_field": summarize(records, "light_field"),
             "profiles": {
                 p: summarize([r for r in records if r["profile"] == p], "scores")

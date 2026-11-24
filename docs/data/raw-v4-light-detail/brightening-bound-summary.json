@@ -1,0 +1,585 @@
+{
+  "reports": [
+    {
+      "macro": {
+        "brighten_only": {
+          "nonshadow_mae_floor": {
+            "count": 28,
+            "mean": 0.01735429559534753
+          },
+          "rgb_mae_floor": {
+            "count": 28,
+            "mean": 0.012627303769111873
+          },
+          "rgb_over_0_025_fraction": {
+            "count": 28,
+            "mean": 0.11113599930437328
+          },
+          "shadow_mae_floor": {
+            "count": 28,
+            "mean": 0.0018545583399510893
+          }
+        }
+      },
+      "per_case": [
+        {
+          "case": "natiCHW01_01",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.00010483433288754895,
+              "rgb_mae_floor": 9.247817797586322e-05,
+              "rgb_over_0_025_fraction": 3.0411158867893925e-05,
+              "shadow_mae_floor": 6.250311707844958e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_02",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 4.8963120207190514e-05,
+              "rgb_mae_floor": 5.566447362070903e-05,
+              "rgb_over_0_025_fraction": 0.0,
+              "shadow_mae_floor": 7.273865048773587e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_03",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 9.601352212484926e-05,
+              "rgb_mae_floor": 0.00010214032954536378,
+              "rgb_over_0_025_fraction": 2.2301516503122213e-05,
+              "shadow_mae_floor": 0.00012405026063788682
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_04",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 3.841633315460058e-06,
+              "rgb_mae_floor": 7.2546831688669045e-06,
+              "rgb_over_0_025_fraction": 2.0274105911929285e-06,
+              "shadow_mae_floor": 1.2733173207379878e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_05",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 4.313820227253018e-06,
+              "rgb_mae_floor": 3.642375077106408e-06,
+              "rgb_over_0_025_fraction": 2.432892709431514e-05,
+              "shadow_mae_floor": 9.71841586761002e-07
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_06",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0001444735680706799,
+              "rgb_mae_floor": 0.0001411908451700583,
+              "rgb_over_0_025_fraction": 0.00032235828399967563,
+              "shadow_mae_floor": 0.00013543205568566918
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_07",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 2.653644150996115e-05,
+              "rgb_mae_floor": 3.861358345602639e-05,
+              "rgb_over_0_025_fraction": 8.109642364771714e-05,
+              "shadow_mae_floor": 0.00013232268975116313
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_08",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 7.028415893728379e-06,
+              "rgb_mae_floor": 1.1521115993673448e-05,
+              "rgb_over_0_025_fraction": 0.0,
+              "shadow_mae_floor": 1.821270961954724e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_09",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 6.853329523437424e-06,
+              "rgb_mae_floor": 4.8829219849721994e-06,
+              "rgb_over_0_025_fraction": 2.2301516503122213e-05,
+              "shadow_mae_floor": 2.2707424705004087e-06
+            }
+          }
+        },
+        {
+          "case": "natiCHW01_10",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 3.5711676900973544e-05,
+              "rgb_mae_floor": 4.228564284858294e-05,
+              "rgb_over_0_025_fraction": 0.0003081664098613251,
+              "shadow_mae_floor": 5.849051376571879e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_01",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.006946015637367964,
+              "rgb_mae_floor": 0.0035759713500738144,
+              "rgb_over_0_025_fraction": 0.02474222182372456,
+              "shadow_mae_floor": 0.0004799459420610219
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_02",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.06299276649951935,
+              "rgb_mae_floor": 0.0414247065782547,
+              "rgb_over_0_025_fraction": 0.5944006097014256,
+              "shadow_mae_floor": 0.005744130350649357
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_03",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.04040822014212608,
+              "rgb_mae_floor": 0.031138619408011436,
+              "rgb_over_0_025_fraction": 0.37117367524432887,
+              "shadow_mae_floor": 0.006400614511221647
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_04",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.019486844539642334,
+              "rgb_mae_floor": 0.013799367472529411,
+              "rgb_over_0_025_fraction": 0.1378395947278759,
+              "shadow_mae_floor": 0.0022471880074590445
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_05",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.01578041911125183,
+              "rgb_mae_floor": 0.007567184511572123,
+              "rgb_over_0_025_fraction": 0.06905092800143459,
+              "shadow_mae_floor": 0.0007512220181524754
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_06",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.09403103590011597,
+              "rgb_mae_floor": 0.07778718322515488,
+              "rgb_over_0_025_fraction": 0.6719178696314893,
+              "shadow_mae_floor": 0.017729809507727623
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_07",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0871361792087555,
+              "rgb_mae_floor": 0.05607420951128006,
+              "rgb_over_0_025_fraction": 0.5493387429391196,
+              "shadow_mae_floor": 0.004601237829774618
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_08",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.15062205493450165,
+              "rgb_mae_floor": 0.11609067022800446,
+              "rgb_over_0_025_fraction": 0.6661481215816373,
+              "shadow_mae_floor": 0.010793998837471008
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_09",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 7.305013423319906e-05,
+              "rgb_mae_floor": 0.00019679628894664347,
+              "rgb_over_0_025_fraction": 0.0009862817179234287,
+              "shadow_mae_floor": 0.00041348941158503294
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_10",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0004887016257271171,
+              "rgb_mae_floor": 0.0006358570535667241,
+              "rgb_over_0_025_fraction": 0.004832780417824801,
+              "shadow_mae_floor": 0.0008707880624569952
+            }
+          }
+        },
+        {
+          "case": "natiCHW02_11",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.002276810584589839,
+              "rgb_mae_floor": 0.0015413988148793578,
+              "rgb_over_0_025_fraction": 0.013991751098359186,
+              "shadow_mae_floor": 0.0007047911640256643
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_01",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 7.908072439022362e-05,
+              "rgb_mae_floor": 7.349745283136144e-05,
+              "rgb_over_0_025_fraction": 4.3569187870338096e-06,
+              "shadow_mae_floor": 5.950257400400005e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_02",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 9.251225492334925e-06,
+              "rgb_mae_floor": 6.427013431675732e-06,
+              "rgb_over_0_025_fraction": 4.3569187870338096e-06,
+              "shadow_mae_floor": 2.473907215971849e-06
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_03",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 2.061827944999095e-05,
+              "rgb_mae_floor": 2.1244592062430456e-05,
+              "rgb_over_0_025_fraction": 4.3569187870338096e-06,
+              "shadow_mae_floor": 2.3543319912278093e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_04",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.00432212371379137,
+              "rgb_mae_floor": 0.0025333724915981293,
+              "rgb_over_0_025_fraction": 0.005409114674102475,
+              "shadow_mae_floor": 0.00019481117487885058
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_05",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0001446075038984418,
+              "rgb_mae_floor": 0.0001276766270166263,
+              "rgb_over_0_025_fraction": 3.267689090275357e-05,
+              "shadow_mae_floor": 8.823288953863084e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_06",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0003810361085925251,
+              "rgb_mae_floor": 0.0002761933719739318,
+              "rgb_over_0_025_fraction": 0.00036598117811084,
+              "shadow_mae_floor": 7.38135859137401e-05
+            }
+          }
+        },
+        {
+          "case": "natiCHW03_07",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0002428909356240183,
+              "rgb_mae_floor": 0.00019445539510343224,
+              "rgb_over_0_025_fraction": 0.0007515684907633322,
+              "shadow_mae_floor": 0.00012831467029172927
+            }
+          }
+        }
+      ],
+      "report_sha256": "19b84c7ef247d211790dbf1c57baa83b576247368fef57f0052c6c41d7971e7e",
+      "split": "Kligler"
+    },
+    {
+      "macro": {
+        "brighten_only": {
+          "nonshadow_mae_floor": {
+            "count": 20,
+            "mean": 0.0019159814820966404
+          },
+          "rgb_mae_floor": {
+            "count": 20,
+            "mean": 0.001154463022936625
+          },
+          "rgb_over_0_025_fraction": {
+            "count": 20,
+            "mean": 0.009159096595085894
+          },
+          "shadow_mae_floor": {
+            "count": 20,
+            "mean": 0.00044916490427695523
+          }
+        }
+      },
+      "per_case": [
+        {
+          "case": "rect_1",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.00018016924150288105,
+              "rgb_mae_floor": 9.550691902404651e-05,
+              "rgb_over_0_025_fraction": 0.0007662421756960933,
+              "shadow_mae_floor": 0.0
+            }
+          }
+        },
+        {
+          "case": "rect_10",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0012554808054119349,
+              "rgb_mae_floor": 0.0007751102675683796,
+              "rgb_over_0_025_fraction": 0.006277182597579446,
+              "shadow_mae_floor": 4.953087227477226e-06
+            }
+          }
+        },
+        {
+          "case": "rect_11",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0010972734307870269,
+              "rgb_mae_floor": 0.000830687815323472,
+              "rgb_over_0_025_fraction": 0.009576917567232337,
+              "shadow_mae_floor": 2.3261268324858975e-06
+            }
+          }
+        },
+        {
+          "case": "rect_12",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.005054236855357885,
+              "rgb_mae_floor": 0.00263164471834898,
+              "rgb_over_0_025_fraction": 0.01715778474399164,
+              "shadow_mae_floor": 0.0008686567307449877
+            }
+          }
+        },
+        {
+          "case": "rect_13",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 3.9168302464531735e-05,
+              "rgb_mae_floor": 2.4968683646875434e-05,
+              "rgb_over_0_025_fraction": 8.803725493767569e-05,
+              "shadow_mae_floor": 0.0
+            }
+          }
+        },
+        {
+          "case": "rect_14",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.00033705440000630915,
+              "rgb_mae_floor": 0.00019284374138806015,
+              "rgb_over_0_025_fraction": 0.0023420004444672377,
+              "shadow_mae_floor": 3.133419568257523e-08
+            }
+          }
+        },
+        {
+          "case": "rect_15",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0006871167570352554,
+              "rgb_mae_floor": 0.00037218566285446286,
+              "rgb_over_0_025_fraction": 0.003530136316594815,
+              "shadow_mae_floor": 5.166899427422322e-06
+            }
+          }
+        },
+        {
+          "case": "rect_16",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 8.006193093024194e-05,
+              "rgb_mae_floor": 4.4951277232030407e-05,
+              "rgb_over_0_025_fraction": 0.00026884763414081956,
+              "shadow_mae_floor": 0.0
+            }
+          }
+        },
+        {
+          "case": "rect_17",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0020379412453621626,
+              "rgb_mae_floor": 0.0014655978884547949,
+              "rgb_over_0_025_fraction": 0.012619469026548672,
+              "shadow_mae_floor": 5.1393970352364704e-05
+            }
+          }
+        },
+        {
+          "case": "rect_18",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.005019866395741701,
+              "rgb_mae_floor": 0.0043615675531327724,
+              "rgb_over_0_025_fraction": 0.03406808795009318,
+              "shadow_mae_floor": 0.00018751579045783728
+            }
+          }
+        },
+        {
+          "case": "rect_19",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0029750894755125046,
+              "rgb_mae_floor": 0.0015823602443560958,
+              "rgb_over_0_025_fraction": 0.010530151843817788,
+              "shadow_mae_floor": 5.1083252401440404e-06
+            }
+          }
+        },
+        {
+          "case": "rect_2",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 2.7703106752596796e-05,
+              "rgb_mae_floor": 2.170755215047393e-05,
+              "rgb_over_0_025_fraction": 0.00014208581983518045,
+              "shadow_mae_floor": 0.0
+            }
+          }
+        },
+        {
+          "case": "rect_20",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 8.473677553411108e-06,
+              "rgb_mae_floor": 4.8538513510720804e-06,
+              "rgb_over_0_025_fraction": 3.4541359824253564e-05,
+              "shadow_mae_floor": 6.294710885867971e-08
+            }
+          }
+        },
+        {
+          "case": "rect_3",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 7.370348384938552e-07,
+              "rgb_mae_floor": 4.826389385925722e-07,
+              "rgb_over_0_025_fraction": 0.0,
+              "shadow_mae_floor": 0.0
+            }
+          }
+        },
+        {
+          "case": "rect_4",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0015448924386873841,
+              "rgb_mae_floor": 0.0006369386683218181,
+              "rgb_over_0_025_fraction": 0.007963734378828718,
+              "shadow_mae_floor": 2.559015911174356e-06
+            }
+          }
+        },
+        {
+          "case": "rect_5",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0007841185433790088,
+              "rgb_mae_floor": 0.0007244251319207251,
+              "rgb_over_0_025_fraction": 0.006525658360697959,
+              "shadow_mae_floor": 1.893461558211129e-05
+            }
+          }
+        },
+        {
+          "case": "rect_6",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0007013229187577963,
+              "rgb_mae_floor": 0.0002994222450070083,
+              "rgb_over_0_025_fraction": 0.0020592689046737725,
+              "shadow_mae_floor": 3.9218677557073534e-05
+            }
+          }
+        },
+        {
+          "case": "rect_7",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 2.5628398361732252e-05,
+              "rgb_mae_floor": 1.9023178538191132e-05,
+              "rgb_over_0_025_fraction": 0.00017202593621807596,
+              "shadow_mae_floor": 6.380843728948093e-07
+            }
+          }
+        },
+        {
+          "case": "rect_8",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.01555837132036686,
+              "rgb_mae_floor": 0.008464774116873741,
+              "rgb_over_0_025_fraction": 0.06367833064852932,
+              "shadow_mae_floor": 0.007786517031490803
+            }
+          }
+        },
+        {
+          "case": "rect_9",
+          "constraints": {
+            "brighten_only": {
+              "nonshadow_mae_floor": 0.0009049233631230891,
+              "rgb_mae_floor": 0.0005402083043009043,
+              "rgb_over_0_025_fraction": 0.005381428938010924,
+              "shadow_mae_floor": 1.0215449037787039e-05
+            }
+          }
+        }
+      ],
+      "report_sha256": "1f5d8ab86fa7c5d35801d487a139ba54a5c14fbf50a0db4ca4f8b29df9f95161",
+      "split": "Jung"
+    }
+  ],
+  "schema": 1
+}

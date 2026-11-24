@@ -85,6 +85,7 @@ def main():
     parser.add_argument("--labels", nargs="+", required=True)
     parser.add_argument("--warpdoc", type=Path, default=Path("data/warpdoc-check-v2"))
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--fuse-anchor", action="store_true")
     args = parser.parse_args()
     if len(args.weights) != len(args.labels) or len(set(args.labels)) != len(
         args.labels
@@ -119,7 +120,13 @@ def main():
             raise ValueError(f"Invalid source mask: {case}")
 
         outputs, _, _, support = evaluate_image(
-            photo, source_mask >= 128, xy, shape, models, refine=True
+            photo,
+            source_mask >= 128,
+            xy,
+            shape,
+            models,
+            refine=not args.fuse_anchor,
+            anchored=args.fuse_anchor,
         )
         target = target_path(args.warpdoc, case)
         expected = hashes["WarpDoc/" + target.relative_to(args.warpdoc).as_posix()]
@@ -150,6 +157,7 @@ def main():
         {
             "evaluation": "consistency on confidently mapped digitally white paper, not a reflectance target",
             "weights": {str(path): sha256(path) for path in args.weights},
+            "anchored": args.fuse_anchor,
             "macro": summarize(records, "scores"),
             "per_case": records,
         },
