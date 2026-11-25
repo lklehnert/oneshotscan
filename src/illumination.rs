@@ -59,29 +59,170 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
     }
 
     let nearest = nearest_seeds(&result.paper, width, height);
+    let grid = LightGrid::fit(&envelope, &result.paper, width, height, (window / 3).max(2));
     let target = srgb_to_linear(0.97);
     for (i, &seed) in nearest.iter().enumerate() {
         if !support[i] {
             continue;
         }
 
-        let dx = (i % width).abs_diff(seed % width) as f64;
-        let dy = (i / width).abs_diff(seed / width) as f64;
-        let radius = window as f64;
-        let confidence =
-            ((4.0 * radius - (dx * dx + dy * dy).sqrt()) / (2.0 * radius)).clamp(0.0, 1.0) as f32;
-        if confidence == 0.0 {
-            continue;
-        }
+        let (x, y) = (i % width, i / width);
+        let dx = x.abs_diff(seed % width) as f32;
+        let dy = y.abs_diff(seed / width) as f32;
+        let distance = (dx * dx + dy * dy).sqrt();
 
-        for (c, &value) in envelope[seed].iter().enumerate() {
-            let gain = 1.0 + ((target / value.max(1e-6)).min(8.0) - 1.0) * confidence;
+        // Keep the full-resolution estimate on paper and around fine print.
+        // In wide gaps use the continuous field, not one seed's color or a
+        // return to the uncorrected exposure in the center of the print.
+        let blend = (distance / (0.75 * window as f32)).min(1.0);
+        let blend = blend * blend * (3.0 - 2.0 * blend);
+        let local = envelope[seed];
+        let light = if blend > 0.0 {
+            let smooth = grid.sample(x, y, width, height);
+            std::array::from_fn(|c| local[c] + blend * (smooth[c] - local[c]))
+        } else {
+            local
+        };
+
+        for (c, value) in light.into_iter().enumerate() {
+            let gain = (target / value.max(1e-6)).min(8.0);
             result.gain[i][c] = gain;
             result.image[i][c] = linear_to_srgb(linear[i][c] * gain);
         }
     }
 
     Ok(result)
+}
+
+struct LightGrid {
+    width: usize,
+    height: usize,
+    values: Vec<Rgb>,
+}
+
+impl LightGrid {
+    fn fit(envelope: &[Rgb], paper: &[bool], width: usize, height: usize, step: usize) -> Self {
+        let cols = width.div_ceil(step);
+        let rows = height.div_ceil(step);
+        let mut values = vec![[0.0; 3]; cols * rows];
+        let mut samples = vec![0; values.len()];
+        let mut coverage = vec![0; values.len()];
+
+        for (i, (&valid, &value)) in paper.iter().zip(envelope).enumerate() {
+            let x = ((2 * (i % width) + 1) * cols) / (2 * width);
+            let y = ((2 * (i / width) + 1) * rows) / (2 * height);
+            let j = y * cols + x;
+            coverage[j] += 1;
+            if valid {
+                samples[j] += 1;
+                for (sum, v) in values[j].iter_mut().zip(value) {
+                    *sum += v;
+                }
+            }
+        }
+
+        // Ignore isolated pixels in mostly print-covered cells. If all cells
+        // are sparse, use the average of the available anchors instead.
+        let fixed: Vec<_> = samples
+            .iter()
+            .zip(coverage)
+            .map(|(&n, area)| n > 0 && n * 8 >= area)
+            .collect();
+        if !fixed.iter().any(|&known| known) {
+            let mut mean = [0.0; 3];
+            for value in &values {
+                for (sum, v) in mean.iter_mut().zip(value) {
+                    *sum += v;
+                }
+            }
+            let total = samples.iter().sum::<usize>() as f32;
+            values.fill(mean.map(|v| v / total));
+        } else {
+            for (value, n) in values.iter_mut().zip(samples) {
+                if n > 0 {
+                    *value = value.map(|v| v / n as f32);
+                }
+            }
+            diffuse_light(&mut values, &fixed, cols, rows);
+        }
+
+        Self {
+            width: cols,
+            height: rows,
+            values,
+        }
+    }
+
+    fn sample(&self, x: usize, y: usize, width: usize, height: usize) -> Rgb {
+        let coord = |pos, extent, cells| {
+            ((pos as f32 + 0.5) * cells as f32 / extent as f32 - 0.5).clamp(0.0, (cells - 1) as f32)
+        };
+        let gx = coord(x, width, self.width);
+        let gy = coord(y, height, self.height);
+        let (x0, y0) = (gx as usize, gy as usize);
+        let (x1, y1) = ((x0 + 1).min(self.width - 1), (y0 + 1).min(self.height - 1));
+        let dx = gx - x0 as f32;
+        let dy = gy - y0 as f32;
+        let top = &self.values[y0 * self.width..];
+        let bottom = &self.values[y1 * self.width..];
+
+        std::array::from_fn(|c| {
+            let a = top[x0][c] + dx * (top[x1][c] - top[x0][c]);
+            let b = bottom[x0][c] + dx * (bottom[x1][c] - bottom[x0][c]);
+            a + dy * (b - a)
+        })
+    }
+}
+
+fn diffuse_light(values: &mut [Rgb], fixed: &[bool], cols: usize, rows: usize) {
+    let nearest = nearest_seeds(fixed, cols, rows);
+    let mut free = [Vec::new(), Vec::new()];
+    for (i, &known) in fixed.iter().enumerate() {
+        if known {
+            continue;
+        }
+
+        values[i] = values[nearest[i]];
+        let (x, y) = (i % cols, i / cols);
+        let mut neighbors = [i; 4];
+        let mut count = 0;
+        for j in [
+            (x > 0).then(|| i - 1),
+            (x + 1 < cols).then_some(i + 1),
+            (y > 0).then(|| i - cols),
+            (y + 1 < rows).then_some(i + cols),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            neighbors[count] = j;
+            count += 1;
+        }
+        free[(x + y) % 2].push((i, neighbors, count));
+    }
+
+    // Solve the discrete Laplace equation with the measured cells fixed and
+    // no flux through the grid edges. The result has no nearest-seed seams
+    // or new extrema in the unmeasured region (up to solver tolerance).
+    for _ in 0..512 {
+        let mut max_change = 0.0f32;
+        for &(i, neighbors, count) in free.iter().flatten() {
+            let mut mean = [0.0; 3];
+            for &j in &neighbors[..count] {
+                for (sum, v) in mean.iter_mut().zip(values[j]) {
+                    *sum += v;
+                }
+            }
+            for (v, sum) in values[i].iter_mut().zip(mean) {
+                let change = 1.85 * (sum / count as f32 - *v);
+                *v += change;
+                max_change = max_change.max(change.abs());
+            }
+        }
+        if max_change < 2e-5 {
+            break;
+        }
+    }
 }
 
 fn envelope_window(short_edge: usize, fraction: f64) -> usize {
@@ -365,6 +506,82 @@ mod tests {
         assert!(error(refined[center]) < 0.5 * error(coarse[center]));
         assert_eq!(refined[ink], coarse[ink]);
         assert_eq!(refined[clean], coarse[clean]);
+
+        Ok(())
+    }
+
+    #[test]
+    fn broad_color_print_uses_a_continuous_light_field() -> Result<()> {
+        let (width, height) = (640, 720);
+        let mut raw = Vec::with_capacity(width * height);
+        let mut reference = Vec::with_capacity(width * height);
+        let mut print = Vec::with_capacity(width * height);
+        let mut crease = Vec::with_capacity(width * height);
+
+        for y in 0..height {
+            for x in 0..width {
+                let u = x as f32 / width as f32;
+                let v = y as f32 / height as f32;
+                let offset = v - 0.51 + 0.18 * (u - 0.5);
+                let trough = 0.19 * (-0.5 * (offset / 0.006).powi(2)).exp();
+                let shadow = if offset > 0.0 {
+                    0.20 * (-offset / 0.14).exp()
+                } else {
+                    0.0
+                };
+                let light = [0.50 + 0.16 * u, 0.54 + 0.08 * v, 0.62 - 0.10 * u];
+                let is_print = (80..560).contains(&x) && (148..562).contains(&y);
+                let reflectance = if is_print {
+                    if (227..275).contains(&x) && (201..230).contains(&y) {
+                        [0.79, 0.06, 0.08]
+                    } else {
+                        let tone = 0.8 + 0.2 * (9.0 * u - 4.0 * v).sin().powi(2);
+                        [0.08, 0.37, 0.65].map(|c| c * tone)
+                    }
+                } else {
+                    [1.0; 3]
+                };
+
+                raw.push(std::array::from_fn(|c| {
+                    linear_to_srgb(reflectance[c] * light[c] * (1.0 - shadow - trough))
+                }));
+                reference.push(reflectance.map(|c| linear_to_srgb(c * srgb_to_linear(0.97))));
+                print.push(is_print);
+                crease.push(!is_print && offset.abs() < 0.012 && (16..624).contains(&x));
+            }
+        }
+
+        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let mean_error = |mask: &[bool]| {
+            let (mut sum, mut n) = (0.0, 0);
+            for (i, &inside) in mask.iter().enumerate() {
+                if inside {
+                    for (a, b) in result.image[i].into_iter().zip(reference[i]) {
+                        sum += (a - b).abs();
+                        n += 1;
+                    }
+                }
+            }
+            255.0 * sum / n as f32
+        };
+        let print_error = mean_error(&print);
+        let crease_error = mean_error(&crease);
+        assert!(print_error < 6.0, "colored print MAE: {print_error:.2}");
+        assert!(crease_error < 6.0, "crease paper MAE: {crease_error:.2}");
+        assert!(!result.paper.iter().zip(print).any(|(&a, b)| a && b));
+
+        // Across the interior of the print, the light field must not acquire
+        // either the printed red logo edge or a nearest-paper boundary.
+        for y in 170..540 {
+            for x in 100..540 {
+                let i = y * width + x;
+                for j in [i + 1, i + width] {
+                    for (a, b) in result.gain[i].into_iter().zip(result.gain[j]) {
+                        assert!((a / b).ln().abs() < 0.018, "gain jump at {x}, {y}");
+                    }
+                }
+            }
+        }
 
         Ok(())
     }
