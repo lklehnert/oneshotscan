@@ -40,7 +40,9 @@ run `oneshotscan.exe` with the included runtime DLLs beside it.
 ./oneshotscan photo.jpg --raw-output  # photo.scan.png (lossless)
 ```
 
-Both files go beside the original photo. The PDF uses JPEG compression to
-save space; the PNG keeps every scan pixel. Add `--rotate 90` for a sideways
-page, `--jpeg-quality 95` for a higher-quality PDF, or `--help` for all options.
+Both files go beside the original photo. The image-only PDF uses JPEG
+compression to save space; the PNG keeps every scan pixel. The terminal shows
+scan progress from 0% to 100%, and standard output prints only the output path.
+Add `--rotate 90` for a sideways page, `--jpeg-quality 95` for a higher-quality
+PDF, or `--help` for all options.
 For the same scan resolution used in the table, add `--long-edge 1200`.

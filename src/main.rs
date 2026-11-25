@@ -3,6 +3,7 @@ mod geometry;
 mod illumination;
 mod models;
 mod pdf;
+mod progress;
 mod raster;
 mod text_geometry;
 
@@ -23,6 +24,7 @@ use serde::Serialize;
 use crate::{
     device::Device,
     geometry::Grid,
+    progress::{ScanProgress, ScanStep},
     raster::{Bilinear, Rgb, unit_position},
 };
 
@@ -153,6 +155,8 @@ fn run(mut args: Args) -> Result<()> {
         check_output(&args.image, directory, false)?;
     }
 
+    let mut progress = ScanProgress::new(worker);
+    progress.update(ScanStep::Start);
     if !worker
         && device::delegate(
             args.device,
@@ -161,6 +165,7 @@ fn run(mut args: Args) -> Result<()> {
             &output,
             args.artifacts.as_deref(),
             args.overwrite,
+            &mut progress,
         )?
     {
         return Ok(());
@@ -173,10 +178,15 @@ fn run(mut args: Args) -> Result<()> {
     let oriented = raster::rotate(&photo, turns)?;
 
     let oriented_float = float_rgb(&oriented)?;
-    let infer = |gpu| -> Result<_> {
+    let infer = |gpu, progress: &mut ScanProgress| -> Result<_> {
+        progress.update(ScanStep::Load);
         let mut models =
             models::Models::load(args.models.as_deref(), usize::from(args.threads), gpu)?;
+
+        progress.update(ScanStep::Mask);
         let mask = models.predict_mask(&oriented)?;
+
+        progress.update(ScanStep::Grid);
         let prediction = geometry::localized(&mut models, &oriented_float, &mask)?;
         Ok((mask, prediction))
     };
@@ -185,12 +195,13 @@ fn run(mut args: Args) -> Result<()> {
         Err(error) if worker => device::worker_failure(error),
         result => result?,
     };
-    let (mask, prediction) = match infer(gpu) {
+    let (mask, prediction) = match infer(gpu, &mut progress) {
         Err(error) if worker => device::worker_failure(error),
         Err(error) if gpu && matches!(args.device, Device::Auto) => {
+            progress.end_line();
             eprintln!("GPU scan failed; retrying on CPU ({error:#})");
             gpu = false;
-            infer(false)?
+            infer(false, &mut progress)?
         }
         result => result?,
     };
@@ -198,6 +209,7 @@ fn run(mut args: Args) -> Result<()> {
     drop(oriented_float);
     drop(oriented);
 
+    progress.update(ScanStep::Refine);
     let (grid, source_mask) = geometry::source_coordinates(prediction.grid, &photo, &mask, turns)?;
     grid.validate()?;
     let (width, height) = grid.output_size(args.long_edge as usize)?;
@@ -211,7 +223,11 @@ fn run(mut args: Args) -> Result<()> {
     let text_refinement_used = text_refinement.is_some();
     let grid = text_refinement.unwrap_or(grid);
     let jacobian = grid.validate()?;
+
+    progress.update(ScanStep::Render);
     let raw = render(&grid, &source, &source_mask, width, height)?;
+
+    progress.update(ScanStep::Relight);
     let correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
 
     let written = if args.raw_output {
@@ -241,7 +257,10 @@ fn run(mut args: Args) -> Result<()> {
         )
     };
     written.with_context(|| format!("writing {}", output.display()))?;
-    println!("{}", output.display());
+    progress.update(ScanStep::Done);
+    if !worker {
+        println!("{}", output.display());
+    }
 
     let Some(artifacts) = args.artifacts else {
         return Ok(());

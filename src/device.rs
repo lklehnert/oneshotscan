@@ -5,6 +5,8 @@ use clap::ValueEnum;
 use libloading::Library;
 use ort::sys::{ORT_API_VERSION, OrtApi, OrtApiBase};
 
+use crate::progress::ScanProgress;
+
 #[derive(Clone, Copy, ValueEnum)]
 pub enum Device {
     Auto,
@@ -35,7 +37,8 @@ pub fn worker_artifacts() -> Option<std::path::PathBuf> {
 }
 
 pub fn worker_failure(error: anyhow::Error) -> ! {
-    eprintln!("CUDA inference failed: {error:#}");
+    // The parent closes the active terminal line before printing the error.
+    println!("scan-error:CUDA inference failed: {error:#}");
     std::process::exit(GPU_UNAVAILABLE);
 }
 
@@ -46,12 +49,15 @@ pub fn delegate(
     output: &Path,
     artifacts: Option<&Path>,
     overwrite: bool,
+    progress: &mut ScanProgress,
 ) -> Result<bool> {
     #[cfg(feature = "embedded-cuda-worker")]
     if gpu_requested(device, library) {
-        let error = match launch_worker(models, artifacts.is_some()) {
+        let error = match launch_worker(models, artifacts.is_some(), progress) {
             Ok((status, directory)) if status.success() => {
                 publish_worker_scan(directory.path(), output, artifacts, overwrite)?;
+                progress.update(crate::progress::ScanStep::Done);
+                println!("{}", output.display());
                 return Ok(true);
             }
             // The scanner's own non-CUDA errors exit with 1. Dynamic linker
@@ -62,6 +68,8 @@ pub fn delegate(
             Ok((status, _)) => anyhow::anyhow!("CUDA worker unavailable ({status})"),
             Err(error) => error,
         };
+
+        progress.end_line();
         return match device {
             Device::Auto => {
                 eprintln!("GPU unavailable; using CPU ({error:#})");
@@ -71,7 +79,9 @@ pub fn delegate(
         };
     }
 
-    let _ = (device, library, models, output, artifacts, overwrite);
+    let _ = (
+        device, library, models, output, artifacts, overwrite, progress,
+    );
     Ok(false)
 }
 
@@ -79,9 +89,11 @@ pub fn delegate(
 fn launch_worker(
     models: Option<&Path>,
     artifacts: bool,
+    progress: &mut ScanProgress,
 ) -> Result<(std::process::ExitStatus, tempfile::TempDir)> {
     use std::{
         fs,
+        io::{BufRead, BufReader},
         os::unix::fs::PermissionsExt,
         process::{Command, Stdio},
     };
@@ -99,7 +111,7 @@ fn launch_worker(
         .env(WORKER_MODE, "1")
         .env(WORKER_OUTPUT, directory.path().join("scan"))
         .env_remove(WORKER_ARTIFACTS)
-        .stdout(Stdio::null());
+        .stdout(Stdio::piped());
 
     if artifacts {
         command.env(WORKER_ARTIFACTS, directory.path().join("diagnostics"));
@@ -112,7 +124,27 @@ fn launch_worker(
         command.env(WORKER_MODELS, directory.path());
     }
 
-    let status = command.status().context("running embedded CUDA worker")?;
+    let mut child = command.spawn().context("running embedded CUDA worker")?;
+    let stdout = child
+        .stdout
+        .take()
+        .context("missing CUDA worker progress pipe")?;
+    let forwarded = BufReader::new(stdout).split(b'\n').try_for_each(|line| {
+        let line = line?;
+        if let Ok(line) = std::str::from_utf8(&line) {
+            if let Some(error) = line.strip_prefix("scan-error:") {
+                progress.end_line();
+                eprintln!("{error}");
+            } else {
+                progress.relay(line);
+            }
+        }
+
+        Ok::<(), std::io::Error>(())
+    });
+
+    let status = child.wait().context("waiting for embedded CUDA worker")?;
+    forwarded.context("reading CUDA worker progress")?;
     Ok((status, directory))
 }
 
@@ -132,8 +164,6 @@ fn publish_worker_scan(
         Ok(())
     })
     .with_context(|| format!("writing {}", output.display()))?;
-    println!("{}", output.display());
-
     if let Some(artifacts) = artifacts {
         fs::create_dir(artifacts).with_context(|| format!("creating {}", artifacts.display()))?;
         for entry in fs::read_dir(staging.join("diagnostics"))? {
