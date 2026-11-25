@@ -81,6 +81,28 @@ jobs:
       - name: Ensure pkg-config is available on macOS
         if: runner.os == 'macOS'
         run: command -v pkg-config || brew install pkgconf
+      - name: Install LLVM for Windows x86-64 bindings
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: pwsh
+        run: |
+          # The installed MSVC STL requires Clang 22; the runner may ship an older libclang.
+          $version = '22.1.8'
+          $installer = Join-Path $env:RUNNER_TEMP "LLVM-$version-win64.exe"
+          $prefix = Join-Path $env:RUNNER_TEMP "llvm-$version"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/LLVM-$version-win64.exe"
+          $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
+
+          curl.exe --fail --silent --show-error --location --retry 2 --max-time 240 $url --output $installer
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $installer -Algorithm SHA256).Hash -ne $sha256) {
+            throw 'LLVM download failed or did not match its checksum'
+          }
+
+          $process = Start-Process -FilePath $installer -ArgumentList "/S /D=$prefix" -Wait -PassThru
+          $bin = Join-Path $prefix 'bin'
+          if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $bin 'libclang.dll'))) {
+            throw 'LLVM installation failed'
+          }
+          "LIBCLANG_PATH=$bin" >> $env:GITHUB_ENV
       - name: Build and smoke-test the native package
         env:
           TARGET: ${{ matrix.target }}

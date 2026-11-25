@@ -57,12 +57,19 @@ keep the runtime DLLs next to the executable. Outside Linux x86-64, current
 release builds use CPU inference. Other targets, including 32-bit builds and
 mobile platforms, are not in the release matrix.
 
+All six targets passed the native builds and PNG/PDF smoke tests in the
+[validation run](https://github.com/lehlud/oneshotscan/actions/runs/45700558480).
+That run used the same previously trained model pair on every runner, without
+retraining or publishing a release.
+
 To reproduce a release archive on a native builder with Python 3.12+, stable
 Rust, CMake, Ninja, and the OS toolchain, use `tools/release.py --help`. Pass
 `--models` pointing to both exported ONNX files and their `training.json`.
 This step does not retrain. Linux builders also need pkg-config and libclang;
 Linux x86-64 additionally uses Poppler for its PDF smoke test. macOS uses Xcode
 and pkg-config. Windows uses Visual Studio with the Windows SDK and native LLVM.
+Use a version of LLVM supported by your MSVC headers, and set `LIBCLANG_PATH`
+to its `bin` directory if it is installed outside the default location.
 
 ## Scan with a GPU
 
@@ -82,10 +89,11 @@ instead of falling back. Set `--gpu-library /path/to/libonnxruntime.so` (or
 ## Output files
 
 Given a JPEG or PNG photo, the scanner saves `<image stem>.scan.pdf` beside
-the input. It embeds a JPEG at quality 88 by default; use `--jpeg-quality` to
-adjust it and `--dpi` to set its physical size without resampling. `--long-edge`
-controls the pixel resolution (default 2400). `--rotate` applies a
-counterclockwise reading-orientation adjustment after EXIF rotation.
+the input. The PDF embeds a JPEG at quality 88 by default and has no OCR text
+layer. Use `--jpeg-quality` to adjust compression and `--dpi` to set the
+physical size without resampling. `--long-edge` controls the pixel resolution
+(default 2400). `--rotate` applies a counterclockwise reading-orientation
+adjustment after EXIF rotation.
 
 Use `--raw-output` to save `<image stem>.scan.png` instead, with the same
 geometry and light correction but lossless encoding. Use `--output PATH` for

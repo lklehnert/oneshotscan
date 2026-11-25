@@ -117,8 +117,14 @@ def smoke(payload, target, version, env):
             if not line.lstrip().startswith(("/usr/lib/", "/System/Library/")):
                 raise RuntimeError(f"Non-system macOS dependency: {line}")
     else:
-        imports = output("llvm-readobj", "--coff-imports", binary, env=env)
-        dlls = re.findall(r"^\s*Name: (\S+\.dll)\s*$", imports, flags=re.MULTILINE | re.IGNORECASE)
+        # On Windows CreateProcess searches the caller's PATH, not env's PATH.
+        # Resolve the MSVC utility in the selected developer environment first.
+        dumpbin = shutil.which("dumpbin.exe", path=env["PATH"])
+        if not dumpbin:
+            raise RuntimeError("Cannot find dumpbin.exe in the selected Visual Studio toolchain")
+
+        imports = output(dumpbin, "/NOLOGO", "/DEPENDENTS", binary, env=env)
+        dlls = re.findall(r"^[ \t]+(\S+\.dll)[ \t]*$", imports, flags=re.MULTILINE | re.IGNORECASE)
         if not dlls:
             raise RuntimeError("Could not inspect Windows import table")
 

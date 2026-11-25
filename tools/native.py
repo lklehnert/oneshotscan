@@ -86,13 +86,17 @@ def compiler_env(target):
             if key and sep:
                 env[key.upper()] = value
 
-        llvm = Path(env.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM/bin"
-        if not (llvm / "libclang.dll").is_file():
-            clang = shutil.which("clang", path=env["PATH"])
-            if not clang:
-                raise RuntimeError("Install native LLVM with libclang")
+        if "LIBCLANG_PATH" in env:
+            llvm = Path(env["LIBCLANG_PATH"])
+        else:
+            llvm = Path(env.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM/bin"
+            if not (llvm / "libclang.dll").is_file():
+                clang = shutil.which("clang", path=env["PATH"])
+                if clang:
+                    llvm = Path(clang).parent
 
-            llvm = Path(clang).parent
+        if not (llvm / "libclang.dll").is_file():
+            raise RuntimeError(f"Install native LLVM with libclang or set LIBCLANG_PATH to its bin directory: {llvm}")
 
         env["LIBCLANG_PATH"] = str(llvm)
         env["PATH"] = str(llvm) + os.pathsep + env["PATH"]
@@ -131,10 +135,24 @@ def build_native(root, target, jobs, env):
     ]
     windows = target.endswith("-windows-msvc")
     if windows:
-        # Match the /MD CRT selected by the pinned Windows ONNX archive.
-        options.append("-DBUILD_WITH_STATIC_CRT=OFF")
+        # Use the compiler installed with the selected MSVC standard library.
+        # Keep LLVM for bindgen and assembly only; the runner's clang-cl can
+        # be older than the STL headers support.
+        options.extend([
+            "-DCMAKE_C_COMPILER=cl", "-DCMAKE_CXX_COMPILER=cl",
+            "-DBUILD_WITH_STATIC_CRT=OFF",
+        ])
+        if target.startswith("aarch64"):
+            # OpenCV can otherwise select its separate Carotene HAL, which
+            # relies on GNU ARM intrinsics and nonstandard math definitions.
+            options.append("-DWITH_CAROTENE=OFF")
     else:
         options.append("-DOPENCV_GENERATE_PKGCONFIG=ON")
+
+    if target == "aarch64-unknown-linux-gnu":
+        # OpenCV's generated static pkg-config metadata fails to resolve the
+        # optional KleidiCV HAL. Keep ARM SIMD through OpenCV's normal kernels.
+        options.append("-DWITH_KLEIDICV=OFF")
 
     if target.endswith("-apple-darwin"):
         options.append("-DWITH_APPLE_IMAGEIO=OFF")
