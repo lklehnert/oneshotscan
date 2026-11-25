@@ -8,21 +8,15 @@ corrects the light without redrawing the text. Everything runs locally.
 
 ## See the difference
 
-**Real photos in. Clean scans out.** The left side shows the original camera
-image; the right side is the scanner output. Click an example to see it full
-size, or try the original yourself.
+**Real paper, real folds.** Click any image to open it at full size and try
+the inputs yourself. The scans are direct outputs; damaged paper can still
+show marks after flattening and lighting correction.
 
-[![A datasheet photographed at an angle under cool, uneven light, next to the corrected scan](docs/examples/datasheet.jpg)](docs/examples/datasheet.jpg)
-
-*A datasheet under cool, uneven light.* [Try this input](docs/examples/datasheet-input.jpg) · SmartDoc
-
-[![A typed letter photographed at an angle on a tabletop, next to the corrected scan](docs/examples/office-letter.jpg)](docs/examples/office-letter.jpg)
-
-*A typed letter photographed at an angle.* [Try this input](docs/examples/office-letter-input.jpg) · SmartDoc
-
-[![An archival photograph of a handwritten letter, next to the corrected scan](docs/examples/archive-letter.jpg)](docs/examples/archive-letter.jpg)
-
-*A handwritten letter from the late 19th century.* [Try this input](docs/examples/archive-letter-input.jpg) · Tyne & Wear Archives & Museums
+| Challenge | Original photo | oneshotscan |
+| --- | :---: | :---: |
+| **Wrinkled map** with uneven light | [![Photograph of a wrinkled map](docs/examples/folded-map-input.jpg)](docs/examples/folded-map-input.jpg) | [![Corrected scan of the map](docs/examples/folded-map-scan.png)](docs/examples/folded-map-scan.png) |
+| **Creased letter** with curled edges | [![Photograph of a creased handwritten letter](docs/examples/creased-letter-input.jpg)](docs/examples/creased-letter-input.jpg) | [![Corrected scan of the creased letter](docs/examples/creased-letter-scan.png)](docs/examples/creased-letter-scan.png) |
+| **Folded correspondence** with a dark crease | [![Photograph of folded, stamped correspondence](docs/examples/folded-letter-input.jpg)](docs/examples/folded-letter-input.jpg) | [![Corrected scan of the folded correspondence](docs/examples/folded-letter-scan.png)](docs/examples/folded-letter-scan.png) |
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 
@@ -41,4 +35,4 @@ or internet connection when you scan.
 Both files go beside the original photo. The PDF uses JPEG compression to
 save space; the PNG keeps every scan pixel. Add `--rotate 90` for a sideways
 page, `--jpeg-quality 95` for a higher-quality PDF, or `--help` for all options.
-For the same scan resolution used in the comparisons, add `--long-edge 1600`.
+For the same scan resolution used in the table, add `--long-edge 1200`.

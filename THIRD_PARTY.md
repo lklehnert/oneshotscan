@@ -20,24 +20,21 @@ Training captures and README photographs are not bundled in release archives.
 
 ## README photographs
 
-- `datasheet-input.jpg` and `office-letter-input.jpg` are camera frames from
-  [SmartDoc 2015 – Challenge 1][SmartDoc], contributed by the SmartDoc team and
-  released under [CC BY 4.0][CC BY]. The archive members are
-  `background01/datasheet001/frame_0060.jpeg` and
-  `background01/letter001/frame_0055.jpeg` in the [dataset release][SmartDoc data].
-- `archive-letter-input.jpg` is [*A parents address to his firstborn son pt2*][Letter],
-  a photograph by Tyne & Wear Archives & Museums (reference DX-378-5-2), marked
-  [no known copyright restrictions][Flickr Commons] by the contributing archive.
+- `folded-map-input.jpg`: [*Map of the New Great Greece*][Map], published by
+  *Hesperia*, London, 1920. Wikimedia Commons marks the source as public domain.
+- `creased-letter-input.jpg`: [handwritten document signed by John Hancock][Hancock],
+  photograph from the auction listing credited on Wikimedia Commons, where it
+  is marked public domain.
+- `folded-letter-input.jpg`: [folded postal correspondence from Manzanillo to
+  Trinidad, 1868][Postal letter]. Wikimedia Commons marks the source as public domain.
 
-The `-input.jpg` files are unchanged copies. The before/after panels resize
-the photos for display and pair them with the flattened, lighting-corrected
-outputs from oneshotscan. The same reuse terms apply to the panels.
+The `-input.jpg` files are JPEG copies sized for the README, with no manual
+retouching. The `-scan.png` files are direct oneshotscan outputs. The same
+reuse terms apply to both.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
 [DeepLab]: licenses/LICENSE-DeepLab.txt
-[SmartDoc]: https://github.com/jchazalon/smartdoc15-ch1-dataset
-[SmartDoc data]: https://github.com/jchazalon/smartdoc15-ch1-dataset/releases/tag/v2.0.0
-[CC BY]: https://creativecommons.org/licenses/by/4.0/
-[Letter]: https://commons.wikimedia.org/wiki/File:A_parents_address_to_his_firstborn_son_pt2_(8738817332).jpg
-[Flickr Commons]: https://www.flickr.com/commons/usage/
+[Map]: https://commons.wikimedia.org/wiki/File:Great_Greece_map_London_1920.jpg
+[Hancock]: https://commons.wikimedia.org/wiki/File:John_Hancock_-_4e440cbaaa_(2).jpg
+[Postal letter]: https://commons.wikimedia.org/wiki/File:1868-Cuba-Bisect-Manzanillo-to-Trinidad.jpg
