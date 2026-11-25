@@ -20,13 +20,12 @@ Training captures and README photographs are not bundled in release archives.
 
 ## README photographs
 
-| README input | Source and attribution | License |
-| --- | --- | --- |
-| `crumpled-receipt-input.jpg` | DennisLadd, [*Receipt that was badly scanned*][Crumpled receipt] | [CC BY-SA 4.0][CC BY-SA] |
-| `curled-printout-input.jpg` | Floor Verhoeven, Tanguy Magne, and Olga Sorkine-Hornung, [*UVDoc: Neural Grid-based Document Unwarping*][UVDoc article], figure 1, second input photograph. This is an embedded mobile-phone photo, not a rendered benchmark image. | [CC BY 4.0][CC BY] |
-| `restaurant-receipt-input.jpg` | Lsu MIN oTihew 338, [*Tao Heung restaurant receipt*][Restaurant receipt] | [CC0 1.0][CC0] |
+`curled-printout-input.jpg` is the second input photograph in figure 1 of
+[*UVDoc: Neural Grid-based Document Unwarping*][UVDoc article] by Floor
+Verhoeven, Tanguy Magne, and Olga Sorkine-Hornung ([CC BY 4.0][CC BY]). It is
+a mobile-phone photo, not a rendered benchmark image.
 
-The other five inputs are full camera frames from [SmartDoc 2015 – Challenge
+The other seven inputs are full camera frames from [SmartDoc 2015 – Challenge
 1][SmartDoc] ([CC BY 4.0][CC BY]). The dataset was created by Jean-Christophe
 Burie, Joseph Chazalon, Mickaël Coustaty, Sébastien Eskenazi, Muhammad Muzzamil
 Luqman, Maroua Mehri, Nibal Nayef, Jean-Marc Ogier, Sophea Prum, and Marçal
@@ -34,6 +33,8 @@ Rusiñol for *ICDAR2015 Competition on Smartphone Document Capture and OCR*.
 
 | README input | Frame in the [SmartDoc release][SmartDoc data] |
 | --- | --- |
+| `color-layout-input.jpg` | `background02/magazine001/frame_0075.jpeg` |
+| `diagram-sheet-input.jpg` | `background01/datasheet003/frame_0045.jpeg` |
 | `counter-form-input.jpg` | `background01/tax004/frame_0060.jpeg` |
 | `color-specification-input.jpg` | `background02/datasheet005/frame_0110.jpeg` |
 | `angled-patent-input.jpg` | `background01/patent002/frame_0130.jpeg` |
@@ -47,11 +48,7 @@ under its source photo's license.
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
 [DeepLab]: licenses/LICENSE-DeepLab.txt
-[Crumpled receipt]: https://commons.wikimedia.org/wiki/Special:Redirect/page/68632156
-[Restaurant receipt]: https://commons.wikimedia.org/wiki/Special:Redirect/page/202270069
 [UVDoc article]: https://arxiv.org/abs/2302.02887v2
 [SmartDoc]: https://github.com/jchazalon/smartdoc15-ch1-dataset
 [SmartDoc data]: https://github.com/jchazalon/smartdoc15-ch1-dataset/releases/tag/v2.0.0
 [CC BY]: https://creativecommons.org/licenses/by/4.0/
-[CC BY-SA]: https://creativecommons.org/licenses/by-sa/4.0/
-[CC0]: https://creativecommons.org/publicdomain/zero/1.0/

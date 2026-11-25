@@ -8,16 +8,16 @@ and corrects the light without redrawing the text. Everything runs locally.
 
 ## See the difference
 
-**Full photo in. Just the sheet out.** Crumpled receipts, curled printouts, and
-forms photographed at an angle: the inputs keep the surroundings from the
-source photos. The scans are straight from oneshotscan. The scanner is designed
-for one loose sheet at a time, not bound pages or book spreads.
+**Full photo in. Just the sheet out.** Color prints, curled pages, and forms
+photographed at an angle: the inputs keep the surroundings from the source
+photos. The scans are straight from oneshotscan. The scanner is designed for
+one loose sheet at a time, not bound pages or book spreads.
 
 | Original photo | oneshotscan |
 | :---: | :---: |
-| [![Crumpled receipt photographed against a patterned background](docs/examples/crumpled-receipt-input.jpg)](docs/examples/crumpled-receipt-input.jpg) | [![Scan of the crumpled receipt](docs/examples/crumpled-receipt-scan.png)](docs/examples/crumpled-receipt-scan.png) |
+| [![Loose color print photographed under uneven light](docs/examples/color-layout-input.jpg)](docs/examples/color-layout-input.jpg) | [![Scan of the color print](docs/examples/color-layout-scan.png)](docs/examples/color-layout-scan.png) |
 | [![Curled printout photographed in uneven light](docs/examples/curled-printout-input.jpg)](docs/examples/curled-printout-input.jpg) | [![Scan of the curled printout](docs/examples/curled-printout-scan.png)](docs/examples/curled-printout-scan.png) |
-| [![Restaurant receipt in its original surroundings](docs/examples/restaurant-receipt-input.jpg)](docs/examples/restaurant-receipt-input.jpg) | [![Scan of the restaurant receipt](docs/examples/restaurant-receipt-scan.png)](docs/examples/restaurant-receipt-scan.png) |
+| [![Technical sheet with diagrams photographed off-center](docs/examples/diagram-sheet-input.jpg)](docs/examples/diagram-sheet-input.jpg) | [![Scan of the technical sheet and diagrams](docs/examples/diagram-sheet-scan.png)](docs/examples/diagram-sheet-scan.png) |
 | [![Loose form photographed on a counter](docs/examples/counter-form-input.jpg)](docs/examples/counter-form-input.jpg) | [![Scan of the form](docs/examples/counter-form-scan.png)](docs/examples/counter-form-scan.png) |
 | [![Loose specification sheet with colored print](docs/examples/color-specification-input.jpg)](docs/examples/color-specification-input.jpg) | [![Scan of the specification sheet](docs/examples/color-specification-scan.png)](docs/examples/color-specification-scan.png) |
 | [![Patent sheet photographed at an angle](docs/examples/angled-patent-input.jpg)](docs/examples/angled-patent-input.jpg) | [![Scan of the patent sheet](docs/examples/angled-patent-scan.png)](docs/examples/angled-patent-scan.png) |
