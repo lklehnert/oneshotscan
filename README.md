@@ -8,20 +8,20 @@ corrects the light without redrawing the text. Everything runs locally.
 
 ## See the difference
 
-**Real paper, real folds.** Click any image to open it at full size and try
-the inputs yourself. The scans are direct outputs; damaged paper can still
-show marks after flattening and lighting correction.
+**Full photo in. Just the page out.** Each input shows the whole document and
+its surroundings. The scan finds the page, flattens it, and corrects the light.
+Click any photo to try it yourself.
 
 | Challenge | Original photo | oneshotscan |
 | --- | :---: | :---: |
-| **Wrinkled map** with uneven light | [![Photograph of a wrinkled map](docs/examples/folded-map-input.jpg)](docs/examples/folded-map-input.jpg) | [![Corrected scan of the map](docs/examples/folded-map-scan.png)](docs/examples/folded-map-scan.png) |
 | **Creased letter** with curled edges | [![Photograph of a creased handwritten letter](docs/examples/creased-letter-input.jpg)](docs/examples/creased-letter-input.jpg) | [![Corrected scan of the creased letter](docs/examples/creased-letter-scan.png)](docs/examples/creased-letter-scan.png) |
-| **Folded correspondence** with a dark crease | [![Photograph of folded, stamped correspondence](docs/examples/folded-letter-input.jpg)](docs/examples/folded-letter-input.jpg) | [![Corrected scan of the folded correspondence](docs/examples/folded-letter-scan.png)](docs/examples/folded-letter-scan.png) |
-| **Folded typescript** with dark edges | [![Archival photograph of a folded typed letter](docs/examples/folded-typescript-input.jpg)](docs/examples/folded-typescript-input.jpg) | [![Corrected scan of the folded typescript](docs/examples/folded-typescript-scan.png)](docs/examples/folded-typescript-scan.png) |
-| **Worn banknote** with dense engraving | [![Photograph of a worn ten-ruble note](docs/examples/banknote-input.jpg)](docs/examples/banknote-input.jpg) | [![Corrected scan of the banknote](docs/examples/banknote-scan.png)](docs/examples/banknote-scan.png) |
+| **Magazine page** in a wide shot | [![Full camera frame with a magazine page on a tabletop](docs/examples/magazine-input.jpg)](docs/examples/magazine-input.jpg) | [![Corrected scan of the magazine page](docs/examples/magazine-scan.png)](docs/examples/magazine-scan.png) |
 | **Datasheet** under cool, uneven light | [![Datasheet photographed under cool lighting](docs/examples/datasheet-input.jpg)](docs/examples/datasheet-input.jpg) | [![Corrected scan of the datasheet](docs/examples/datasheet-scan.png)](docs/examples/datasheet-scan.png) |
+| **Patent page** photographed off-center | [![Full camera frame with an off-center patent page](docs/examples/patent-input.jpg)](docs/examples/patent-input.jpg) | [![Corrected scan of the patent page](docs/examples/patent-scan.png)](docs/examples/patent-scan.png) |
+| **Research paper** with fine print | [![Full camera frame with a research paper](docs/examples/research-paper-input.jpg)](docs/examples/research-paper-input.jpg) | [![Corrected scan of the research paper](docs/examples/research-paper-scan.png)](docs/examples/research-paper-scan.png) |
 | **Office letter** photographed at an angle | [![Photograph of an office letter taken at an angle](docs/examples/office-letter-input.jpg)](docs/examples/office-letter-input.jpg) | [![Corrected scan of the office letter](docs/examples/office-letter-scan.png)](docs/examples/office-letter-scan.png) |
-| **Archival handwriting** on yellowed paper | [![Archival photograph of a handwritten letter](docs/examples/archive-letter-input.jpg)](docs/examples/archive-letter-input.jpg) | [![Corrected scan of the archival letter](docs/examples/archive-letter-scan.png)](docs/examples/archive-letter-scan.png) |
+| **Printed form** against a dark surface | [![Full camera frame with a printed form on a dark surface](docs/examples/form-input.jpg)](docs/examples/form-input.jpg) | [![Corrected scan of the form](docs/examples/form-scan.png)](docs/examples/form-scan.png) |
+| **Specification sheet** with a busy background | [![Full camera frame with a specification sheet and surrounding objects](docs/examples/specification-input.jpg)](docs/examples/specification-input.jpg) | [![Corrected scan of the specification sheet](docs/examples/specification-scan.png)](docs/examples/specification-scan.png) |
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 
