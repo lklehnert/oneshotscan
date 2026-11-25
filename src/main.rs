@@ -4,6 +4,7 @@ mod illumination;
 mod models;
 mod pdf;
 mod raster;
+mod text_geometry;
 
 use std::{
     fs,
@@ -105,6 +106,7 @@ struct Receipt {
     grid_alignment: &'static str,
     rotation_ccw: usize,
     localization_rescue_used: bool,
+    text_refinement_used: bool,
     minimum_cell_jacobian: f64,
     valid_pixels: usize,
     lighting_support_pixels: usize,
@@ -197,14 +199,19 @@ fn run(mut args: Args) -> Result<()> {
     drop(oriented);
 
     let (grid, source_mask) = geometry::source_coordinates(prediction.grid, &photo, &mask, turns)?;
-    let jacobian = grid.validate()?;
+    grid.validate()?;
     let (width, height) = grid.output_size(args.long_edge as usize)?;
     ensure!(
         width.min(height) >= 5,
         "increase --long-edge so both output sides are at least 5 pixels"
     );
 
-    let raw = render(&grid, &float_rgb(&photo)?, &source_mask, width, height)?;
+    let source = float_rgb(&photo)?;
+    let text_refinement = text_geometry::refine(&grid, &source, width, height)?;
+    let text_refinement_used = text_refinement.is_some();
+    let grid = text_refinement.unwrap_or(grid);
+    let jacobian = grid.validate()?;
+    let raw = render(&grid, &source, &source_mask, width, height)?;
     let correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
 
     let written = if args.raw_output {
@@ -250,6 +257,7 @@ fn run(mut args: Args) -> Result<()> {
         grid_alignment: "endpoints",
         rotation_ccw: 90 * turns,
         localization_rescue_used: prediction.rescue_used,
+        text_refinement_used,
         minimum_cell_jacobian: jacobian,
         valid_pixels: raw.valid.iter().filter(|&&v| v).count(),
         lighting_support_pixels: raw.paper.iter().filter(|&&v| v).count(),

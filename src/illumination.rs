@@ -13,6 +13,10 @@ pub struct Correction {
     pub paper: Vec<bool>,
 }
 
+const BASE_GAIN_LIMIT: f32 = 8.0;
+const DEEP_SHADOW_GAIN_LIMIT: f32 = 48.0;
+const ANCHOR_FLOOR: f32 = 0.025;
+
 pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> Result<Correction> {
     ensure!(
         width.min(height) >= 5,
@@ -40,7 +44,9 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
     let eligible: Vec<_> = support
         .iter()
         .enumerate()
-        .filter_map(|(i, &inside)| (inside && envelope[i].iter().all(|&v| v >= 0.025)).then_some(i))
+        .filter_map(|(i, &inside)| {
+            (inside && envelope[i].iter().all(|&v| v >= ANCHOR_FLOOR)).then_some(i)
+        })
         .collect();
     if eligible.len() < minimum_seeds {
         return Ok(result);
@@ -58,24 +64,37 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
         return Ok(result);
     }
 
+    let target = srgb_to_linear(0.97);
+    let dark_floor = target / BASE_GAIN_LIMIT;
+    let deep_shade =
+        connected_shadow_anchors(raw, &linear, &envelope, support, center, width, dark_floor)?;
+    let deep_shade_distance = deep_shade
+        .as_ref()
+        .map(|shade| nearest_seeds(shade, width, height));
+    if let Some(shade) = &deep_shade {
+        for (anchor, &dark) in result.paper.iter_mut().zip(shade) {
+            *anchor |= dark;
+        }
+    }
+
     let nearest = nearest_seeds(&result.paper, width, height);
     let grid = LightGrid::fit(&envelope, &result.paper, width, height, (window / 3).max(2));
-    let target = srgb_to_linear(0.97);
     for (i, &seed) in nearest.iter().enumerate() {
         if !support[i] {
             continue;
         }
 
         let (x, y) = (i % width, i / width);
-        let dx = x.abs_diff(seed % width) as f32;
-        let dy = y.abs_diff(seed / width) as f32;
-        let distance = (dx * dx + dy * dy).sqrt();
+        let distance_to = |j| {
+            let dx = x.abs_diff(j % width) as f32;
+            let dy = y.abs_diff(j / width) as f32;
+            (dx * dx + dy * dy).sqrt()
+        };
 
         // Keep the full-resolution estimate on paper and around fine print.
         // In wide gaps use the continuous field, not one seed's color or a
         // return to the uncorrected exposure in the center of the print.
-        let blend = (distance / (0.75 * window as f32)).min(1.0);
-        let blend = blend * blend * (3.0 - 2.0 * blend);
+        let blend = smoothstep(distance_to(seed) / (0.75 * window as f32));
         let local = envelope[seed];
         let light = if blend > 0.0 {
             let smooth = grid.sample(x, y, width, height);
@@ -84,14 +103,281 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
             local
         };
 
+        // Stronger gains are reserved for the vicinity of independently
+        // supported dark paper. Taper them across adjacent print, not at the
+        // edge of the anchor mask, to avoid replacing a shadow with a halo.
+        let gain_limit = deep_shade_distance
+            .as_ref()
+            .map_or(BASE_GAIN_LIMIT, |nearest| {
+                let trust = 1.0 - smoothstep((distance_to(nearest[i]) / window as f32 - 0.5) / 2.0);
+                BASE_GAIN_LIMIT + trust * (DEEP_SHADOW_GAIN_LIMIT - BASE_GAIN_LIMIT)
+            });
+
         for (c, value) in light.into_iter().enumerate() {
-            let gain = (target / value.max(1e-6)).min(8.0);
+            let gain = (target / value.max(1e-6)).min(gain_limit);
             result.gain[i][c] = gain;
             result.image[i][c] = linear_to_srgb(linear[i][c] * gain);
         }
     }
 
     Ok(result)
+}
+
+fn smoothstep(value: f32) -> f32 {
+    let t = value.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+#[derive(Clone, Copy, Default)]
+struct ShadowCell {
+    area: usize,
+    samples: usize,
+    dark: usize,
+    minimum: f32,
+    log_luma: f32,
+    chroma: Rgb,
+}
+
+fn connected_shadow_anchors(
+    raw: &[Rgb],
+    linear: &[Rgb],
+    envelope: &[Rgb],
+    support: &[bool],
+    center: Rgb,
+    width: usize,
+    dark_floor: f32,
+) -> Result<Option<Vec<bool>>> {
+    // A deep shadow can have the same level as black ink. Only give it extra
+    // gain if broad areas of paper lead from a safely exposed anchor down to
+    // it without crossing a strong change in brightness or color.
+    let height = linear.len() / width;
+    let window = envelope_window(width.min(height), 0.018);
+    let (cols, rows) = (width.div_ceil(window), height.div_ceil(window));
+    let cell_at = |i: usize| {
+        let x = ((2 * (i % width) + 1) * cols) / (2 * width);
+        let y = ((2 * (i / width) + 1) * rows) / (2 * height);
+        y * cols + x
+    };
+
+    let mut cells = vec![ShadowCell::default(); cols * rows];
+    let mut candidates = vec![false; linear.len()];
+    let mut dark_pixels = 0;
+    for i in 0..linear.len() {
+        let cell = &mut cells[cell_at(i)];
+        cell.area += 1;
+        let value = envelope[i];
+        let minimum = value.into_iter().fold(f32::INFINITY, f32::min);
+        if !support[i] || minimum < 0.007 || (0..3).any(|c| linear[i][c] < 0.8 * value[c]) {
+            continue;
+        }
+
+        let chroma = log_chroma(value);
+        if (0..3).any(|c| (chroma[c] - center[c]).abs() > 0.45) {
+            continue;
+        }
+
+        cell.samples += 1;
+        cell.minimum += minimum;
+        cell.log_luma += (value.iter().sum::<f32>() / 3.0).ln();
+        for (sum, value) in cell.chroma.iter_mut().zip(chroma) {
+            *sum += value;
+        }
+
+        let dark = minimum < dark_floor;
+        candidates[i] = dark;
+        cell.dark += usize::from(dark);
+        dark_pixels += usize::from(dark);
+    }
+
+    if dark_pixels < linear.len() / 150 {
+        return Ok(None);
+    }
+
+    let reliable = |cell: ShadowCell| cell.samples > 0 && cell.samples * 100 >= cell.area * 46;
+    let mut visited = vec![false; cells.len()];
+    let mut queue = std::collections::VecDeque::new();
+    for (i, cell) in cells.iter_mut().enumerate() {
+        if !reliable(*cell) {
+            continue;
+        }
+
+        let n = cell.samples as f32;
+        cell.minimum /= n;
+        cell.log_luma /= n;
+        cell.chroma = cell.chroma.map(|c| c / n);
+        if cell.minimum >= dark_floor {
+            visited[i] = true;
+            queue.push_back(i);
+        }
+    }
+
+    while let Some(i) = queue.pop_front() {
+        let (x, y) = (i % cols, i / cols);
+        for j in [
+            (x > 0).then(|| i - 1),
+            (x + 1 < cols).then_some(i + 1),
+            (y > 0).then(|| i - cols),
+            (y + 1 < rows).then_some(i + cols),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            if !visited[j]
+                && reliable(cells[j])
+                && (cells[i].log_luma - cells[j].log_luma).abs() <= 0.36
+                && (0..3).all(|c| (cells[i].chroma[c] - cells[j].chroma[c]).abs() <= 0.14)
+            {
+                queue.push_back(j);
+                visited[j] = true;
+            }
+        }
+    }
+
+    if !visited
+        .iter()
+        .zip(&cells)
+        .any(|(&v, cell)| v && cell.dark * 10 >= cell.area)
+    {
+        return Ok(None);
+    }
+
+    let mut strokes = vec![0; cells.len()];
+    for (x, y) in shadow_strokes(raw, width, height, window)? {
+        strokes[cell_at(y * width + x)] += 1;
+    }
+
+    let coherent = coherent_shadow_regions(&cells, &visited, &strokes, cols, rows);
+    let mut any = false;
+    for (i, dark) in candidates.iter_mut().enumerate() {
+        *dark &= coherent[cell_at(i)];
+        any |= *dark;
+    }
+
+    Ok(any.then_some(candidates))
+}
+
+fn shadow_strokes(
+    raw: &[Rgb],
+    width: usize,
+    height: usize,
+    window: usize,
+) -> Result<Vec<(usize, usize)>> {
+    let luma: Vec<_> = raw
+        .iter()
+        .map(|&[r, g, b]| 0.299 * r + 0.587 * g + 0.114 * b)
+        .collect();
+    let gray = Mat::new_rows_cols_with_data(height as i32, width as i32, &luma)?;
+    let mut mean = Mat::default();
+    imgproc::blur_def(&gray, &mut mean, Size::new(window as i32, window as i32))?;
+
+    // Relative contrast still finds small strokes at low exposure.
+    let ink: Vec<_> = luma
+        .iter()
+        .zip(mean.data_typed::<f32>()?)
+        .map(|(&v, &m)| u8::from(v < 0.82 * m))
+        .collect();
+    let ink = Mat::new_rows_cols_with_data(height as i32, width as i32, &ink)?;
+    let (mut labels, mut stats, mut centroids) = (Mat::default(), Mat::default(), Mat::default());
+    imgproc::connected_components_with_stats_def(&ink, &mut labels, &mut stats, &mut centroids)?;
+
+    let scale = width.max(height) as f32 / 1200.0;
+    Ok(stats
+        .data_typed::<i32>()?
+        .chunks_exact(5)
+        .skip(1)
+        .filter_map(|row| {
+            let [x, y, w, h, area] = <[i32; 5]>::try_from(row).ok()?;
+            let (ww, hh) = (w as f32, h as f32);
+            ((5.0 * scale..=25.0 * scale).contains(&hh)
+                && ww >= 2.0 * scale
+                && ww <= 1.4 * hh
+                && area as f32 > 0.15 * ww * hh)
+                .then_some(((x + w / 2) as usize, (y + h / 2) as usize))
+        })
+        .collect())
+}
+
+fn coherent_shadow_regions(
+    cells: &[ShadowCell],
+    reachable: &[bool],
+    strokes: &[usize],
+    cols: usize,
+    rows: usize,
+) -> Vec<bool> {
+    let mut open: Vec<_> = cells
+        .iter()
+        .zip(reachable)
+        .map(|(cell, &reached)| reached && cell.dark > 0 && cell.dark * 10 >= cell.area)
+        .collect();
+    let mut coherent = vec![false; cells.len()];
+    let mut component = Vec::new();
+
+    for i in 0..cells.len() {
+        if !open[i] {
+            continue;
+        }
+
+        component.clear();
+        component.push(i);
+        open[i] = false;
+        let mut head = 0;
+        let (mut x_sum, mut y_sum, mut xx, mut xy, mut yy) = (0.0, 0.0, 0.0, 0.0, 0.0);
+        let mut near_margin = 0;
+        let mut stroke_count = 0;
+        let mut stroke_cells = 0;
+        while head < component.len() {
+            let index = component[head];
+            let (x, y) = (index % cols, index / cols);
+            head += 1;
+
+            let (u, v) = (x as f64, y as f64);
+            x_sum += u;
+            y_sum += v;
+            xx += u * u;
+            xy += u * v;
+            yy += v * v;
+            near_margin += usize::from(x.min(cols - 1 - x).min(y.min(rows - 1 - y)) <= 1);
+            stroke_count += strokes[index];
+            stroke_cells += usize::from(strokes[index] > 0);
+
+            for ny in y.saturating_sub(1)..=(y + 1).min(rows - 1) {
+                for nx in x.saturating_sub(1)..=(x + 1).min(cols - 1) {
+                    let j = ny * cols + nx;
+                    if open[j] {
+                        open[j] = false;
+                        component.push(j);
+                    }
+                }
+            }
+        }
+
+        // Many small strokes spread across the region support the inference
+        // of dark paper under ink, not a dark object in a printed photo.
+        if component.len() < 25 || stroke_cells < 6 || stroke_count * 4 < component.len() {
+            continue;
+        }
+
+        // An interior photographic gradient may also connect to paper via
+        // similarly colored pixels. Require either darkness at the sheet
+        // margin or a long, narrow interior feature consistent with a crease.
+        let n = component.len() as f64;
+        let (xx, xy, yy) = (
+            xx / n - (x_sum / n).powi(2),
+            xy / n - x_sum * y_sum / (n * n),
+            yy / n - (y_sum / n).powi(2),
+        );
+        let spread = (xx - yy).hypot(2.0 * xy);
+        let major = 0.5 * (xx + yy + spread);
+        let minor = 0.5 * (xx + yy - spread);
+        let crease = major >= 16.0 && major >= 11.0 * minor.max(0.25);
+        if near_margin >= 6 || crease {
+            for &j in &component {
+                coherent[j] = true;
+            }
+        }
+    }
+
+    coherent
 }
 
 struct LightGrid {
@@ -507,6 +793,54 @@ mod tests {
         assert_eq!(refined[ink], coarse[ink]);
         assert_eq!(refined[clean], coarse[clean]);
 
+        Ok(())
+    }
+
+    #[test]
+    fn recovers_paper_in_deep_shade_without_whitening_ink() -> Result<()> {
+        let (width, height) = (480, 640);
+        let mut raw = Vec::with_capacity(width * height);
+        for y in 0..height {
+            for x in 0..width {
+                let t = x as f32 / (width - 1) as f32;
+                let light = 0.42 * (-2.8 * t).exp();
+                let ink = x % 14 < 2 && y % 15 < 8;
+                let reflectance = if ink { [0.09, 0.07, 0.11] } else { [1.0; 3] };
+                raw.push(reflectance.map(|v| linear_to_srgb(v * light)));
+            }
+        }
+
+        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let paper = 300 * width + 468;
+        let ink = 300 * width + 463;
+        assert!(result.gain[paper][0] > 20.0);
+        assert!(result.image[paper].iter().all(|&c| c > 0.94));
+        assert!(result.image[ink].iter().all(|&c| c < 0.42));
+        assert!(!result.paper[ink]);
+        Ok(())
+    }
+
+    #[test]
+    fn dark_gradient_inside_a_printed_panel_keeps_the_gain_limit() -> Result<()> {
+        let (width, height) = (480, 640);
+        let mut raw = Vec::with_capacity(width * height);
+        for y in 0..height {
+            for x in 0..width {
+                let panel = (70..410).contains(&x) && (135..500).contains(&y);
+                let level = if panel {
+                    let t = (x - 70) as f32 / 340.0;
+                    0.42 * (-2.8 * t).exp()
+                } else {
+                    0.42
+                };
+                raw.push([linear_to_srgb(level); 3]);
+            }
+        }
+
+        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let dark_print = 300 * width + 390;
+        assert!(result.gain[dark_print][0] <= BASE_GAIN_LIMIT);
+        assert!(result.image[dark_print][0] < 0.60);
         Ok(())
     }
 
