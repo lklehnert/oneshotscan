@@ -11,50 +11,96 @@ concurrency:
   group: deploy-${{ github.sha }}
 
 jobs:
-  build:
+  train:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - name: Install native build tools
+      - name: Compute the release identifier
+        id: version
         run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build libclang-dev g++ libc6-dev poppler-utils unzip
-      - name: Train and build the standalone scanner
-        run: make -j2 JOBS=2
-      - name: Exercise both output formats
-        run: sh tools/smoke.sh ./oneshotscan
-      - name: Package the release
-        id: package
-        env:
-          SHA: ${{ github.sha }}
-        run: |
-          short=$(printf '%s' "$SHA" | cut -c1-10)
-          day=$(git show -s --format=%cs "$SHA")
-          build="$short-$day"
-          archive="oneshotscan-linux-x86_64-$build.tar.gz"
-          ./oneshotscan --version | grep -Fx "oneshotscan $short $day"
-
-          mkdir release
-          cp oneshotscan THIRD_PARTY.md .build/models/training.json release/
-          cp -r licenses release/
-          sh tools/release-notices.sh .build/native release/licenses
-          tar -czf "$archive" -C release oneshotscan THIRD_PARTY.md training.json licenses
-          sha256sum "$archive" > "$archive.sha256"
-          printf 'tag=%s\n' "$build" >> "$GITHUB_OUTPUT"
+          short=$(git rev-parse HEAD | cut -c1-10)
+          day=$(git show -s --format=%cs HEAD)
+          printf 'tag=%s-%s\n' "$short" "$day" >> "$GITHUB_OUTPUT"
+      - name: Train and export the models once
+        run: make train MODEL_DIR=trained-models TRAIN_DEVICE=cpu
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: oneshotscan-${{ steps.package.outputs.tag }}
-          path: oneshotscan-linux-x86_64-*.tar.gz*
+          name: trained-models-${{ github.sha }}
+          path: |
+            trained-models/uvdoc.onnx
+            trained-models/mbd.onnx
+            trained-models/training.json
           if-no-files-found: error
-    outputs:
-      tag: ${{ steps.package.outputs.tag }}
+          retention-days: 7
+
+  build:
+    name: Build ${{ matrix.target }}
+    needs: train
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - runner: macos-15
+            target: aarch64-apple-darwin
+          - runner: windows-2025
+            target: x86_64-pc-windows-msvc
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: trained-models-${{ github.sha }}
+          path: trained-models
+      - name: Install Linux build and smoke-test tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config libclang-dev g++ libc6-dev binutils poppler-utils
+      - name: Ensure pkg-config is available on macOS
+        if: runner.os == 'macOS'
+        run: command -v pkg-config || brew install pkgconf
+      - name: Build and smoke-test the native package
+        env:
+          TARGET: ${{ matrix.target }}
+          TAG: ${{ needs.train.outputs.tag }}
+        run: python3 tools/release.py --target "$TARGET" --tag "$TAG" --models trained-models
+        if: runner.os != 'Windows'
+      - name: Build and smoke-test the native Windows package
+        env:
+          TARGET: ${{ matrix.target }}
+          TAG: ${{ needs.train.outputs.tag }}
+        run: python tools/release.py --target "$env:TARGET" --tag "$env:TAG" --models trained-models
+        if: runner.os == 'Windows'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-${{ matrix.target }}-${{ github.sha }}
+          path: release-assets/*
+          if-no-files-found: error
 
   publish:
-    needs: build
+    needs: [train, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -62,18 +108,33 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: oneshotscan-${{ needs.build.outputs.tag }}
+          pattern: release-*-${{ github.sha }}
+          path: release-assets
+          merge-multiple: true
       - name: Publish the tested release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ needs.build.outputs.tag }}
+          TAG: ${{ needs.train.outputs.tag }}
           SHA: ${{ github.sha }}
         run: |
+          cd release-assets
+          assets=()
+          for platform in linux macos windows; do
+            extension=tar.gz
+            if [ "$platform" = windows ]; then extension=zip; fi
+            for arch in x86_64 arm64; do
+              archive="oneshotscan-$platform-$arch-$TAG.$extension"
+              test -s "$archive"
+              sha256sum --check "$archive.sha256"
+              assets+=("$archive" "$archive.sha256")
+            done
+          done
+
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" oneshotscan-linux-x86_64-*.tar.gz* --clobber
+            gh release upload "$TAG" "${assets[@]}" --clobber
           else
-            gh release create "$TAG" oneshotscan-linux-x86_64-*.tar.gz* \
+            gh release create "$TAG" "${assets[@]}" \
               --target "$SHA" --title "oneshotscan $TAG" \
-              --notes "Standalone Linux x86-64 scanner with embedded trained models."
+              --notes "Native packages for Linux, macOS and Windows (x86-64 and ARM64). Each uses the same embedded trained models. CUDA is optional on Linux x86-64."
           fi

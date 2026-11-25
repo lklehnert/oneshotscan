@@ -55,8 +55,8 @@ $(TRAIN_OUTPUTS) &: $(TRAIN_SOURCES) $(TRAIN_CONFIG)
 	  --output "$(MODEL_DIR)" --samples "$(TRAIN_SAMPLES)" --epochs "$(TRAIN_EPOCHS)" --device "$(TRAIN_DEVICE)"
 	test -s "$(MODEL_DIR)/uvdoc.onnx" && test -s "$(MODEL_DIR)/mbd.onnx" && test -s "$(MODEL_DIR)/training.json"
 
-$(NATIVE_STAMP): tools/build-native.sh
-	sh "$<" "$(NATIVE)" "$(JOBS)"
+$(NATIVE_STAMP): tools/native.py
+	"$(PYTHON)" "$<" "$(NATIVE)" "$(JOBS)" --target "$(TARGET)"
 	touch "$@"
 
 $(BUILD_ID):

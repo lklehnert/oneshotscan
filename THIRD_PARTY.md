@@ -18,6 +18,10 @@ Release archives also contain notices for the linked runtime libraries. To
 rebuild from source, see `tools/README.md` in the repository at the release tag.
 Training captures and README photographs are not bundled in release archives.
 
+The Windows packages include the app-local [Microsoft C/C++ runtime
+redistributables](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
+from Visual Studio. DirectML is provided by Windows itself.
+
 ## README photographs
 
 `curled-printout-input.jpg` is the second input photograph in figure 1 of

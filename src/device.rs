@@ -19,7 +19,7 @@ const WORKER_ARTIFACTS: &str = "ONESHOTSCAN_INTERNAL_CUDA_ARTIFACTS";
 const GPU_UNAVAILABLE: i32 = 75;
 
 pub fn worker_mode() -> bool {
-    !cfg!(target_feature = "crt-static") && std::env::var_os(WORKER_MODE).is_some()
+    cfg!(feature = "cuda-worker") && std::env::var_os(WORKER_MODE).is_some()
 }
 
 pub fn worker_models() -> Option<std::path::PathBuf> {
@@ -158,7 +158,7 @@ fn gpu_requested(device: Device, library: Option<&Path>) -> bool {
 }
 
 pub fn initialize(device: Device, gpu_library: Option<&Path>) -> Result<bool> {
-    if cfg!(target_feature = "crt-static") {
+    if !cfg!(feature = "cuda-worker") {
         ensure!(
             !matches!(device, Device::Gpu),
             "requested GPU could not be enabled: no CUDA worker"

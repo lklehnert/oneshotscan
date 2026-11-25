@@ -1,4 +1,4 @@
-use std::{env, fs, path::PathBuf, process::Command};
+use std::{env, fs, path, path::PathBuf, process::Command};
 
 fn main() {
     println!("cargo:rerun-if-env-changed=ONESHOTSCAN_MODEL_DIR");
@@ -8,14 +8,21 @@ fn main() {
         return;
     }
 
-    assert_eq!(
-        env::var("TARGET").as_deref(),
-        Ok("x86_64-unknown-linux-gnu"),
-        "embedded builds target Linux x86-64; use make"
+    let target = env::var("TARGET").expect("Cargo target");
+    let os = env::var("CARGO_CFG_TARGET_OS").expect("Cargo target OS");
+    let section = match os.as_str() {
+        "linux" => ".section .rodata.oneshotscan_models,\"a\"\n",
+        "macos" => ".section __TEXT,__const\n",
+        "windows" if target.ends_with("-msvc") => ".section .rdata,\"dr\"\n",
+        _ => panic!("embedded models are not supported on {target}"),
+    };
+
+    let models = PathBuf::from(
+        env::var_os("ONESHOTSCAN_MODEL_DIR")
+            .expect("set ONESHOTSCAN_MODEL_DIR to the trained models"),
     );
-    let models = PathBuf::from(env::var_os("ONESHOTSCAN_MODEL_DIR").expect("build with make"));
     let out = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo output directory"));
-    let mut assembly = String::from(".section .rodata.oneshotscan_models,\"a\",@progbits\n");
+    let mut assembly = String::from(section);
     let mut declarations = String::from("unsafe extern \"C\" {\n");
 
     let mut assets = vec![
@@ -23,14 +30,15 @@ fn main() {
         (models.join("mbd.onnx"), "ONESHOTSCAN_PAPER"),
     ];
     if env::var_os("CARGO_FEATURE_EMBEDDED_CUDA_WORKER").is_some() {
+        assert_eq!(os, "linux", "the embedded CUDA worker requires Linux");
         let worker = env::var_os("ONESHOTSCAN_CUDA_WORKER").expect("build CUDA worker with make");
         assets.push((PathBuf::from(worker), "ONESHOTSCAN_WORKER"));
     }
 
-    // Stream assets into a read-only ELF section instead of buffering hundreds
+    // Stream assets into a read-only section instead of buffering hundreds
     // of megabytes in the Rust compiler.
     for (path, symbol) in assets {
-        let path = path.canonicalize().expect("path to embedded asset");
+        let path = path::absolute(path).expect("path to embedded asset");
         println!("cargo:rerun-if-changed={}", path.display());
         let bytes = fs::metadata(&path).expect("embedded asset file").len();
         assert!(
@@ -40,20 +48,30 @@ fn main() {
         let file = path.to_str().expect("UTF-8 build paths");
         let file = file.replace('\\', "\\\\").replace('"', "\\\"");
         declarations.push_str(&format!("    static {symbol}: [u8; {bytes}];\n"));
+        let prefix = if os == "macos" { "_" } else { "" };
         assembly.push_str(&format!(
-            ".balign 64\n.globl {symbol}\n.hidden {symbol}\n.type {symbol}, @object\n\
-             {symbol}:\n.incbin \"{file}\", 0, {bytes}\n.size {symbol}, .-{symbol}\n"
+            ".balign 64\n.globl {prefix}{symbol}\n{prefix}{symbol}:\n.incbin \"{file}\", 0, {bytes}\n"
         ));
     }
-    assembly.push_str(".section .note.GNU-stack,\"\",@progbits\n");
+
+    if os == "linux" {
+        assembly.push_str(".section .note.GNU-stack,\"\"\n");
+    }
     declarations.push_str("}\n");
 
     let source = out.join("models.s");
     let object = out.join("models.o");
     fs::write(&source, assembly).expect("write model assembly");
     fs::write(out.join("model_symbols.rs"), declarations).expect("write model declarations");
-    let compiler = env::var_os("CC").unwrap_or_else(|| "cc".into());
-    let status = Command::new(compiler)
+    let mut assemble = if os == "linux" {
+        Command::new(env::var_os("CC").unwrap_or_else(|| "cc".into()))
+    } else {
+        let mut clang = Command::new("clang");
+        clang.arg(format!("--target={target}"));
+        clang
+    };
+
+    let status = assemble
         .args(["-c", "-o"])
         .arg(&object)
         .arg(&source)
@@ -61,4 +79,16 @@ fn main() {
         .expect("run assembler via C compiler");
     assert!(status.success(), "assembling embedded models failed");
     println!("cargo:rustc-link-arg={}", object.display());
+
+    // The manually selected ONNX Runtime archives use platform libraries
+    // beyond the generic prerequisites provided by ort-sys.
+    if os == "macos" {
+        for framework in ["CoreML", "AppKit"] {
+            println!("cargo:rustc-link-lib=framework={framework}");
+        }
+    } else if os == "windows" {
+        for lib in ["dxguid", "dxcore", "dxgi", "d3d12", "DirectML"] {
+            println!("cargo:rustc-link-lib={lib}");
+        }
+    }
 }

@@ -35,12 +35,38 @@ To train with CUDA, use an environment with CUDA-enabled PyTorch and the
 packages in `tools/training-requirements.txt`, then run
 `make TRAIN_PYTHON=/path/to/python TRAIN_DEVICE=cuda`. The environment built
 automatically by Make uses CPU PyTorch. `make test` checks the Rust code without
-running training. Push to `deploy` to train and package a release; the build
-identifier uses the first 10 SHA characters and the commit date (`YYYY-MM-DD`).
+running training.
+
+## Release packages
+
+A push to `deploy` trains once and passes the same two ONNX files and training
+receipt to six native build jobs. Each checks the model hashes, embeds the
+models, and runs PNG/PDF smoke tests before uploading its archive. Publishing
+requires all six archives and verifies their SHA-256 checksums. Release tags
+and filenames contain the first 10 commit SHA characters and the commit date
+(`YYYY-MM-DD`).
+
+| Platform | Architectures | Package |
+| --- | --- | --- |
+| Linux | x86-64, ARM64 | `.tar.gz` with a statically linked executable |
+| macOS 14+ | Intel, Apple silicon | `.tar.gz` with an executable linked only to OS libraries and frameworks |
+| Windows 11 | x86-64, ARM64 | `.zip` with `oneshotscan.exe` and its app-local Microsoft C/C++ runtime |
+
+OpenCV and ONNX Runtime are statically linked on all six targets. On Windows,
+keep the runtime DLLs next to the executable. Outside Linux x86-64, current
+release builds use CPU inference. Other targets, including 32-bit builds and
+mobile platforms, are not in the release matrix.
+
+To reproduce a release archive on a native builder with Python 3.12+, stable
+Rust, CMake, Ninja, and the OS toolchain, use `tools/release.py --help`. Pass
+`--models` pointing to both exported ONNX files and their `training.json`.
+This step does not retrain. Linux builders also need pkg-config and libclang;
+Linux x86-64 additionally uses Poppler for its PDF smoke test. macOS uses Xcode
+and pkg-config. Windows uses Visual Studio with the Windows SDK and native LLVM.
 
 ## Scan with a GPU
 
-The Linux executable needs no GPU drivers for CPU use. In automatic mode it
+The Linux x86-64 executable needs no GPU drivers for CPU use. In automatic mode it
 can use an NVIDIA GPU with an installed CUDA build of ONNX Runtime supporting
 API 22. Use ONNX Runtime 1.23.2 (tested on an RTX 2080) or a compatible newer
 build, plus its required driver, CUDA and cuDNN libraries. The standalone

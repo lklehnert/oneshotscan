@@ -28,10 +28,12 @@ a time, not bound pages or book spreads.
 
 ## From photo to PDF in one command
 
-Grab the Linux x86-64 binary from [Releases](https://github.com/lehlud/oneshotscan/releases),
-or install the [build dependencies](tools/README.md), clone the repo and run
-`make`. The models are built into the executable. No Python, model downloads,
-or internet connection when you scan.
+Grab a native build from [Releases](https://github.com/lehlud/oneshotscan/releases):
+**Linux, macOS, or Windows**, on **x86-64 or ARM64**. Or install the
+[build dependencies](tools/README.md), clone the repo and run `make` on Linux
+x86-64. The models are built into the executable. No Python, model downloads,
+or internet connection when you scan. On Windows, extract the whole ZIP and
+run `oneshotscan.exe` with the included runtime DLLs beside it.
 
 ```sh
 ./oneshotscan photo.jpg               # photo.scan.pdf
