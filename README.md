@@ -8,21 +8,21 @@ and corrects the light without redrawing the text. Everything runs locally.
 
 ## See the difference
 
-**Full photo in. Just the sheet out.** Color prints, curled pages, and forms
-photographed at an angle: the inputs keep the surroundings from the source
-photos. The scans are straight from oneshotscan. The scanner is designed for
-one loose sheet at a time, not bound pages or book spreads.
+**Full photo in. Just the sheet out.** A curled printout, a letter in deep
+shadow, a sideways capture, and a form that nearly blends into its background.
+The inputs keep their original surroundings. The scans are straight from
+oneshotscan. One loose sheet at a time, not bound pages or book spreads.
 
 | Original photo | oneshotscan |
 | :---: | :---: |
 | [![Loose color print photographed under uneven light](docs/examples/color-layout-input.jpg)](docs/examples/color-layout-input.jpg) | [![Scan of the color print](docs/examples/color-layout-scan.png)](docs/examples/color-layout-scan.png) |
 | [![Curled printout photographed in uneven light](docs/examples/curled-printout-input.jpg)](docs/examples/curled-printout-input.jpg) | [![Scan of the curled printout](docs/examples/curled-printout-scan.png)](docs/examples/curled-printout-scan.png) |
-| [![Technical sheet with diagrams photographed off-center](docs/examples/diagram-sheet-input.jpg)](docs/examples/diagram-sheet-input.jpg) | [![Scan of the technical sheet and diagrams](docs/examples/diagram-sheet-scan.png)](docs/examples/diagram-sheet-scan.png) |
-| [![Loose form photographed on a counter](docs/examples/counter-form-input.jpg)](docs/examples/counter-form-input.jpg) | [![Scan of the form](docs/examples/counter-form-scan.png)](docs/examples/counter-form-scan.png) |
-| [![Loose specification sheet with colored print](docs/examples/color-specification-input.jpg)](docs/examples/color-specification-input.jpg) | [![Scan of the specification sheet](docs/examples/color-specification-scan.png)](docs/examples/color-specification-scan.png) |
-| [![Patent sheet photographed at an angle](docs/examples/angled-patent-input.jpg)](docs/examples/angled-patent-input.jpg) | [![Scan of the patent sheet](docs/examples/angled-patent-scan.png)](docs/examples/angled-patent-scan.png) |
-| [![Office letter in a full camera frame](docs/examples/office-letter-input.jpg)](docs/examples/office-letter-input.jpg) | [![Scan of the office letter](docs/examples/office-letter-scan.png)](docs/examples/office-letter-scan.png) |
-| [![Loose technical printout photographed with its background](docs/examples/technical-printout-input.jpg)](docs/examples/technical-printout-input.jpg) | [![Scan of the technical printout](docs/examples/technical-printout-scan.png)](docs/examples/technical-printout-scan.png) |
+| [![Letter in a scene with deep shadows](docs/examples/shadowed-letter-input.jpg)](docs/examples/shadowed-letter-input.jpg) | [![Scan of the letter under uneven light](docs/examples/shadowed-letter-scan.png)](docs/examples/shadowed-letter-scan.png) |
+| [![Loose letter photographed sideways](docs/examples/sideways-letter-input.jpg)](docs/examples/sideways-letter-input.jpg) | [![Upright scan using the rotate option](docs/examples/sideways-letter-scan.png)](docs/examples/sideways-letter-scan.png) |
+| [![Illustrated print on a dark, patterned surface](docs/examples/illustrated-print-input.jpg)](docs/examples/illustrated-print-input.jpg) | [![Scan of the illustrated print](docs/examples/illustrated-print-scan.png)](docs/examples/illustrated-print-scan.png) |
+| [![Patent drawing photographed off-center](docs/examples/patent-drawing-input.jpg)](docs/examples/patent-drawing-input.jpg) | [![Scan of the patent drawing](docs/examples/patent-drawing-scan.png)](docs/examples/patent-drawing-scan.png) |
+| [![Loose form against a similar-toned background](docs/examples/low-contrast-form-input.jpg)](docs/examples/low-contrast-form-input.jpg) | [![Scan of the form](docs/examples/low-contrast-form-scan.png)](docs/examples/low-contrast-form-scan.png) |
+| [![Research printout photographed at an angle](docs/examples/research-printout-input.jpg)](docs/examples/research-printout-input.jpg) | [![Scan of the research printout](docs/examples/research-printout-scan.png)](docs/examples/research-printout-scan.png) |
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 

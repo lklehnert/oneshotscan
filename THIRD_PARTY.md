@@ -34,16 +34,17 @@ Rusiñol for *ICDAR2015 Competition on Smartphone Document Capture and OCR*.
 | README input | Frame in the [SmartDoc release][SmartDoc data] |
 | --- | --- |
 | `color-layout-input.jpg` | `background02/magazine001/frame_0075.jpeg` |
-| `diagram-sheet-input.jpg` | `background01/datasheet003/frame_0045.jpeg` |
-| `counter-form-input.jpg` | `background01/tax004/frame_0060.jpeg` |
-| `color-specification-input.jpg` | `background02/datasheet005/frame_0110.jpeg` |
-| `angled-patent-input.jpg` | `background01/patent002/frame_0130.jpeg` |
-| `office-letter-input.jpg` | `background01/letter001/frame_0055.jpeg` |
-| `technical-printout-input.jpg` | `background01/paper001/frame_0060.jpeg` |
+| `shadowed-letter-input.jpg` | `background05/letter003/frame_0045.jpeg` |
+| `sideways-letter-input.jpg` | `background04/letter004/frame_0045.jpeg` |
+| `illustrated-print-input.jpg` | `background03/magazine003/frame_0036.jpeg` |
+| `patent-drawing-input.jpg` | `background02/patent001/frame_0117.jpeg` |
+| `low-contrast-form-input.jpg` | `background03/tax001/frame_0099.jpeg` |
+| `research-printout-input.jpg` | `background02/paper002/frame_0126.jpeg` |
 
 Inputs keep the framing of the published photos. The `-scan.png` files crop to
-the detected paper, unwarp it, and correct the lighting. Each pair is available
-under its source photo's license.
+the detected paper, unwarp it, and correct the lighting. The sideways letter
+uses `--rotate 270` for reading orientation. Each pair is available under its
+source photo's license.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
