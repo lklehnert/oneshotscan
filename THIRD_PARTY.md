@@ -25,29 +25,34 @@ Training captures and README photographs are not bundled in release archives.
 Verhoeven, Tanguy Magne, and Olga Sorkine-Hornung ([CC BY 4.0][CC BY]). It is
 a mobile-phone photo, not a rendered benchmark image.
 
-The other seven inputs are full camera frames from [SmartDoc 2015 – Challenge
-1][SmartDoc] ([CC BY 4.0][CC BY]). The dataset was created by Jean-Christophe
+`color-layout-input.jpg` is `background02/magazine001/frame_0075.jpeg` in the
+[SmartDoc 2015 – Challenge 1 release][SmartDoc data] ([CC BY 4.0][CC BY]). The
+[dataset][SmartDoc] was created by Jean-Christophe
 Burie, Joseph Chazalon, Mickaël Coustaty, Sébastien Eskenazi, Muhammad Muzzamil
 Luqman, Maroua Mehri, Nibal Nayef, Jean-Marc Ogier, Sophea Prum, and Marçal
 Rusiñol for *ICDAR2015 Competition on Smartphone Document Capture and OCR*.
 
-| README input | Frame in the [SmartDoc release][SmartDoc data] |
-| --- | --- |
-| `color-layout-input.jpg` | `background02/magazine001/frame_0075.jpeg` |
-| `shadowed-letter-input.jpg` | `background05/letter003/frame_0045.jpeg` |
-| `sideways-letter-input.jpg` | `background04/letter004/frame_0045.jpeg` |
-| `illustrated-print-input.jpg` | `background03/magazine003/frame_0036.jpeg` |
-| `patent-drawing-input.jpg` | `background02/patent001/frame_0117.jpeg` |
-| `low-contrast-form-input.jpg` | `background03/tax001/frame_0099.jpeg` |
-| `research-printout-input.jpg` | `background02/paper002/frame_0126.jpeg` |
+The six remaining photos are examples from the pinned [DocRes input
+directory][DocRes photos], provided by Jiaxin Zhang and the DocRes authors
+under the repository's [MIT license][DocRes]. They were resized and
+JPEG-encoded for display without cropping or retouching.
 
-Inputs keep the framing of the published photos. The `-scan.png` files crop to
-the detected paper, unwarp it, and correct the lighting. The sideways letter
-uses `--rotate 270` for reading orientation. Each pair is available under its
-source photo's license.
+| README input | DocRes example |
+| --- | --- |
+| `wavy-printout-input.jpg` | `input/for_dewarping.png` |
+| `creased-paper-input.jpg` | `input/189_origin.png` |
+| `buckled-article-input.jpg` | `input/151_in.png` |
+| `bent-color-print-input.jpg` | `input/190_in.png` |
+| `curved-edge-input.jpg` | `input/208_in.png` |
+| `warped-column-print-input.jpg` | `input/218_in.png` |
+
+All inputs keep the framing of the published photos. The `-scan.png` files
+are direct oneshotscan outputs. Each pair is available under its source
+photo's license.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
+[DocRes photos]: https://github.com/ZZZHANG-jx/DocRes/tree/d3e3a18c7c7ad10e4615ca2eb6a10f83128d8560/input
 [DeepLab]: licenses/LICENSE-DeepLab.txt
 [UVDoc article]: https://arxiv.org/abs/2302.02887v2
 [SmartDoc]: https://github.com/jchazalon/smartdoc15-ch1-dataset

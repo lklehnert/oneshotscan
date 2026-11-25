@@ -8,21 +8,21 @@ and corrects the light without redrawing the text. Everything runs locally.
 
 ## See the difference
 
-**Full photo in. Just the sheet out.** A curled printout, a letter in deep
-shadow, a sideways capture, and a form that nearly blends into its background.
-The inputs keep their original surroundings. The scans are straight from
-oneshotscan. One loose sheet at a time, not bound pages or book spreads.
+**Full photo in. Just the sheet out.** See what happens when a loose sheet
+curls off the desk or buckles along a crease. The photos keep their original
+surroundings, and the scans come straight from oneshotscan. One loose sheet at
+a time, not bound pages or book spreads.
 
 | Original photo | oneshotscan |
 | :---: | :---: |
 | [![Loose color print photographed under uneven light](docs/examples/color-layout-input.jpg)](docs/examples/color-layout-input.jpg) | [![Scan of the color print](docs/examples/color-layout-scan.png)](docs/examples/color-layout-scan.png) |
 | [![Curled printout photographed in uneven light](docs/examples/curled-printout-input.jpg)](docs/examples/curled-printout-input.jpg) | [![Scan of the curled printout](docs/examples/curled-printout-scan.png)](docs/examples/curled-printout-scan.png) |
-| [![Letter in a scene with deep shadows](docs/examples/shadowed-letter-input.jpg)](docs/examples/shadowed-letter-input.jpg) | [![Scan of the letter under uneven light](docs/examples/shadowed-letter-scan.png)](docs/examples/shadowed-letter-scan.png) |
-| [![Loose letter photographed sideways](docs/examples/sideways-letter-input.jpg)](docs/examples/sideways-letter-input.jpg) | [![Upright scan using the rotate option](docs/examples/sideways-letter-scan.png)](docs/examples/sideways-letter-scan.png) |
-| [![Illustrated print on a dark, patterned surface](docs/examples/illustrated-print-input.jpg)](docs/examples/illustrated-print-input.jpg) | [![Scan of the illustrated print](docs/examples/illustrated-print-scan.png)](docs/examples/illustrated-print-scan.png) |
-| [![Patent drawing photographed off-center](docs/examples/patent-drawing-input.jpg)](docs/examples/patent-drawing-input.jpg) | [![Scan of the patent drawing](docs/examples/patent-drawing-scan.png)](docs/examples/patent-drawing-scan.png) |
-| [![Loose form against a similar-toned background](docs/examples/low-contrast-form-input.jpg)](docs/examples/low-contrast-form-input.jpg) | [![Scan of the form](docs/examples/low-contrast-form-scan.png)](docs/examples/low-contrast-form-scan.png) |
-| [![Research printout photographed at an angle](docs/examples/research-printout-input.jpg)](docs/examples/research-printout-input.jpg) | [![Scan of the research printout](docs/examples/research-printout-scan.png)](docs/examples/research-printout-scan.png) |
+| [![Loose printout with a visibly wavy upper edge](docs/examples/wavy-printout-input.jpg)](docs/examples/wavy-printout-input.jpg) | [![Scan of the wavy printout](docs/examples/wavy-printout-scan.png)](docs/examples/wavy-printout-scan.png) |
+| [![Research printout with a bowed edge and a diagonal crease](docs/examples/creased-paper-input.jpg)](docs/examples/creased-paper-input.jpg) | [![Scan of the creased paper](docs/examples/creased-paper-scan.png)](docs/examples/creased-paper-scan.png) |
+| [![Buckled article print on a dark surface](docs/examples/buckled-article-input.jpg)](docs/examples/buckled-article-input.jpg) | [![Scan of the buckled article](docs/examples/buckled-article-scan.png)](docs/examples/buckled-article-scan.png) |
+| [![Color print with bent sides and uneven shading](docs/examples/bent-color-print-input.jpg)](docs/examples/bent-color-print-input.jpg) | [![Scan of the bent color print](docs/examples/bent-color-print-scan.png)](docs/examples/bent-color-print-scan.png) |
+| [![Illustrated sheet with strongly curved side edges](docs/examples/curved-edge-input.jpg)](docs/examples/curved-edge-input.jpg) | [![Scan of the illustrated sheet](docs/examples/curved-edge-scan.png)](docs/examples/curved-edge-scan.png) |
+| [![Loose print with text columns on warped paper](docs/examples/warped-column-print-input.jpg)](docs/examples/warped-column-print-input.jpg) | [![Scan of the warped column print](docs/examples/warped-column-print-scan.png)](docs/examples/warped-column-print-scan.png) |
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 
