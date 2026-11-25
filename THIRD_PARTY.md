@@ -20,30 +20,32 @@ Training captures and README photographs are not bundled in release archives.
 
 ## README photographs
 
-`creased-letter-input.jpg` is an uncropped copy of the photograph of a
-[handwritten document signed by John Hancock][Hancock], sourced from the
-auction listing credited on Wikimedia Commons. Commons marks it public domain.
+Wikimedia Commons marks these historical manuscript images as public domain:
 
-The remaining photos are unchanged camera frames from [SmartDoc 2015 –
-Challenge 1][SmartDoc], contributed by the SmartDoc team under [CC BY 4.0][CC BY].
+- `creased-letter-input.jpg`: [document signed by John Hancock][Hancock].
+- `folded-persian-input.jpg`: [copy of the letter from Prince Haidar][Haidar].
+- `creased-punjab-input.jpg`: [letter from a Cis-Sutlej Sikh ruler][Punjab].
+- `folded-vellum-input.jpg`: [letter of safe conduct on vellum, dated 1474][Vellum].
 
-| README input | File in the [dataset release][SmartDoc data] |
+The other four inputs are Matt Zucker's [`page_dewarp` example photos][Zucker],
+from revision `d3257d7b564bff994187a872d00537bc2fda7d3d`, with the repository's
+[MIT notice](licenses/LICENSE-page-dewarp-examples.txt):
+
+| README input | Upstream example |
 | --- | --- |
-| `magazine-input.jpg` | `background02/magazine001/frame_0075.jpeg` |
-| `datasheet-input.jpg` | `background01/datasheet001/frame_0060.jpeg` |
-| `patent-input.jpg` | `background01/patent002/frame_0130.jpeg` |
-| `research-paper-input.jpg` | `background01/paper001/frame_0060.jpeg` |
-| `office-letter-input.jpg` | `background01/letter001/frame_0055.jpeg` |
-| `form-input.jpg` | `background01/tax004/frame_0060.jpeg` |
-| `specification-input.jpg` | `background02/datasheet005/frame_0110.jpeg` |
+| `cookbook-curve-input.jpg` | `boston_cooking_a.jpg` |
+| `cookbook-shadow-input.jpg` | `boston_cooking_b.jpg` |
+| `thesis-gradient-input.jpg` | `linguistics_thesis_a.jpg` |
+| `thesis-curl-input.jpg` | `linguistics_thesis_b.jpg` |
 
-None of the inputs is cropped to the page. The `-scan.png` files are direct
-oneshotscan outputs. The same reuse terms apply to both.
+Input files keep the source framing and were resized or re-encoded for display,
+not cropped or retouched. The `-scan.png` files are direct oneshotscan outputs.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
 [DeepLab]: licenses/LICENSE-DeepLab.txt
 [Hancock]: https://commons.wikimedia.org/wiki/File:John_Hancock_-_4e440cbaaa_(2).jpg
-[SmartDoc]: https://github.com/jchazalon/smartdoc15-ch1-dataset
-[SmartDoc data]: https://github.com/jchazalon/smartdoc15-ch1-dataset/releases/tag/v2.0.0
-[CC BY]: https://creativecommons.org/licenses/by/4.0/
+[Haidar]: https://commons.wikimedia.org/wiki/Special:Redirect/page/122798662
+[Punjab]: https://commons.wikimedia.org/wiki/Special:Redirect/page/166989263
+[Vellum]: https://commons.wikimedia.org/wiki/Special:Redirect/page/126225014
+[Zucker]: https://github.com/mzucker/page_dewarp/tree/d3257d7b564bff994187a872d00537bc2fda7d3d/example_input
