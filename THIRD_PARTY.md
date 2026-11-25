@@ -20,32 +20,38 @@ Training captures and README photographs are not bundled in release archives.
 
 ## README photographs
 
-Wikimedia Commons marks these historical manuscript images as public domain:
+| README input | Source and attribution | License |
+| --- | --- | --- |
+| `crumpled-receipt-input.jpg` | DennisLadd, [*Receipt that was badly scanned*][Crumpled receipt] | [CC BY-SA 4.0][CC BY-SA] |
+| `curled-printout-input.jpg` | Floor Verhoeven, Tanguy Magne, and Olga Sorkine-Hornung, [*UVDoc: Neural Grid-based Document Unwarping*][UVDoc article], figure 1, second input photograph. This is an embedded mobile-phone photo, not a rendered benchmark image. | [CC BY 4.0][CC BY] |
+| `restaurant-receipt-input.jpg` | Lsu MIN oTihew 338, [*Tao Heung restaurant receipt*][Restaurant receipt] | [CC0 1.0][CC0] |
 
-- `creased-letter-input.jpg`: [document signed by John Hancock][Hancock].
-- `folded-persian-input.jpg`: [copy of the letter from Prince Haidar][Haidar].
-- `creased-punjab-input.jpg`: [letter from a Cis-Sutlej Sikh ruler][Punjab].
-- `folded-vellum-input.jpg`: [letter of safe conduct on vellum, dated 1474][Vellum].
+The other five inputs are full camera frames from [SmartDoc 2015 – Challenge
+1][SmartDoc] ([CC BY 4.0][CC BY]). The dataset was created by Jean-Christophe
+Burie, Joseph Chazalon, Mickaël Coustaty, Sébastien Eskenazi, Muhammad Muzzamil
+Luqman, Maroua Mehri, Nibal Nayef, Jean-Marc Ogier, Sophea Prum, and Marçal
+Rusiñol for *ICDAR2015 Competition on Smartphone Document Capture and OCR*.
 
-The other four inputs are Matt Zucker's [`page_dewarp` example photos][Zucker],
-from revision `d3257d7b564bff994187a872d00537bc2fda7d3d`, with the repository's
-[MIT notice](licenses/LICENSE-page-dewarp-examples.txt):
-
-| README input | Upstream example |
+| README input | Frame in the [SmartDoc release][SmartDoc data] |
 | --- | --- |
-| `cookbook-curve-input.jpg` | `boston_cooking_a.jpg` |
-| `cookbook-shadow-input.jpg` | `boston_cooking_b.jpg` |
-| `thesis-gradient-input.jpg` | `linguistics_thesis_a.jpg` |
-| `thesis-curl-input.jpg` | `linguistics_thesis_b.jpg` |
+| `counter-form-input.jpg` | `background01/tax004/frame_0060.jpeg` |
+| `color-specification-input.jpg` | `background02/datasheet005/frame_0110.jpeg` |
+| `angled-patent-input.jpg` | `background01/patent002/frame_0130.jpeg` |
+| `office-letter-input.jpg` | `background01/letter001/frame_0055.jpeg` |
+| `technical-printout-input.jpg` | `background01/paper001/frame_0060.jpeg` |
 
-Input files keep the source framing and were resized or re-encoded for display,
-not cropped or retouched. The `-scan.png` files are direct oneshotscan outputs.
+Inputs keep the framing of the published photos. The `-scan.png` files crop to
+the detected paper, unwarp it, and correct the lighting. Each pair is available
+under its source photo's license.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
 [DeepLab]: licenses/LICENSE-DeepLab.txt
-[Hancock]: https://commons.wikimedia.org/wiki/File:John_Hancock_-_4e440cbaaa_(2).jpg
-[Haidar]: https://commons.wikimedia.org/wiki/Special:Redirect/page/122798662
-[Punjab]: https://commons.wikimedia.org/wiki/Special:Redirect/page/166989263
-[Vellum]: https://commons.wikimedia.org/wiki/Special:Redirect/page/126225014
-[Zucker]: https://github.com/mzucker/page_dewarp/tree/d3257d7b564bff994187a872d00537bc2fda7d3d/example_input
+[Crumpled receipt]: https://commons.wikimedia.org/wiki/Special:Redirect/page/68632156
+[Restaurant receipt]: https://commons.wikimedia.org/wiki/Special:Redirect/page/202270069
+[UVDoc article]: https://arxiv.org/abs/2302.02887v2
+[SmartDoc]: https://github.com/jchazalon/smartdoc15-ch1-dataset
+[SmartDoc data]: https://github.com/jchazalon/smartdoc15-ch1-dataset/releases/tag/v2.0.0
+[CC BY]: https://creativecommons.org/licenses/by/4.0/
+[CC BY-SA]: https://creativecommons.org/licenses/by-sa/4.0/
+[CC0]: https://creativecommons.org/publicdomain/zero/1.0/

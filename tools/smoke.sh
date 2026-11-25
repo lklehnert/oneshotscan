@@ -6,7 +6,7 @@ sh tools/check-static.sh "$binary"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp docs/examples/creased-letter-input.jpg "$tmp/page.one ä.jpg"
+cp docs/examples/office-letter-input.jpg "$tmp/page.one ä.jpg"
 
 cd "$tmp"
 input='page.one ä.jpg'
