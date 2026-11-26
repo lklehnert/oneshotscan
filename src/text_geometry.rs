@@ -15,7 +15,7 @@ const ANALYSIS_EDGE: usize = 1200;
 
 pub enum Refinement {
     Text(Grid),
-    Structure(Grid),
+    Structure { grid: Grid, text_used: bool },
 }
 
 pub fn refine(
@@ -57,7 +57,44 @@ pub fn refine(
         return Ok(Some(Refinement::Text(grid)));
     }
 
-    Ok(structure_geometry::refine(grid, &preview, width, height)?.map(Refinement::Structure))
+    // Work from an explicitly typed RGB image regardless of the source Mat format.
+    let mut rgb8 = Mat::default();
+    source.convert_to(&mut rgb8, core::CV_8UC3, 255.0, 0.0)?;
+    let rgb = rgb8.data_typed::<core::Vec3b>()?;
+    let mut chroma = Vec::with_capacity(width * height);
+    for y in 0..height {
+        for x in 0..width {
+            let point = grid.sample(unit_position(x, width), unit_position(y, height));
+            let taps = Bilinear::at(point, source_w, source_h);
+            let opponent = if taps.inside {
+                let [r, g, b] = std::array::from_fn(|c| taps.sample(|i| f64::from(rgb[i][c])));
+                // Relative color is less sensitive to lighting than a raw channel difference.
+                (150.0 - 180.0 * (r + g - 2.0 * b) / (r + g + b).max(51.0))
+                    .round()
+                    .clamp(0.0, 255.0) as u8
+            } else {
+                150
+            };
+            chroma.push(opponent);
+        }
+    }
+
+    let local_text = local_text_field(grid, &baselines, height);
+    let supplement = |u: f64, v: f64| {
+        local_text.as_ref().map_or(0.0, |field| {
+            let point = [u * (grid.width - 1) as f64, v * (grid.height - 1) as f64];
+            Bilinear::at(point, grid.width, grid.height).sample(|i| field[i])
+        })
+    };
+
+    Ok(
+        structure_geometry::refine(grid, &preview, &chroma, width, height, supplement)?.map(
+            |(grid, panel_used)| Refinement::Structure {
+                grid,
+                text_used: panel_used && local_text.is_some(),
+            },
+        ),
+    )
 }
 
 #[derive(Clone, Copy)]
@@ -392,6 +429,70 @@ fn refine_from_lines(grid: &Grid, lines: &[Baseline], height: usize) -> Option<G
     Some(refined)
 }
 
+fn local_text_field(grid: &Grid, lines: &[Baseline], height: usize) -> Option<Vec<f64>> {
+    let mut consensus = Vec::new();
+    for line in lines {
+        let peers: Vec<_> = lines
+            .iter()
+            .filter(|peer| {
+                let overlap = line.right.min(peer.right) - line.left.max(peer.left);
+                let separation = (line.y - peer.y).abs();
+                (0.003..0.05).contains(&separation) && overlap >= 0.62 * (line.right - line.left)
+            })
+            .collect();
+        if peers.len() < 2 {
+            continue;
+        }
+
+        let probes: [(f64, f64, f64); 12] = std::array::from_fn(|i| {
+            let t = unit_position(i, 12);
+            let x = line.left + (line.right - line.left) * t;
+            let predicted =
+                peers.iter().map(|peer| peer.displacement(x)).sum::<f64>() / peers.len() as f64;
+            (2.0 * t - 1.0, line.displacement(x), predicted)
+        });
+        let variance = |values: [f64; 12]| {
+            let mean = values.iter().sum::<f64>() / values.len() as f64;
+            values
+                .iter()
+                .map(|v| ((v - mean) * height as f64).powi(2))
+                .sum::<f64>()
+                / values.len() as f64
+        };
+
+        let before = variance(probes.map(|(_, measured, _)| measured));
+        let after = variance(probes.map(|(_, measured, predicted)| measured - predicted));
+        if before < 0.42 || after > 0.7 * before {
+            continue;
+        }
+
+        // Store the neighbors' prediction, not the tested line's measurement.
+        // A local column can then help even when unrelated rows elsewhere disagree.
+        let mut curve = cubic_fit(probes.into_iter().map(|(t, _, predicted)| (t, predicted)))?;
+        curve[0] = -curve[2] / 3.0;
+        consensus.push(Baseline {
+            left: line.left,
+            right: line.right,
+            y: line.y,
+            curve,
+        });
+    }
+
+    if consensus.len() < 2 {
+        return None;
+    }
+
+    let mut field = displacement_field(grid, consensus.iter());
+    for d in &mut field {
+        *d = d.clamp(-0.004, 0.004);
+    }
+
+    field
+        .iter()
+        .any(|d| d.abs() * height as f64 >= 0.65)
+        .then_some(field)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -444,5 +545,17 @@ mod tests {
 
         assert!(refine_from_lines(&identity(), &lines, 1200).is_none());
         assert!(refine_from_lines(&identity(), &lines[..1], 1200).is_none());
+    }
+
+    #[test]
+    fn local_text_trusts_a_supported_paragraph_not_an_isolated_decoration() {
+        let grid = identity();
+        let mut lines: Vec<_> = curved_lines().into_iter().take(5).collect();
+        lines[4].y = 0.7;
+        lines[4].curve = [0.005, 0.01, -0.015, 0.0];
+        let field = local_text_field(&grid, &lines, 1200).expect("nearby text agreement");
+        assert!(field[grid.width * 10 + 15] < -0.002);
+        assert_eq!(field[grid.width * 31 + 15], 0.0);
+        assert!(local_text_field(&grid, &lines[..2], 1200).is_none());
     }
 }

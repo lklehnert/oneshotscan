@@ -4,6 +4,7 @@ mod geometry;
 mod illumination;
 mod models;
 mod pdf;
+mod print_panel;
 mod progress;
 mod raster;
 mod structure_geometry;
@@ -226,7 +227,9 @@ fn run(mut args: Args) -> Result<()> {
     let (grid, text_refinement_used, structure_refinement_used) =
         match text_geometry::refine(&grid, &source, width, height)? {
             Some(text_geometry::Refinement::Text(refined)) => (refined, true, false),
-            Some(text_geometry::Refinement::Structure(refined)) => (refined, false, true),
+            Some(text_geometry::Refinement::Structure { grid, text_used }) => {
+                (grid, text_used, true)
+            }
             None => (grid, false, false),
         };
     let jacobian = grid.validate()?;

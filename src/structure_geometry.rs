@@ -9,6 +9,7 @@ use opencv::{
 
 use crate::{
     geometry::Grid,
+    print_panel::{self, Observation, Panel},
     raster::unit_position,
     text_geometry::{cubic_fit, poly},
 };
@@ -32,19 +33,79 @@ struct Guide {
     curve: [f64; 4],
 }
 
-pub fn refine(grid: &Grid, preview: &[u8], w: usize, h: usize) -> Result<Option<Grid>> {
-    let image = Mat::new_rows_cols_with_data(h as i32, w as i32, preview)?;
-    let mut filtered = Mat::default();
-    let blur = 0.0025 * w.min(h) as f64;
-    imgproc::gaussian_blur_def(&image, &mut filtered, Size::default(), blur)?;
-    let pixels = filtered.data_typed::<u8>()?;
+pub fn refine(
+    grid: &Grid,
+    preview: &[u8],
+    chroma: &[u8],
+    w: usize,
+    h: usize,
+    supplemental_y: impl Fn(f64, f64) -> f64,
+) -> Result<Option<(Grid, bool)>> {
+    let blur = |pixels: &[u8]| -> Result<Mat> {
+        let image = Mat::new_rows_cols_with_data(h as i32, w as i32, pixels)?;
+        let mut filtered = Mat::default();
+        imgproc::gaussian_blur_def(
+            &image,
+            &mut filtered,
+            Size::default(),
+            0.0025 * w.min(h) as f64,
+        )?;
+        Ok(filtered)
+    };
 
-    let vertical = guide(h, w, |row, col| pixels[row * w + col]);
-    let horizontal = guide(w, h, |col, row| pixels[row * w + col]);
-    Ok(compose(grid, vertical.as_ref(), horizontal.as_ref()))
+    let gray = blur(preview)?;
+    let color = blur(chroma)?;
+    let gray = gray.data_typed::<u8>()?;
+    let color = color.data_typed::<u8>()?;
+    let analyze = |along, across, index: fn(usize, usize, usize) -> usize| {
+        let mut best = None;
+        let rule = guide(along, across, |q, p| gray[index(q, p, w)], &mut best, true);
+        for invert in [false, true] {
+            guide(
+                along,
+                across,
+                |q, p| {
+                    let value = color[index(q, p, w)];
+                    if invert { 255 - value } else { value }
+                },
+                &mut best,
+                false,
+            );
+        }
+
+        (rule, best.map(|(panel, _)| panel))
+    };
+
+    let (rule_x, panel_x) = analyze(h, w, |row, col, w| row * w + col);
+    let (rule_y, panel_y) = analyze(w, h, |col, row, w| row * w + col);
+    if panel_x.is_some() || panel_y.is_some() {
+        let displacement = |panel: &Option<Panel>, rule: &Option<Guide>, q, p| {
+            panel.as_ref().map_or_else(
+                || rule.as_ref().map_or(0.0, |rule| rule.displacement(q, p)),
+                |panel| panel.displacement(q, p),
+            )
+        };
+        let candidate = print_panel::compose(grid, |u, v| {
+            [
+                displacement(&panel_x, &rule_x, v, u),
+                displacement(&panel_y, &rule_y, u, v) + supplemental_y(u, v),
+            ]
+        });
+        if let Some(candidate) = candidate {
+            return Ok(Some((candidate, true)));
+        }
+    }
+
+    Ok(compose(grid, rule_x.as_ref(), rule_y.as_ref()).map(|grid| (grid, false)))
 }
 
-fn guide(along: usize, across: usize, at: impl Fn(usize, usize) -> u8) -> Option<Guide> {
+fn guide(
+    along: usize,
+    across: usize,
+    at: impl Fn(usize, usize) -> u8,
+    panel: &mut Option<(Panel, f64)>,
+    rules: bool,
+) -> Option<Guide> {
     let spacing = (across / 215).max(2);
     let margin = (across / 110).max(7).max(spacing);
     let half_band = (along / 180).max(3);
@@ -81,9 +142,34 @@ fn guide(along: usize, across: usize, at: impl Fn(usize, usize) -> u8) -> Option
     let mut best_score = 0.0;
     for a in &left {
         for b in &right {
-            if let Some((candidate, score)) = pair(a, b, &centers, along, across, &at)
-                && score > best_score
-            {
+            let points: Vec<_> = a
+                .iter()
+                .zip(b)
+                .zip(centers)
+                .filter_map(|((&left, &right), pos)| Some((pos as f64, left?, right?)))
+                .collect();
+            if points.len() >= 32 {
+                let spacing = (centers[BANDS - 1] - centers[0]) as f64 / (BANDS - 1) as f64;
+                let observations: Vec<_> = points
+                    .iter()
+                    .filter(|(_, l, r)| r.at > l.at)
+                    .map(|&(q, l, r)| Observation {
+                        along: q,
+                        edges: [l.at as f64, r.at as f64],
+                        strength: l.strength.min(r.strength),
+                        solid: is_dark_strip(q as usize, l.at, r.at, across, &at),
+                    })
+                    .collect();
+                let candidate = Panel::fit(&observations, along, across, spacing);
+                if let Some(candidate) = candidate
+                    .filter(|(_, score)| panel.as_ref().is_none_or(|(_, best)| score > best))
+                {
+                    *panel = Some(candidate);
+                }
+            }
+
+            let candidate = rules.then(|| pair(&points, along, across, &at)).flatten();
+            if let Some((candidate, score)) = candidate.filter(|(_, score)| *score > best_score) {
                 best = Some(candidate);
                 best_score = score;
             }
@@ -172,19 +258,11 @@ fn trace(bands: &[Vec<Peak>], radius: usize) -> Vec<Track> {
 }
 
 fn pair(
-    a: &Track,
-    b: &Track,
-    positions: &[usize; BANDS],
+    points: &[(f64, Peak, Peak)],
     along: usize,
     across: usize,
     at: &impl Fn(usize, usize) -> u8,
 ) -> Option<(Guide, f64)> {
-    let points: Vec<_> = a
-        .iter()
-        .zip(b)
-        .zip(positions)
-        .filter_map(|((&left, &right), &pos)| Some((pos as f64, left?, right?)))
-        .collect();
     let count = points.len() as f64;
     if points.len() < 32 {
         return None;
@@ -201,7 +279,7 @@ fn pair(
     let mut width = 0.0;
     let mut strength = 0.0;
     let mut solid = 0;
-    for &(along, left, right) in &points {
+    for &(along, left, right) in points {
         let distance = right.at.checked_sub(left.at)? as f64;
         smallest = smallest.min(distance);
         largest = largest.max(distance);
@@ -338,7 +416,9 @@ mod tests {
                 .flat_map(|y| (0..gw).map(move |x| [unit_position(x, gw), unit_position(y, gh)]))
                 .collect(),
         };
-        let refined = refine(&grid, &preview, w, h)?.expect("continuous curved printed strip");
+        let (refined, panel_used) = refine(&grid, &preview, &vec![150; w * h], w, h, |_, _| 0.0)?
+            .expect("continuous curved printed strip");
+        assert!(!panel_used);
         assert!(refined.sample(0.22, 0.5)[0] < 0.218);
         assert!(refined.sample(0.22, 0.13)[0] > 0.222);
         for x in 0..gw {
@@ -357,6 +437,14 @@ mod tests {
         let w = 900;
         let h = 1100;
         let transition = |y| 254 + (y as i32 - 550).pow(2) as usize / 24000;
-        assert!(guide(h, w, |y, x| if x < transition(y) { 57 } else { 224 }).is_none());
+        let mut panel = None;
+        let rule = guide(
+            h,
+            w,
+            |y, x| if x < transition(y) { 57 } else { 224 },
+            &mut panel,
+            true,
+        );
+        assert!(rule.is_none() && panel.is_none());
     }
 }

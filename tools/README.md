@@ -121,9 +121,13 @@ bias the estimate; the scanner cannot reconstruct content that is clipped or
 hidden in the original.
 
 When text provides too little evidence for a refinement, the scanner can use
-the paired edges of a long printed strip. Both edges must support the same
-smooth displacement. The result adjusts the interior mapping without moving
-the four outer edges or resampling the already rendered scan.
+the paired edges of long printed strips and panels. It looks for edges in
+both brightness and relative color. A wide panel can provide independent
+measurements of its two sides, so the scanner can correct changing width as
+well as bending. It tests the fit against withheld edge samples, and can also
+use nearby lines of text that agree on a local bend. These adjustments are
+limited to the interior of the page mapping. The final scan is still sampled
+once from the original photo, with the page boundary held fixed.
 
 The final pass does not crop the page. It compares a narrow band at the scan
 edge with the backing in the original photo. It uses confirmed transitions
