@@ -1,10 +1,12 @@
 mod device;
+mod edge_cleanup;
 mod geometry;
 mod illumination;
 mod models;
 mod pdf;
 mod progress;
 mod raster;
+mod structure_geometry;
 mod text_geometry;
 
 use std::{
@@ -109,9 +111,11 @@ struct Receipt {
     rotation_ccw: usize,
     localization_rescue_used: bool,
     text_refinement_used: bool,
+    structure_refinement_used: bool,
     minimum_cell_jacobian: f64,
     valid_pixels: usize,
     lighting_support_pixels: usize,
+    cleaned_edge_pixels: usize,
     paper_seed_pixels: usize,
     illumination_units: &'static str,
 }
@@ -219,16 +223,28 @@ fn run(mut args: Args) -> Result<()> {
     );
 
     let source = float_rgb(&photo)?;
-    let text_refinement = text_geometry::refine(&grid, &source, width, height)?;
-    let text_refinement_used = text_refinement.is_some();
-    let grid = text_refinement.unwrap_or(grid);
+    let (grid, text_refinement_used, structure_refinement_used) =
+        match text_geometry::refine(&grid, &source, width, height)? {
+            Some(text_geometry::Refinement::Text(refined)) => (refined, true, false),
+            Some(text_geometry::Refinement::Structure(refined)) => (refined, false, true),
+            None => (grid, false, false),
+        };
     let jacobian = grid.validate()?;
 
     progress.update(ScanStep::Render);
     let raw = render(&grid, &source, &source_mask, width, height)?;
 
     progress.update(ScanStep::Relight);
-    let correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
+    let mut correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
+    let backdrop = edge_cleanup::exterior(&grid, &source, &source_mask, width, height)?;
+    let cleaned = edge_cleanup::clean(
+        &raw.image,
+        &raw.paper,
+        &mut correction.image,
+        &backdrop,
+        width,
+        height,
+    );
 
     let written = if args.raw_output {
         pdf::publish(&output, args.overwrite, |file| {
@@ -277,9 +293,11 @@ fn run(mut args: Args) -> Result<()> {
         rotation_ccw: 90 * turns,
         localization_rescue_used: prediction.rescue_used,
         text_refinement_used,
+        structure_refinement_used,
         minimum_cell_jacobian: jacobian,
         valid_pixels: raw.valid.iter().filter(|&&v| v).count(),
         lighting_support_pixels: raw.paper.iter().filter(|&&v| v).count(),
+        cleaned_edge_pixels: cleaned.iter().filter(|&&v| v).count(),
         paper_seed_pixels: correction.paper.iter().filter(|&&v| v).count(),
         illumination_units: "dimensionless linear RGB effective transmission, reciprocal applied gain",
     };
@@ -290,6 +308,7 @@ fn run(mut args: Args) -> Result<()> {
     raster::write_rgb(&path("scan.png"), height, width, &raw.image)?;
     raster::write_mask(&path("valid.png"), height, width, &raw.valid)?;
     raster::write_mask(&path("lighting-support.png"), height, width, &raw.paper)?;
+    raster::write_mask(&path("edge-cleanup.png"), height, width, &cleaned)?;
     write_npy(
         &path("illumination.npy"),
         "<f4",

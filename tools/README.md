@@ -104,13 +104,14 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 
 | File | Contents |
 | --- | --- |
-| `corrected.png` | Unwarped scan with illumination correction. |
+| `corrected.png` | Final scan with illumination correction and edge cleanup. |
 | `scan.png` | Unwarped scan sampled from the original photo, without illumination correction. |
 | `valid.png` | White where the backward map samples available photo pixels. |
 | `lighting-support.png` | White where valid pixels also project onto predicted paper. |
-| `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
+| `edge-cleanup.png` | White where the final pass replaced visible background at the edge with adjacent paper color. |
+| `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
-| `pipeline.json` | Inference device, dimensions, rotation, pose-rescue decision and support counts. |
+| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions, support and edge cleanup counts. |
 
 The classical correction operates on the linearized source samples before
 quantization. A broad paper estimate protects print; a finer estimate tracks
@@ -118,3 +119,14 @@ narrow crease shadows only where neighboring pixels resemble exposed paper.
 It assumes mostly neutral paper. Tinted stock and large dark illustrations can
 bias the estimate; the scanner cannot reconstruct content that is clipped or
 hidden in the original.
+
+When text provides too little evidence for a refinement, the scanner can use
+the paired edges of a long printed strip. Both edges must support the same
+smooth displacement. The result adjusts the interior mapping without moving
+the four outer edges or resampling the already rendered scan.
+
+The final pass does not crop the page. It compares a narrow band at the scan
+edge with the backing in the original photo. It fills a sliver only when the
+visible transition, paper mask and backing agree. Ambiguous edges, such as
+print that reaches the edge of the paper, are left alone when the evidence is
+insufficient.

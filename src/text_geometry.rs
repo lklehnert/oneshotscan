@@ -8,11 +8,22 @@ use opencv::{
 use crate::{
     geometry::Grid,
     raster::{Bilinear, unit_position},
+    structure_geometry,
 };
 
 const ANALYSIS_EDGE: usize = 1200;
 
-pub fn refine(grid: &Grid, source: &Mat, width: usize, height: usize) -> Result<Option<Grid>> {
+pub enum Refinement {
+    Text(Grid),
+    Structure(Grid),
+}
+
+pub fn refine(
+    grid: &Grid,
+    source: &Mat,
+    width: usize,
+    height: usize,
+) -> Result<Option<Refinement>> {
     let scale = ANALYSIS_EDGE as f64 / width.max(height) as f64;
     let width = (width as f64 * scale).round() as usize;
     let height = (height as f64 * scale).round() as usize;
@@ -42,7 +53,11 @@ pub fn refine(grid: &Grid, source: &Mat, width: usize, height: usize) -> Result<
     }
 
     let baselines = detect_baselines(&preview, width, height)?;
-    Ok(refine_from_lines(grid, &baselines, height))
+    if let Some(grid) = refine_from_lines(grid, &baselines, height) {
+        return Ok(Some(Refinement::Text(grid)));
+    }
+
+    Ok(structure_geometry::refine(grid, &preview, width, height)?.map(Refinement::Structure))
 }
 
 #[derive(Clone, Copy)]
@@ -247,11 +262,11 @@ impl Baseline {
     }
 }
 
-fn poly([a, b, c, d]: [f64; 4], x: f64) -> f64 {
+pub(crate) fn poly([a, b, c, d]: [f64; 4], x: f64) -> f64 {
     a + x * (b + x * (c + x * d))
 }
 
-fn cubic_fit(points: impl Iterator<Item = (f64, f64)>) -> Option<[f64; 4]> {
+pub(crate) fn cubic_fit(points: impl Iterator<Item = (f64, f64)>) -> Option<[f64; 4]> {
     let mut matrix = [[0.0; 5]; 4];
     for (x, y) in points {
         let basis = [1.0, x, x * x, x * x * x];
