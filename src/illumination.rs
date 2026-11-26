@@ -697,7 +697,7 @@ pub fn srgb_to_linear(value: f32) -> f32 {
     }
 }
 
-fn linear_to_srgb(value: f32) -> f32 {
+pub(crate) fn linear_to_srgb(value: f32) -> f32 {
     let value = value.min(1.0);
     if value <= 0.0031308 {
         12.92 * value

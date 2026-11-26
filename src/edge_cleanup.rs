@@ -8,6 +8,7 @@ use opencv::{
 
 use crate::{
     geometry::Grid,
+    illumination::{linear_to_srgb, srgb_to_linear},
     raster::{Bilinear, Rgb, unit_position},
 };
 
@@ -54,6 +55,39 @@ struct Transition {
     depth: usize,
     paper: Rgb,
     mask_agrees: bool,
+}
+
+#[derive(Clone, Copy)]
+struct EdgeRow<'a> {
+    side: Side,
+    line: usize,
+    size: (usize, usize),
+    raw: &'a [Rgb],
+    lit: &'a [Rgb],
+    support: &'a [bool],
+}
+
+impl EdgeRow<'_> {
+    fn index(self, depth: usize) -> usize {
+        self.side.index(self.line, depth, self.size.0, self.size.1)
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Spill {
+    depth: usize,
+    paper: Rgb,
+    outside: Rgb,
+}
+
+enum Repair {
+    Spill(Spill, bool),
+    MaskSeam {
+        depth: usize,
+        gain: Rgb,
+        paper: Rgb,
+        mixed: usize,
+    },
 }
 
 /// Inspect the backing immediately outside the mapped page. These classification
@@ -124,6 +158,15 @@ pub fn clean(
             })
             .collect();
         let radius = (length / 110).max(4);
+        let mut anchors = vec![None; length];
+        let row = |line| EdgeRow {
+            side,
+            line,
+            size: (w, h),
+            raw,
+            lit: corrected,
+            support,
+        };
         for (line, candidate) in candidates.iter().enumerate() {
             let Some(candidate) = candidate else { continue };
             let start = line.saturating_sub(radius);
@@ -146,10 +189,17 @@ pub fn clean(
             }
 
             let paper = paper.map(|pixel| pixel / agreeing as f32);
+            anchors[line] = Some(Spill {
+                depth: candidate.depth,
+                paper,
+                outside: raw[row(line).index(0)],
+            });
             for depth in 0..candidate.depth {
                 edits.push((side.index(line, depth, w, h), paper));
             }
         }
+
+        follow_thin_edge(samples, row, &mut anchors, thickness, unit, &mut edits);
     }
 
     let mut cleaned = vec![false; corrected.len()];
@@ -158,6 +208,196 @@ pub fn clean(
         cleaned[index] = true;
     }
     cleaned
+}
+
+fn follow_thin_edge<'a>(
+    backdrop: &[[Option<Rgb>; 2]],
+    row: impl Fn(usize) -> EdgeRow<'a>,
+    anchors: &mut [Option<Spill>],
+    thickness: usize,
+    unit: usize,
+    edits: &mut Vec<(usize, Rgb)>,
+) {
+    let cap = (thickness * 12).div_ceil(1000);
+    let length = backdrop.len();
+    let mut repairs = Vec::with_capacity(length);
+    let mut seam_anchors = vec![false; length];
+    for (line, &samples) in backdrop.iter().enumerate() {
+        let existing = anchors[line].is_some();
+        let candidate = (!existing)
+            .then(|| thin_repair(row(line), samples, cap, unit))
+            .flatten();
+        if let Some(Repair::Spill(spill, true)) = candidate {
+            anchors[line] = Some(spill);
+        }
+        if let Some(Repair::MaskSeam { mixed: 0, .. }) = candidate {
+            seam_anchors[line] = true;
+        }
+
+        repairs.push(candidate);
+    }
+
+    // Follow a corroborated contour across small gaps in the model mask or in
+    // the backing samples. Unconfirmed rows never become anchors themselves.
+    for (line, repair) in repairs.into_iter().enumerate() {
+        let row = row(line);
+        match repair {
+            Some(Repair::Spill(spill, _)) => {
+                let radius = if spill.depth <= 3 * unit {
+                    (length / 21).max(5)
+                } else {
+                    (length / 34).max(5)
+                };
+                let start = line.saturating_sub(radius);
+                let end = (line + radius + 1).min(length);
+                let votes = anchors[start..end].iter().flatten().filter(|other| {
+                    spill.depth.abs_diff(other.depth) <= 4 * unit
+                        && gap(spill.outside, other.outside) <= 0.13
+                        && gap(spill.paper, other.paper) <= 0.11
+                });
+                if votes.count() < (length / 180).max(4) {
+                    continue;
+                }
+
+                for depth in 0..spill.depth {
+                    edits.push((row.index(depth), spill.paper));
+                }
+            }
+            Some(Repair::MaskSeam {
+                depth,
+                gain,
+                paper,
+                mixed,
+            }) => {
+                // A single antialiased fringe pixel can be darker than the
+                // paper. Allow it only next to proven gain-only repairs.
+                if mixed > 0 {
+                    let radius = (length / 65).max(4);
+                    let start = line.saturating_sub(radius);
+                    let end = (line + radius + 1).min(length);
+                    if seam_anchors[start..end]
+                        .iter()
+                        .filter(|&&value| value)
+                        .count()
+                        < 3
+                    {
+                        continue;
+                    }
+                }
+
+                for d in 0..depth {
+                    let i = row.index(d);
+                    let color = if d < mixed {
+                        paper
+                    } else {
+                        std::array::from_fn(|c| {
+                            linear_to_srgb(srgb_to_linear(row.raw[i][c]) * gain[c])
+                        })
+                    };
+                    edits.push((i, color));
+                }
+            }
+            None => {}
+        }
+    }
+}
+
+fn thin_repair(
+    row: EdgeRow<'_>,
+    backdrop: [Option<Rgb>; 2],
+    cap: usize,
+    unit: usize,
+) -> Option<Repair> {
+    let index = |d| row.index(d);
+    let paper_range = cap..cap + 5 * unit;
+    let raw_paper = mean(paper_range.clone(), &index, row.raw);
+    let paper = mean(paper_range.clone(), &index, row.lit);
+    let low = paper.into_iter().fold(f32::INFINITY, f32::min);
+    let high = paper.into_iter().fold(f32::NEG_INFINITY, f32::max);
+    if low < 0.77 || high - low > 0.14 || gap(row.lit[index(0)], paper) <= 0.075 {
+        return None;
+    }
+
+    if paper_range
+        .clone()
+        .any(|d| !row.support[index(d)] || gap(row.lit[index(d)], paper) > 0.085)
+    {
+        return None;
+    }
+
+    // Stop on the first return to stable paper, not the furthest dark pixel.
+    let is_paper =
+        |d| gap(row.lit[index(d)], paper) <= 0.075 && gap(row.raw[index(d)], raw_paper) < 0.045;
+    let depth = (1..=cap).find(|&d| (d..d + 3 * unit).all(is_paper))?;
+    if let Some(repair) = mask_seam(row, depth, unit) {
+        return Some(repair);
+    }
+
+    let outside = mean(0..depth.min(unit), &index, row.raw);
+    let contrast = luminance(raw_paper) - luminance(outside);
+    if contrast <= 0.045 {
+        return None;
+    }
+
+    if (0..depth).any(|d| {
+        let pixel = row.raw[index(d)];
+        let low = pixel.into_iter().fold(f32::INFINITY, f32::min);
+        let high = pixel.into_iter().fold(f32::NEG_INFINITY, f32::max);
+        luminance(pixel) > luminance(raw_paper) + 0.038 || high - low > 0.30
+    }) {
+        return None;
+    }
+
+    let mask_agrees = (0..depth).any(|d| !row.support[index(d)]);
+    let anchor = backdrop.into_iter().flatten().any(|rgb| {
+        let difference = gap(rgb, outside);
+        difference < 0.12
+            && difference + 0.04 < gap(rgb, raw_paper)
+            && (mask_agrees || difference < 0.05)
+    });
+    Some(Repair::Spill(
+        Spill {
+            depth,
+            paper,
+            outside,
+        },
+        anchor,
+    ))
+}
+
+fn mask_seam(row: EdgeRow<'_>, depth: usize, unit: usize) -> Option<Repair> {
+    let index = |d| row.index(d);
+    let reference = depth..depth + 4 * unit;
+    if depth > 4 * unit
+        || (0..depth).any(|d| row.support[index(d)])
+        || reference.clone().any(|d| !row.support[index(d)])
+    {
+        return None;
+    }
+
+    let raw = mean(reference.clone(), &index, row.raw);
+    let matches_paper = |d| gap(row.raw[index(d)], raw) <= 0.04;
+    let mixed = (0..depth).take_while(|&d| !matches_paper(d)).count();
+    if mixed > unit || mixed == depth || (mixed..depth).any(|d| !matches_paper(d)) {
+        return None;
+    }
+    if (0..mixed).any(|d| {
+        let pixel = row.raw[index(d)];
+        gap(pixel, raw) > 0.115 || pixel.into_iter().zip(raw).any(|(a, b)| a > b + 0.025)
+    }) {
+        return None;
+    }
+
+    // These pixels already look like the neighboring paper before illumination
+    // correction. Transfer its gain rather than replacing the source texture.
+    let lit = mean(reference, &index, row.lit);
+    let gain = std::array::from_fn(|c| srgb_to_linear(lit[c]) / srgb_to_linear(raw[c]).max(1e-6));
+    Some(Repair::MaskSeam {
+        depth,
+        gain,
+        paper: lit,
+        mixed,
+    })
 }
 
 fn transition(
@@ -312,5 +552,62 @@ mod tests {
         let changed = clean(&raw, &support, &mut output, &backdrop, w, h);
         assert!(!changed.into_iter().any(|x| x));
         assert_eq!(raw, output);
+    }
+
+    #[test]
+    fn thin_spill_is_followed_when_a_run_of_backing_samples_is_missing() {
+        let (w, h) = (800, 1200);
+        let mut raw = vec![[0.65; 3]; w * h];
+        let mut lit = vec![[0.96; 3]; w * h];
+        let mut support = vec![true; w * h];
+        let mut backdrop = backing(w, h, [0.20, 0.22, 0.24]);
+        for (y, samples) in backdrop[0].iter_mut().enumerate().take(980).skip(180) {
+            let depth = 3 + y / 310;
+            let start = y * w;
+            let end = (y + 1) * w;
+            raw[start..start + depth].fill([0.20, 0.22, 0.24]);
+            lit[start..start + depth].fill([0.28, 0.30, 0.32]);
+
+            if (540..558).contains(&y) {
+                *samples = [None; 2];
+            } else {
+                support[start..start + depth].fill(false);
+            }
+
+            // A thin printed rule on the opposite edge is not the same
+            // color as the object behind it and has no supporting anchors.
+            raw[end - 3..end].fill([0.22, 0.30, 0.60]);
+            lit[end - 3..end].fill([0.24, 0.33, 0.62]);
+        }
+
+        let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
+        for y in 540..558 {
+            let start = y * w;
+            assert!(changed[start..start + 4].iter().all(|&value| value));
+            assert!(gap(lit[start], [0.96; 3]) < 1e-5);
+        }
+        assert_eq!(lit[550 * w + w - 1], [0.24, 0.33, 0.62]);
+    }
+
+    #[test]
+    fn repairs_an_illumination_mask_seam_without_flattening_the_paper_texture() {
+        let (w, h) = (800, 1200);
+        let mut raw = vec![[0.57; 3]; w * h];
+        let mut lit = vec![[0.95; 3]; w * h];
+        let mut support = vec![true; w * h];
+        let backdrop = SIDES.map(|side| vec![[None; 2]; side.dimensions(w, h).0]);
+        for y in 640..680 {
+            let start = y * w;
+            raw[start] = [0.55; 3];
+            raw[start + 1] = [0.56; 3];
+            lit[start..start + 2].copy_from_slice(&raw[start..start + 2]);
+            support[start..start + 2].fill(false);
+        }
+
+        let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
+        assert_eq!(changed.into_iter().filter(|&value| value).count(), 80);
+        let row = &lit[650 * w..650 * w + 3];
+        assert!(row[0][0] > 0.90 && row[1][0] > row[0][0]);
+        assert_eq!(row[2], [0.95; 3]);
     }
 }

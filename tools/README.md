@@ -108,7 +108,7 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 | `scan.png` | Unwarped scan sampled from the original photo, without illumination correction. |
 | `valid.png` | White where the backward map samples available photo pixels. |
 | `lighting-support.png` | White where valid pixels also project onto predicted paper. |
-| `edge-cleanup.png` | White where the final pass replaced visible background at the edge with adjacent paper color. |
+| `edge-cleanup.png` | White where the final pass removed background or corrected a lighting seam at the page edge. |
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
 | `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions, support and edge cleanup counts. |
@@ -126,7 +126,9 @@ smooth displacement. The result adjusts the interior mapping without moving
 the four outer edges or resampling the already rendered scan.
 
 The final pass does not crop the page. It compares a narrow band at the scan
-edge with the backing in the original photo. It fills a sliver only when the
-visible transition, paper mask and backing agree. Ambiguous edges, such as
-print that reaches the edge of the paper, are left alone when the evidence is
-insufficient.
+edge with the backing in the original photo. It uses confirmed transitions
+along an edge to fill gaps where individual rows lack reliable mask or
+backing samples. When an uncorrected strip already matches the nearby paper
+in the raw scan, it transfers the local illumination gain instead of
+replacing the paper texture. Ambiguous edges, such as print that reaches the
+edge of the paper, are left alone when the evidence is insufficient.
