@@ -12,8 +12,14 @@ use crate::{
     raster::{Bilinear, Rgb, unit_position},
 };
 
-type Backdrop = [Vec<[Option<Rgb>; 2]>; 4];
+type Backdrop = [Vec<Exterior>; 4];
 const SIDES: [Side; 4] = [Side::Left, Side::Right, Side::Top, Side::Bottom];
+
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Exterior {
+    masked: [Option<Rgb>; 2],
+    near: Option<Rgb>,
+}
 
 #[derive(Clone, Copy)]
 enum Side {
@@ -107,14 +113,20 @@ pub fn exterior(grid: &Grid, source: &Mat, mask: &Mat, w: usize, h: usize) -> Re
                 let [u, v] = side.coordinates(along, 0.02);
                 let [xi, yi] = grid.sample(u, v);
 
-                [0.55, 1.1].map(|fraction| {
+                let probe = |fraction, check_mask: bool| {
                     let point = [x + fraction * (x - xi), y + fraction * (y - yi)];
                     let taps = Bilinear::at(point, sw, sh);
-                    let outside = taps.inside && taps.sample(|i| f64::from(mask[i])) < 185.0;
+                    let outside =
+                        taps.inside && (!check_mask || taps.sample(|i| f64::from(mask[i])) < 185.0);
                     outside.then(|| {
                         std::array::from_fn(|c| taps.sample(|i| f64::from(pixels[i][c])) as f32)
                     })
-                })
+                };
+
+                Exterior {
+                    masked: [probe(0.55, true), probe(1.1, true)],
+                    near: probe(0.18, false),
+                }
             })
             .collect()
     }))
@@ -142,8 +154,8 @@ pub fn clean(
         let candidates: Vec<_> = samples
             .iter()
             .enumerate()
-            .map(|(line, &samples)| {
-                let [Some(near), Some(far)] = samples else {
+            .map(|(line, sample)| {
+                let [Some(near), Some(far)] = sample.masked else {
                     return None;
                 };
                 transition(
@@ -199,6 +211,8 @@ pub fn clean(
             }
         }
 
+        follow_optical_edge(samples, row, &mut anchors, band, unit, &mut edits);
+        follow_paper_seam(row, &mut anchors, band, unit, &mut edits);
         follow_thin_edge(samples, row, &mut anchors, thickness, unit, &mut edits);
     }
 
@@ -210,8 +224,230 @@ pub fn clean(
     cleaned
 }
 
+fn follow_optical_edge<'a>(
+    backdrop: &[Exterior],
+    row: impl Fn(usize) -> EdgeRow<'a>,
+    anchors: &mut [Option<Spill>],
+    band: usize,
+    unit: usize,
+    edits: &mut Vec<(usize, Rgb)>,
+) {
+    let length = backdrop.len();
+    let candidates: Vec<_> = backdrop
+        .iter()
+        .enumerate()
+        .map(|(line, sample)| optical_spill(row(line), sample.near?, band, unit))
+        .collect();
+
+    // The mask may contain both sheets. In that case require a locally continuous
+    // edge in the photo instead, not just a dark-to-light transition on one row.
+    let radius = (length / 95).max(5);
+    for (line, candidate) in candidates.iter().enumerate() {
+        let Some(spill) = candidate else { continue };
+        if anchors[line].is_some() {
+            continue;
+        }
+
+        let agrees = |other: &&Option<Spill>| {
+            other.is_some_and(|other| other.depth.abs_diff(spill.depth) <= 3 * unit)
+        };
+        let start = line.saturating_sub(radius);
+        let end = (line + radius + 1).min(length);
+        let before = candidates[start..line].iter().filter(agrees).count();
+        let after = candidates[line + 1..end].iter().filter(agrees).count();
+        if before < radius / 2 || after < radius / 2 {
+            continue;
+        }
+
+        let row = row(line);
+        for depth in 0..spill.depth {
+            edits.push((row.index(depth), spill.paper));
+        }
+        anchors[line] = Some(*spill);
+    }
+}
+
+fn optical_spill(row: EdgeRow<'_>, backing: Rgb, band: usize, unit: usize) -> Option<Spill> {
+    let index = |depth| row.index(depth);
+    let raw = |range| mean(range, &index, row.raw);
+    let outside = raw(0..unit);
+    if gap(outside, backing) > 0.075 {
+        return None;
+    }
+
+    for edge in unit..band {
+        // The entire strip up to the silhouette should look like the backing.
+        // Stop once we pass a different surface rather than following an ink stroke.
+        let outer = raw(edge.saturating_sub(2 * unit)..edge);
+        if gap(outer, outside) > 0.085 || gap(outer, backing) > 0.09 {
+            break;
+        }
+
+        let inside = edge + unit..edge + 4 * unit;
+        let inner = raw(inside.clone());
+        let step = gap(outer, inner);
+        if step < 0.08
+            || gap(backing, inner) < gap(backing, outer) + 0.06
+            || gap(raw(edge - unit..edge), raw(edge..edge + unit)) < 0.40 * step
+        {
+            continue;
+        }
+
+        let paper = mean(inside.clone(), &index, row.lit);
+        let low = paper.into_iter().fold(f32::INFINITY, f32::min);
+        let high = paper.into_iter().fold(f32::NEG_INFINITY, f32::max);
+        if low < 0.81
+            || high - low > 0.13
+            || inside.clone().any(|d| {
+                !row.support[index(d)]
+                    || gap(row.raw[index(d)], inner) > 0.045
+                    || gap(row.lit[index(d)], paper) > 0.06
+            })
+        {
+            continue;
+        }
+
+        // Include mixed pixels, but do not replace the first pure paper pixel.
+        let depth = (edge..inside.start)
+            .find(|&d| gap(row.raw[index(d)], inner) <= 0.025)
+            .unwrap_or(inside.start);
+        return Some(Spill {
+            depth,
+            paper,
+            outside,
+        });
+    }
+
+    None
+}
+
+fn follow_paper_seam<'a>(
+    row: impl Fn(usize) -> EdgeRow<'a>,
+    anchors: &mut [Option<Spill>],
+    band: usize,
+    unit: usize,
+    edits: &mut Vec<(usize, Rgb)>,
+) {
+    // A shadow between two light sheets can look just like a printed rule.
+    // Trace it only as a continuation of an already corroborated page edge.
+    let min_depth = 5 * unit;
+    let seeds: Vec<_> = anchors
+        .iter()
+        .map(|anchor| anchor.filter(|spill| spill.depth >= min_depth))
+        .collect();
+    if seeds.iter().all(Option::is_none) {
+        return;
+    }
+
+    let candidates: Vec<Vec<_>> = (0..seeds.len())
+        .map(|line| {
+            (4 * unit..=band)
+                .filter_map(|depth| paper_seam(row(line), depth, unit))
+                .collect()
+        })
+        .collect();
+    // The overlap can hide the shadow briefly, e.g. where the backing is printed.
+    // Keep alternative depths until we know which ones agree with the trace.
+    let radius = (seeds.len() / 50).max(8);
+    let agrees = |a: Spill, b: Spill| a.depth.abs_diff(b.depth) <= 3 * unit;
+    let mut trace = seeds.clone();
+
+    for reverse in [false, true] {
+        // Start each walk at trusted seeds, not at the other walk's guesses.
+        let mut last = None::<(usize, Spill)>;
+        for i in 0..seeds.len() {
+            let line = if reverse { seeds.len() - 1 - i } else { i };
+            if let Some(seed) = seeds[line] {
+                last = Some((line, seed));
+                continue;
+            }
+
+            let Some((previous, edge)) = last else {
+                continue;
+            };
+            if line.abs_diff(previous) > radius {
+                continue;
+            }
+
+            let start = line.saturating_sub(radius);
+            let end = (line + radius + 1).min(seeds.len());
+            let supported = |candidate| {
+                let votes = (start..end)
+                    .filter(|&neighbor| match seeds[neighbor] {
+                        Some(seed) => agrees(candidate, seed),
+                        None => candidates[neighbor]
+                            .iter()
+                            .any(|&(_, other)| agrees(candidate, other)),
+                    })
+                    .count();
+                // Expect the same narrow transition on roughly half the nearby rows.
+                votes * 5 >= (end - start) * 2
+            };
+            let Some(&(_, candidate)) = candidates[line]
+                .iter()
+                .filter(|&&(_, candidate)| agrees(edge, candidate) && supported(candidate))
+                .max_by(|a, b| a.0.total_cmp(&b.0))
+            else {
+                continue;
+            };
+
+            trace[line].get_or_insert(candidate);
+            last = Some((line, candidate));
+        }
+    }
+
+    for (line, edge) in trace.into_iter().enumerate() {
+        let Some(spill) = edge else { continue };
+        if anchors[line].is_some() {
+            continue;
+        }
+
+        for depth in 0..spill.depth {
+            edits.push((row(line).index(depth), spill.paper));
+        }
+        anchors[line] = Some(spill);
+    }
+}
+
+fn paper_seam(row: EdgeRow<'_>, depth: usize, unit: usize) -> Option<(f32, Spill)> {
+    let index = |depth| row.index(depth);
+    let raw = |range| mean(range, &index, row.raw);
+    let shoulder = raw(depth.saturating_sub(6 * unit)..depth - 2 * unit);
+    let shadow = raw(depth - unit..depth);
+    let inner = raw(depth..depth + 3 * unit);
+    let dip = luminance(shoulder).min(luminance(inner)) - luminance(shadow);
+    if dip < 0.023 || gap(shoulder, inner) > 0.15 || gap(raw(depth..depth + unit), inner) > 0.04 {
+        return None;
+    }
+
+    let reference = depth..depth + 4 * unit;
+    let paper = mean(reference.clone(), &index, row.lit);
+    let low = paper.into_iter().fold(f32::INFINITY, f32::min);
+    let high = paper.into_iter().fold(f32::NEG_INFINITY, f32::max);
+    if low < 0.81
+        || high - low > 0.13
+        || reference.into_iter().any(|d| {
+            !row.support[index(d)]
+                || gap(row.raw[index(d)], inner) > 0.06
+                || gap(row.lit[index(d)], paper) > 0.07
+        })
+    {
+        return None;
+    }
+
+    // Return to stable paper immediately after the narrow shadow.
+    Some((
+        dip,
+        Spill {
+            depth,
+            paper,
+            outside: shoulder,
+        },
+    ))
+}
+
 fn follow_thin_edge<'a>(
-    backdrop: &[[Option<Rgb>; 2]],
+    backdrop: &[Exterior],
     row: impl Fn(usize) -> EdgeRow<'a>,
     anchors: &mut [Option<Spill>],
     thickness: usize,
@@ -222,10 +458,10 @@ fn follow_thin_edge<'a>(
     let length = backdrop.len();
     let mut repairs = Vec::with_capacity(length);
     let mut seam_anchors = vec![false; length];
-    for (line, &samples) in backdrop.iter().enumerate() {
+    for (line, sample) in backdrop.iter().enumerate() {
         let existing = anchors[line].is_some();
         let candidate = (!existing)
-            .then(|| thin_repair(row(line), samples, cap, unit))
+            .then(|| thin_repair(row(line), sample.masked, cap, unit))
             .flatten();
         if let Some(Repair::Spill(spill, true)) = candidate {
             anchors[line] = Some(spill);
@@ -501,7 +737,95 @@ mod tests {
     use super::*;
 
     fn backing(w: usize, h: usize, color: Rgb) -> Backdrop {
-        SIDES.map(|side| vec![[Some(color); 2]; side.dimensions(w, h).0])
+        SIDES.map(|side| {
+            vec![
+                Exterior {
+                    masked: [Some(color); 2],
+                    near: None,
+                };
+                side.dimensions(w, h).0
+            ]
+        })
+    }
+
+    #[test]
+    fn follows_a_backed_silhouette_even_when_the_mask_includes_both_sheets() {
+        let (w, h) = (600, 800);
+        let (paper, backing, ink) = ([0.93; 3], [0.72, 0.75, 0.78], [0.25; 3]);
+        let mut raw = vec![paper; w * h];
+        let support = vec![true; w * h];
+        let mut backdrop = SIDES.map(|side| vec![Exterior::default(); side.dimensions(w, h).0]);
+        for y in 40..760 {
+            let depth = 11 + (y / 100) % 4;
+            let i = y * w;
+            raw[i..i + depth - 1].fill(backing);
+            raw[i + depth - 1] = [0.84; 3];
+            raw[i + 44..i + 48].fill(ink);
+            backdrop[0][y].near = Some(backing);
+
+            // A printed rule on the opposite edge does not continue into the
+            // photo's exterior. On the first side, only one late row matches.
+            raw[i + w - depth..i + w].fill(ink);
+            backdrop[1][y].near = Some(if y == 400 { ink } else { paper });
+        }
+
+        let mut lit = raw.clone();
+        let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
+        for y in 60..740 {
+            let depth = 11 + (y / 100) % 4;
+            let i = y * w;
+            assert!(changed[i..i + depth].iter().all(|&changed| changed));
+            assert_eq!(lit[i..i + depth], raw[i + depth..i + 2 * depth]);
+            assert_eq!(lit[i + depth..i + w], raw[i + depth..i + w]);
+            assert!(!changed[i + depth..i + w].iter().any(|&changed| changed));
+        }
+    }
+
+    #[test]
+    fn follows_a_faint_overlap_past_a_gap_without_erasing_a_printed_rule() {
+        let (w, h) = (800, 1000);
+        let (paper, light_backing, dark_backing) = ([0.91; 3], [0.89; 3], [0.70; 3]);
+        let mut raw = vec![paper; w * h];
+        let support = vec![true; w * h];
+        let mut backdrop = SIDES.map(|side| vec![Exterior::default(); side.dimensions(w, h).0]);
+        let at = |x, depth| Side::Bottom.index(x, depth, w, h);
+        let seam_depth = |x| 15 + x / 50;
+
+        for x in 40..760 {
+            let depth = seam_depth(x);
+            let anchored = x < 170;
+            if anchored {
+                backdrop[3][x].near = Some(dark_backing);
+            }
+
+            if !(350..362).contains(&x) {
+                let backing = if anchored {
+                    dark_backing
+                } else {
+                    light_backing
+                };
+                for d in 0..depth {
+                    raw[at(x, d)] = backing;
+                }
+                if !anchored {
+                    raw[at(x, depth - 1)] = [0.86; 3];
+                }
+            }
+
+            // This rule produces a much stronger signal than the overlap's
+            // shadow. An equally plausible rule on the top has no edge seed.
+            raw[at(x, depth + 10)] = [0.38; 3];
+            raw[Side::Top.index(x, 17, w, h)] = [0.38; 3];
+        }
+
+        let mut lit = raw.clone();
+        let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
+        for x in [220, 340, 380, 520, 670] {
+            let depth = seam_depth(x);
+            assert!((0..depth).all(|d| changed[at(x, d)] && lit[at(x, d)] == paper));
+            assert!((depth..h).all(|d| !changed[at(x, d)] && lit[at(x, d)] == raw[at(x, d)]));
+        }
+        assert!((350..362).all(|x| (0..h).all(|d| !changed[at(x, d)])));
     }
 
     #[test]
@@ -569,7 +893,7 @@ mod tests {
             lit[start..start + depth].fill([0.28, 0.30, 0.32]);
 
             if (540..558).contains(&y) {
-                *samples = [None; 2];
+                samples.masked = [None; 2];
             } else {
                 support[start..start + depth].fill(false);
             }
@@ -595,7 +919,7 @@ mod tests {
         let mut raw = vec![[0.57; 3]; w * h];
         let mut lit = vec![[0.95; 3]; w * h];
         let mut support = vec![true; w * h];
-        let backdrop = SIDES.map(|side| vec![[None; 2]; side.dimensions(w, h).0]);
+        let backdrop = SIDES.map(|side| vec![Exterior::default(); side.dimensions(w, h).0]);
         for y in 640..680 {
             let start = y * w;
             raw[start] = [0.55; 3];
