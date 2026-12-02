@@ -100,6 +100,13 @@ geometry and light correction but lossless encoding. Use `--output PATH` for
 a custom location. Existing files are protected unless you pass `--overwrite`;
 the input is always protected.
 
+When the backward map compresses part of a photo, the renderer samples an
+area scaled to the local stretch in each direction. This reduces moiré and
+broken strokes on fine print at smaller output sizes. The renderer keeps the
+center sample at native scale and when extra taps would sample outside the
+predicted paper or available photo. The number of taps is capped, so very
+large reductions can still show some aliasing.
+
 For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 
 | File | Contents |
@@ -112,6 +119,10 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
 | `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions, support and edge cleanup counts. |
+
+The full RGB gain map is kept in memory only when these artifacts are
+requested. Skipping it saves 12 bytes per output pixel without changing
+the final scan.
 
 The classical correction operates on the linearized source samples before
 quantization. A broad paper estimate protects print; a finer estimate tracks
@@ -126,8 +137,9 @@ both brightness and relative color. A wide panel can provide independent
 measurements of its two sides, so the scanner can correct changing width as
 well as bending. It tests the fit against withheld edge samples, and can also
 use nearby lines of text that agree on a local bend. These adjustments are
-limited to the interior of the page mapping. The final scan is still sampled
-once from the original photo, with the page boundary held fixed.
+limited to the interior of the page mapping. The final scan is rendered
+directly from the original photo in one resampling pass, with the page
+boundary held fixed.
 
 The final pass does not crop the page. It compares a narrow band at the scan
 edge with the backing in the original photo. It uses confirmed transitions

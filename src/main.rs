@@ -28,7 +28,7 @@ use crate::{
     device::Device,
     geometry::Grid,
     progress::{ScanProgress, ScanStep},
-    raster::{Bilinear, Rgb, unit_position},
+    raster::{Bilinear, Rgb, Xy, unit_position},
 };
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -238,7 +238,13 @@ fn run(mut args: Args) -> Result<()> {
     let raw = render(&grid, &source, &source_mask, width, height)?;
 
     progress.update(ScanStep::Relight);
-    let mut correction = illumination::classical(&raw.image, &raw.paper, width, height)?;
+    let mut correction = illumination::classical(
+        &raw.image,
+        &raw.paper,
+        width,
+        height,
+        args.artifacts.is_some(),
+    )?;
     let backdrop = edge_cleanup::exterior(&grid, &source, &source_mask, width, height)?;
     let cleaned = edge_cleanup::clean(
         &raw.image,
@@ -284,6 +290,10 @@ fn run(mut args: Args) -> Result<()> {
     let Some(artifacts) = args.artifacts else {
         return Ok(());
     };
+    let gain = correction
+        .gain
+        .as_ref()
+        .context("missing diagnostic illumination gain")?;
     let receipt = Receipt {
         schema: 1,
         geometry: "localized-uvdoc",
@@ -316,11 +326,7 @@ fn run(mut args: Args) -> Result<()> {
         &path("illumination.npy"),
         "<f4",
         (height, width, 3),
-        correction
-            .gain
-            .iter()
-            .flatten()
-            .map(|&v| (1.0_f32 / v).to_le_bytes()),
+        gain.iter().flatten().map(|&v| (1.0_f32 / v).to_le_bytes()),
     )?;
     write_npy(
         &path("backward-map.npy"),
@@ -370,9 +376,12 @@ fn float_rgb(photo: &Mat) -> Result<Mat> {
 }
 
 fn render(grid: &Grid, source: &Mat, mask: &Mat, width: usize, height: usize) -> Result<Raw> {
-    let (w, h) = (source.cols() as usize, source.rows() as usize);
-    let pixels = source.data_typed::<Vec3f>()?;
-    let mask = mask.data_typed::<u8>()?;
+    let photo = RenderSource {
+        width: source.cols() as usize,
+        height: source.rows() as usize,
+        pixels: source.data_typed::<Vec3f>()?,
+        mask: mask.data_typed::<u8>()?,
+    };
     let mut raw = Raw {
         image: Vec::with_capacity(width * height),
         valid: Vec::with_capacity(width * height),
@@ -383,16 +392,20 @@ fn render(grid: &Grid, source: &Mat, mask: &Mat, width: usize, height: usize) ->
         let v = unit_position(y, height);
         for x in 0..width {
             let u = unit_position(x, width);
-            let taps = Bilinear::at(grid.sample(u, v), w, h);
+            let (position, steps) = grid.footprint(u, v, width, height);
+            let taps = photo.taps(position);
             let inside = taps.inside;
+            let paper = photo.paper_at(&taps);
 
-            let rgb = if inside {
-                std::array::from_fn(|c| taps.sample(|i| f64::from(pixels[i][c])) as f32)
+            let rgb = if paper {
+                photo
+                    .filtered(position, steps)
+                    .unwrap_or_else(|| photo.rgb_at(&taps))
+            } else if inside {
+                photo.rgb_at(&taps)
             } else {
                 [1.0; 3]
             };
-            // The paper projection is separate from geometric/photo validity.
-            let paper = inside && taps.sample(|i| f64::from(f32::from(mask[i]) / 255.0)) >= 0.95;
 
             raw.image.push(rgb);
             raw.valid.push(inside);
@@ -400,6 +413,72 @@ fn render(grid: &Grid, source: &Mat, mask: &Mat, width: usize, height: usize) ->
         }
     }
     Ok(raw)
+}
+
+struct RenderSource<'a> {
+    width: usize,
+    height: usize,
+    pixels: &'a [Vec3f],
+    mask: &'a [u8],
+}
+
+impl RenderSource<'_> {
+    fn taps(&self, xy: Xy) -> Bilinear {
+        Bilinear::at(xy, self.width, self.height)
+    }
+
+    fn rgb_at(&self, taps: &Bilinear) -> Rgb {
+        std::array::from_fn(|c| taps.sample(|i| f64::from(self.pixels[i][c])) as f32)
+    }
+
+    fn paper_at(&self, taps: &Bilinear) -> bool {
+        // The paper projection is separate from geometric/photo validity.
+        taps.inside && taps.sample(|i| f64::from(f32::from(self.mask[i]) / 255.0)) >= 0.95
+    }
+
+    fn filtered(&self, position: Xy, [dx, dy]: [Xy; 2]) -> Option<Rgb> {
+        let (nx, spread_x) = footprint_samples(dx);
+        let (ny, spread_y) = footprint_samples(dy);
+        if nx == 1 && ny == 1 {
+            return None;
+        }
+
+        let offset = |index, count, spread| ((index as f64 + 0.5) / count as f64 - 0.5) * spread;
+        let mut sum = [0.0; 3];
+        for y in 0..ny {
+            let t = offset(y, ny, spread_y);
+            for x in 0..nx {
+                let s = offset(x, nx, spread_x);
+                let taps = self.taps(std::array::from_fn(|c| position[c] + s * dx[c] + t * dy[c]));
+
+                // Preserve the center sample when the footprint crosses the detected
+                // paper or photo edge. Do not mix in desk, other sheets, or white fill.
+                if !self.paper_at(&taps) {
+                    return None;
+                }
+
+                for (sum, value) in sum.iter_mut().zip(self.rgb_at(&taps)) {
+                    *sum += value;
+                }
+            }
+        }
+
+        Some(sum.map(|value| value / (nx * ny) as f32))
+    }
+}
+
+fn footprint_samples([x, y]: Xy) -> (usize, f64) {
+    let length_squared = x * x + y * y;
+    if length_squared <= 1.0 + 1e-6 {
+        return (1, 0.0);
+    }
+
+    let length = length_squared.sqrt();
+    // Fade in the footprint just above 1:1. Cap the work for extreme reductions.
+    (
+        ((length - 1e-6).ceil() as usize).clamp(2, 6),
+        (2.0 * (length - 1.0)).min(1.0),
+    )
 }
 
 fn write_npy<const N: usize>(
@@ -428,6 +507,58 @@ fn write_npy<const N: usize>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn renderer_averages_fine_print_without_phase_aliasing() -> Result<()> {
+        // Alternating one-pixel lines become solid black or white if every
+        // second source pixel is sampled at its center.
+        let pixels: Vec<_> = (0..5)
+            .flat_map(|_| (0..17).map(|x| Vec3f::from([(x % 2) as f32; 3])))
+            .collect();
+        let source = Mat::new_rows_cols_with_data(5, 17, &pixels)?.try_clone()?;
+        let mask = Mat::new_rows_cols_with_data(5, 17, &[255u8; 85])?.try_clone()?;
+
+        for start in [2.0, 3.0] {
+            let end = start + 10.0;
+            let grid = Grid {
+                width: 2,
+                height: 2,
+                points: vec![[start, 0.0], [end, 0.0], [start, 4.0], [end, 4.0]],
+            };
+
+            let reduced = render(&grid, &source, &mask, 6, 5)?;
+            assert!(reduced.image.iter().all(|&rgb| rgb == [0.5; 3]));
+            assert!(reduced.paper.iter().all(|&paper| paper));
+
+            let full = render(&grid, &source, &mask, 11, 5)?;
+            let start = start as usize;
+            assert_eq!(full.image[0], pixels[start].0);
+            assert_eq!(full.image[1], pixels[start + 1].0);
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn renderer_does_not_filter_across_the_paper_boundary() -> Result<()> {
+        let pixels = [0.0, 1.0, 0.2, 1.0, 1.0, 1.0, 1.0].map(|v| Vec3f::from([v; 3]));
+        let source_pixels = pixels.repeat(5);
+        let mask_pixels = [0u8, 255, 255, 255, 255, 255, 255].repeat(5);
+        let source = Mat::new_rows_cols_with_data(5, 7, &source_pixels)?.try_clone()?;
+        let mask = Mat::new_rows_cols_with_data(5, 7, &mask_pixels)?.try_clone()?;
+        let grid = Grid {
+            width: 2,
+            height: 2,
+            points: vec![[1.0, 0.0], [5.0, 0.0], [1.0, 4.0], [5.0, 4.0]],
+        };
+
+        let raw = render(&grid, &source, &mask, 3, 5)?;
+        assert!(raw.paper.iter().all(|&paper| paper));
+        assert_eq!(raw.image[0], [1.0; 3]);
+        assert_eq!(raw.image[1], [0.8; 3]);
+
+        Ok(())
+    }
 
     #[test]
     fn renderer_separates_photo_validity_from_paper_support() -> Result<()> {

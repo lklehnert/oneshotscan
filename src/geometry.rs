@@ -28,6 +28,33 @@ impl Grid {
         std::array::from_fn(|c| taps.sample(|i| self.points[i][c]))
     }
 
+    /// Source position and local source-space displacement per output pixel.
+    pub fn footprint(&self, u: f64, v: f64, width: usize, height: usize) -> (Xy, [Xy; 2]) {
+        // Use the last real cell at the far endpoints so its derivatives
+        // remain available even though the position lands exactly on a node.
+        let x = u * (self.width - 1) as f64;
+        let y = v * (self.height - 1) as f64;
+        let left = (x as usize).min(self.width - 2);
+        let top = (y as usize).min(self.height - 2);
+        let (s, t) = (x - left as f64, y - top as f64);
+        let a = self.get(left, top);
+        let b = self.get(left + 1, top);
+        let c = self.get(left, top + 1);
+        let d = self.get(left + 1, top + 1);
+
+        let x_step = (self.width - 1) as f64 / (width - 1) as f64;
+        let y_step = (self.height - 1) as f64 / (height - 1) as f64;
+        let position = std::array::from_fn(|i| {
+            a[i] * ((1.0 - t) * (1.0 - s))
+                + b[i] * ((1.0 - t) * s)
+                + c[i] * (t * (1.0 - s))
+                + d[i] * (t * s)
+        });
+        let dx = std::array::from_fn(|i| ((b[i] - a[i]) * (1.0 - t) + (d[i] - c[i]) * t) * x_step);
+        let dy = std::array::from_fn(|i| ((c[i] - a[i]) * (1.0 - s) + (d[i] - b[i]) * s) * y_step);
+        (position, [dx, dy])
+    }
+
     pub fn map_points(mut self, transform: impl Fn(Xy) -> Xy) -> Self {
         for xy in &mut self.points {
             *xy = transform(*xy);
@@ -438,5 +465,33 @@ mod tests {
         grid.points.swap(2, 3);
         assert!(grid.validate().is_err());
         Ok(())
+    }
+
+    #[test]
+    fn footprint_tracks_a_sheared_grid_at_the_far_endpoint() {
+        let grid = Grid {
+            width: 3,
+            height: 2,
+            points: vec![
+                [1.0, 2.0],
+                [5.0, 3.0],
+                [11.0, 5.0],
+                [2.0, 8.0],
+                [6.0, 9.0],
+                [14.0, 13.0],
+            ],
+        };
+
+        let (position, [dx, dy]) = grid.footprint(0.75, 0.5, 5, 5);
+        assert_eq!(position, grid.sample(0.75, 0.5));
+        assert_eq!(dx, [3.5, 1.5]);
+        assert_eq!(dy, [0.5, 1.75]);
+
+        let (end, [dx, dy]) = grid.footprint(1.0, 1.0, 5, 5);
+        let left = grid.sample(0.75, 1.0);
+        let above = grid.sample(1.0, 0.75);
+        assert_eq!(end, [14.0, 13.0]);
+        assert_eq!(dx, [end[0] - left[0], end[1] - left[1]]);
+        assert_eq!(dy, [end[0] - above[0], end[1] - above[1]]);
     }
 }

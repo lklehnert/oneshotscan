@@ -9,7 +9,7 @@ use crate::raster::Rgb;
 
 pub struct Correction {
     pub image: Vec<Rgb>,
-    pub gain: Vec<Rgb>,
+    pub gain: Option<Vec<Rgb>>,
     pub paper: Vec<bool>,
 }
 
@@ -17,7 +17,13 @@ const BASE_GAIN_LIMIT: f32 = 8.0;
 const DEEP_SHADOW_GAIN_LIMIT: f32 = 48.0;
 const ANCHOR_FLOOR: f32 = 0.025;
 
-pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> Result<Correction> {
+pub fn classical(
+    raw: &[Rgb],
+    support: &[bool],
+    width: usize,
+    height: usize,
+    record_gain: bool,
+) -> Result<Correction> {
     ensure!(
         width.min(height) >= 5,
         "classical correction requires at least 5 × 5 pixels"
@@ -26,7 +32,7 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
     let pixels = width * height;
     let mut result = Correction {
         image: raw.to_vec(),
-        gain: vec![[1.0; 3]; pixels],
+        gain: record_gain.then(|| vec![[1.0; 3]; pixels]),
         paper: vec![false; pixels],
     };
     let count = support.iter().filter(|&&v| v).count();
@@ -113,10 +119,11 @@ pub fn classical(raw: &[Rgb], support: &[bool], width: usize, height: usize) -> 
                 BASE_GAIN_LIMIT + trust * (DEEP_SHADOW_GAIN_LIMIT - BASE_GAIN_LIMIT)
             });
 
-        for (c, value) in light.into_iter().enumerate() {
-            let gain = (target / value.max(1e-6)).min(gain_limit);
-            result.gain[i][c] = gain;
-            result.image[i][c] = linear_to_srgb(linear[i][c] * gain);
+        let gain = light.map(|value| (target / value.max(1e-6)).min(gain_limit));
+        result.image[i] = std::array::from_fn(|c| linear_to_srgb(linear[i][c] * gain[c]));
+
+        if let Some(recorded) = &mut result.gain {
+            recorded[i] = gain;
         }
     }
 
@@ -751,10 +758,16 @@ mod tests {
         raw[0] = [1.0; 3];
         support[0] = false;
 
-        let result = classical(&raw, &support, 10, 10)?;
+        let result = classical(&raw, &support, 10, 10, true)?;
+        let gain = result.gain.as_ref().unwrap();
+        let lean = classical(&raw, &support, 10, 10, false)?;
+
+        assert!(lean.gain.is_none());
+        assert_eq!(lean.image, result.image);
+        assert_eq!(lean.paper, result.paper);
         assert_eq!(result.image[0], raw[0]);
-        assert_eq!(result.gain[0], [1.0; 3]);
-        assert_ne!(result.gain[42][0], result.gain[42][1]);
+        assert_eq!(gain[0], [1.0; 3]);
+        assert_ne!(gain[42][0], gain[42][1]);
         assert!(result.image[42].iter().all(|&v| v < 0.97));
         assert!(result.image[99].iter().all(|&v| (v - 0.97).abs() < 1e-6));
         assert!(!result.paper[42]);
@@ -810,10 +823,11 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let gain = result.gain.as_ref().unwrap();
         let paper = 300 * width + 468;
         let ink = 300 * width + 463;
-        assert!(result.gain[paper][0] > 20.0);
+        assert!(gain[paper][0] > 20.0);
         assert!(result.image[paper].iter().all(|&c| c > 0.94));
         assert!(result.image[ink].iter().all(|&c| c < 0.42));
         assert!(!result.paper[ink]);
@@ -837,9 +851,10 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let gain = result.gain.as_ref().unwrap();
         let dark_print = 300 * width + 390;
-        assert!(result.gain[dark_print][0] <= BASE_GAIN_LIMIT);
+        assert!(gain[dark_print][0] <= BASE_GAIN_LIMIT);
         assert!(result.image[dark_print][0] < 0.60);
         Ok(())
     }
@@ -885,7 +900,8 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let gain = result.gain.as_ref().unwrap();
         let mean_error = |mask: &[bool]| {
             let (mut sum, mut n) = (0.0, 0);
             for (i, &inside) in mask.iter().enumerate() {
@@ -910,7 +926,7 @@ mod tests {
             for x in 100..540 {
                 let i = y * width + x;
                 for j in [i + 1, i + width] {
-                    for (a, b) in result.gain[i].into_iter().zip(result.gain[j]) {
+                    for (a, b) in gain[i].into_iter().zip(gain[j]) {
                         assert!((a / b).ln().abs() < 0.018, "gain jump at {x}, {y}");
                     }
                 }
