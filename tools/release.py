@@ -26,7 +26,8 @@ def build_scanner(target, models, build, jobs, version, env):
     cargo_dir = build / "cargo"
     env = dict(env, CARGO_TARGET_DIR=str(cargo_dir), ONESHOTSCAN_BUILD_ID=version)
     cargo = ("cargo", "build", "--locked", "--release", "--target", target, "--jobs", str(jobs))
-    flags = f"CARGO_TARGET_{target.upper().replace('-', '_')}_RUSTFLAGS"
+    target_key = target.replace("-", "_")
+    flags = f"CARGO_TARGET_{target_key.upper()}_RUSTFLAGS"
     linux = target.endswith("-linux-gnu")
     binary = cargo_dir / target / "release" / ("oneshotscan.exe" if os.name == "nt" else "oneshotscan")
 
@@ -41,6 +42,13 @@ def build_scanner(target, models, build, jobs, version, env):
 
     if linux:
         env[flags] = "-C target-feature=+crt-static"
+
+    if target == "aarch64-unknown-linux-gnu":
+        # GNU ld scans static archives in order. OpenCV's cc wrapper emits
+        # libstdc++ before libopencv_core, which still needs exception symbols.
+        # Move OpenCV's entry after the pkg-config libraries; leave ORT's intact.
+        env[f"CXXSTDLIB_{target_key}"] = ""
+        env["OPENCV_LINK_LIBS"] = "+stdc++"
 
     env["ONESHOTSCAN_MODEL_DIR"] = str(models)
     run(*cargo, "--no-default-features", "--features", features, env=env)
