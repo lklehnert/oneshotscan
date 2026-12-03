@@ -100,6 +100,11 @@ geometry and light correction but lossless encoding. Use `--output PATH` for
 a custom location. Existing files are protected unless you pass `--overwrite`;
 the input is always protected.
 
+After dewarping, the scanner can trim a strip of background or a backing sheet
+that the predicted boundary includes. It only adjusts the nearby margin when a
+straight edge has consistent support across the photo; ambiguous edges keep
+the original dewarping.
+
 When the backward map compresses part of a photo, the renderer samples an
 area scaled to the local stretch in each direction. This reduces moiré and
 broken strokes on fine print at smaller output sizes. The renderer keeps the
@@ -118,7 +123,7 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 | `edge-cleanup.png` | White where the final pass removed background or corrected a lighting seam at the page edge. |
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
-| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions, support and edge cleanup counts. |
+| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions (including `boundary_refinement_used` for margin trimming), support and edge cleanup counts. |
 
 The full RGB gain map is kept in memory only when these artifacts are
 requested. Skipping it saves 12 bytes per output pixel without changing

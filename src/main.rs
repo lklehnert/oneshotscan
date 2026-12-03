@@ -1,3 +1,4 @@
+mod boundary_geometry;
 mod device;
 mod edge_cleanup;
 mod geometry;
@@ -113,6 +114,7 @@ struct Receipt {
     localization_rescue_used: bool,
     text_refinement_used: bool,
     structure_refinement_used: bool,
+    boundary_refinement_used: bool,
     minimum_cell_jacobian: f64,
     valid_pixels: usize,
     lighting_support_pixels: usize,
@@ -232,6 +234,9 @@ fn run(mut args: Args) -> Result<()> {
             }
             None => (grid, false, false),
         };
+    let boundary = boundary_geometry::refine(&grid, &source)?;
+    let boundary_refinement_used = boundary.is_some();
+    let grid = boundary.unwrap_or(grid);
     let jacobian = grid.validate()?;
 
     progress.update(ScanStep::Render);
@@ -307,6 +312,7 @@ fn run(mut args: Args) -> Result<()> {
         localization_rescue_used: prediction.rescue_used,
         text_refinement_used,
         structure_refinement_used,
+        boundary_refinement_used,
         minimum_cell_jacobian: jacobian,
         valid_pixels: raw.valid.iter().filter(|&&v| v).count(),
         lighting_support_pixels: raw.paper.iter().filter(|&&v| v).count(),
