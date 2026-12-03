@@ -1,5 +1,5 @@
-//! Correct a missed outer paper edge only when the photograph supports a long,
-//! coherent straight boundary. A curved or ambiguous edge stays with UVDoc.
+//! Correct a missed outer paper edge when the photograph supports a straight
+//! boundary, even if a backing sheet hides the middle. Keep ambiguous edges.
 
 use anyhow::Result;
 use opencv::{core::Vec3f, prelude::*};
@@ -66,6 +66,13 @@ struct Candidate {
     at: Xy,
     contrast: f64,
     sustained: bool,
+    lighter_inside: bool,
+}
+
+struct Probe {
+    edge: Xy,
+    inward: Xy,
+    peaks: Vec<Candidate>,
 }
 
 #[derive(Clone, Copy)]
@@ -120,8 +127,18 @@ pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<G
 fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Option<Line> {
     let probes: [_; PROBES] = std::array::from_fn(|i| {
         let (edge, inward, _) = side.ray(grid, 0.025 + 0.95 * unit_position(i, PROBES));
-        (edge, candidates(photo, edge, inward, unit))
+        Probe {
+            edge,
+            inward,
+            peaks: candidates(photo, edge, inward, unit),
+        }
     });
+
+    find_visible_edge(grid, side, &probes, unit)
+        .or_else(|| find_overlapped_edge(grid, photo, side, &probes, unit))
+}
+
+fn find_visible_edge(grid: &Grid, side: Side, probes: &[Probe; PROBES], unit: f64) -> Option<Line> {
     let tolerance = 3.0 * unit;
 
     let mut best = None;
@@ -129,11 +146,11 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
     let first = probes[..QUARTER]
         .iter()
         .step_by(4)
-        .flat_map(|(_, peaks)| peaks);
+        .flat_map(|probe| &probe.peaks);
     let last = probes[3 * QUARTER..]
         .iter()
         .step_by(4)
-        .flat_map(|(_, peaks)| peaks);
+        .flat_map(|probe| &probe.peaks);
 
     for start in first {
         for end in last.clone() {
@@ -141,8 +158,9 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
             let scores: [f64; 4] = std::array::from_fn(|quarter| {
                 probes[quarter * QUARTER..(quarter + 1) * QUARTER]
                     .iter()
-                    .map(|(_, peaks)| {
-                        peaks
+                    .map(|probe| {
+                        probe
+                            .peaks
                             .iter()
                             .map(|peak| {
                                 let error = line.distance(peak.at) / tolerance;
@@ -160,8 +178,8 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
                     .into_iter()
                     .all(|end| {
                         end.iter()
-                            .filter(|(_, peaks)| {
-                                peaks.iter().any(|peak| {
+                            .filter(|probe| {
+                                probe.peaks.iter().any(|peak| {
                                     peak.sustained && line.distance(peak.at).abs() <= tolerance
                                 })
                             })
@@ -180,26 +198,140 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
     // Keep an existing edge when it has its own support across most probes.
     let supported = probes
         .iter()
-        .filter(|(edge, peaks)| {
-            line.distance(*edge).abs() > 2.0 * tolerance
-                && peaks.iter().any(|peak| {
-                    let [dx, dy] = subtract(peak.at, *edge);
-                    dx.hypot(dy) <= tolerance && peak.contrast >= 0.5
-                })
+        .filter(|probe| {
+            line.distance(probe.edge).abs() > 2.0 * tolerance
+                && probe.has_edge_at(probe.edge, tolerance, |peak| peak.contrast >= 0.5)
         })
         .count();
     if supported >= 2 * PROBES / 3 {
         return None;
     }
 
+    let mut offsets = bounded_offsets(grid, side, line, unit, -8.0)?;
+    offsets.sort_unstable_by(f64::total_cmp);
+    (offsets[offsets.len() / 2] >= 12.0 * unit).then_some(line)
+}
+
+impl Probe {
+    fn has_edge_at(&self, point: Xy, tolerance: f64, accept: impl Fn(&Candidate) -> bool) -> bool {
+        self.peaks.iter().any(|peak| {
+            let [dx, dy] = subtract(peak.at, point);
+            dx.hypot(dy) <= tolerance && accept(peak)
+        })
+    }
+}
+
+fn find_overlapped_edge(
+    grid: &Grid,
+    photo: &Luminance<'_>,
+    side: Side,
+    probes: &[Probe; PROBES],
+    unit: f64,
+) -> Option<Line> {
+    const END: usize = QUARTER / 2;
+
+    // Two exposed ends may bracket a section where similarly lit sheets meet
+    // without a visible edge. Require both ends to show paper against a darker
+    // exterior, rather than extrapolating a rule inside the page from one end.
+    let strong = |peak: &&Candidate| peak.sustained && peak.lighter_inside && peak.contrast >= 0.8;
+    let first = &probes[..END];
+    let last = &probes[PROBES - END..];
+    let tolerance = 2.5 * unit;
+    // The model can place its boundary a few pixels inside the actual paper.
+    // Look beyond the grid for a real curved edge before replacing it.
+    let existing_tolerance = 12.0 * unit;
+    let mut best = None;
+    let mut best_score = 0.0;
+
+    for start in first
+        .iter()
+        .step_by(2)
+        .flat_map(|p| &p.peaks)
+        .filter(strong)
+    {
+        for end in last.iter().step_by(2).flat_map(|p| &p.peaks).filter(strong) {
+            let line = Line::through(start.at, end.at);
+            let Some(offsets) = bounded_offsets(grid, side, line, unit, -20.0) else {
+                continue;
+            };
+
+            if [offsets[0], offsets[offsets.len() - 1]]
+                .iter()
+                .any(|offset| offset.abs() > 10.0 * unit)
+            {
+                continue;
+            }
+
+            let scores = [first, last].map(|section| {
+                section
+                    .iter()
+                    .map(|probe| {
+                        probe
+                            .peaks
+                            .iter()
+                            .filter(strong)
+                            .fold(0.0_f64, |best, peak| {
+                                let error = line.distance(peak.at) / tolerance;
+                                best.max(1.0 - error * error)
+                            })
+                    })
+                    .sum::<f64>()
+            });
+            let score = scores[0] + scores[1];
+            if scores.iter().any(|&score| score < 4.0) || score <= best_score {
+                continue;
+            }
+
+            let middle = &probes[QUARTER..3 * QUARTER];
+            let mut similar_paper = 0;
+            let mut existing_edge = 0;
+            for probe in middle {
+                let offset = line.offset(probe.edge, probe.inward);
+                if offset < 8.0 * unit {
+                    continue;
+                }
+
+                let exterior = photo.at(advance(probe.edge, probe.inward, offset - 6.0 * unit));
+                let interior = photo.at(advance(probe.edge, probe.inward, offset + 6.0 * unit));
+                if exterior
+                    .zip(interior)
+                    .is_some_and(|(a, b)| a.min(b) >= 0.65 && (a - b).abs() <= 0.05)
+                {
+                    similar_paper += 1;
+                }
+
+                if probe.has_edge_at(probe.edge, existing_tolerance, |peak| {
+                    peak.sustained
+                        && peak.contrast >= 0.5
+                        && line.distance(peak.at).abs() > tolerance
+                }) {
+                    existing_edge += 1;
+                }
+            }
+
+            if similar_paper >= middle.len() / 2 && existing_edge < middle.len() / 2 {
+                best = Some(line);
+                best_score = score;
+            }
+        }
+    }
+
+    best
+}
+
+fn bounded_offsets(
+    grid: &Grid,
+    side: Side,
+    line: Line,
+    unit: f64,
+    minimum: f64,
+) -> Option<[f64; 17]> {
     let mut offsets = [0.0; 17];
     for i in 0..offsets.len() {
         let (edge, inward, thickness) = side.ray(grid, unit_position(i, offsets.len()));
         let offset = line.offset(edge, inward);
-        // Do not chase a neighboring sheet or extrapolate well beyond the
-        // evidence at a corner. Small negative offsets are tolerated here,
-        // but never applied: the correction only removes overscan.
-        if !(-8.0 * unit..=SEARCH_RADIUS as f64 * unit).contains(&offset)
+        // Negative offsets are never applied: we only remove overscan.
+        if !(minimum * unit..=SEARCH_RADIUS as f64 * unit).contains(&offset)
             || offset.abs() > 0.055 * thickness
             || dot(line.normal, inward).abs() < 0.5
         {
@@ -208,8 +340,7 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
         offsets[i] = offset;
     }
 
-    offsets.sort_unstable_by(f64::total_cmp);
-    (offsets[offsets.len() / 2] >= 12.0 * unit).then_some(line)
+    Some(offsets)
 }
 
 fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Candidate> {
@@ -239,10 +370,10 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
                     >= 0.04
         });
         let distance = (i as f64 + 2.5 - SEARCH_RADIUS as f64) * unit;
-        peaks.push((distance, contrast.abs(), sustained));
+        peaks.push((distance, contrast, sustained));
     }
 
-    peaks.sort_unstable_by(|a, b| b.1.total_cmp(&a.1));
+    peaks.sort_unstable_by(|a, b| b.1.abs().total_cmp(&a.1.abs()));
     let mut selected: Vec<(f64, Candidate)> = Vec::new();
     for (distance, contrast, sustained) in peaks {
         if selected
@@ -253,8 +384,9 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
                 distance,
                 Candidate {
                     at: advance(edge, inward, distance),
-                    contrast: (contrast / 0.07).min(1.0),
+                    contrast: (contrast.abs() / 0.07).min(1.0),
                     sustained,
+                    lighter_inside: contrast > 0.0,
                 },
             ));
         }
@@ -422,6 +554,72 @@ mod tests {
             }
         })?;
 
+        assert!(refine(&grid, &photo)?.is_none());
+
+        Ok(())
+    }
+
+    #[test]
+    fn trims_a_backing_sheet_when_only_both_ends_of_the_edge_are_visible() -> Result<()> {
+        let grid = grid(curved_bottom);
+        let photo = photo(|x, y| {
+            if !(LEFT..=RIGHT).contains(&x) || y < TOP {
+                0.25
+            } else if y <= slanted_bottom(x) {
+                0.82
+            } else if (175.0..625.0).contains(&x) && y <= curved_bottom(x) + 10.0 {
+                0.83
+            } else {
+                0.25
+            }
+        })?;
+
+        let refined = refine(&grid, &photo)?.expect("visible ends bracket the overscan");
+        for i in 0..grid.width {
+            let [x, y] = refined.get(i, grid.height - 1);
+            assert!((y - slanted_bottom(x)).abs() < 1.0);
+            assert_eq!(
+                refined.get(i, grid.height / 2),
+                grid.get(i, grid.height / 2)
+            );
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn does_not_infer_a_hidden_edge_from_only_one_visible_end() -> Result<()> {
+        let grid = grid(curved_bottom);
+        let photo = photo(|x, y| {
+            if !(LEFT..=RIGHT).contains(&x) || y < TOP {
+                0.25
+            } else if y <= slanted_bottom(x) {
+                0.82
+            } else if x >= 175.0 && y <= curved_bottom(x) + 10.0 {
+                0.83
+            } else {
+                0.25
+            }
+        })?;
+        assert!(refine(&grid, &photo)?.is_none());
+
+        Ok(())
+    }
+
+    #[test]
+    fn preserves_a_supported_bowed_edge_just_outside_the_predicted_boundary() -> Result<()> {
+        let bottom = |x: f64| {
+            let middle = ((x - 170.0).min(630.0 - x) / 230.0).max(0.0);
+            slanted_bottom(x) + 25.0 * (middle * std::f64::consts::FRAC_PI_2).sin()
+        };
+        let grid = grid(|x| bottom(x) - 6.0);
+        let photo = photo(|x, y| {
+            if (LEFT..=RIGHT).contains(&x) && (TOP..=bottom(x)).contains(&y) {
+                0.82
+            } else {
+                0.25
+            }
+        })?;
         assert!(refine(&grid, &photo)?.is_none());
 
         Ok(())

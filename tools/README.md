@@ -102,8 +102,10 @@ the input is always protected.
 
 After dewarping, the scanner can trim a strip of background or a backing sheet
 that the predicted boundary includes. It only adjusts the nearby margin when a
-straight edge has consistent support across the photo; ambiguous edges keep
-the original dewarping.
+straight edge has consistent support. If two light sheets meet with nearly no
+contrast, the scanner can also use two visible ends of the edge, provided the
+middle looks like paper on both sides and does not already have a supported
+outer edge. Ambiguous edges keep the original dewarping.
 
 When the backward map compresses part of a photo, the renderer samples an
 area scaled to the local stretch in each direction. This reduces moiré and
