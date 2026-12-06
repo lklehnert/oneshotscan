@@ -214,6 +214,7 @@ pub fn clean(
         follow_optical_edge(samples, row, &mut anchors, band, unit, &mut edits);
         follow_paper_seam(row, &mut anchors, band, unit, &mut edits);
         follow_thin_edge(samples, row, &mut anchors, thickness, unit, &mut edits);
+        follow_mixed_edge(samples, row, &anchors, thickness, unit, &mut edits);
     }
 
     let mut cleaned = vec![false; corrected.len()];
@@ -222,6 +223,114 @@ pub fn clean(
         cleaned[index] = true;
     }
     cleaned
+}
+
+fn follow_mixed_edge<'a>(
+    backdrop: &[Exterior],
+    row: impl Fn(usize) -> EdgeRow<'a>,
+    anchors: &[Option<Spill>],
+    thickness: usize,
+    unit: usize,
+    edits: &mut Vec<(usize, Rgb)>,
+) {
+    let cap = (thickness * 6).div_ceil(1000).max(5 * unit);
+    let candidates: Vec<_> = backdrop
+        .iter()
+        .enumerate()
+        .map(|(line, exterior)| mixed_spill(row(line), exterior.near?, cap, unit))
+        .collect();
+
+    // Resampling can smear the silhouette across a few pixels. Require the
+    // same exterior-to-paper transition over several neighboring rays.
+    let radius = (candidates.len() / 180).max(4);
+    for (line, candidate) in candidates.iter().enumerate() {
+        let Some(spill) = candidate else { continue };
+        if anchors[line].is_some() {
+            continue;
+        }
+
+        let start = line.saturating_sub(radius);
+        let end = (line + radius + 1).min(candidates.len());
+        let agrees = |other: &&Option<Spill>| {
+            other.is_some_and(|other| {
+                spill.depth.abs_diff(other.depth) <= 2 * unit
+                    && gap(spill.outside, other.outside) < 0.13
+            })
+        };
+        let before = candidates[start..line].iter().filter(agrees).count();
+        let after = candidates[line + 1..end].iter().filter(agrees).count();
+        if before + after < radius || before.min(after) < radius / 3 {
+            continue;
+        }
+
+        let row = row(line);
+        for depth in 0..spill.depth {
+            edits.push((row.index(depth), spill.paper));
+        }
+    }
+}
+
+fn mixed_spill(row: EdgeRow<'_>, outside: Rgb, cap: usize, unit: usize) -> Option<Spill> {
+    let index = |depth| row.index(depth);
+    // Measure clean paper past the transition, not its antialiased tail.
+    let reference = cap + 3 * unit..cap + 6 * unit;
+    let raw_paper = mean(reference.clone(), &index, row.raw);
+    let paper = mean(reference.clone(), &index, row.lit);
+    let [pr, pg, pb] = paper;
+    if pr.min(pg).min(pb) < 0.81
+        || pr.max(pg).max(pb) - pr.min(pg).min(pb) > 0.11
+        || gap(outside, raw_paper) < 0.12
+        || reference
+            .clone()
+            .any(|d| !row.support[index(d)] || gap(row.raw[index(d)], raw_paper) > 0.042)
+    {
+        return None;
+    }
+
+    // Use the observed backing color, not simply a dark-to-light gradient:
+    // printed rules, colored trim and shadows need not mix toward it.
+    let direction: Rgb = std::array::from_fn(|c| outside[c] - raw_paper[c]);
+    let magnitude = direction.iter().map(|d| d * d).sum::<f32>();
+    let chroma = direction.into_iter().fold(f32::MIN, f32::max)
+        - direction.into_iter().fold(f32::MAX, f32::min);
+    if chroma < 0.095 {
+        return None;
+    }
+
+    let mixture = |depth| {
+        let pixel = row.raw[index(depth)];
+        let fraction = (0..3)
+            .map(|c| (pixel[c] - raw_paper[c]) * direction[c])
+            .sum::<f32>()
+            / magnitude;
+        let predicted = std::array::from_fn(|c| raw_paper[c] + fraction * direction[c]);
+        (fraction, gap(pixel, predicted))
+    };
+    let (initial, residual) = mixture(0);
+    if !(0.21..=1.28).contains(&initial) || residual > 0.038 {
+        return None;
+    }
+
+    let mut previous = initial;
+    for depth in 1..=cap {
+        let (fraction, residual) = mixture(depth);
+        if residual > 0.038 || fraction > previous + 0.07 {
+            return None;
+        }
+
+        if fraction <= 0.13 {
+            let stable = (depth..depth + 3 * unit).all(|d| gap(row.lit[index(d)], paper) <= 0.062);
+            return stable.then_some(Spill {
+                depth,
+                paper,
+                outside,
+            });
+        }
+
+        previous = fraction;
+    }
+
+    None
 }
 
 fn follow_optical_edge<'a>(
@@ -746,6 +855,48 @@ mod tests {
                 side.dimensions(w, h).0
             ]
         })
+    }
+
+    #[test]
+    fn removes_a_soft_colored_silhouette_without_erasing_colored_trim() {
+        let (w, h) = (800, 1000);
+        let paper = [0.94; 3];
+        let blue = [0.22, 0.41, 0.61];
+        let warm = [0.61, 0.41, 0.22];
+        let fractions = [0.58, 0.49, 0.35, 0.27, 0.15, 0.06, 0.02];
+        let mut raw = vec![paper; w * h];
+        let support = vec![true; w * h];
+        let mut backdrop = SIDES.map(|side| vec![Exterior::default(); side.dimensions(w, h).0]);
+
+        for line in 40..960 {
+            let right = &mut backdrop[1][line];
+            right.near = Some(blue);
+            let left = &mut backdrop[0][line];
+            // Same depth and contrast, but the exterior does not match the trim.
+            left.near = Some(warm);
+
+            for (depth, fraction) in fractions.into_iter().enumerate() {
+                let mixed = std::array::from_fn(|c| paper[c] + fraction * (blue[c] - paper[c]));
+                for side in [Side::Left, Side::Right] {
+                    raw[side.index(line, depth, w, h)] = mixed;
+                }
+            }
+        }
+
+        let mut lit = raw.clone();
+        let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
+        for line in 55..945 {
+            for depth in 0..w {
+                let pixel = Side::Right.index(line, depth, w, h);
+                assert_eq!(changed[pixel], depth < 5);
+                assert!(gap(lit[pixel], if depth < 5 { paper } else { raw[pixel] }) < 1e-6);
+            }
+            for depth in 0..fractions.len() {
+                let pixel = Side::Left.index(line, depth, w, h);
+                assert!(!changed[pixel]);
+                assert_eq!(lit[pixel], raw[pixel]);
+            }
+        }
     }
 
     #[test]

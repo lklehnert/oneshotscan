@@ -8,6 +8,7 @@ mod pdf;
 mod print_panel;
 mod progress;
 mod raster;
+mod rule_geometry;
 mod structure_geometry;
 mod text_geometry;
 

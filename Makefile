@@ -25,7 +25,7 @@ MODELS := $(MODEL_DIR)/uvdoc.onnx $(MODEL_DIR)/mbd.onnx
 TRAIN_OUTPUTS := $(MODELS) $(MODEL_DIR)/training.json
 TRAIN_REQUIREMENTS := tools/training-requirements.txt tools/training-torch-requirements.txt
 TRAIN_SOURCES := $(wildcard tools/train*.py) tools/export-models.py $(TRAIN_REQUIREMENTS)
-RUST_SOURCES := $(wildcard src/*.rs) build.rs Cargo.toml Cargo.lock Makefile tools/check-static.sh
+RUST_SOURCES := $(shell find src -name '*.rs' -type f) build.rs Cargo.toml Cargo.lock Makefile tools/check-static.sh
 
 # Deliberately isolate the native pkg-config lookup from system shared OpenCV.
 NATIVE_ENV = PKG_CONFIG_LIBDIR="$(NATIVE)/opencv/lib/pkgconfig" \

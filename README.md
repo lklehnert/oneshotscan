@@ -23,6 +23,7 @@ a time, not bound pages or book spreads.
 | [![Color print with bent sides and uneven shading](docs/examples/bent-color-print-input.jpg)](docs/examples/bent-color-print-input.jpg) | [![Scan of the bent color print](docs/examples/bent-color-print-scan.png)](docs/examples/bent-color-print-scan.png) |
 | [![Illustrated sheet with strongly curved side edges](docs/examples/curved-edge-input.jpg)](docs/examples/curved-edge-input.jpg) | [![Scan of the illustrated sheet](docs/examples/curved-edge-scan.png)](docs/examples/curved-edge-scan.png) |
 | [![Loose print with text columns on warped paper](docs/examples/warped-column-print-input.jpg)](docs/examples/warped-column-print-input.jpg) | [![Scan of the warped column print](docs/examples/warped-column-print-scan.png)](docs/examples/warped-column-print-scan.png) |
+| [![Newspaper page with a vertical fold and uneven light](docs/examples/folded-newspaper-input.png)](docs/examples/folded-newspaper-input.png) | [![Scan of the folded newspaper page](docs/examples/folded-newspaper-scan.png)](docs/examples/folded-newspaper-scan.png) |
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 

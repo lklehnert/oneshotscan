@@ -1,5 +1,7 @@
-//! Correct a missed outer paper edge when the photograph supports a straight
-//! boundary, even if a backing sheet hides the middle. Keep ambiguous edges.
+//! Correct the model's outer paper edges where the photograph supports a
+//! boundary. Keep ambiguous edges, including gaps over similar backing paper.
+
+mod trace;
 
 use anyhow::Result;
 use opencv::{core::Vec3f, prelude::*};
@@ -111,11 +113,19 @@ pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<G
     let mut result = None;
     for side in [Side::Top, Side::Bottom, Side::Left, Side::Right] {
         let current = result.as_ref().unwrap_or(grid);
-        let Some(line) = find_edge(current, &photo, side, unit) else {
+        let candidate = if let Some(line) = find_edge(current, &photo, side, unit) {
+            apply(current, side, |_, edge, inward| {
+                line.offset(edge, inward).max(0.0)
+            })
+        } else if matches!(side, Side::Left | Side::Right) {
+            let Some(trace) = trace::find(current, &photo, side, unit) else {
+                continue;
+            };
+            apply(current, side, |along, _, _| trace.at(along))
+        } else {
             continue;
         };
 
-        let candidate = apply(current, side, line);
         if candidate.validate().is_ok() {
             result = Some(candidate);
         }
@@ -398,7 +408,7 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
     selected.into_iter().map(|(_, peak)| peak).collect()
 }
 
-fn apply(grid: &Grid, side: Side, line: Line) -> Grid {
+fn apply(grid: &Grid, side: Side, offset: impl Fn(f64, Xy, Xy) -> f64) -> Grid {
     let mut result = grid.clone();
     let vertical = matches!(side, Side::Top | Side::Bottom);
     let length = if vertical { grid.width } else { grid.height };
@@ -407,7 +417,7 @@ fn apply(grid: &Grid, side: Side, line: Line) -> Grid {
     for i in 0..length {
         let along = unit_position(i, length);
         let (edge, inward, _) = side.ray(grid, along);
-        let offset = line.offset(edge, inward).max(0.0);
+        let offset = offset(along, edge, inward);
 
         for j in 0..cross {
             let depth = unit_position(j, cross);
@@ -618,6 +628,83 @@ mod tests {
                 0.82
             } else {
                 0.25
+            }
+        })?;
+        assert!(refine(&grid, &photo)?.is_none());
+
+        Ok(())
+    }
+
+    #[test]
+    fn traces_a_bowed_side_in_and_out_without_shifting_the_interior() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        let right = |y: f64| {
+            let t = (y - TOP) / (540.0 - TOP);
+            RIGHT + 19.0 * (2.0 * std::f64::consts::PI * t).sin()
+        };
+        let photo = photo(|x, y| {
+            if (TOP..=540.0).contains(&y) && (LEFT..=right(y)).contains(&x) {
+                0.81
+            } else {
+                0.30
+            }
+        })?;
+        let refined = refine(&grid, &photo)?.expect("visible bowed side should be traced");
+
+        for j in 3..grid.height - 3 {
+            let [x, y] = refined.get(grid.width - 1, j);
+            assert!((x - right(y)).abs() < 3.0, "boundary at {y}: {x}");
+            assert_eq!(refined.get(grid.width / 2, j), grid.get(grid.width / 2, j));
+        }
+        assert!(refined.validate().is_ok());
+
+        Ok(())
+    }
+
+    #[test]
+    fn extends_an_anchored_trace_across_similarly_bright_paper() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        let mut photo = photo(|_, _| 0.81)?;
+        for (i, pixel) in photo.data_typed_mut::<Vec3f>()?.iter_mut().enumerate() {
+            let (x, y) = ((i % 800) as f64, (i / 800) as f64);
+            let t = (y - TOP) / (540.0 - TOP);
+            let right = RIGHT + 19.0 * (std::f64::consts::TAU * t).sin();
+            if x > right {
+                *pixel = if (0.62..0.83).contains(&t) {
+                    Vec3f::from([0.832, 0.788, 0.832])
+                } else {
+                    Vec3f::from([0.30; 3])
+                };
+            }
+        }
+
+        let refined = refine(&grid, &photo)?.expect("visible ends anchor the side");
+        let [x, y] = refined.get(grid.width - 1, 32);
+        let expected = RIGHT + 19.0 * (std::f64::consts::TAU * (y - TOP) / (540.0 - TOP)).sin();
+        assert!((x - expected).abs() < 3.0, "boundary at {y}: {x}");
+
+        for pixel in photo.data_typed_mut::<Vec3f>()? {
+            if pixel[0] == 0.30 {
+                *pixel = Vec3f::from([0.832, 0.788, 0.832]);
+            }
+        }
+        assert!(refine(&grid, &photo)?.is_none());
+
+        Ok(())
+    }
+
+    #[test]
+    fn side_trace_does_not_follow_a_dark_vertical_line_on_paper() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        let photo = photo(|x, y| {
+            if (TOP..=540.0).contains(&y) && (LEFT..=740.0).contains(&x) {
+                if (707.0..=709.0).contains(&x) {
+                    0.15
+                } else {
+                    0.81
+                }
+            } else {
+                0.80
             }
         })?;
         assert!(refine(&grid, &photo)?.is_none());

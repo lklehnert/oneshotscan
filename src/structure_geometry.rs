@@ -11,6 +11,7 @@ use crate::{
     geometry::Grid,
     print_panel::{self, Observation, Panel},
     raster::unit_position,
+    rule_geometry,
     text_geometry::{cubic_fit, poly},
 };
 
@@ -93,6 +94,20 @@ pub fn refine(
         });
         if let Some(candidate) = candidate {
             return Ok(Some((candidate, true)));
+        }
+    }
+
+    if let Some(rules) = rule_geometry::detect(preview, w, h)? {
+        let candidate = print_panel::compose(grid, |u, v| {
+            [
+                rule_x
+                    .as_ref()
+                    .map_or(0.0, |guide| guide.displacement(v, u)),
+                rules.displacement(u, v),
+            ]
+        });
+        if let Some(candidate) = candidate {
+            return Ok(Some((candidate, false)));
         }
     }
 

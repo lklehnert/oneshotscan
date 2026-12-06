@@ -101,11 +101,13 @@ a custom location. Existing files are protected unless you pass `--overwrite`;
 the input is always protected.
 
 After dewarping, the scanner can trim a strip of background or a backing sheet
-that the predicted boundary includes. It only adjusts the nearby margin when a
-straight edge has consistent support. If two light sheets meet with nearly no
-contrast, the scanner can also use two visible ends of the edge, provided the
-middle looks like paper on both sides and does not already have a supported
-outer edge. Ambiguous edges keep the original dewarping.
+that the predicted boundary includes. It can also follow a curved side edge
+when a sustained color transition supports it along most of the page. That
+adjustment can move the boundary slightly inward or outward to avoid cutting
+into the paper. If two light sheets meet with nearly no contrast, the scanner
+can use two visible ends of a straight edge, provided the middle looks like
+paper on both sides and does not already have a supported outer edge.
+Uncertain sections of a curved edge fall back toward the predicted boundary.
 
 When the backward map compresses part of a photo, the renderer samples an
 area scaled to the local stretch in each direction. This reduces moiré and
@@ -124,8 +126,8 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 | `lighting-support.png` | White where valid pixels also project onto predicted paper. |
 | `edge-cleanup.png` | White where the final pass removed background or corrected a lighting seam at the page edge. |
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
-| `backward-map.npy` | Float64 `45 × 31 × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. |
-| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions (including `boundary_refinement_used` for margin trimming), support and edge cleanup counts. |
+| `backward-map.npy` | Float64 `H × W × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. Use `grid_hw` in `pipeline.json` for its dimensions. |
+| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions (including `boundary_refinement_used` for paper boundary adjustments), support and edge cleanup counts. |
 
 The full RGB gain map is kept in memory only when these artifacts are
 requested. Skipping it saves 12 bytes per output pixel without changing
@@ -144,9 +146,10 @@ both brightness and relative color. A wide panel can provide independent
 measurements of its two sides, so the scanner can correct changing width as
 well as bending. It tests the fit against withheld edge samples, and can also
 use nearby lines of text that agree on a local bend. These adjustments are
-limited to the interior of the page mapping. The final scan is rendered
-directly from the original photo in one resampling pass, with the page
-boundary held fixed.
+limited to the interior of the page mapping. On sparse forms, at least three
+nearby printed rules must agree before the scanner corrects local shear.
+The final scan is rendered directly from the original photo in one resampling
+pass.
 
 The final pass does not crop the page. It compares a narrow band at the scan
 edge with the backing in the original photo. It uses confirmed transitions

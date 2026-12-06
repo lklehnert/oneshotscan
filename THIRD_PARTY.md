@@ -52,7 +52,9 @@ JPEG-encoded for display without cropping or retouching.
 
 All inputs keep the framing of the published photos. The `-scan.png` files
 are direct oneshotscan outputs. Each pair is available under its source
-photo's license.
+photo's license for the dataset examples. The `folded-newspaper` pair was
+contributed for this README; the photographed newspaper content is not
+covered by the dataset licenses.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt
