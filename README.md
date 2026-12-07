@@ -25,6 +25,10 @@ a time, not bound pages or book spreads.
 | [![Loose print with text columns on warped paper](docs/examples/warped-column-print-input.jpg)](docs/examples/warped-column-print-input.jpg) | [![Scan of the warped column print](docs/examples/warped-column-print-scan.png)](docs/examples/warped-column-print-scan.png) |
 | [![Newspaper page with a vertical fold and uneven light](docs/examples/folded-newspaper-input.png)](docs/examples/folded-newspaper-input.png) | [![Scan of the folded newspaper page](docs/examples/folded-newspaper-scan.png)](docs/examples/folded-newspaper-scan.png) |
 
+The newspaper shows a sharp fold, rather than a smooth curl. The scan applies
+a local correction when several separated lines or edges show the same kink.
+Diagonal folds and folds without enough visible detail may still show through.
+
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 
 ## From photo to PDF in one command
