@@ -1,5 +1,7 @@
 //! Replace corroborated edge spill with nearby corrected paper, not a crop.
 
+mod margin;
+
 use anyhow::Result;
 use opencv::{
     core::{Mat, Vec3f},
@@ -19,6 +21,7 @@ const SIDES: [Side; 4] = [Side::Left, Side::Right, Side::Top, Side::Bottom];
 pub(crate) struct Exterior {
     masked: [Option<Rgb>; 2],
     near: Option<Rgb>,
+    closer: Option<Rgb>,
 }
 
 #[derive(Clone, Copy)]
@@ -126,6 +129,7 @@ pub fn exterior(grid: &Grid, source: &Mat, mask: &Mat, w: usize, h: usize) -> Re
                 Exterior {
                     masked: [probe(0.55, true), probe(1.1, true)],
                     near: probe(0.18, false),
+                    closer: probe(0.065, false),
                 }
             })
             .collect()
@@ -222,6 +226,7 @@ pub fn clean(
         corrected[index] = paper;
         cleaned[index] = true;
     }
+    margin::finish(raw, support, corrected, backdrop, w, h, &mut cleaned);
     cleaned
 }
 
@@ -237,7 +242,21 @@ fn follow_mixed_edge<'a>(
     let candidates: Vec<_> = backdrop
         .iter()
         .enumerate()
-        .map(|(line, exterior)| mixed_spill(row(line), exterior.near?, cap, unit))
+        .map(|(line, exterior)| {
+            let row = row(line);
+            exterior
+                .near
+                .and_then(|backing| mixed_spill(row, backing, cap, unit, false))
+                .or_else(|| {
+                    // A colored mark on a backing sheet may end before the
+                    // normal exterior probe. Check the closer sample for a
+                    // narrow fringe with a strong color signature.
+                    [exterior.closer, exterior.near]
+                        .into_iter()
+                        .flatten()
+                        .find_map(|backing| mixed_spill(row, backing, 3 * unit, unit, true))
+                })
+        })
         .collect();
 
     // Resampling can smear the silhouette across a few pixels. Require the
@@ -270,7 +289,13 @@ fn follow_mixed_edge<'a>(
     }
 }
 
-fn mixed_spill(row: EdgeRow<'_>, outside: Rgb, cap: usize, unit: usize) -> Option<Spill> {
+fn mixed_spill(
+    row: EdgeRow<'_>,
+    outside: Rgb,
+    cap: usize,
+    unit: usize,
+    narrow: bool,
+) -> Option<Spill> {
     let index = |depth| row.index(depth);
     // Measure clean paper past the transition, not its antialiased tail.
     let reference = cap + 3 * unit..cap + 6 * unit;
@@ -293,7 +318,8 @@ fn mixed_spill(row: EdgeRow<'_>, outside: Rgb, cap: usize, unit: usize) -> Optio
     let magnitude = direction.iter().map(|d| d * d).sum::<f32>();
     let chroma = direction.into_iter().fold(f32::MIN, f32::max)
         - direction.into_iter().fold(f32::MAX, f32::min);
-    if chroma < 0.095 {
+    let minimum_chroma = if narrow { 0.14 } else { 0.095 };
+    if chroma < minimum_chroma {
         return None;
     }
 
@@ -306,20 +332,34 @@ fn mixed_spill(row: EdgeRow<'_>, outside: Rgb, cap: usize, unit: usize) -> Optio
         let predicted = std::array::from_fn(|c| raw_paper[c] + fraction * direction[c]);
         (fraction, gap(pixel, predicted))
     };
+    let cast = |depth| {
+        let color = row.lit[index(depth)];
+        let delta: Rgb = std::array::from_fn(|c| color[c] - paper[c]);
+        delta.into_iter().fold(f32::MIN, f32::max) - delta.into_iter().fold(f32::MAX, f32::min)
+    };
+    if narrow && (cast(0) < 0.065 || gap(row.lit[index(0)], paper) < 0.065) {
+        return None;
+    }
+
+    let residual_limit = if narrow { 0.043 } else { 0.038 };
+    let paper_limit = if narrow { 0.080 } else { 0.062 };
     let (initial, residual) = mixture(0);
-    if !(0.21..=1.28).contains(&initial) || residual > 0.038 {
+    if !(0.21..=1.28).contains(&initial) || residual > residual_limit {
         return None;
     }
 
     let mut previous = initial;
     for depth in 1..=cap {
         let (fraction, residual) = mixture(depth);
-        if residual > 0.038 || fraction > previous + 0.07 {
+        if residual > residual_limit || fraction > previous + 0.07 {
             return None;
         }
 
-        if fraction <= 0.13 {
-            let stable = (depth..depth + 3 * unit).all(|d| gap(row.lit[index(d)], paper) <= 0.062);
+        let paper_fraction = if narrow { 0.10 } else { 0.13 };
+        let still_colored = narrow && fraction > 0.015 && cast(depth) > 0.055;
+        if fraction <= paper_fraction && !still_colored {
+            let stable =
+                (depth..depth + 3 * unit).all(|d| gap(row.lit[index(d)], paper) <= paper_limit);
             return stable.then_some(Spill {
                 depth,
                 paper,
@@ -566,7 +606,7 @@ fn follow_thin_edge<'a>(
     let cap = (thickness * 12).div_ceil(1000);
     let length = backdrop.len();
     let mut repairs = Vec::with_capacity(length);
-    let mut seam_anchors = vec![false; length];
+    let mut seam_anchors = vec![None; length];
     for (line, sample) in backdrop.iter().enumerate() {
         let existing = anchors[line].is_some();
         let candidate = (!existing)
@@ -575,8 +615,11 @@ fn follow_thin_edge<'a>(
         if let Some(Repair::Spill(spill, true)) = candidate {
             anchors[line] = Some(spill);
         }
-        if let Some(Repair::MaskSeam { mixed: 0, .. }) = candidate {
-            seam_anchors[line] = true;
+        if let Some(Repair::MaskSeam {
+            depth, mixed: 0, ..
+        }) = candidate
+        {
+            seam_anchors[line] = Some(depth);
         }
 
         repairs.push(candidate);
@@ -614,15 +657,22 @@ fn follow_thin_edge<'a>(
                 paper,
                 mixed,
             }) => {
-                // A single antialiased fringe pixel can be darker than the
-                // paper. Allow it only next to proven gain-only repairs.
-                if mixed > 0 {
+                // A wider mask gap or mixed fringe must run alongside other
+                // rows that already match exposed paper in the photo.
+                if mixed > 0 || depth > 4 * unit {
                     let radius = (length / 65).max(4);
                     let start = line.saturating_sub(radius);
                     let end = (line + radius + 1).min(length);
                     if seam_anchors[start..end]
                         .iter()
-                        .filter(|&&value| value)
+                        .flatten()
+                        .filter(|&&other| {
+                            if mixed > 0 {
+                                other <= 4 * unit
+                            } else {
+                                other > 4 * unit && other.abs_diff(depth) <= 3 * unit
+                            }
+                        })
                         .count()
                         < 3
                     {
@@ -713,7 +763,7 @@ fn thin_repair(
 fn mask_seam(row: EdgeRow<'_>, depth: usize, unit: usize) -> Option<Repair> {
     let index = |d| row.index(d);
     let reference = depth..depth + 4 * unit;
-    if depth > 4 * unit
+    if depth > 7 * unit
         || (0..depth).any(|d| row.support[index(d)])
         || reference.clone().any(|d| !row.support[index(d)])
     {
@@ -721,9 +771,23 @@ fn mask_seam(row: EdgeRow<'_>, depth: usize, unit: usize) -> Option<Repair> {
     }
 
     let raw = mean(reference.clone(), &index, row.raw);
+    if depth > 4 * unit
+        && (0..depth).any(|d| {
+            let rgb = row.raw[index(d)];
+            rgb.into_iter().fold(f32::NEG_INFINITY, f32::max)
+                - rgb.into_iter().fold(f32::INFINITY, f32::min)
+                > 0.06
+        })
+    {
+        return None;
+    }
     let matches_paper = |d| gap(row.raw[index(d)], raw) <= 0.04;
     let mixed = (0..depth).take_while(|&d| !matches_paper(d)).count();
-    if mixed > unit || mixed == depth || (mixed..depth).any(|d| !matches_paper(d)) {
+    if mixed > unit
+        || (mixed > 0 && depth > 4 * unit)
+        || mixed == depth
+        || (mixed..depth).any(|d| !matches_paper(d))
+    {
         return None;
     }
     if (0..mixed).any(|d| {
@@ -851,6 +915,7 @@ mod tests {
                 Exterior {
                     masked: [Some(color); 2],
                     near: None,
+                    closer: None,
                 };
                 side.dimensions(w, h).0
             ]
@@ -897,6 +962,35 @@ mod tests {
                 assert_eq!(lit[pixel], raw[pixel]);
             }
         }
+    }
+
+    #[test]
+    fn checks_nearby_backing_for_a_short_colored_fringe() {
+        let (w, h) = (800, 1000);
+        let paper = [0.94; 3];
+        let blue = [0.22, 0.41, 0.61];
+        let mut raw = vec![paper; w * h];
+        let support = vec![true; w * h];
+        let mut backdrop = SIDES.map(|side| vec![Exterior::default(); side.dimensions(w, h).0]);
+        for x in 150..620 {
+            backdrop[2][x].near = Some(paper);
+            backdrop[2][x].closer = Some(blue);
+
+            for (depth, fraction) in [0.51, 0.29, 0.08].into_iter().enumerate() {
+                let color = std::array::from_fn(|c| paper[c] + fraction * (blue[c] - paper[c]));
+                for side in [Side::Top, Side::Bottom] {
+                    raw[side.index(x, depth, w, h)] = color;
+                }
+            }
+        }
+        let mut output = raw.clone();
+        let changed = clean(&raw, &support, &mut output, &backdrop, w, h);
+        assert!(changed[400] && changed[w + 400]);
+        assert!(!changed[2 * w + 400]);
+        assert_eq!(
+            output[Side::Bottom.index(400, 0, w, h)],
+            raw[Side::Bottom.index(400, 0, w, h)]
+        );
     }
 
     #[test]
@@ -1075,14 +1169,17 @@ mod tests {
             let start = y * w;
             raw[start] = [0.55; 3];
             raw[start + 1] = [0.56; 3];
-            lit[start..start + 2].copy_from_slice(&raw[start..start + 2]);
-            support[start..start + 2].fill(false);
+            let depth = if y < 660 { 2 } else { 6 };
+            lit[start..start + depth].copy_from_slice(&raw[start..start + depth]);
+            support[start..start + depth].fill(false);
         }
 
         let changed = clean(&raw, &support, &mut lit, &backdrop, w, h);
-        assert_eq!(changed.into_iter().filter(|&value| value).count(), 80);
-        let row = &lit[650 * w..650 * w + 3];
-        assert!(row[0][0] > 0.90 && row[1][0] > row[0][0]);
-        assert_eq!(row[2], [0.95; 3]);
+        assert_eq!(changed.into_iter().filter(|&value| value).count(), 160);
+        for y in [650, 670] {
+            let row = &lit[y * w..y * w + 7];
+            assert!(row[0][0] > 0.90 && row[1][0] > row[0][0]);
+            assert_eq!(row[6], [0.95; 3]);
+        }
     }
 }

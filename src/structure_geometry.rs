@@ -103,7 +103,13 @@ pub fn refine(
                 rule_x
                     .as_ref()
                     .map_or(0.0, |guide| guide.displacement(v, u)),
-                rules.displacement(u, v),
+                rules.displacement(
+                    u,
+                    v,
+                    rule_y
+                        .as_ref()
+                        .map_or(0.0, |guide| guide.displacement(u, v)),
+                ),
             ]
         });
         if let Some(candidate) = candidate {

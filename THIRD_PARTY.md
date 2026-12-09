@@ -36,7 +36,7 @@ Burie, Joseph Chazalon, Mickaël Coustaty, Sébastien Eskenazi, Muhammad Muzzami
 Luqman, Maroua Mehri, Nibal Nayef, Jean-Marc Ogier, Sophea Prum, and Marçal
 Rusiñol for *ICDAR2015 Competition on Smartphone Document Capture and OCR*.
 
-The six remaining photos are examples from the pinned [DocRes input
+Six photos are examples from the pinned [DocRes input
 directory][DocRes photos], provided by Jiaxin Zhang and the DocRes authors
 under the repository's [MIT license][DocRes]. They were resized and
 JPEG-encoded for display without cropping or retouching.
@@ -50,11 +50,15 @@ JPEG-encoded for display without cropping or retouching.
 | `curved-edge-input.jpg` | `input/208_in.png` |
 | `warped-column-print-input.jpg` | `input/218_in.png` |
 
-All inputs keep the framing of the published photos. The `-scan.png` files
-are direct oneshotscan outputs. Each pair is available under its source
-photo's license for the dataset examples. The `folded-newspaper` pair was
-contributed for this README; the photographed newspaper content is not
-covered by the dataset licenses.
+The `folded-newspaper`, `crumpled-placeholder`, `accordion-folded-printout`,
+`cross-folded-printout`, `overlapping-printouts`, and `newspaper-overlap`
+photos were contributed for this README. The printout photos and
+`newspaper-overlap` were resized and stripped of camera metadata. Writing on
+a background sheet in `newspaper-overlap-input.jpg` was blurred. The dataset
+licenses apply to their respective example pairs.
+
+The inputs keep the framing of the source photos. The `-scan.png` files
+are direct oneshotscan outputs.
 
 [UVDoc]: licenses/LICENSE-UVDoc.txt
 [DocRes]: licenses/LICENSE-DocRes.txt

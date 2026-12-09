@@ -1,3 +1,5 @@
+mod glare;
+
 use anyhow::{Result, ensure};
 use opencv::{
     core::{self, Mat, Point, Size, Vec3f},
@@ -23,6 +25,7 @@ pub fn classical(
     width: usize,
     height: usize,
     record_gain: bool,
+    folded: bool,
 ) -> Result<Correction> {
     ensure!(
         width.min(height) >= 5,
@@ -72,8 +75,30 @@ pub fn classical(
 
     let target = srgb_to_linear(0.97);
     let dark_floor = target / BASE_GAIN_LIMIT;
-    let deep_shade =
-        connected_shadow_anchors(raw, &linear, &envelope, support, center, width, dark_floor)?;
+    // A verified fold can put the two faces under differently colored light.
+    // The wider tolerances still require connected paper and printed strokes.
+    let color = ShadowColor {
+        center,
+        deviation: if folded { 0.8 } else { 0.45 },
+        step: if folded { 0.24 } else { 0.14 },
+        follow_text: folded,
+    };
+    let mut deep_shade =
+        connected_shadow_anchors(raw, &linear, &envelope, support, color, width, dark_floor)?;
+    if folded && width.max(height) > 1200 {
+        if let Some(preview) =
+            preview_shadow_anchors(raw, support, color, width, height, dark_floor)?
+        {
+            if let Some(existing) = &mut deep_shade {
+                for (anchor, preview) in existing.iter_mut().zip(preview) {
+                    *anchor |= preview;
+                }
+            } else {
+                deep_shade = Some(preview);
+            }
+        }
+    }
+    let preserve_highlights = folded && deep_shade.is_some();
     let deep_shade_distance = deep_shade
         .as_ref()
         .map(|shade| nearest_seeds(shade, width, height));
@@ -119,7 +144,14 @@ pub fn classical(
                 BASE_GAIN_LIMIT + trust * (DEEP_SHADOW_GAIN_LIMIT - BASE_GAIN_LIMIT)
             });
 
-        let gain = light.map(|value| (target / value.max(1e-6)).min(gain_limit));
+        let mut gain = light.map(|value| (target / value.max(1e-6)).min(gain_limit));
+        if preserve_highlights {
+            // Compress the brightest colors together before encoding, so gains
+            // above the normal limit don't clip individual RGB channels.
+            let brightest = (0..3).map(|c| linear[i][c] * gain[c]).fold(0.0, f32::max);
+            let scale = highlight_scale(brightest);
+            gain = gain.map(|value| value * scale);
+        }
         result.image[i] = std::array::from_fn(|c| linear_to_srgb(linear[i][c] * gain[c]));
 
         if let Some(recorded) = &mut result.gain {
@@ -127,7 +159,20 @@ pub fn classical(
         }
     }
 
+    if preserve_highlights {
+        glare::restore(&mut result, raw, support, width, height)?;
+    }
+
     Ok(result)
+}
+
+fn highlight_scale(brightest: f32) -> f32 {
+    const START: f32 = 0.84;
+    let excess = brightest - START;
+    if excess <= 0.0 {
+        return 1.0;
+    }
+    (START + (1.0 - START) * excess / (excess + 1.0 - START)) / brightest
 }
 
 fn smoothstep(value: f32) -> f32 {
@@ -145,12 +190,93 @@ struct ShadowCell {
     chroma: Rgb,
 }
 
+#[derive(Clone, Copy)]
+struct ShadowColor {
+    center: Rgb,
+    deviation: f32,
+    step: f32,
+    follow_text: bool,
+}
+
+fn preview_shadow_anchors(
+    raw: &[Rgb],
+    support: &[bool],
+    color: ShadowColor,
+    width: usize,
+    height: usize,
+    dark_floor: f32,
+) -> Result<Option<Vec<bool>>> {
+    // At higher output sizes, stroke connectivity can change even though the
+    // scene is the same. Check the fold's paper anchors at a fixed scale too.
+    let scale = 1200.0 / width.max(height) as f64;
+    let (w, h) = (
+        (width as f64 * scale).round() as usize,
+        (height as f64 * scale).round() as usize,
+    );
+    let mut pixels = Vec::with_capacity(w * h);
+    let mut valid = Vec::with_capacity(w * h);
+    for y in 0..h {
+        for x in 0..w {
+            let x0 = x * width / w;
+            let x1 = (x + 1) * width / w;
+            let y0 = y * height / h;
+            let y1 = (y + 1) * height / h;
+            let mut rgb = [0.0; 3];
+            let mut count = 0;
+            for row in y0..y1 {
+                for i in row * width + x0..row * width + x1 {
+                    if support[i] {
+                        count += 1;
+                        for (sum, value) in rgb.iter_mut().zip(raw[i]) {
+                            *sum += value;
+                        }
+                    }
+                }
+            }
+
+            pixels.push(rgb.map(|c| c / count.max(1) as f32));
+            valid.push(2 * count > (x1 - x0) * (y1 - y0));
+        }
+    }
+
+    if !valid.iter().any(|&inside| inside) {
+        return Ok(None);
+    }
+
+    let linear: Vec<_> = pixels.iter().map(|rgb| rgb.map(srgb_to_linear)).collect();
+    let envelope = estimate_envelope(
+        &linear,
+        &valid,
+        w,
+        h,
+        envelope_window(w.min(h), 0.018),
+        envelope_window(w.min(h), 0.009),
+    )?;
+    let Some(anchors) =
+        connected_shadow_anchors(&pixels, &linear, &envelope, &valid, color, w, dark_floor)?
+    else {
+        return Ok(None);
+    };
+
+    // Transfer only the confidence in the paper. Keep the fine-resolution
+    // light estimate and exclude any ink or unsupported pixels inside a cell.
+    let mut result = vec![false; raw.len()];
+    for (i, accepted) in result.iter_mut().enumerate() {
+        let x = ((i % width + 1) * w - 1) / width;
+        let y = ((i / width + 1) * h - 1) / height;
+        *accepted = support[i]
+            && anchors[y * w + x]
+            && (0..3).all(|c| srgb_to_linear(raw[i][c]) >= 0.8 * envelope[y * w + x][c]);
+    }
+    Ok(result.iter().any(|&anchor| anchor).then_some(result))
+}
+
 fn connected_shadow_anchors(
     raw: &[Rgb],
     linear: &[Rgb],
     envelope: &[Rgb],
     support: &[bool],
-    center: Rgb,
+    color: ShadowColor,
     width: usize,
     dark_floor: f32,
 ) -> Result<Option<Vec<bool>>> {
@@ -179,7 +305,7 @@ fn connected_shadow_anchors(
         }
 
         let chroma = log_chroma(value);
-        if (0..3).any(|c| (chroma[c] - center[c]).abs() > 0.45) {
+        if (0..3).any(|c| (chroma[c] - color.center[c]).abs() > color.deviation) {
             continue;
         }
 
@@ -204,7 +330,7 @@ fn connected_shadow_anchors(
     let mut visited = vec![false; cells.len()];
     let mut queue = std::collections::VecDeque::new();
     for (i, cell) in cells.iter_mut().enumerate() {
-        if !reliable(*cell) {
+        if cell.samples == 0 {
             continue;
         }
 
@@ -212,7 +338,7 @@ fn connected_shadow_anchors(
         cell.minimum /= n;
         cell.log_luma /= n;
         cell.chroma = cell.chroma.map(|c| c / n);
-        if cell.minimum >= dark_floor {
+        if reliable(*cell) && cell.minimum >= dark_floor {
             visited[i] = true;
             queue.push_back(i);
         }
@@ -232,7 +358,7 @@ fn connected_shadow_anchors(
             if !visited[j]
                 && reliable(cells[j])
                 && (cells[i].log_luma - cells[j].log_luma).abs() <= 0.36
-                && (0..3).all(|c| (cells[i].chroma[c] - cells[j].chroma[c]).abs() <= 0.14)
+                && (0..3).all(|c| (cells[i].chroma[c] - cells[j].chroma[c]).abs() <= color.step)
             {
                 queue.push_back(j);
                 visited[j] = true;
@@ -248,12 +374,17 @@ fn connected_shadow_anchors(
         return Ok(None);
     }
 
+    let centers = shadow_strokes(raw, width, height, window)?;
     let mut strokes = vec![0; cells.len()];
-    for (x, y) in shadow_strokes(raw, width, height, window)? {
+    for &(x, y) in &centers {
         strokes[cell_at(y * width + x)] += 1;
     }
 
-    let coherent = coherent_shadow_regions(&cells, &visited, &strokes, cols, rows);
+    let mut coherent = coherent_shadow_regions(&cells, &visited, &strokes, cols, rows);
+    if color.follow_text && coherent.iter().any(|&confirmed| confirmed) {
+        let text = text_rows(centers, window, cols * rows, |x, y| cell_at(y * width + x));
+        follow_shadow_text(&cells, &mut coherent, &text, cols, rows);
+    }
     let mut any = false;
     for (i, dark) in candidates.iter_mut().enumerate() {
         *dark &= coherent[cell_at(i)];
@@ -385,6 +516,80 @@ fn coherent_shadow_regions(
     }
 
     coherent
+}
+
+// Strokes aligned in rows support shaded paper even if individual cells
+// contain too much print to connect to the bright side on their own.
+fn text_rows(
+    mut strokes: Vec<(usize, usize)>,
+    window: usize,
+    cells: usize,
+    cell_at: impl Fn(usize, usize) -> usize,
+) -> Vec<bool> {
+    strokes.sort_unstable_by_key(|&(_, y)| y);
+    let mut text = vec![false; cells];
+    let dy = (window / 7).max(1);
+    for &(x, y) in &strokes {
+        let first = strokes.partition_point(|&(_, row)| row < y.saturating_sub(dy));
+        let last = strokes.partition_point(|&(_, row)| row <= y + dy);
+        let aligned = strokes[first..last]
+            .iter()
+            .filter(|&&(col, _)| col.abs_diff(x) <= 3 * window);
+        if aligned.count() >= 4 {
+            text[cell_at(x, y)] = true;
+        }
+    }
+    text
+}
+
+fn follow_shadow_text(
+    cells: &[ShadowCell],
+    coherent: &mut [bool],
+    text: &[bool],
+    cols: usize,
+    rows: usize,
+) {
+    // Limit propagation to cells that still contain matching paper samples.
+    // Nearby text rows permit a small gap in the detected strokes.
+    let mut queue: std::collections::VecDeque<_> = coherent
+        .iter()
+        .enumerate()
+        .filter_map(|(i, &confirmed)| confirmed.then_some(i))
+        .collect();
+    while let Some(i) = queue.pop_front() {
+        let (x, y) = (i % cols, i / cols);
+        for j in [
+            (x > 0).then(|| i - 1),
+            (x + 1 < cols).then_some(i + 1),
+            (y > 0).then(|| i - cols),
+            (y + 1 < rows).then_some(i + cols),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            let a = cells[i];
+            let b = cells[j];
+            if coherent[j]
+                || b.dark * 6 < b.area
+                || b.samples * 100 < b.area * 28
+                || (a.log_luma - b.log_luma).abs() > 0.24
+                || (0..3).any(|c| (a.chroma[c] - b.chroma[c]).abs() > 0.17)
+            {
+                continue;
+            }
+
+            let (x, y) = (j % cols, j / cols);
+            let staggered = (y.saturating_sub(2)..=(y + 2).min(rows - 1))
+                .filter(|&r| {
+                    (x.saturating_sub(1)..=(x + 1).min(cols - 1)).any(|c| text[r * cols + c])
+                })
+                .count();
+            if staggered >= 2 {
+                coherent[j] = true;
+                queue.push_back(j);
+            }
+        }
+    }
 }
 
 struct LightGrid {
@@ -735,6 +940,45 @@ mod tests {
     use super::*;
 
     #[test]
+    fn extends_shadow_through_shaded_text_without_crossing_a_color_boundary() {
+        let (cols, rows) = (8, 8);
+        let mut cells = vec![
+            ShadowCell {
+                area: 100,
+                samples: 36,
+                dark: 30,
+                minimum: 0.06,
+                log_luma: -2.0,
+                chroma: [0.3, 0.0, -0.3]
+            };
+            cols * rows
+        ];
+        let mut coherent = vec![false; cells.len()];
+        coherent[3 * cols + 1] = true;
+        let mut text = vec![false; cells.len()];
+        for y in 2..6 {
+            for x in 2..cols {
+                text[y * cols + x] = true;
+                if x >= 5 {
+                    cells[y * cols + x].chroma = [-0.3, 0.0, 0.3];
+                }
+            }
+        }
+        let mut unsupported = coherent.clone();
+        follow_shadow_text(
+            &cells,
+            &mut unsupported,
+            &vec![false; cols * rows],
+            cols,
+            rows,
+        );
+        assert_eq!(unsupported, coherent);
+        follow_shadow_text(&cells, &mut coherent, &text, cols, rows);
+        assert!(coherent[3 * cols + 4]);
+        assert!(!coherent[3 * cols + 5]);
+    }
+
+    #[test]
     fn feature_transform_matches_brute_force_with_reference_ties() {
         for bits in 1..(1 << 9) {
             let mask: Vec<_> = (0..9).map(|i| bits & (1 << i) != 0).collect();
@@ -758,9 +1002,9 @@ mod tests {
         raw[0] = [1.0; 3];
         support[0] = false;
 
-        let result = classical(&raw, &support, 10, 10, true)?;
+        let result = classical(&raw, &support, 10, 10, true, false)?;
         let gain = result.gain.as_ref().unwrap();
-        let lean = classical(&raw, &support, 10, 10, false)?;
+        let lean = classical(&raw, &support, 10, 10, false, false)?;
 
         assert!(lean.gain.is_none());
         assert_eq!(lean.image, result.image);
@@ -823,7 +1067,7 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
         let gain = result.gain.as_ref().unwrap();
         let paper = 300 * width + 468;
         let ink = 300 * width + 463;
@@ -831,6 +1075,45 @@ mod tests {
         assert!(result.image[paper].iter().all(|&c| c > 0.94));
         assert!(result.image[ink].iter().all(|&c| c < 0.42));
         assert!(!result.paper[ink]);
+        Ok(())
+    }
+
+    #[test]
+    fn supported_fold_corrects_colored_shadow_with_headroom_for_highlights() -> Result<()> {
+        let (width, height) = (480, 640);
+        let mut raw = Vec::with_capacity(width * height);
+        for y in 0..height {
+            for x in 0..width {
+                let t = x as f32 / (width - 1) as f32;
+                let light = 0.42 * (-2.45 * t).exp();
+                let cast = 0.67 * smoothstep((t - 0.53) / 0.40);
+                let ink = x % 14 < 2 && y % 15 < 8;
+                let reflectance = if ink { 0.08 } else { 1.0 };
+                raw.push(
+                    [cast.exp(), 1.0, (-cast).exp()]
+                        .map(|channel| linear_to_srgb(channel * reflectance * light)),
+                );
+            }
+        }
+
+        let support = vec![true; raw.len()];
+        let regular = classical(&raw, &support, width, height, false, false)?;
+        let folded = classical(&raw, &support, width, height, true, true)?;
+        let paper = 300 * width + 468;
+        let ink = 300 * width + 463;
+        assert!(
+            folded.image[paper][2] > regular.image[paper][2] + 0.15,
+            "regular={:?}, folded={:?}",
+            regular.image[paper],
+            folded.image[paper]
+        );
+        assert!(folded.image[paper].iter().all(|&channel| channel > 0.91));
+        assert!(folded.image[ink].iter().all(|&channel| channel < 0.42));
+        assert!(!folded.paper[ink]);
+
+        assert_eq!(highlight_scale(0.7), 1.0);
+        let peak = |value| value * highlight_scale(value);
+        assert!(peak(0.99) < peak(1.35) && peak(1.35) < peak(2.0) && peak(2.0) < 1.0);
         Ok(())
     }
 
@@ -851,7 +1134,7 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
         let gain = result.gain.as_ref().unwrap();
         let dark_print = 300 * width + 390;
         assert!(gain[dark_print][0] <= BASE_GAIN_LIMIT);
@@ -900,7 +1183,7 @@ mod tests {
             }
         }
 
-        let result = classical(&raw, &vec![true; raw.len()], width, height, true)?;
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
         let gain = result.gain.as_ref().unwrap();
         let mean_error = |mask: &[bool]| {
             let (mut sum, mut n) = (0.0, 0);

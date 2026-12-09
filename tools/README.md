@@ -109,6 +109,13 @@ can use two visible ends of a straight edge, provided the middle looks like
 paper on both sides and does not already have a supported outer edge.
 Uncertain sections of a curved edge fall back toward the predicted boundary.
 
+When a sharp fold protrudes at matching positions on opposite edges against
+a dark background, the scanner traces those tips before rendering. Other
+continuous edges of the sheet can also be recovered. An exposed corner can
+anchor a short section of the front sheet where light paper overlaps it.
+The measured paper strip can contribute to relighting even where the
+model mask stopped short.
+
 When the backward map compresses part of a photo, the renderer samples an
 area scaled to the local stretch in each direction. This reduces moiré and
 broken strokes on fine print at smaller output sizes. The renderer keeps the
@@ -127,7 +134,7 @@ For pipeline diagnostics, add `--artifacts DIR` with a new directory name:
 | `edge-cleanup.png` | White where the final pass removed background or corrected a lighting seam at the page edge. |
 | `illumination.npy` | Float32 `H × W × 3` linear-RGB effective transmission before edge cleanup, the reciprocal of the applied gain. `1` is no change; values above `1` represent darkening. This is not a lux measurement. |
 | `backward-map.npy` | Float64 `H × W × 2` grid of `(x, y)` pixel centers in the EXIF-oriented original, including page endpoints. Use `grid_hw` in `pipeline.json` for its dimensions. |
-| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions (including `boundary_refinement_used` for paper boundary adjustments), support and edge cleanup counts. |
+| `pipeline.json` | Inference device, dimensions, rotation, geometry refinement decisions (including `boundary_refinement_used` for paper boundary adjustments and `crease_refinement_used` for sharp-fold adjustments), support and edge cleanup counts. |
 
 The full RGB gain map is kept in memory only when these artifacts are
 requested. Skipping it saves 12 bytes per output pixel without changing
@@ -147,7 +154,58 @@ measurements of its two sides, so the scanner can correct changing width as
 well as bending. It tests the fit against withheld edge samples, and can also
 use nearby lines of text that agree on a local bend. These adjustments are
 limited to the interior of the page mapping. On sparse forms, at least three
-nearby printed rules must agree before the scanner corrects local shear.
+nearby printed rules must agree before the scanner corrects local shear. Their
+measurements take precedence where the rules provide support, while the other
+structural guides still control the rest of the scan.
+After boundary refinement, three overlapping long rules can remove
+small residual waves if their measured displacements agree. This
+adjustment keeps the page outline fixed.
+On ruled forms, consecutive exposed edge samples can recover a narrow
+top or bottom margin clipped by the predicted contour. The scanner can
+also use the shared side of a printed frame, the parallel ends of a
+barcode, and agreement between rows of a small text block to refine
+the interior geometry.
+
+A separate local adjustment looks for sharp kinks along printed rules or panel
+edges in both orientations. It requires three separated traces that agree on
+the fold location and checks that the kink predicts held-out samples better
+than a smooth curve. Straight printed edges help limit the correction between
+the detected kinks. Across a verified vertical fold, nearby strips of text
+provide finer alignment when their row spacing agrees on both sides.
+Isolated lines can also guide a small asymmetric correction when the glyph
+baselines support the same kink in separate sets of letters. That fit uses
+the already refined mesh and does not resample the final image. Repeated
+glyph shapes of similar size can also reveal horizontal compression. A
+width adjustment requires agreement across several rows and is limited
+to the supported section of the crease. A body-text pass compares
+glyph baseline profiles on both sides of the fold. It corrects residual
+vertical offsets where several successive lines match through the crease
+and stops where their alignment breaks at a gutter. For isolated lines
+near the lower edge, a vertical contrast filter compares printed strokes
+on both sides of the fold. Agreement between the two profiles can support
+small shifts and changes in character height. The displacement fades to
+zero at the page edge. Where compressed glyphs touch, the scanner also
+measures the spacing of vertical ink edges. It uses both flanks as a
+reference and checks the estimate on separate sets of rows. The
+horizontal correction stays consistent across the paragraph to avoid
+tilting its letters. In the supported band, a final comparison of
+individual lines can also correct local changes in their height.
+For repeated lines on a verified fold, a higher-resolution pass checks
+the lean of both edges of an upright stroke. It also compares the upper
+and lower edges of the letter bodies with the surrounding text and adjusts
+local widening or narrowing when independent rows agree.
+A verified fold
+also allows a wider color difference between connected areas of exposed and
+shaded paper. When the darker paper is supported by printed strokes, the
+relighting pass compresses highlights to retain detail under the stronger
+gains. Aligned strokes can extend an already confirmed shadow through
+densely printed areas when the neighboring paper has a similar color.
+Where paper is unusually bright and ink is measurably weaker than in
+nearby lines, the scanner restores some stroke contrast and strengthens
+the resolved ink cores. The paper anchors
+are also checked at preview resolution for larger outputs, while the gain
+still uses the full-resolution paper samples.
+
 The final scan is rendered directly from the original photo in one resampling
 pass.
 
@@ -156,5 +214,7 @@ edge with the backing in the original photo. It uses confirmed transitions
 along an edge to fill gaps where individual rows lack reliable mask or
 backing samples. When an uncorrected strip already matches the nearby paper
 in the raw scan, it transfers the local illumination gain instead of
-replacing the paper texture. Ambiguous edges, such as print that reaches the
-edge of the paper, are left alone when the evidence is insufficient.
+replacing the paper texture. A nearby sample behind the page can also
+identify a thin colored fringe where a mark on the backing ends close to
+the paper edge. Ambiguous edges, such as print that reaches the edge of
+the paper, are left alone when the evidence is insufficient.

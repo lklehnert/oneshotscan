@@ -15,6 +15,11 @@ a time, not bound pages or book spreads.
 
 | Original photo | oneshotscan |
 | :---: | :---: |
+| [![Heavily crumpled printout with intersecting wrinkles](docs/examples/crumpled-placeholder-input.jpg)](docs/examples/crumpled-placeholder-input.jpg) | [![Scan of the heavily crumpled printout](docs/examples/crumpled-placeholder-scan.png)](docs/examples/crumpled-placeholder-scan.png) |
+| [![Printout with two sharp accordion folds](docs/examples/accordion-folded-printout-input.jpg)](docs/examples/accordion-folded-printout-input.jpg) | [![Scan of the accordion-folded printout](docs/examples/accordion-folded-printout-scan.png)](docs/examples/accordion-folded-printout-scan.png) |
+| [![Printout with intersecting vertical and horizontal folds](docs/examples/cross-folded-printout-input.jpg)](docs/examples/cross-folded-printout-input.jpg) | [![Scan of the cross-folded printout](docs/examples/cross-folded-printout-scan.png)](docs/examples/cross-folded-printout-scan.png) |
+| [![Folded printout on top of two other sheets](docs/examples/overlapping-printouts-input.jpg)](docs/examples/overlapping-printouts-input.jpg) | [![Scan from the photo of the overlapping printouts](docs/examples/overlapping-printouts-scan.png)](docs/examples/overlapping-printouts-scan.png) |
+| [![Newspaper page lying over other papers with an uneven cut edge](docs/examples/newspaper-overlap-input.jpg)](docs/examples/newspaper-overlap-input.jpg) | [![Scan of the overlapping newspaper page](docs/examples/newspaper-overlap-scan.png)](docs/examples/newspaper-overlap-scan.png) |
 | [![Loose color print photographed under uneven light](docs/examples/color-layout-input.jpg)](docs/examples/color-layout-input.jpg) | [![Scan of the color print](docs/examples/color-layout-scan.png)](docs/examples/color-layout-scan.png) |
 | [![Curled printout photographed in uneven light](docs/examples/curled-printout-input.jpg)](docs/examples/curled-printout-input.jpg) | [![Scan of the curled printout](docs/examples/curled-printout-scan.png)](docs/examples/curled-printout-scan.png) |
 | [![Loose printout with a visibly wavy upper edge](docs/examples/wavy-printout-input.jpg)](docs/examples/wavy-printout-input.jpg) | [![Scan of the wavy printout](docs/examples/wavy-printout-scan.png)](docs/examples/wavy-printout-scan.png) |
@@ -25,9 +30,14 @@ a time, not bound pages or book spreads.
 | [![Loose print with text columns on warped paper](docs/examples/warped-column-print-input.jpg)](docs/examples/warped-column-print-input.jpg) | [![Scan of the warped column print](docs/examples/warped-column-print-scan.png)](docs/examples/warped-column-print-scan.png) |
 | [![Newspaper page with a vertical fold and uneven light](docs/examples/folded-newspaper-input.png)](docs/examples/folded-newspaper-input.png) | [![Scan of the folded newspaper page](docs/examples/folded-newspaper-scan.png)](docs/examples/folded-newspaper-scan.png) |
 
-The newspaper shows a sharp fold, rather than a smooth curl. The scan applies
-a local correction when several separated lines or edges show the same kink.
-Diagonal folds and folds without enough visible detail may still show through.
+In the folded newspaper example, the center crease bends the printed lines and
+puts one side of the page in warm shadow. The scanner uses several printed edges to
+straighten the crease and recover the shaded paper. Repeated lines of text help
+align the smaller print across the fold. Some distortion remains around the
+crease, and diagonal folds can still be visible.
+
+When sheets overlap, the scan can include parts of neighboring pages or
+the background near the edges.
 
 [Photo credits and reuse terms](THIRD_PARTY.md#readme-photographs)
 

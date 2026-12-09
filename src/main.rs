@@ -1,4 +1,5 @@
 mod boundary_geometry;
+mod crease_geometry;
 mod device;
 mod edge_cleanup;
 mod geometry;
@@ -116,6 +117,7 @@ struct Receipt {
     text_refinement_used: bool,
     structure_refinement_used: bool,
     boundary_refinement_used: bool,
+    crease_refinement_used: bool,
     minimum_cell_jacobian: f64,
     valid_pixels: usize,
     lighting_support_pixels: usize,
@@ -227,7 +229,7 @@ fn run(mut args: Args) -> Result<()> {
     );
 
     let source = float_rgb(&photo)?;
-    let (grid, text_refinement_used, structure_refinement_used) =
+    let (grid, mut text_refinement_used, structure_refinement_used) =
         match text_geometry::refine(&grid, &source, width, height)? {
             Some(text_geometry::Refinement::Text(refined)) => (refined, true, false),
             Some(text_geometry::Refinement::Structure { grid, text_used }) => {
@@ -236,12 +238,33 @@ fn run(mut args: Args) -> Result<()> {
             None => (grid, false, false),
         };
     let boundary = boundary_geometry::refine(&grid, &source)?;
-    let boundary_refinement_used = boundary.is_some();
-    let grid = boundary.unwrap_or(grid);
+    let mut boundary_refinement_used = boundary.is_some();
+    let (grid, visible_edges) = boundary.map_or(
+        (grid, boundary_geometry::VisibleEdges::default()),
+        |boundary| (boundary.grid, boundary.visible),
+    );
+    let crease = crease_geometry::refine(&grid, &source, width, height)?;
+    let crease_refinement_used = crease.is_some();
+    let grid = match crease {
+        Some(grid) => grid,
+        None if structure_refinement_used => {
+            if let Some(grid) = rule_geometry::residual::refine(&grid, &source, width, height)? {
+                let margin = boundary_geometry::recover_margins(&grid, &source)?;
+                boundary_refinement_used |= margin.is_some();
+                let mut grid = margin.unwrap_or(grid);
+                text_refinement_used |=
+                    text_geometry::refine_outer_text(&mut grid, &source, width, height)?;
+                rule_geometry::residual::refine_header(grid, &source, width, height)?
+            } else {
+                grid
+            }
+        }
+        None => grid,
+    };
     let jacobian = grid.validate()?;
 
     progress.update(ScanStep::Render);
-    let raw = render(&grid, &source, &source_mask, width, height)?;
+    let raw = render(&grid, &source, &source_mask, width, height, visible_edges)?;
 
     progress.update(ScanStep::Relight);
     let mut correction = illumination::classical(
@@ -250,6 +273,7 @@ fn run(mut args: Args) -> Result<()> {
         width,
         height,
         args.artifacts.is_some(),
+        crease_refinement_used,
     )?;
     let backdrop = edge_cleanup::exterior(&grid, &source, &source_mask, width, height)?;
     let cleaned = edge_cleanup::clean(
@@ -314,6 +338,7 @@ fn run(mut args: Args) -> Result<()> {
         text_refinement_used,
         structure_refinement_used,
         boundary_refinement_used,
+        crease_refinement_used,
         minimum_cell_jacobian: jacobian,
         valid_pixels: raw.valid.iter().filter(|&&v| v).count(),
         lighting_support_pixels: raw.paper.iter().filter(|&&v| v).count(),
@@ -382,7 +407,14 @@ fn float_rgb(photo: &Mat) -> Result<Mat> {
     Ok(result)
 }
 
-fn render(grid: &Grid, source: &Mat, mask: &Mat, width: usize, height: usize) -> Result<Raw> {
+fn render(
+    grid: &Grid,
+    source: &Mat,
+    mask: &Mat,
+    width: usize,
+    height: usize,
+    visible_edges: boundary_geometry::VisibleEdges,
+) -> Result<Raw> {
     let photo = RenderSource {
         width: source.cols() as usize,
         height: source.rows() as usize,
@@ -416,7 +448,8 @@ fn render(grid: &Grid, source: &Mat, mask: &Mat, width: usize, height: usize) ->
 
             raw.image.push(rgb);
             raw.valid.push(inside);
-            raw.paper.push(paper);
+            raw.paper
+                .push(paper || inside && visible_edges.contains(u, v));
         }
     }
     Ok(raw)
@@ -533,11 +566,25 @@ mod tests {
                 points: vec![[start, 0.0], [end, 0.0], [start, 4.0], [end, 4.0]],
             };
 
-            let reduced = render(&grid, &source, &mask, 6, 5)?;
+            let reduced = render(
+                &grid,
+                &source,
+                &mask,
+                6,
+                5,
+                boundary_geometry::VisibleEdges::default(),
+            )?;
             assert!(reduced.image.iter().all(|&rgb| rgb == [0.5; 3]));
             assert!(reduced.paper.iter().all(|&paper| paper));
 
-            let full = render(&grid, &source, &mask, 11, 5)?;
+            let full = render(
+                &grid,
+                &source,
+                &mask,
+                11,
+                5,
+                boundary_geometry::VisibleEdges::default(),
+            )?;
             let start = start as usize;
             assert_eq!(full.image[0], pixels[start].0);
             assert_eq!(full.image[1], pixels[start + 1].0);
@@ -559,7 +606,14 @@ mod tests {
             points: vec![[1.0, 0.0], [5.0, 0.0], [1.0, 4.0], [5.0, 4.0]],
         };
 
-        let raw = render(&grid, &source, &mask, 3, 5)?;
+        let raw = render(
+            &grid,
+            &source,
+            &mask,
+            3,
+            5,
+            boundary_geometry::VisibleEdges::default(),
+        )?;
         assert!(raw.paper.iter().all(|&paper| paper));
         assert_eq!(raw.image[0], [1.0; 3]);
         assert_eq!(raw.image[1], [0.8; 3]);
@@ -584,7 +638,14 @@ mod tests {
             points: vec![[-1.0, 0.0], [1.0, 0.0], [-1.0, 1.0], [1.0, 1.0]],
         };
 
-        let raw = render(&grid, &source, &mask, 5, 2)?;
+        let raw = render(
+            &grid,
+            &source,
+            &mask,
+            5,
+            2,
+            boundary_geometry::VisibleEdges::default(),
+        )?;
         assert_eq!(
             raw.valid,
             [

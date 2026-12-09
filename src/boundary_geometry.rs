@@ -1,6 +1,8 @@
 //! Correct the model's outer paper edges where the photograph supports a
 //! boundary. Keep ambiguous edges, including gaps over similar backing paper.
 
+mod junctions;
+mod silhouette;
 mod trace;
 
 use anyhow::Result;
@@ -102,7 +104,28 @@ impl Line {
     }
 }
 
-pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<Grid>> {
+pub struct Refinement {
+    pub grid: Grid,
+    pub visible: VisibleEdges,
+}
+
+#[derive(Clone, Copy, Default)]
+pub struct VisibleEdges([bool; 4]);
+
+impl VisibleEdges {
+    pub fn contains(self, u: f64, v: f64) -> bool {
+        let [top, bottom, left, right] = self.0;
+        // The narrow strip just inside a measured edge is paper even when
+        // the model mask stops short. At uncertain corners defer to the mask.
+        let across = (u >= 0.015 || left) && (u <= 0.985 || right);
+        let along = (v >= 0.015 || top) && (v <= 0.985 || bottom);
+        let strip = 0.025;
+        ((top && v <= strip || bottom && v >= 1.0 - strip) && across)
+            || ((left && u <= strip || right && u >= 1.0 - strip) && along)
+    }
+}
+
+pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<Refinement>> {
     let photo = Luminance {
         pixels: source.data_typed()?,
         width: source.cols() as usize,
@@ -114,14 +137,14 @@ pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<G
     for side in [Side::Top, Side::Bottom, Side::Left, Side::Right] {
         let current = result.as_ref().unwrap_or(grid);
         let candidate = if let Some(line) = find_edge(current, &photo, side, unit) {
-            apply(current, side, |_, edge, inward| {
+            apply(current, side, MARGIN_DEPTH, |_, edge, inward| {
                 line.offset(edge, inward).max(0.0)
             })
         } else if matches!(side, Side::Left | Side::Right) {
             let Some(trace) = trace::find(current, &photo, side, unit) else {
                 continue;
             };
-            apply(current, side, |along, _, _| trace.at(along))
+            apply(current, side, MARGIN_DEPTH, |along, _, _| trace.at(along))
         } else {
             continue;
         };
@@ -131,6 +154,37 @@ pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<G
         }
     }
 
+    if let Some((grid, visible)) = silhouette::refine(result.as_ref().unwrap_or(grid), &photo, unit)
+    {
+        return Ok(Some(Refinement { grid, visible }));
+    }
+
+    Ok(result.map(|grid| Refinement {
+        grid,
+        visible: VisibleEdges::default(),
+    }))
+}
+
+pub fn recover_margins(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<Grid>> {
+    let photo = Luminance {
+        pixels: source.data_typed()?,
+        width: source.cols() as usize,
+        height: source.rows() as usize,
+    };
+    let unit = (photo.width.max(photo.height) as f64 / 1700.0).max(0.7);
+    let mut result = None;
+    for side in [Side::Top, Side::Bottom] {
+        let current = result.as_ref().unwrap_or(grid);
+        if let Some(trace) = trace::recover_margin(current, &photo, side, unit) {
+            let candidate = apply(current, side, 0.095, |u, _, _| trace.at(u));
+            if candidate.validate().is_ok() {
+                result = Some(candidate);
+            }
+        }
+    }
+    if let Some(recovered) = junctions::refine(result.as_ref().unwrap_or(grid), &photo, unit) {
+        result = Some(recovered);
+    }
     Ok(result)
 }
 
@@ -408,7 +462,7 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
     selected.into_iter().map(|(_, peak)| peak).collect()
 }
 
-fn apply(grid: &Grid, side: Side, offset: impl Fn(f64, Xy, Xy) -> f64) -> Grid {
+fn apply(grid: &Grid, side: Side, margin: f64, offset: impl Fn(f64, Xy, Xy) -> f64) -> Grid {
     let mut result = grid.clone();
     let vertical = matches!(side, Side::Top | Side::Bottom);
     let length = if vertical { grid.width } else { grid.height };
@@ -421,13 +475,13 @@ fn apply(grid: &Grid, side: Side, offset: impl Fn(f64, Xy, Xy) -> f64) -> Grid {
 
         for j in 0..cross {
             let depth = unit_position(j, cross);
-            if depth >= MARGIN_DEPTH {
+            if depth >= margin {
                 break;
             }
 
             // Move the existing grid only near the margin, with zero derivative
             // where the correction rejoins the untouched interior.
-            let t = 1.0 - depth / MARGIN_DEPTH;
+            let t = 1.0 - depth / margin;
             let weight = t * t * (3.0 - 2.0 * t);
             let (x, y) = match side {
                 Side::Top => (i, j),
@@ -459,6 +513,10 @@ fn dot([x, y]: Xy, [a, b]: Xy) -> f64 {
 mod tests {
     use super::*;
     use opencv::core::{self, Mat, Scalar};
+
+    fn refine(grid: &Grid, photo: &Mat) -> Result<Option<Grid>> {
+        Ok(super::refine(grid, photo)?.map(|boundary| boundary.grid))
+    }
 
     const LEFT: f64 = 80.0;
     const RIGHT: f64 = 720.0;
@@ -500,6 +558,146 @@ mod tests {
         }
 
         Ok(photo)
+    }
+
+    #[test]
+    fn locates_fold_tip_at_the_intersection_of_two_observed_arms() -> Result<()> {
+        let right = |y: f64| {
+            683.0
+                + if y < 299.0 {
+                    0.67 * (y - 299.0)
+                } else {
+                    -0.16 * (y - 299.0)
+                }
+        };
+        let image = photo(|x, y| {
+            if (70.0..=540.0).contains(&y) && x >= LEFT && x <= right(y) {
+                0.78
+            } else {
+                0.21
+            }
+        })?;
+        let (width, height) = (37, 97);
+        let predicted = Grid {
+            width,
+            height,
+            points: (0..height)
+                .flat_map(|i| {
+                    (0..width).map(move |j| {
+                        let v = unit_position(i, height);
+                        let u = unit_position(j, width);
+                        let y = TOP + v * (540.0 - TOP);
+                        let t = y - 302.0;
+                        let rounded = 683.0 + 0.255 * t - 0.415 * (t * t + 14.0_f64.powi(2)).sqrt();
+                        [LEFT + u * (rounded - LEFT), y]
+                    })
+                })
+                .collect(),
+        };
+        let recovered = recover_margins(&predicted, &image)?.expect("visible arms of the crease");
+        let p = recovered
+            .points
+            .chunks_exact(width)
+            .map(|p| p[width - 1])
+            .max_by(|a, b| a[0].total_cmp(&b[0]))
+            .unwrap();
+        assert!((p[0] - 683.0).hypot(p[1] - 299.0) < 2.8, "tip {p:?}");
+        assert_eq!(recovered.sample(0.50, 0.50), predicted.sample(0.50, 0.50));
+        assert!(recovered.validate()? > 0.0);
+        Ok(())
+    }
+
+    #[test]
+    fn recovers_small_exposed_offsets_on_top_and_bottom_margins() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        let image = photo(|x, y| {
+            let top = if (180.0..450.0).contains(&x) {
+                63.0
+            } else {
+                TOP
+            };
+            let bottom = if (505.0..650.0).contains(&x) {
+                546.0
+            } else {
+                540.0
+            };
+            if (LEFT..=RIGHT).contains(&x) && (top..=bottom).contains(&y) {
+                0.79
+            } else {
+                0.34
+            }
+        })?;
+        let recovered = recover_margins(&grid, &image)?.expect("independently exposed margins");
+        assert!(recovered.sample(0.40, 0.0)[1] < 65.0);
+        assert!(recovered.sample(0.76, 1.0)[1] > 544.0);
+        assert_eq!(recovered.sample(0.5, 0.5), grid.sample(0.5, 0.5));
+        assert_eq!(recovered.sample(1.0, 1.0), grid.sample(1.0, 1.0));
+        Ok(())
+    }
+
+    #[test]
+    fn recovers_both_ends_of_a_fold_in_dark_surroundings() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        let tip = |x: f64| (1.0 - ((x - 400.0) / 40.0).abs()).max(0.0);
+        let folded = |both: bool| {
+            photo(|x, y| {
+                let top = 65.0 - 17.0 * tip(x);
+                let bottom = 545.0 + if both { 16.0 * tip(x) } else { 0.0 };
+                if (LEFT - 4.0..=RIGHT + 4.0).contains(&x) && (top..=bottom).contains(&y) {
+                    0.42
+                } else {
+                    0.08
+                }
+            })
+        };
+        let image = folded(true)?;
+        let refined = refine(&grid, &image)?.expect("visible tips on opposite edges");
+        assert!((refined.sample(0.5, 0.0)[1] - 48.0).abs() < 3.0);
+        assert!((refined.sample(0.5, 1.0)[1] - 561.0).abs() < 3.0);
+        assert!((refined.sample(0.5, 0.5)[1] - 305.0).abs() < 1e-8);
+        let one_tip = folded(false)?;
+        let photo = Luminance {
+            pixels: one_tip.data_typed()?,
+            width: 800,
+            height: 620,
+        };
+        assert!(silhouette::refine(&grid, &photo, 0.7).is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn follows_a_front_corner_only_as_far_as_the_overlap_is_supported() -> Result<()> {
+        let grid = grid(|_| 540.0);
+        for difference in [0.07, 0.0] {
+            let image = photo(|x, y| {
+                let tip = (1.0 - ((x - 400.0) / 40.0).abs()).max(0.0);
+                if (86.0..=724.0).contains(&x)
+                    && (65.0 - 17.0 * tip..=545.0 + 16.0 * tip).contains(&y)
+                {
+                    0.45
+                } else if (75.0..86.0).contains(&x) && (77.0..=545.0).contains(&y) {
+                    0.45 - difference
+                } else {
+                    0.08
+                }
+            })?;
+            let photo = Luminance {
+                pixels: image.data_typed()?,
+                width: 800,
+                height: 620,
+            };
+            let (refined, visible) =
+                silhouette::refine(&grid, &photo, 0.7).expect("two exposed fold tips");
+            let upper = refined.sample(0.0, 0.15)[0];
+            if difference > 0.0 {
+                assert!((upper - 86.0).abs() < 1.5, "boundary at {upper}");
+            } else {
+                assert!((upper - LEFT).abs() < 1e-8);
+            }
+            assert!((refined.sample(0.0, 0.48)[0] - LEFT).abs() < 1e-8);
+            assert!(!visible.contains(0.0, 0.15));
+        }
+        Ok(())
     }
 
     #[test]

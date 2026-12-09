@@ -93,6 +93,123 @@ pub(super) fn find(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) ->
     Some(Trace { offsets, unit })
 }
 
+pub(super) fn recover_margin(
+    grid: &Grid,
+    photo: &Luminance<'_>,
+    side: Side,
+    unit: f64,
+) -> Option<Trace> {
+    let offsets: [Option<f64>; PROBES] = std::array::from_fn(|i| {
+        let (edge, inward, _) = side.ray(grid, position(i));
+        let samples: [_; 2 * PROFILE_RADIUS + 17] = std::array::from_fn(|j| {
+            let distance = j as f64 - (13 + PROFILE_RADIUS) as f64;
+            rgb(photo, advance(edge, inward, distance * unit))
+        });
+        (0..=17)
+            .filter_map(|j| {
+                let response = response(&samples[j..j + 2 * PROFILE_RADIUS])?;
+                let distance = j as f64 - 13.0;
+                (response.strong >= 0.38 && response.centered >= 0.25).then_some((
+                    response.strong + 0.45 * response.centered - 0.016 * distance.abs(),
+                    distance,
+                ))
+            })
+            .max_by(|a, b| a.0.total_cmp(&b.0))
+            .map(|(_, distance)| distance)
+    });
+
+    // An exposed run can prove that the current grid cuts into the paper.
+    // Nearby probes must see the same sustained color step. An ambiguous
+    // stretch over another sheet keeps the original prediction.
+    let mut accepted = [None; PROBES];
+    for i in 2..PROBES - 2 {
+        let Some(value) = offsets[i].filter(|&v| v <= -2.0) else {
+            continue;
+        };
+        let matching: Vec<_> = offsets[i - 2..=i + 2]
+            .iter()
+            .flatten()
+            .copied()
+            .filter(|&v| (v - value).abs() <= 2.5)
+            .collect();
+        if matching.len() >= 4 {
+            accepted[i] =
+                Some((matching.iter().sum::<f64>() / matching.len() as f64 + 0.8).min(0.0));
+        }
+    }
+
+    let mut last: Option<(usize, f64)> = None;
+    for i in 0..PROBES {
+        if let Some(b) = accepted[i] {
+            if let Some((j, a)) = last {
+                if i - j <= 5 && (b - a).abs() < 3.0 {
+                    for (k, slot) in accepted.iter_mut().enumerate().take(i).skip(j + 1) {
+                        *slot = Some(a + (b - a) * (k - j) as f64 / (i - j) as f64);
+                    }
+                }
+            }
+            last = Some((i, b));
+        }
+    }
+    if accepted
+        .iter()
+        .filter(|v| v.is_some_and(|d| d < -2.0))
+        .count()
+        < PROBES / 10
+    {
+        return None;
+    }
+    let offsets = std::array::from_fn(|i| {
+        let first = i.saturating_sub(3);
+        let last = (i + 3).min(PROBES - 1);
+        let sum = (first..=last)
+            .map(|j| (4 - i.abs_diff(j)) as f64 * accepted[j].unwrap_or(0.0))
+            .sum::<f64>();
+        let corners = (i.min(PROBES - 1 - i) as f64 / 5.0).min(1.0);
+        sum * corners / 16.0
+    });
+    Some(Trace { offsets, unit })
+}
+
+pub(super) fn junction_sample(
+    photo: &Luminance<'_>,
+    edge: Xy,
+    inward: Xy,
+    unit: f64,
+    radius: i32,
+) -> Option<f64> {
+    let samples: Vec<_> = (-radius - PROFILE_RADIUS as i32..=radius + PROFILE_RADIUS as i32)
+        .map(|d| rgb(photo, advance(edge, inward, f64::from(d) * unit)))
+        .collect();
+    let vote = |offset: i32| {
+        if offset.abs() > radius {
+            return None;
+        }
+        let j = (offset + radius) as usize;
+        let response = response(&samples[j..j + 2 * PROFILE_RADIUS])?;
+        let c = j + PROFILE_RADIUS;
+        let (outer, inner) = (samples[c - 1]?, samples[c + 1]?);
+        let step = (0..3)
+            .map(|k| (outer[k] - inner[k]).powi(2))
+            .sum::<f64>()
+            .sqrt();
+        (response.strong >= 0.38 && response.centered >= 0.23).then_some(
+            0.52 * response.centered + 0.15 * response.strong + step
+                - 0.035 * f64::from(offset.abs()),
+        )
+    };
+    let (i, score) = (-radius..=radius)
+        .filter_map(|i| vote(i).map(|score| (i, score)))
+        .max_by(|a, b| a.1.total_cmp(&b.1))?;
+    let fraction = match (vote(i - 1), vote(i + 1)) {
+        (Some(a), Some(b)) if a + b < 2.0 * score => {
+            (0.5 * (a - b) / (a + b - 2.0 * score)).clamp(-0.5, 0.5)
+        }
+        _ => 0.0,
+    };
+    Some((f64::from(i) + fraction) * unit)
+}
+
 fn follow(
     responses: &[[Response; WIDTH]; PROBES],
     anchors: Option<&[Option<usize>; PROBES]>,

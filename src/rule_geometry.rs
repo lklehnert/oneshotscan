@@ -1,5 +1,7 @@
 //! Neighboring hairline rules can reveal residual shear on sparse forms.
 
+pub(crate) mod residual;
+
 use anyhow::Result;
 use opencv::{
     core::{self, Mat, Point, Scalar},
@@ -34,11 +36,12 @@ pub struct Rules {
 }
 
 impl Rules {
-    pub fn displacement(&self, u: f64, v: f64) -> f64 {
+    pub fn displacement(&self, u: f64, v: f64, fallback: f64) -> f64 {
         let (x, y) = (u * self.w, v * self.h);
         let mut offsets = 0.0;
         let mut weights = 0.0;
         let mut support: f64 = 0.0;
+        let mut coverage: f64 = 0.0;
 
         for rule in &self.rules {
             let distance = (y - rule.y) / (0.045 * self.h);
@@ -48,12 +51,16 @@ impl Rules {
             offsets += weight * rule.offset(x) * fade;
             weights += weight;
             support = support.max(weight);
+            coverage = coverage.max(weight * fade);
         }
 
         let edge = (u.min(1.0 - u) / 0.035).min(1.0) * (v.min(1.0 - v) / 0.06).min(1.0);
         let broad = support * offsets / weights.max(1e-12);
         let (local, local_support) = self.frame_displacement(x, y);
-        edge * (broad * (1.0 - local_support) + local * local_support) / self.h
+        // Preserve the other guide where the printed rules have no evidence.
+        let coverage = local_support + (1.0 - local_support) * coverage;
+        let measured = (broad * (1.0 - local_support) + local * local_support) / self.h;
+        edge * measured + (1.0 - edge * coverage) * fallback
     }
 
     fn frame_displacement(&self, x: f64, y: f64) -> (f64, f64) {
@@ -178,8 +185,38 @@ fn candidates(
     min_width: usize,
     min_offset: f64,
 ) -> Result<Vec<Rule>> {
+    Ok(traces(preview, w, h, min_width)?
+        .iter()
+        .filter_map(|trace| {
+            fit(
+                &trace.samples,
+                trace.left,
+                trace.right,
+                h as f64,
+                min_offset,
+            )
+        })
+        .collect())
+}
+
+struct Trace {
+    left: f64,
+    right: f64,
+    samples: Vec<(f64, f64)>,
+}
+
+fn traces(preview: &[u8], w: usize, h: usize, min_width: usize) -> Result<Vec<Trace>> {
+    traces_with_margin(preview, w, h, min_width, w / 25)
+}
+
+fn traces_with_margin(
+    preview: &[u8],
+    w: usize,
+    h: usize,
+    min_width: usize,
+    margin: usize,
+) -> Result<Vec<Trace>> {
     let gap = (h / 300).max(2);
-    let margin = w / 25;
     let mut ridges = vec![0_u8; preview.len()];
     let edge_y = (h / 20).max(gap);
     for y in edge_y..h - edge_y {
@@ -260,15 +297,11 @@ fn candidates(
                 ))
             })
             .collect();
-        if let Some(rule) = fit(
-            &samples,
-            left as f64,
-            (left + width - 1) as f64,
-            h as f64,
-            min_offset,
-        ) {
-            rules.push(rule);
-        }
+        rules.push(Trace {
+            left: left as f64,
+            right: (left + width - 1) as f64,
+            samples,
+        });
     }
 
     Ok(rules)
@@ -345,10 +378,16 @@ mod tests {
         let image = preview(&[(300, 11.0), (340, 11.0), (380, 11.0)]);
         let rules = detect(&image, W, H)?.expect("three nearby rules agree");
         let row = 340.0 / (H - 1) as f64;
-        assert!(rules.displacement(0.82, row) * H as f64 > 5.0);
-        assert!(rules.displacement(0.18, row) * (H as f64) < -5.0);
-        assert!(rules.displacement(0.82, 0.80).abs() * (H as f64) < 0.01);
-        assert_eq!(rules.displacement(1.0, row), 0.0);
+        assert!(rules.displacement(0.82, row, 0.0) * H as f64 > 5.0);
+        assert!(rules.displacement(0.18, row, 0.0) * (H as f64) < -5.0);
+        assert!(rules.displacement(0.82, 0.80, 0.0).abs() * (H as f64) < 0.01);
+        assert_eq!(rules.displacement(1.0, row, 0.0), 0.0);
+        let fallback = 0.008;
+        assert!((rules.displacement(0.82, 0.80, fallback) - fallback).abs() < 1e-5);
+        assert!(
+            (rules.displacement(0.82, row, fallback) - rules.displacement(0.82, row, 0.0)).abs()
+                < 0.001
+        );
 
         Ok(())
     }
@@ -369,7 +408,7 @@ mod tests {
 
             let rules = detect(&image, W, H)?.expect("the three table rules always agree");
             let row = 185.0 / (H - 1) as f64;
-            let center = rules.displacement(385.0 / (W - 1) as f64, row) * H as f64;
+            let center = rules.displacement(385.0 / (W - 1) as f64, row, 0.0) * H as f64;
             if bottom_amplitude > 0.0 {
                 assert_eq!(rules.frames.len(), 1);
                 assert!(center > 2.0, "frame center displacement: {center}");
@@ -377,7 +416,7 @@ mod tests {
                 assert!(rules.frames.is_empty());
                 assert!(center.abs() < 0.01);
             }
-            assert!(rules.displacement(0.25, row).abs() * (H as f64) < 0.01);
+            assert!(rules.displacement(0.25, row, 0.0).abs() * (H as f64) < 0.01);
         }
 
         Ok(())

@@ -1,3 +1,7 @@
+mod blocks;
+
+pub(crate) use blocks::{refine_outer_text, refine_text_detail};
+
 use anyhow::Result;
 use opencv::{
     core::{self, Mat},
@@ -52,7 +56,7 @@ pub fn refine(
         }
     }
 
-    let baselines = detect_baselines(&preview, width, height)?;
+    let baselines = detect_baselines(&preview, width, height, false)?;
     if let Some(grid) = refine_from_lines(grid, &baselines, height) {
         return Ok(Some(Refinement::Text(grid)));
     }
@@ -105,7 +109,12 @@ struct Glyph {
     height: f64,
 }
 
-fn detect_baselines(preview: &[u8], width: usize, height: usize) -> Result<Vec<Baseline>> {
+fn detect_baselines(
+    preview: &[u8],
+    width: usize,
+    height: usize,
+    small_type: bool,
+) -> Result<Vec<Baseline>> {
     let gray = Mat::new_rows_cols_with_data(height as i32, width as i32, preview)?;
     let block = ((width.min(height) as f64 * 0.034) as i32).max(15) | 1;
     let mut ink = Mat::default();
@@ -126,7 +135,8 @@ fn detect_baselines(preview: &[u8], width: usize, height: usize) -> Result<Vec<B
     for row in stats.data_typed::<i32>()?.chunks_exact(5).skip(1) {
         let (left, top, w, h, area) = (row[0], row[1], row[2], row[3], row[4]);
         let (w, h) = (f64::from(w), f64::from(h));
-        if (6.0 * scale..=25.0 * scale).contains(&h)
+        let min_height = if small_type { 4.0 } else { 6.0 };
+        if (min_height * scale..=25.0 * scale).contains(&h)
             && w >= 2.0 * scale
             && w <= 1.4 * h
             && f64::from(area) > 0.12 * w * h
@@ -149,7 +159,7 @@ fn detect_baselines(preview: &[u8], width: usize, height: usize) -> Result<Vec<B
     let lines = chain_glyphs(&glyphs, scale);
     let mut baselines: Vec<_> = lines
         .iter()
-        .filter_map(|line| Baseline::fit(line, width, height))
+        .filter_map(|line| Baseline::fit(line, width, height, small_type))
         .collect();
     baselines.sort_unstable_by(|a, b| a.y.total_cmp(&b.y));
     Ok(baselines)
@@ -252,10 +262,11 @@ struct Baseline {
 }
 
 impl Baseline {
-    fn fit(line: &[Glyph], width: usize, height: usize) -> Option<Self> {
+    fn fit(line: &[Glyph], width: usize, height: usize, small_type: bool) -> Option<Self> {
         let (left, right) = (line.first()?.x, line.last()?.x);
         let span = right - left;
-        if line.len() < 12 || span < 0.14 * width as f64 {
+        let (minimum_glyphs, minimum_span) = if small_type { (8, 0.08) } else { (12, 0.14) };
+        if line.len() < minimum_glyphs || span < minimum_span * width as f64 {
             return None;
         }
 
