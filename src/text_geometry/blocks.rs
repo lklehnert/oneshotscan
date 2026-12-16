@@ -3,6 +3,12 @@
 mod dotted;
 mod rows;
 pub(crate) use rows::detail::refine as refine_text_detail;
+pub(crate) use rows::paragraphs::spacing::{
+    Review as ParagraphSpacing, refine as refine_paragraph_spacing,
+};
+pub(crate) use rows::paragraphs::{
+    refine as refine_paragraphs, refine_near_folds as refine_fold_text,
+};
 mod skew;
 
 use super::{Baseline, cubic_fit, detect_baselines};

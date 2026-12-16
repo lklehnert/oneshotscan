@@ -13,10 +13,17 @@ The runtime uses OpenCV and ONNX Runtime. Model assets are obtained separately:
 
 The original [UVDoc], [DocRes], and [DeepLab] copyright and license texts are
 retained in `licenses/`. The release executable embeds ONNX weights fine-tuned
-on a subset of the UVDoc training release, with details in `training.json`.
+on locally generated documents, with details in `training.json`.
 Release archives also contain notices for the linked runtime libraries. To
 rebuild from source, see `tools/README.md` in the repository at the release tag.
 Training captures and README photographs are not bundled in release archives.
+
+The bundled foreground-mask recovery model uses OneShotScan's synthetic
+documents and its own training recipe in `tools/train-foreground-mask.py`.
+OneShotScan trains the print direction and baseline models on locally
+rendered text. The training scripts use Noto Sans, Cantarell, Liberation
+Sans and Serif, and DejaVu Sans and Serif. The scanner embeds the resulting
+ONNX weights. Font files are separate training inputs.
 
 The Windows packages include the app-local [Microsoft C/C++ runtime
 redistributables](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)

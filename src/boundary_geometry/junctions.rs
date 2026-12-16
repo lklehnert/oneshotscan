@@ -5,6 +5,33 @@ use super::{Grid, Line, Luminance, Side, Xy, advance, dot, subtract, trace, unit
 const RAYS: usize = 15;
 
 pub(super) fn refine(grid: &Grid, photo: &Luminance<'_>, unit: f64) -> Option<Grid> {
+    let corners = refine_corners(grid, photo, unit, None);
+    let mut changed = corners.is_some();
+    let mut result = corners.unwrap_or_else(|| grid.clone());
+    for side in [Side::Left, Side::Right] {
+        if let Some(candidate) = recover_hinge(&result, photo, unit, side) {
+            result = candidate;
+            changed = true;
+        }
+    }
+    changed.then_some(result)
+}
+
+pub(super) fn refine_recovered_corners(
+    grid: &Grid,
+    photo: &Luminance<'_>,
+    unit: f64,
+    sides: [bool; 2],
+) -> Option<Grid> {
+    refine_corners(grid, photo, unit, Some(sides))
+}
+
+fn refine_corners(
+    grid: &Grid,
+    photo: &Luminance<'_>,
+    unit: f64,
+    recovered: Option<[bool; 2]>,
+) -> Option<Grid> {
     let mut result = grid.clone();
     let mut changed = false;
     for (u, v, horizontal, vertical) in [
@@ -13,7 +40,17 @@ pub(super) fn refine(grid: &Grid, photo: &Luminance<'_>, unit: f64) -> Option<Gr
         (0.0, 1.0, Side::Bottom, Side::Left),
         (1.0, 1.0, Side::Bottom, Side::Right),
     ] {
-        if let Some(corner) = corner(&result, photo, unit, u, v, horizontal, vertical) {
+        if recovered.is_some_and(|sides| !sides[usize::from(matches!(vertical, Side::Right))]) {
+            continue;
+        }
+        if let Some(corner) = corner(
+            &result,
+            photo,
+            unit,
+            [u, v],
+            [horizontal, vertical],
+            recovered.is_some(),
+        ) {
             let from = result.sample(u, v);
             let shift = subtract(corner, from);
             let mut candidate = result.clone();
@@ -37,12 +74,6 @@ pub(super) fn refine(grid: &Grid, photo: &Luminance<'_>, unit: f64) -> Option<Gr
         }
     }
 
-    for side in [Side::Left, Side::Right] {
-        if let Some(candidate) = recover_hinge(&result, photo, unit, side) {
-            result = candidate;
-            changed = true;
-        }
-    }
     changed.then_some(result)
 }
 
@@ -55,10 +86,9 @@ fn corner(
     grid: &Grid,
     photo: &Luminance<'_>,
     unit: f64,
-    u: f64,
-    v: f64,
-    top_or_bottom: Side,
-    left_or_right: Side,
+    [u, v]: Xy,
+    [top_or_bottom, left_or_right]: [Side; 2],
+    recovered: bool,
 ) -> Option<Xy> {
     let arm = |side: Side, at: f64| {
         let start = 0.008;
@@ -68,7 +98,14 @@ fn corner(
             } else {
                 [1.0 - end, 1.0 - start]
             };
-            fit_arm(grid, photo, side, unit, limits, 13)
+            fit_arm(
+                grid,
+                photo,
+                side,
+                unit,
+                limits,
+                if recovered { 22 } else { 13 },
+            )
         })
     };
     let a = arm(top_or_bottom, u)?;
@@ -76,6 +113,11 @@ fn corner(
     let corner = intersection(a, b, 0.48)?;
     let shift = subtract(corner, grid.sample(u, v));
     let magnitude = shift[0].hypot(shift[1]);
+    if recovered {
+        return (1.5 * unit..=22.0 * unit)
+            .contains(&magnitude)
+            .then_some(corner);
+    }
     let (_, inward_x, _) = left_or_right.ray(grid, v);
     let (_, inward_y, _) = top_or_bottom.ray(grid, u);
     // The rays can be oblique in a strongly foreshortened corner. Use
@@ -88,7 +130,7 @@ fn corner(
         .then_some(corner)
 }
 
-fn intersection(a: Line, b: Line, minimum_angle_sine: f64) -> Option<Xy> {
+pub(super) fn intersection(a: Line, b: Line, minimum_angle_sine: f64) -> Option<Xy> {
     let determinant = a.normal[0] * b.normal[1] - a.normal[1] * b.normal[0];
     if determinant.abs() < minimum_angle_sine {
         return None;

@@ -1,6 +1,7 @@
 name: Train and release
 
 on:
+  workflow_call:
   push:
     branches: [deploy]
 
@@ -25,13 +26,24 @@ jobs:
           python-version: '3.12'
       - name: Compute the release identifier
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           short=$(git rev-parse HEAD | cut -c1-10)
           day=$(git show -s --format=%cs HEAD)
-          printf 'tag=%s-%s\n' "$short" "$day" >> "$GITHUB_OUTPUT"
+          tag="$short-$day"
+          # The same commit can be pushed to both master and deploy.
+          if [[ $(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null) == false ]]; then
+            echo "Release $tag is already published"
+          else
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
       - name: Train and export the models once
+        if: steps.version.outputs.tag != ''
         run: make train MODEL_DIR=trained-models TRAIN_DEVICE=cpu
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.version.outputs.tag != ''
         with:
           name: trained-models-${{ github.sha }}
           path: |
@@ -44,6 +56,7 @@ jobs:
   build:
     name: Build ${{ matrix.target }}
     needs: train
+    if: needs.train.outputs.tag != ''
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     strategy:
@@ -153,10 +166,13 @@ jobs:
             done
           done
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${assets[@]}" --clobber
-          else
-            gh release create "$TAG" "${assets[@]}" \
+          if ! draft=$(gh release view "$TAG" --json isDraft --jq '.isDraft'); then
+            gh release create "$TAG" --draft \
               --target "$SHA" --title "oneshotscan $TAG" \
               --notes "Native packages for Linux, macOS and Windows (x86-64 and ARM64). Each uses the same embedded trained models. CUDA is optional on Linux x86-64."
+          elif [[ "$draft" != true ]]; then
+            echo "Release $TAG is already published"
+            exit 0
           fi
+          gh release upload "$TAG" "${assets[@]}" --clobber
+          gh release edit "$TAG" --draft=false

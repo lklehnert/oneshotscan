@@ -1,8 +1,13 @@
 //! Correct the model's outer paper edges where the photograph supports a
 //! boundary. Keep ambiguous edges, including gaps over similar backing paper.
 
+mod adjacent;
 mod junctions;
+mod overlap;
+pub(crate) mod plane;
+pub(crate) mod registration;
 mod silhouette;
+mod skew;
 mod trace;
 
 use anyhow::Result;
@@ -10,7 +15,7 @@ use opencv::{core::Vec3f, prelude::*};
 
 use crate::{
     geometry::Grid,
-    raster::{Bilinear, Xy, unit_position},
+    raster::{Bilinear, Rgb, Xy, unit_position},
 };
 
 const PROBES: usize = 96;
@@ -110,11 +115,14 @@ pub struct Refinement {
 }
 
 #[derive(Clone, Copy, Default)]
-pub struct VisibleEdges([bool; 4]);
+pub struct VisibleEdges {
+    sides: [bool; 4],
+    front_side: Option<Side>,
+}
 
 impl VisibleEdges {
     pub fn contains(self, u: f64, v: f64) -> bool {
-        let [top, bottom, left, right] = self.0;
+        let [top, bottom, left, right] = self.sides;
         // The narrow strip just inside a measured edge is paper even when
         // the model mask stops short. At uncertain corners defer to the mask.
         let across = (u >= 0.015 || left) && (u <= 0.985 || right);
@@ -122,6 +130,18 @@ impl VisibleEdges {
         let strip = 0.025;
         ((top && v <= strip || bottom && v >= 1.0 - strip) && across)
             || ((left && u <= strip || right && u >= 1.0 - strip) && along)
+    }
+
+    pub fn extend_paper(
+        self,
+        image: &[Rgb],
+        valid: &[bool],
+        paper: &mut [bool],
+        [width, height]: [usize; 2],
+    ) {
+        if let Some(side) = self.front_side {
+            overlap::extend_paper(image, valid, paper, width, height, side);
+        }
     }
 }
 
@@ -159,10 +179,41 @@ pub fn refine(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<R
         return Ok(Some(Refinement { grid, visible }));
     }
 
-    Ok(result.map(|grid| Refinement {
-        grid,
-        visible: VisibleEdges::default(),
-    }))
+    let mut visible = VisibleEdges::default();
+    let mut expanded = [false; 2];
+    for (i, side) in [Side::Top, Side::Bottom].into_iter().enumerate() {
+        let current = result.as_ref().unwrap_or(grid);
+        if let Some(grid) = skew::refine(current, &photo, side, unit) {
+            visible.sides[i] = true;
+            for (j, edge) in expanded.iter_mut().enumerate() {
+                let [u, v] = side.coordinates(j as f64, 0.0);
+                let (at, inward, _) = side.ray(current, u);
+                *edge |= dot(subtract(grid.sample(u, v), at), inward) < -3.0 * unit;
+            }
+            result = Some(grid);
+        }
+    }
+    if visible.sides[0] || visible.sides[1] {
+        let current = result.as_ref().unwrap_or(grid);
+        let current = adjacent::refine(current, &photo, unit, expanded);
+        result =
+            Some(overlap::refine_margin(&current, &photo, unit, Side::Bottom).unwrap_or(current));
+    } else if let Some((grid, side)) =
+        overlap::refine(result.as_ref().unwrap_or(grid), &photo, unit)
+    {
+        visible.sides[0] = true;
+        visible.sides[if matches!(side, Side::Left) { 2 } else { 3 }] = true;
+        visible.front_side = Some(side);
+        let grid = overlap::refine_margin(&grid, &photo, unit, Side::Bottom).unwrap_or(grid);
+        let grid = overlap::refine_margin(&grid, &photo, unit, Side::Top).unwrap_or(grid);
+        let grid = overlap::recover_upper_corner(&grid, &photo, unit, matches!(side, Side::Left))
+            .unwrap_or(grid);
+        let grid =
+            junctions::refine_recovered_corners(&grid, &photo, unit, [true; 2]).unwrap_or(grid);
+        result = Some(grid);
+    }
+
+    Ok(result.map(|grid| Refinement { grid, visible }))
 }
 
 pub fn recover_margins(grid: &Grid, source: &impl MatTraitConstManual) -> Result<Option<Grid>> {
@@ -194,7 +245,7 @@ fn find_edge(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Optio
         Probe {
             edge,
             inward,
-            peaks: candidates(photo, edge, inward, unit),
+            peaks: candidates(photo, edge, inward, unit, SEARCH_RADIUS, 4),
         }
     });
 
@@ -407,11 +458,17 @@ fn bounded_offsets(
     Some(offsets)
 }
 
-fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Candidate> {
-    let samples: [_; 2 * SEARCH_RADIUS + 1] = std::array::from_fn(|i| {
-        let distance = (i as f64 - SEARCH_RADIUS as f64) * unit;
-        photo.at(advance(edge, inward, distance))
-    });
+fn candidates(
+    photo: &Luminance<'_>,
+    edge: Xy,
+    inward: Xy,
+    unit: f64,
+    radius: usize,
+    limit: usize,
+) -> Vec<Candidate> {
+    let samples: Vec<_> = (0..=2 * radius)
+        .map(|i| photo.at(advance(edge, inward, (i as f64 - radius as f64) * unit)))
+        .collect();
     let mut peaks = Vec::new();
 
     for (i, window) in samples.windows(7).enumerate() {
@@ -433,7 +490,7 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
                     * contrast.signum()
                     >= 0.04
         });
-        let distance = (i as f64 + 2.5 - SEARCH_RADIUS as f64) * unit;
+        let distance = (i as f64 + 2.5 - radius as f64) * unit;
         peaks.push((distance, contrast, sustained));
     }
 
@@ -454,7 +511,7 @@ fn candidates(photo: &Luminance<'_>, edge: Xy, inward: Xy, unit: f64) -> Vec<Can
                 },
             ));
         }
-        if selected.len() == 4 {
+        if selected.len() == limit {
             break;
         }
     }
@@ -558,6 +615,181 @@ mod tests {
         }
 
         Ok(photo)
+    }
+
+    #[test]
+    fn recovers_a_clipped_corner_and_removes_backing_at_the_other_end() -> Result<()> {
+        let predicted = grid(|_| 540.0);
+        let edge = |x: f64| 48.0 + 0.09 * (x - LEFT);
+        let image = |right_visible: bool| {
+            photo(|x, y| {
+                if !(LEFT..=RIGHT).contains(&x) || y > 540.0 {
+                    0.24
+                } else if y >= edge(x) {
+                    if (y - edge(x) - 25.0).abs() < 1.0 {
+                        0.15
+                    } else {
+                        0.75
+                    }
+                } else if x < 280.0 {
+                    0.40
+                } else if x < 370.0 || (!right_visible && x > 555.0) {
+                    0.75
+                } else {
+                    0.86
+                }
+            })
+        };
+        let recovered = refine(&predicted, &image(true)?)?.expect("exposed paper on both ends");
+        for i in 0..recovered.width {
+            let [x, y] = recovered.get(i, 0);
+            assert!((y - edge(x)).abs() < 3.0, "upper edge at {x}, {y}");
+            let u = unit_position(i, recovered.width);
+            if (0.15..=0.85).contains(&u) {
+                let [dx, dy] = subtract(recovered.sample(u, 0.36), predicted.sample(u, 0.36));
+                assert!(dx.hypot(dy) < 1e-8);
+            }
+        }
+
+        assert!(refine(&predicted, &image(false)?)?.is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn traces_the_front_sheet_across_two_overlapping_margins() -> Result<()> {
+        let predicted = grid(|_| 540.0);
+        let top = |x: f64| 91.0 + 0.061 * (x - LEFT);
+        let right = |y: f64| RIGHT - 0.21 * (y - 220.0).max(0.0);
+        let image = |exposed: bool| {
+            photo(|x, y| {
+                if x >= LEFT && x <= right(y) && (top(x)..=540.0).contains(&y) {
+                    0.76
+                } else if (240.0..475.0).contains(&y) && (right(y)..=740.0).contains(&x)
+                    || (80.0..675.0).contains(&x) && (70.0..top(x)).contains(&y)
+                {
+                    0.88
+                } else if !exposed
+                    && (475.0..=540.0).contains(&y)
+                    && (right(y)..=740.0).contains(&x)
+                {
+                    0.76
+                } else {
+                    0.27
+                }
+            })
+        };
+        let refine = |photo: &Mat| -> Result<_> {
+            let source = Luminance {
+                pixels: photo.data_typed()?,
+                width: 800,
+                height: 620,
+            };
+            Ok(overlap::refine(&predicted, &source, 0.7))
+        };
+        let (recovered, side) = refine(&image(true)?)?.expect("two traced margins meet");
+        assert!(matches!(side, Side::Right));
+        for u in [0.2, 0.4, 0.65, 0.95] {
+            let [x, y] = recovered.sample(u, 0.0);
+            assert!((y - top(x)).abs() < 4.0, "upper edge at {x}, {y}");
+        }
+        for v in [0.25, 0.50, 0.75, 0.95] {
+            let [x, y] = recovered.sample(1.0, v);
+            assert!((x - right(y)).abs() < 4.0, "right edge at {x}, {y}");
+        }
+        assert!(refine(&image(false)?)?.is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn extends_illumination_support_only_to_matching_paper() {
+        let (width, height) = (100, 100);
+        let mut pixels = vec![[0.74; 3]; width * height];
+        let mut valid = vec![true; pixels.len()];
+        let mut paper = valid.clone();
+        for y in 83..height {
+            for x in 58..width {
+                let i = y * width + x;
+                paper[i] = false;
+                if x > 90 && y >= 90 {
+                    pixels[i] = [0.63, 0.56, 0.43];
+                }
+            }
+        }
+        valid[99 * width + 60] = false;
+        overlap::extend_paper(&pixels, &valid, &mut paper, width, height, Side::Right);
+        assert!(paper[99 * width + 70]);
+        assert!(paper[88 * width + 98]);
+        assert!(!paper[99 * width + 60]);
+        assert!(!paper[91 * width + 98]);
+    }
+
+    #[test]
+    fn recovers_a_faint_clipped_corner_with_support_across_the_margin() -> Result<()> {
+        let edge = |x: f64| 62.0 + 0.105 * (x - LEFT);
+        let mut predicted = grid(|_| 540.0);
+        for [x, y] in &mut predicted.points {
+            let t = (*y - TOP) / (540.0 - TOP);
+            let u = (*x - LEFT) / (RIGHT - LEFT);
+            let clipped = 23.0 * (1.0 - u / 0.18).max(0.0);
+            *y = (1.0 - t) * (edge(*x) + clipped) + t * 540.0;
+        }
+        let picture = |visible: bool| {
+            photo(|x, y| {
+                if y >= edge(x) || !visible && x <= 190.0 {
+                    0.80
+                } else {
+                    0.75
+                }
+            })
+        };
+        let recover = |image: &Mat| -> Result<_> {
+            let source = Luminance {
+                pixels: image.data_typed()?,
+                width: 800,
+                height: 620,
+            };
+            Ok(overlap::recover_upper_corner(
+                &predicted, &source, 0.7, false,
+            ))
+        };
+        let recovered = recover(&picture(true)?)?.expect("visible continuation");
+        for u in [0.0, 0.05, 0.10, 0.18] {
+            let [x, y] = recovered.sample(u, 0.0);
+            assert!((y - edge(x)).abs() < 3.0, "upper edge at {x}, {y}");
+        }
+        assert!(recover(&picture(false)?)?.is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn bridges_similar_backing_and_preserves_a_fold_on_the_adjacent_side() -> Result<()> {
+        let edge = |y: f64| 100.0 - 0.02 * (y - 370.0) + 0.29 * (y - 370.0).abs();
+        let image = photo(|x, y| {
+            let sheet = (TOP..=540.0).contains(&y) && (edge(y)..=RIGHT).contains(&x);
+            let similar_backing =
+                (144.0..215.0).contains(&y) && (edge(y) - 48.0..edge(y)).contains(&x);
+            if sheet || similar_backing { 0.78 } else { 0.32 }
+        })?;
+        let mut predicted = grid(|_| 540.0);
+        for [x, y] in &mut predicted.points {
+            let u = (*x - LEFT) / (RIGHT - LEFT);
+            let rounded = 100.0 - 0.02 * (*y - 370.0) + 0.29 * (*y - 370.0).hypot(20.0);
+            let overscan = 13.0 * (1.0 - ((*y - 180.0) / 42.0).abs()).max(0.0);
+            *x = rounded - overscan + u * (RIGHT - rounded + overscan);
+        }
+        let photo = Luminance {
+            pixels: image.data_typed()?,
+            width: 800,
+            height: 620,
+        };
+        let recovered = adjacent::refine(&predicted, &photo, 0.7, [true, false]);
+        for y in [160.0, 180.0, 200.0, 358.0, 370.0, 382.0] {
+            let v = (y - TOP) / (540.0 - TOP);
+            let [x, y] = recovered.sample(0.0, v);
+            assert!((x - edge(y)).abs() < 2.8, "boundary at {x}, {y}");
+            assert_eq!(recovered.sample(0.5, v), predicted.sample(0.5, v));
+        }
+        Ok(())
     }
 
     #[test]

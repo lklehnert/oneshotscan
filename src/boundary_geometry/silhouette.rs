@@ -108,7 +108,13 @@ pub(super) fn refine(
     }
 
     result.validate().ok()?;
-    Some((result, super::VisibleEdges(visible)))
+    Some((
+        result,
+        super::VisibleEdges {
+            sides: visible,
+            front_side: None,
+        },
+    ))
 }
 
 fn trace(grid: &Grid, photo: &Luminance<'_>, side: Side, unit: f64) -> Option<Edge> {

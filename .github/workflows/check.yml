@@ -22,3 +22,10 @@ jobs:
           rustup component add rustfmt clippy
       - name: Check and test the scanner
         run: make test JOBS=2
+
+  release:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml

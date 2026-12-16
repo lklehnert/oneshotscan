@@ -14,6 +14,20 @@ pub const GRID_WIDTH: usize = 488;
 pub const GRID_HEIGHT: usize = 712;
 const MASK_EDGE: usize = 448;
 
+#[derive(Clone, Copy)]
+pub(crate) enum ForegroundMask<'a> {
+    File(&'a Path),
+    Embedded(&'static [u8]),
+}
+
+pub(crate) fn embedded_foreground() -> Option<&'static [u8]> {
+    #[cfg(any(feature = "embedded-models", feature = "cuda-worker"))]
+    return Some(include_bytes!("assets/foreground-mask.onnx"));
+
+    #[cfg(not(any(feature = "embedded-models", feature = "cuda-worker")))]
+    None
+}
+
 pub struct Models {
     grid: Session,
     mask: Session,
@@ -47,6 +61,27 @@ impl Models {
             grid: load("uvdoc.onnx")?,
             mask: load("mbd.onnx")?,
         })
+    }
+
+    pub(crate) fn replace_mask(
+        &mut self,
+        model: ForegroundMask<'_>,
+        threads: usize,
+        gpu: bool,
+    ) -> Result<()> {
+        let mut session = Session::builder()?.with_intra_threads(threads)?;
+        if gpu {
+            let cuda = CUDAExecutionProvider::default()
+                .with_tf32(false)
+                .build()
+                .error_on_failure();
+            session = session.with_execution_providers([cuda])?;
+        }
+        self.mask = match model {
+            ForegroundMask::File(path) => session.commit_from_file(path)?,
+            ForegroundMask::Embedded(bytes) => session.commit_from_memory(bytes)?,
+        };
+        Ok(())
     }
 
     pub fn predict_grid(

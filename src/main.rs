@@ -69,6 +69,18 @@ struct Args {
     #[arg(long)]
     artifacts: Option<PathBuf>,
 
+    /// Also write the backward map after each geometry stage to the artifacts directory.
+    #[arg(long, requires = "artifacts")]
+    geometry_stages: bool,
+
+    /// Read verified crease polylines in EXIF-oriented source pixels from a JSON file.
+    #[arg(long)]
+    fold_lines: Option<PathBuf>,
+
+    /// Review machine-detected crease polylines against print geometry before applying them.
+    #[arg(long, conflicts_with = "fold_lines")]
+    detected_fold_lines: Option<PathBuf>,
+
     /// Replace an existing output (never the input image).
     #[arg(long)]
     overwrite: bool,
@@ -80,6 +92,10 @@ struct Args {
     /// Use an external pair of ONNX models instead of the embedded pair.
     #[arg(long)]
     models: Option<PathBuf>,
+
+    /// Use this optional foreground mask for recovering a poorly framed sheet.
+    #[arg(long)]
+    foreground_mask: Option<PathBuf>,
 
     /// Select automatic, CPU-only, or required CUDA inference.
     #[arg(long, value_enum, default_value = "auto")]
@@ -110,20 +126,45 @@ struct Receipt {
     inference_device: &'static str,
     source_hw: [usize; 2],
     output_hw: [usize; 2],
+    projected_hw: [usize; 2],
     grid_hw: [usize; 2],
     grid_alignment: &'static str,
     rotation_ccw: usize,
     localization_rescue_used: bool,
+    alternate_crop_selected: bool,
     text_refinement_used: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    paragraph_spacing: Option<text_geometry::ParagraphSpacing>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    flat_sheet: Option<boundary_geometry::plane::Plane>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    print_directions: Option<text_geometry::PrintComparison>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    print_baselines: Option<text_geometry::BaselineCorrection>,
     structure_refinement_used: bool,
     boundary_refinement_used: bool,
     crease_refinement_used: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    source_folds_xy: Option<[[[f64; 2]; 2]; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    supplied_folds: Option<FoldReceipt>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    detected_fold_review: Option<crease_geometry::polylines::DetectedFoldReview>,
     minimum_cell_jacobian: f64,
     valid_pixels: usize,
     lighting_support_pixels: usize,
     cleaned_edge_pixels: usize,
     paper_seed_pixels: usize,
     illumination_units: &'static str,
+}
+
+#[derive(Serialize)]
+struct FoldReceipt {
+    source_polylines_xy: Vec<Vec<Xy>>,
+    grid_rows: Vec<usize>,
+    grid_columns: Vec<usize>,
+    preserves_fold_angles: bool,
+    text_aligned_near_folds: bool,
 }
 
 struct Raw {
@@ -136,7 +177,121 @@ fn main() -> Result<()> {
     run(Args::parse())
 }
 
+struct RefinedGeometry {
+    grid: Grid,
+    stage_maps: Vec<(&'static str, Grid)>,
+    width: usize,
+    height: usize,
+    text_refinement_used: bool,
+    structure_refinement_used: bool,
+    boundary_refinement_used: bool,
+    crease_refinement_used: bool,
+    visible_edges: boundary_geometry::VisibleEdges,
+    source_folds_xy: Option<[[Xy; 2]; 2]>,
+    paragraph_spacing: Option<text_geometry::ParagraphSpacing>,
+}
+
+fn refine_geometry(
+    grid: Grid,
+    source: &Mat,
+    long_edge: usize,
+    geometry_stages: bool,
+) -> Result<RefinedGeometry> {
+    let (width, height) = grid.output_size(long_edge)?;
+    ensure!(
+        width.min(height) >= 5,
+        "increase --long-edge so both output sides are at least 5 pixels"
+    );
+    let mut stage_maps = Vec::new();
+    let mut record = |name, grid: &Grid| {
+        if geometry_stages {
+            stage_maps.push((name, grid.clone()));
+        }
+    };
+
+    record("localized", &grid);
+    let (grid, mut text_refinement_used, structure_refinement_used) =
+        match text_geometry::refine(&grid, source, width, height)? {
+            Some(text_geometry::Refinement::Text(refined)) => (refined, true, false),
+            Some(text_geometry::Refinement::Structure { grid, text_used }) => {
+                (grid, text_used, true)
+            }
+            None => (grid, false, false),
+        };
+    record("text", &grid);
+    let boundary = boundary_geometry::refine(&grid, source)?;
+    let mut boundary_refinement_used = boundary.is_some();
+    let (grid, visible_edges) = boundary.map_or(
+        (grid, boundary_geometry::VisibleEdges::default()),
+        |boundary| (boundary.grid, boundary.visible),
+    );
+    record("boundary", &grid);
+    let panels = crease_geometry::unfold_panels(&grid, source, [width, height])?;
+    let source_folds_xy = panels.as_ref().map(|panels| panels.source_folds);
+    let panels_unfolded = panels.is_some();
+    let crease = if panels_unfolded {
+        panels.map(|panels| panels.grid)
+    } else {
+        crease_geometry::refine(&grid, source, width, height)?
+    };
+    let crease_refinement_used = crease.is_some();
+    let mut refined_form = false;
+    let mut grid = match crease {
+        Some(grid) => grid,
+        None if structure_refinement_used => {
+            if let Some(grid) = rule_geometry::residual::refine(&grid, source, width, height)? {
+                refined_form = true;
+                let margin = boundary_geometry::recover_margins(&grid, source)?;
+                boundary_refinement_used |= margin.is_some();
+                let mut grid = margin.unwrap_or(grid);
+                text_refinement_used |=
+                    text_geometry::refine_outer_text(&mut grid, source, width, height)?;
+                rule_geometry::residual::refine_header(grid, source, width, height)?
+            } else {
+                grid
+            }
+        }
+        None => grid,
+    };
+    record("surface", &grid);
+    if !refined_form
+        && let Some(refined) = text_geometry::refine_paragraphs(&grid, source, width, height)?
+        && (!panels_unfolded
+            || text_geometry::PrintEvidence::read(&grid, source, [width, height])?
+                .compare(&refined)
+                .and_then(|comparison| comparison.improvement())
+                .is_some())
+    {
+        grid = refined;
+        text_refinement_used = true;
+    }
+    record("row-alignment", &grid);
+    let paragraph_spacing =
+        if let Some((updated, review)) = text_geometry::refine_paragraph_spacing(&grid, source)? {
+            grid = updated;
+            text_refinement_used = true;
+            Some(review)
+        } else {
+            None
+        };
+    record("paragraph", &grid);
+    Ok(RefinedGeometry {
+        grid,
+        stage_maps,
+        width,
+        height,
+        text_refinement_used,
+        structure_refinement_used,
+        boundary_refinement_used,
+        crease_refinement_used,
+        visible_edges,
+        source_folds_xy,
+        paragraph_spacing,
+    })
+}
+
 fn run(mut args: Args) -> Result<()> {
+    let use_embedded_foreground = args.models.is_none();
     let worker = device::worker_mode();
     ensure!(
         !cfg!(feature = "cuda-worker") || worker,
@@ -157,6 +312,23 @@ fn run(mut args: Args) -> Result<()> {
     };
 
     check_output(&args.image, &output, args.overwrite)?;
+    if let Some(model) = &args.foreground_mask {
+        ensure!(
+            model.is_file(),
+            "foreground model does not exist: {}",
+            model.display()
+        );
+        check_output(model, &output, args.overwrite)?;
+    }
+    let fold_lines = args
+        .fold_lines
+        .as_deref()
+        .or(args.detected_fold_lines.as_deref())
+        .map(|path| {
+            check_output(path, &output, args.overwrite)?;
+            crease_geometry::polylines::read(path)
+        })
+        .transpose()?;
     if let Some(directory) = &args.artifacts {
         ensure!(
             directory != &output,
@@ -185,27 +357,29 @@ fn run(mut args: Args) -> Result<()> {
     let photo = raster::read_photo(&args.image)
         .with_context(|| format!("could not decode {}", args.image.display()))?;
     let turns = args.rotate as usize;
-    let oriented = raster::rotate(&photo, turns)?;
-
-    let oriented_float = float_rgb(&oriented)?;
+    let rotated = (turns != 0)
+        .then(|| raster::rotate(&photo, turns))
+        .transpose()?;
+    let oriented = rotated.as_ref().unwrap_or(&photo);
+    let oriented_float = float_rgb(oriented)?;
     let infer = |gpu, progress: &mut ScanProgress| -> Result<_> {
         progress.update(ScanStep::Load);
         let mut models =
             models::Models::load(args.models.as_deref(), usize::from(args.threads), gpu)?;
 
         progress.update(ScanStep::Mask);
-        let mask = models.predict_mask(&oriented)?;
+        let mask = models.predict_mask(oriented)?;
 
         progress.update(ScanStep::Grid);
         let prediction = geometry::localized(&mut models, &oriented_float, &mask)?;
-        Ok((mask, prediction))
+        Ok((mask, prediction, models))
     };
 
     let mut gpu = match device::initialize(args.device, args.gpu_library.as_deref()) {
         Err(error) if worker => device::worker_failure(error),
         result => result?,
     };
-    let (mask, prediction) = match infer(gpu, &mut progress) {
+    let (mask, prediction, mut models) = match infer(gpu, &mut progress) {
         Err(error) if worker => device::worker_failure(error),
         Err(error) if gpu && matches!(args.device, Device::Auto) => {
             progress.end_line();
@@ -216,53 +390,170 @@ fn run(mut args: Args) -> Result<()> {
         result => result?,
     };
 
-    drop(oriented_float);
-    drop(oriented);
-
     progress.update(ScanStep::Refine);
-    let (grid, source_mask) = geometry::source_coordinates(prediction.grid, &photo, &mask, turns)?;
-    grid.validate()?;
-    let (width, height) = grid.output_size(args.long_edge as usize)?;
-    ensure!(
-        width.min(height) >= 5,
-        "increase --long-edge so both output sides are at least 5 pixels"
-    );
-
-    let source = float_rgb(&photo)?;
-    let (grid, mut text_refinement_used, structure_refinement_used) =
-        match text_geometry::refine(&grid, &source, width, height)? {
-            Some(text_geometry::Refinement::Text(refined)) => (refined, true, false),
-            Some(text_geometry::Refinement::Structure { grid, text_used }) => {
-                (grid, text_used, true)
-            }
-            None => (grid, false, false),
-        };
-    let boundary = boundary_geometry::refine(&grid, &source)?;
-    let mut boundary_refinement_used = boundary.is_some();
-    let (grid, visible_edges) = boundary.map_or(
-        (grid, boundary_geometry::VisibleEdges::default()),
-        |boundary| (boundary.grid, boundary.visible),
-    );
-    let crease = crease_geometry::refine(&grid, &source, width, height)?;
-    let crease_refinement_used = crease.is_some();
-    let grid = match crease {
-        Some(grid) => grid,
-        None if structure_refinement_used => {
-            if let Some(grid) = rule_geometry::residual::refine(&grid, &source, width, height)? {
-                let margin = boundary_geometry::recover_margins(&grid, &source)?;
-                boundary_refinement_used |= margin.is_some();
-                let mut grid = margin.unwrap_or(grid);
-                text_refinement_used |=
-                    text_geometry::refine_outer_text(&mut grid, &source, width, height)?;
-                rule_geometry::residual::refine_header(grid, &source, width, height)?
-            } else {
-                grid
+    let original_float = (turns != 0).then(|| float_rgb(&photo)).transpose()?;
+    let source = original_float.as_ref().unwrap_or(&oriented_float);
+    let long_edge = args.long_edge as usize;
+    let (initial, mut source_mask) =
+        geometry::source_coordinates(prediction.grid, &photo, &mask, turns)?;
+    initial.validate()?;
+    let mut localization_rescue_used = prediction.rescue_used;
+    let mut standard = refine_geometry(initial, source, long_edge, args.geometry_stages)?;
+    let mut alternate_crop_selected = false;
+    let foreground = args
+        .foreground_mask
+        .as_deref()
+        .map(models::ForegroundMask::File)
+        .or_else(|| {
+            use_embedded_foreground
+                .then(models::embedded_foreground)
+                .flatten()
+                .map(models::ForegroundMask::Embedded)
+        });
+    if fold_lines.is_none()
+        && let Some(foreground) = foreground
+    {
+        let edge = boundary_geometry::registration::crop_evidence(&standard.grid, source)?;
+        if edge.eligible() {
+            let mut alternative = || -> Result<_> {
+                models.replace_mask(foreground, usize::from(args.threads), gpu)?;
+                let proposal = models.predict_mask(oriented)?;
+                let source_proposal = raster::rotate(&proposal, (4 - turns) % 4)?;
+                if !boundary_geometry::registration::screen_inner_mask(
+                    &standard.grid,
+                    &source_proposal,
+                )? {
+                    return Ok(None);
+                }
+                let prediction = geometry::localized(&mut models, &oriented_float, &proposal)?;
+                let (grid, mask) =
+                    geometry::source_coordinates(prediction.grid, &photo, &proposal, turns)?;
+                grid.validate()?;
+                Ok(Some((
+                    refine_geometry(grid, source, long_edge, args.geometry_stages)?,
+                    mask,
+                    prediction.rescue_used,
+                )))
+            };
+            if let Ok(Some((variant, mask, used_rescue))) = alternative()
+                && (standard.source_folds_xy.is_none() || variant.source_folds_xy.is_some())
+                && boundary_geometry::registration::review_inner_crop(
+                    &standard.grid,
+                    &variant.grid,
+                    source,
+                    edge,
+                )?
+            {
+                standard = variant;
+                source_mask = mask;
+                localization_rescue_used = used_rescue;
+                alternate_crop_selected = true;
             }
         }
-        None => grid,
+    }
+    drop(models);
+    drop(rotated);
+    let source = original_float.unwrap_or(oriented_float);
+    let RefinedGeometry {
+        mut grid,
+        mut stage_maps,
+        width,
+        height,
+        mut text_refinement_used,
+        structure_refinement_used,
+        mut boundary_refinement_used,
+        crease_refinement_used,
+        visible_edges,
+        source_folds_xy,
+        paragraph_spacing,
+    } = standard;
+    // A verified planar projection already fixes all interior coordinates.
+    // Preserve explicit fold evidence and avoid fitting print noise on flat sheets.
+    let flat_sheet = if source_folds_xy.is_none()
+        && fold_lines.is_none()
+        && let Some((updated, review)) = boundary_geometry::plane::refine(&grid, &source)?
+    {
+        grid = updated;
+        boundary_refinement_used = true;
+        Some(review)
+    } else {
+        None
     };
+    if args.geometry_stages {
+        stage_maps.push(("plane", grid.clone()));
+    }
+    let print_directions = if flat_sheet.is_none()
+        && let Some((updated, review)) = text_geometry::refine_directions(&grid, &source)?
+    {
+        grid = updated;
+        text_refinement_used = true;
+        Some(review)
+    } else {
+        None
+    };
+    if args.geometry_stages {
+        stage_maps.push(("directions", grid.clone()));
+    }
+    let print_baselines = if flat_sheet.is_none()
+        && let Some((updated, review)) =
+            text_geometry::refine_baselines(&grid, &source, [width, height])?
+    {
+        grid = updated;
+        text_refinement_used = true;
+        Some(review)
+    } else {
+        None
+    };
+    if args.geometry_stages {
+        stage_maps.push(("baselines", grid.clone()));
+    }
+    let before_supplied_folds =
+        (args.artifacts.is_some() && fold_lines.is_some()).then(|| grid.clone());
+    let mut detected_fold_review = None;
+    let unfolded = match fold_lines {
+        Some(lines) if args.detected_fold_lines.is_some() => {
+            let (unfolded, review) = crease_geometry::polylines::review_detected(
+                &grid,
+                lines,
+                &source,
+                [width, height],
+            )?;
+            detected_fold_review = Some(review);
+            unfolded
+        }
+        Some(lines) => {
+            let mut folds = crease_geometry::polylines::unfold(&grid, lines)?;
+            let aligned = folds.refine_print(&source, width, height)?;
+            Some((folds, aligned))
+        }
+        None => None,
+    };
+    let supplied_folds = unfolded.map(|(folds, text_aligned_near_folds)| {
+        text_refinement_used |= text_aligned_near_folds;
+        grid = folds.grid;
+        FoldReceipt {
+            source_polylines_xy: folds.source_lines,
+            grid_rows: folds.rows,
+            grid_columns: folds.columns,
+            preserves_fold_angles: folds.preserves_fold_angles,
+            text_aligned_near_folds,
+        }
+    });
+    boundary_refinement_used |= detected_fold_review
+        .as_ref()
+        .is_some_and(|review| review.contour.is_some());
+    let crease_refinement_used = crease_refinement_used
+        || (supplied_folds.is_some()
+            && detected_fold_review.as_ref().is_none_or(|review| {
+                matches!(review.method, Some("mesh refit" | "projective fold faces"))
+            }));
     let jacobian = grid.validate()?;
 
+    let projected_hw = [height, width];
+    let source_size = [source.cols() as usize, source.rows() as usize];
+    let (width, height) =
+        geometry::aspect::render_size(&grid, source_size, (width, height), flat_sheet.is_some())
+            .unwrap_or((width, height));
     progress.update(ScanStep::Render);
     let raw = render(&grid, &source, &source_mask, width, height, visible_edges)?;
 
@@ -331,14 +622,23 @@ fn run(mut args: Args) -> Result<()> {
         inference_device: if gpu { "cuda" } else { "cpu" },
         source_hw: [photo.rows() as usize, photo.cols() as usize],
         output_hw: [height, width],
+        projected_hw,
         grid_hw: [grid.height, grid.width],
         grid_alignment: "endpoints",
         rotation_ccw: 90 * turns,
-        localization_rescue_used: prediction.rescue_used,
+        localization_rescue_used,
+        alternate_crop_selected,
         text_refinement_used,
+        paragraph_spacing,
+        flat_sheet,
+        print_directions,
+        print_baselines,
         structure_refinement_used,
         boundary_refinement_used,
         crease_refinement_used,
+        source_folds_xy,
+        supplied_folds,
+        detected_fold_review,
         minimum_cell_jacobian: jacobian,
         valid_pixels: raw.valid.iter().filter(|&&v| v).count(),
         lighting_support_pixels: raw.paper.iter().filter(|&&v| v).count(),
@@ -360,12 +660,13 @@ fn run(mut args: Args) -> Result<()> {
         (height, width, 3),
         gain.iter().flatten().map(|&v| (1.0_f32 / v).to_le_bytes()),
     )?;
-    write_npy(
-        &path("backward-map.npy"),
-        "<f8",
-        (grid.height, grid.width, 2),
-        grid.points.iter().flatten().map(|v| v.to_le_bytes()),
-    )?;
+    write_grid(&path("backward-map.npy"), &grid)?;
+    for (stage, grid) in stage_maps {
+        write_grid(&path(&format!("stage-{stage}.npy")), &grid)?;
+    }
+    if let Some(grid) = before_supplied_folds {
+        write_grid(&path("before-supplied-folds.npy"), &grid)?;
+    }
     fs::write(
         path("pipeline.json"),
         serde_json::to_string_pretty(&receipt)? + "\n",
@@ -452,6 +753,7 @@ fn render(
                 .push(paper || inside && visible_edges.contains(u, v));
         }
     }
+    visible_edges.extend_paper(&raw.image, &raw.valid, &mut raw.paper, [width, height]);
     Ok(raw)
 }
 
@@ -518,6 +820,15 @@ fn footprint_samples([x, y]: Xy) -> (usize, f64) {
     (
         ((length - 1e-6).ceil() as usize).clamp(2, 6),
         (2.0 * (length - 1.0)).min(1.0),
+    )
+}
+
+fn write_grid(path: &Path, grid: &Grid) -> Result<()> {
+    write_npy(
+        path,
+        "<f8",
+        (grid.height, grid.width, 2),
+        grid.points.iter().flatten().map(|v| v.to_le_bytes()),
     )
 }
 

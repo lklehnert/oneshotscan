@@ -2,7 +2,13 @@
 
 mod baselines;
 mod edge_text;
+mod glyph_scale;
 mod headings;
+mod panels;
+pub(crate) use panels::Perspective;
+pub(crate) mod polylines;
+pub(crate) use panels::refine as unfold_panels;
+mod projective;
 mod stems;
 pub(crate) use stems::tilt;
 mod strokes;

@@ -148,9 +148,27 @@ fn local_fit<'a>(
 }
 
 pub fn compose(grid: &Grid, field: impl Fn(f64, f64) -> [f64; 2]) -> Option<Grid> {
-    // Subdivide the learned mesh so narrower margins and folds are not
-    // forced to follow the spacing of its nodes. No image is resampled here.
-    let (width, height) = (3 * (grid.width - 1) + 1, 3 * (grid.height - 1) + 1);
+    compose_subdivided(grid, [3, 3], field)
+}
+
+pub(crate) fn compose_at_least(
+    grid: &Grid,
+    [minimum_width, minimum_height]: [usize; 2],
+    field: impl Fn(f64, f64) -> [f64; 2],
+) -> Option<Grid> {
+    let columns = (minimum_width - 1).div_ceil(grid.width - 1).max(1);
+    let rows = (minimum_height - 1).div_ceil(grid.height - 1).max(1);
+    compose_subdivided(grid, [columns, rows], field)
+}
+
+fn compose_subdivided(
+    grid: &Grid,
+    [columns, rows]: [usize; 2],
+    field: impl Fn(f64, f64) -> [f64; 2],
+) -> Option<Grid> {
+    // Integer subdivisions retain the original edge nodes and leave
+    // rendering to the final pass.
+    let (width, height) = (columns * (grid.width - 1) + 1, rows * (grid.height - 1) + 1);
     let mut offsets = Vec::with_capacity(width * height);
     for y in 0..height {
         for x in 0..width {

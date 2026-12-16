@@ -2,6 +2,7 @@
 
 mod components;
 pub(super) mod detail;
+pub(super) mod paragraphs;
 
 use crate::text_geometry::Baseline;
 use anyhow::Result;

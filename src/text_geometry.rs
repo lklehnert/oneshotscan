@@ -1,6 +1,15 @@
+mod baselines;
 mod blocks;
+mod directions;
+mod fold_review;
 
-pub(crate) use blocks::{refine_outer_text, refine_text_detail};
+pub(crate) use baselines::{BaselineCorrection, refine as refine_baselines};
+pub(crate) use blocks::{
+    ParagraphSpacing, refine_fold_text, refine_outer_text, refine_paragraph_spacing,
+    refine_paragraphs, refine_text_detail,
+};
+pub(crate) use directions::refine as refine_directions;
+pub(crate) use fold_review::{PrintComparison, PrintEvidence};
 
 use anyhow::Result;
 use opencv::{
@@ -99,6 +108,50 @@ pub fn refine(
             },
         ),
     )
+}
+
+pub(crate) fn orient_recovered_grid(grid: Grid, source: &Mat) -> Result<Grid> {
+    // Only the axis is judged from print. The direction within that
+    // axis follows the input image's top-to-bottom orientation.
+    let choice = {
+        let mid = grid.height / 2;
+        let left = grid.get(0, mid);
+        let right = grid.get(grid.width - 1, mid);
+        let reverse_rows = left[1] > right[1];
+        Grid {
+            width: grid.height,
+            height: grid.width,
+            points: (0..grid.width)
+                .flat_map(|v| (0..grid.height).map(move |u| (u, v)))
+                .map(|(u, v)| {
+                    if reverse_rows {
+                        grid.get(grid.width - 1 - v, u)
+                    } else {
+                        grid.get(v, grid.height - 1 - u)
+                    }
+                })
+                .collect(),
+        }
+    };
+    let support = |grid: &Grid| -> Result<(usize, f64)> {
+        let (w, h) = grid.output_size(ANALYSIS_EDGE)?;
+        if w.min(h) < 280 {
+            return Ok((0, 0.0));
+        }
+        let gray = crate::crease_geometry::preview(grid, source, w, h, 0)?;
+        let rows = detect_baselines(&gray, w, h, true)?;
+        Ok((
+            rows.len(),
+            rows.iter().map(|line| line.right - line.left).sum(),
+        ))
+    };
+    let old = support(&grid)?;
+    let new = support(&choice)?;
+    if new.0 >= 3 && new.1 >= old.1 * 1.8 + 0.6 && choice.validate().is_ok() {
+        Ok(choice)
+    } else {
+        Ok(grid)
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -507,6 +560,37 @@ fn local_text_field(grid: &Grid, lines: &[Baseline], height: usize) -> Option<Ve
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn text_reorients_a_sideways_recovered_grid() -> Result<()> {
+        let (w, h) = (440, 600);
+        let mut source = Mat::new_rows_cols_with_default(
+            h,
+            w,
+            opencv::core::CV_32FC3,
+            opencv::core::Scalar::all(1.0),
+        )?;
+        for i in 0..12 {
+            imgproc::put_text(
+                &mut source,
+                "Text spacing keeps rows legible",
+                opencv::core::Point::new(54, 60 + i * 36),
+                imgproc::FONT_HERSHEY_SIMPLEX,
+                0.62,
+                opencv::core::Scalar::all(0.0),
+                1,
+                imgproc::LINE_8,
+                false,
+            )?;
+        }
+        let sideways =
+            identity().map_points(|[u, v]| [v * f64::from(w - 1), (1.0 - u) * f64::from(h - 1)]);
+        let recovered = orient_recovered_grid(sideways, &source)?;
+        assert_eq!((recovered.width, recovered.height), (45, 31));
+        assert_eq!(recovered.get(0, 0), [0.0, 0.0]);
+        assert_eq!(recovered.get(44, 30), [f64::from(w - 1), f64::from(h - 1)]);
+        Ok(())
+    }
 
     fn identity() -> Grid {
         let (width, height) = (31, 45);

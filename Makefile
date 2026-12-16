@@ -10,6 +10,9 @@ TRAIN_PYTHON ?= $(BUILD_DIR)/venv/bin/python
 TRAIN_SAMPLES ?= 64
 TRAIN_EPOCHS ?= 1
 TRAIN_DEVICE ?= auto
+TRAIN_SEED ?= 202311
+TRAIN_HELD_OUT ?= 12
+TRAIN_SYNTHETIC_CONFIG ?=
 JOBS ?= 2
 
 TARGET := x86_64-unknown-linux-gnu
@@ -20,12 +23,13 @@ CUDA_WORKER := $(BUILD_DIR)/cuda-worker
 NATIVE := $(BUILD_DIR)/native
 NATIVE_STAMP := $(NATIVE)/.ready
 BUILD_ID := $(BUILD_DIR)/build-$(REVISION)-$(DATE)
-TRAIN_CONFIG := $(BUILD_DIR)/train-$(TRAIN_SAMPLES)-$(TRAIN_EPOCHS)-$(TRAIN_DEVICE)
+TRAIN_CONFIG_HASH := $(if $(TRAIN_SYNTHETIC_CONFIG),$(shell sha256sum "$(TRAIN_SYNTHETIC_CONFIG)" | cut -c1-16),default)
+TRAIN_CONFIG := $(BUILD_DIR)/train-$(TRAIN_SAMPLES)-$(TRAIN_EPOCHS)-$(TRAIN_DEVICE)-$(TRAIN_SEED)-$(TRAIN_HELD_OUT)-$(TRAIN_CONFIG_HASH)
 MODELS := $(MODEL_DIR)/uvdoc.onnx $(MODEL_DIR)/mbd.onnx
 TRAIN_OUTPUTS := $(MODELS) $(MODEL_DIR)/training.json
 TRAIN_REQUIREMENTS := tools/training-requirements.txt tools/training-torch-requirements.txt
-TRAIN_SOURCES := $(wildcard tools/train*.py) tools/export-models.py $(TRAIN_REQUIREMENTS)
-RUST_SOURCES := $(shell find src -name '*.rs' -type f) build.rs Cargo.toml Cargo.lock Makefile tools/check-static.sh
+TRAIN_SOURCES := tools/train-models.py tools/export-models.py tools/synthetic_documents.py $(TRAIN_REQUIREMENTS)
+RUST_SOURCES := $(shell find src -name '*.rs' -type f) build.rs Cargo.toml Cargo.lock Makefile tools/check-static.sh src/assets/foreground-mask.onnx src/assets/print-tangent.onnx src/assets/baselines.onnx
 
 # Deliberately isolate the native pkg-config lookup from system shared OpenCV.
 NATIVE_ENV = PKG_CONFIG_LIBDIR="$(NATIVE)/opencv/lib/pkgconfig" \
@@ -49,10 +53,12 @@ $(TRAIN_CONFIG):
 	rm -f "$(BUILD_DIR)"/train-*-*-*
 	touch "$@"
 
-$(TRAIN_OUTPUTS) &: $(TRAIN_SOURCES) $(TRAIN_CONFIG)
+$(TRAIN_OUTPUTS) &: $(TRAIN_SOURCES) $(TRAIN_CONFIG) $(TRAIN_SYNTHETIC_CONFIG)
 	$(if $(filter $(BUILD_DIR)/venv/bin/python,$(TRAIN_PYTHON)),$(MAKE) "$(BUILD_DIR)/venv/.ready",:)
 	"$(TRAIN_PYTHON)" tools/train-models.py --cache "$(BUILD_DIR)/training-data" \
-	  --output "$(MODEL_DIR)" --samples "$(TRAIN_SAMPLES)" --epochs "$(TRAIN_EPOCHS)" --device "$(TRAIN_DEVICE)"
+	  --output "$(MODEL_DIR)" --samples "$(TRAIN_SAMPLES)" --epochs "$(TRAIN_EPOCHS)" --device "$(TRAIN_DEVICE)" \
+	  --seed "$(TRAIN_SEED)" --held-out "$(TRAIN_HELD_OUT)" \
+	  $(if $(TRAIN_SYNTHETIC_CONFIG),--synthetic-config "$(TRAIN_SYNTHETIC_CONFIG)")
 	test -s "$(MODEL_DIR)/uvdoc.onnx" && test -s "$(MODEL_DIR)/mbd.onnx" && test -s "$(MODEL_DIR)/training.json"
 
 $(NATIVE_STAMP): tools/native.py

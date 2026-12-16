@@ -1,6 +1,8 @@
+pub(crate) mod aspect;
+
 use anyhow::{Result, ensure};
 use opencv::{
-    core::{self, Mat, Point, Rect, Scalar, Size, Vector},
+    core::{self, Mat, Point, Rect, Scalar, Size, Vec3f, Vector},
     imgproc,
     prelude::*,
 };
@@ -26,6 +28,33 @@ impl Grid {
         let xy = [u * (self.width - 1) as f64, v * (self.height - 1) as f64];
         let taps = Bilinear::at(xy, self.width, self.height);
         std::array::from_fn(|c| taps.sample(|i| self.points[i][c]))
+    }
+
+    pub(crate) fn gray_preview(
+        &self,
+        source: &Mat,
+        width: usize,
+        height: usize,
+    ) -> Result<Vec<u8>> {
+        let source_size = (source.cols() as usize, source.rows() as usize);
+        let pixels = source.data_typed::<Vec3f>()?;
+        let mut gray = Vec::with_capacity(width * height);
+        for row in 0..height {
+            for col in 0..width {
+                let point = self.sample(unit_position(col, width), unit_position(row, height));
+                let taps = Bilinear::at(point, source_size.0, source_size.1);
+                let value = if taps.inside {
+                    taps.sample(|index| {
+                        let [red, green, blue] = pixels[index].0.map(f64::from);
+                        0.299 * red + 0.587 * green + 0.114 * blue
+                    })
+                } else {
+                    1.0
+                };
+                gray.push((value * 255.0).round() as u8);
+            }
+        }
+        Ok(gray)
     }
 
     /// Source position and local source-space displacement per output pixel.
@@ -60,6 +89,21 @@ impl Grid {
             *xy = transform(*xy);
         }
         self
+    }
+
+    /// Recover the output coordinates of a source point near an existing UV estimate.
+    pub(crate) fn unproject(&self, point: Xy, mut uv: Xy, tolerance: f64) -> Option<Xy> {
+        for _ in 0..8 {
+            let (at, [du, dv]) = self.footprint(uv[0], uv[1], 2, 2);
+            let [x, y] = subtract(point, at);
+            let det = du[0] * dv[1] - du[1] * dv[0];
+            if det <= 1e-7 {
+                return None;
+            }
+            uv[0] = (uv[0] + (x * dv[1] - y * dv[0]) / det).clamp(0.0, 1.0);
+            uv[1] = (uv[1] + (du[0] * y - du[1] * x) / det).clamp(0.0, 1.0);
+        }
+        (distance(point, self.sample(uv[0], uv[1])) <= tolerance).then_some(uv)
     }
 
     pub fn validate(&self) -> Result<f64> {
@@ -114,20 +158,23 @@ impl Grid {
                 .collect(),
         );
 
-        let aspect = horizontal / vertical;
-        ensure!(
-            (0.1..=10.0).contains(&aspect),
-            "predicted width/height ratio is outside [0.1, 10]"
-        );
-
-        let short =
-            (((edge - 1) as f64 * aspect.min(1.0 / aspect)).round_ties_even() as usize + 1).max(2);
-        Ok(if aspect < 1.0 {
-            (short, edge)
-        } else {
-            (edge, short)
-        })
+        size_for_aspect(edge, horizontal / vertical)
     }
+}
+
+fn size_for_aspect(edge: usize, aspect: f64) -> Result<(usize, usize)> {
+    ensure!(
+        (0.1..=10.0).contains(&aspect),
+        "predicted width/height ratio is outside [0.1, 10]"
+    );
+
+    let short =
+        (((edge - 1) as f64 * aspect.min(1.0 / aspect)).round_ties_even() as usize + 1).max(2);
+    Ok(if aspect < 1.0 {
+        (short, edge)
+    } else {
+        (edge, short)
+    })
 }
 
 pub struct Prediction {
@@ -138,33 +185,69 @@ pub struct Prediction {
 pub fn localized(models: &mut Models, photo: &Mat, mask: &Mat) -> Result<Prediction> {
     let bounds = framing_box(mask)?;
     let full = Rect::new(0, 0, photo.cols(), photo.rows());
-    let anchor = if bounds == full {
-        consensus(models, photo)?
+    let (anchor, recovered) = if bounds == full {
+        consensus(models, photo, true)?
     } else {
-        match consensus(models, &photo.roi(bounds)?) {
-            Ok(grid) => {
-                grid.map_points(|[x, y]| [x + f64::from(bounds.x), y + f64::from(bounds.y)])
-            }
-            Err(_) => consensus(models, photo)?,
+        let crop = photo.roi(bounds)?;
+        let place_crop = |(grid, recovered): (Grid, bool)| {
+            (
+                grid.map_points(|[x, y]| [x + f64::from(bounds.x), y + f64::from(bounds.y)]),
+                recovered,
+            )
+        };
+        match consensus(models, &crop, false) {
+            Ok(estimate) => place_crop(estimate),
+            Err(_) => match consensus(models, photo, false) {
+                Ok(estimate) => estimate,
+                Err(_) => match consensus(models, &crop, true) {
+                    Ok(estimate) => place_crop(estimate),
+                    Err(_) => consensus(models, photo, true)?,
+                },
+            },
         }
     };
 
-    let fallback = |grid| Prediction {
-        grid,
-        rescue_used: false,
+    let finish = |grid, rescue_used| {
+        let grid = if recovered {
+            crate::text_geometry::orient_recovered_grid(grid, photo)?
+        } else {
+            grid
+        };
+        Ok(Prediction {
+            grid,
+            rescue_used: rescue_used || recovered,
+        })
     };
+    let fallback = |grid| finish(grid, false);
     let Some(before) = agreement(&anchor, mask)? else {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
     };
     if before.purity >= 0.9 && before.coverage >= 0.9 {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
+    }
+
+    // A few detached mask pixels can enlarge the initial crop enough for
+    // the grid model to span the table or a second sheet.
+    if before.purity < 0.75
+        && let Some(crop) = dominant_crop(mask, bounds)?
+        && let Ok((grid, _)) = consensus(models, &photo.roi(crop)?, false)
+    {
+        let candidate = grid.map_points(|[x, y]| [x + f64::from(crop.x), y + f64::from(crop.y)]);
+        if let Some(after) = agreement(&candidate, mask)?
+            && after.purity >= 0.90
+            && after.coverage >= 0.90
+            && after.coverage >= before.coverage - 0.06
+            && after.iou >= before.iou + 0.12
+        {
+            return finish(candidate, true);
+        }
     }
 
     let Some(pose) = oriented_box(mask)? else {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
     };
     if pose.departure < 10.0 {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
     }
 
     let mut analysis = Mat::default();
@@ -178,53 +261,86 @@ pub fn localized(models: &mut Models, photo: &Mat, mask: &Mat) -> Result<Predict
         Scalar::all(0.0),
     )?;
 
-    let Ok(oriented) = consensus(models, &analysis) else {
-        return Ok(fallback(anchor));
+    let Ok((oriented, _)) = consensus(models, &analysis, false) else {
+        return fallback(anchor);
     };
     let source = oriented.map_points(|[x, y]| pose.transform.map(|[a, b, c]| a * x + b * y + c));
     let candidate = align_chart(&source, &anchor, false);
     if candidate.validate().is_err() {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
     }
 
     let Some(after) = agreement(&candidate, mask)? else {
-        return Ok(fallback(anchor));
+        return fallback(anchor);
     };
     if after.purity >= 0.98
         && after.coverage >= 0.95
         && after.iou >= before.iou + 0.05
         && after.coverage >= before.coverage - 0.01
     {
-        Ok(Prediction {
-            grid: candidate,
-            rescue_used: true,
-        })
+        finish(candidate, true)
     } else {
-        Ok(fallback(anchor))
+        fallback(anchor)
     }
 }
 
 fn framing_box(mask: &Mat) -> Result<Rect> {
-    let full = Rect::new(0, 0, mask.cols(), mask.rows());
     let page = imgproc::bounding_rect(mask)?;
     if page.width == 0 || page.height == 0 {
-        return Ok(full);
+        return Ok(Rect::new(0, 0, mask.cols(), mask.rows()));
     }
 
+    Ok(padded_box(page, mask.cols(), mask.rows()))
+}
+
+fn padded_box(page: Rect, width: i32, height: i32) -> Rect {
     let margin = (0.05 * f64::from(page.width.max(page.height))).round_ties_even() as i32;
     let left = (page.x - margin).max(0);
     let top = (page.y - margin).max(0);
-    let right = (page.x + page.width + margin).min(full.width);
-    let bottom = (page.y + page.height + margin).min(full.height);
-    Ok(Rect::new(left, top, right - left, bottom - top))
+    let right = (page.x + page.width + margin).min(width);
+    let bottom = (page.y + page.height + margin).min(height);
+    Rect::new(left, top, right - left, bottom - top)
+}
+
+fn dominant_crop(mask: &Mat, initial: Rect) -> Result<Option<Rect>> {
+    let mut contours = Vector::<Vector<Point>>::new();
+    imgproc::find_contours_def(
+        mask,
+        &mut contours,
+        imgproc::RETR_EXTERNAL,
+        imgproc::CHAIN_APPROX_SIMPLE,
+    )?;
+    let mut largest = None;
+    let (mut largest_area, mut total) = (0.0, 0.0);
+    for contour in contours {
+        let area = imgproc::contour_area_def(&contour)?;
+        total += area;
+        if area > largest_area {
+            largest_area = area;
+            largest = Some(imgproc::bounding_rect(&contour)?);
+        }
+    }
+    let area = |rect: Rect| f64::from(rect.width) * f64::from(rect.height);
+    Ok(largest
+        .filter(|_| largest_area >= 0.92 * total)
+        .map(|page| padded_box(page, mask.cols(), mask.rows()))
+        .filter(|&crop| area(crop) <= 0.80 * area(initial)))
 }
 
 fn consensus<T: MatTraitConst + core::ToInputArray>(
     models: &mut Models,
     photo: &T,
-) -> Result<Grid> {
+    recover_invalid: bool,
+) -> Result<(Grid, bool)> {
     let anchor = models.predict_grid(photo)?;
-    anchor.validate()?;
+    let anchor_error = match anchor.validate() {
+        Ok(_) => None,
+        Err(error) if recover_invalid => Some(error),
+        Err(error) => return Err(error),
+    };
+    // A bad anchor can still identify the chart in another prediction.
+    // Only positive-orientation views can contribute to the recovery.
+    let mut valid_views = Vec::new();
 
     let (w, h) = (photo.cols() as usize, photo.rows() as usize);
     let mut sum = anchor.clone();
@@ -245,18 +361,42 @@ fn consensus<T: MatTraitConst + core::ToInputArray>(
             inverse_rotation([x, y], w, h, turns)
         });
         let aligned = align_chart(&grid, &anchor, mirror);
+        if anchor_error.is_some() && aligned.validate().is_ok() {
+            valid_views.push(aligned.clone());
+        }
         for (p, q) in sum.points.iter_mut().zip(aligned.points) {
             p[0] += q[0];
             p[1] += q[1];
         }
     }
 
+    if let Some(error) = anchor_error {
+        let first = valid_views.first().ok_or(error)?;
+        let mut recovered = first.clone();
+        let denominator = valid_views.len() as f64;
+        for (i, point) in recovered.points.iter_mut().enumerate() {
+            *point = std::array::from_fn(|j| {
+                valid_views
+                    .iter()
+                    .map(|view| view.points[i][j])
+                    .sum::<f64>()
+                    / denominator
+            });
+        }
+        if recovered.validate().is_ok() {
+            return Ok((recovered, true));
+        }
+        return Ok((first.clone(), true));
+    }
     let mean = sum.map_points(|[x, y]| [x / 4.0, y / 4.0]);
-    Ok(if mean.validate().is_ok() {
-        mean
-    } else {
-        anchor
-    })
+    Ok((
+        if mean.validate().is_ok() {
+            mean
+        } else {
+            anchor
+        },
+        false,
+    ))
 }
 
 fn align_chart(grid: &Grid, anchor: &Grid, reflect: bool) -> Grid {
@@ -435,6 +575,26 @@ pub fn source_coordinates(
     Ok((grid, source_mask))
 }
 
+pub(crate) fn least_squares<const N: usize>(
+    rows: &[[f64; N]],
+    target: &[f64],
+) -> Option<([f64; N], f64)> {
+    let design = Mat::from_slice_2d(rows).ok()?;
+    let observations =
+        Mat::new_rows_cols_with_data(target.len().try_into().ok()?, 1, target).ok()?;
+    let mut solution = Mat::default();
+    if !core::solve(&design, &observations, &mut solution, core::DECOMP_SVD).ok()? {
+        return None;
+    }
+    let fit = solution.data_typed::<f64>().ok()?.try_into().ok()?;
+    let error = rows
+        .iter()
+        .zip(target)
+        .map(|(row, y)| (row.iter().zip(fit).map(|(a, b)| a * b).sum::<f64>() - y).powi(2))
+        .sum();
+    Some((fit, error))
+}
+
 fn subtract([x, y]: Xy, [u, v]: Xy) -> Xy {
     [x - u, y - v]
 }
@@ -464,6 +624,24 @@ mod tests {
         assert_eq!(grid.validate()?, 8.0);
         grid.points.swap(2, 3);
         assert!(grid.validate().is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn reframes_detached_noise_without_choosing_between_comparable_sheets() -> Result<()> {
+        let mut mask = Mat::zeros(400, 400, core::CV_8UC1)?.to_mat()?;
+        let paint = |mask: &mut Mat, rect| {
+            imgproc::rectangle(mask, rect, Scalar::all(255.0), -1, imgproc::LINE_8, 0)
+        };
+        paint(&mut mask, Rect::new(200, 80, 140, 240))?;
+        paint(&mut mask, Rect::new(20, 200, 3, 5))?;
+        let initial = framing_box(&mask)?;
+        assert_eq!(
+            dominant_crop(&mask, initial)?,
+            Some(Rect::new(188, 68, 164, 264))
+        );
+        paint(&mut mask, Rect::new(20, 120, 110, 220))?;
+        assert_eq!(dominant_crop(&mask, framing_box(&mask)?)?, None);
         Ok(())
     }
 

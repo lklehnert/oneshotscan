@@ -178,6 +178,17 @@ pub(super) fn junction_sample(
     unit: f64,
     radius: i32,
 ) -> Option<f64> {
+    sample_junction(photo, edge, inward, unit, radius, |_, _| true)
+}
+
+pub(super) fn sample_junction(
+    photo: &Luminance<'_>,
+    edge: Xy,
+    inward: Xy,
+    unit: f64,
+    radius: i32,
+    accept: impl Fn(Xy, f64) -> bool,
+) -> Option<f64> {
     let samples: Vec<_> = (-radius - PROFILE_RADIUS as i32..=radius + PROFILE_RADIUS as i32)
         .map(|d| rgb(photo, advance(edge, inward, f64::from(d) * unit)))
         .collect();
@@ -193,7 +204,10 @@ pub(super) fn junction_sample(
             .map(|k| (outer[k] - inner[k]).powi(2))
             .sum::<f64>()
             .sqrt();
-        (response.strong >= 0.38 && response.centered >= 0.23).then_some(
+        (response.strong >= 0.38
+            && response.centered >= 0.23
+            && accept(advance(edge, inward, f64::from(offset) * unit), step))
+        .then_some(
             0.52 * response.centered + 0.15 * response.strong + step
                 - 0.035 * f64::from(offset.abs()),
         )
@@ -323,7 +337,7 @@ fn spread(rgb: Color) -> f64 {
     rgb.into_iter().fold(f64::MIN, f64::max) - rgb.into_iter().fold(f64::MAX, f64::min)
 }
 
-fn rgb(photo: &Luminance<'_>, point: Xy) -> Option<Color> {
+pub(super) fn rgb(photo: &Luminance<'_>, point: Xy) -> Option<Color> {
     let taps = Bilinear::at(point, photo.width, photo.height);
     taps.inside
         .then(|| std::array::from_fn(|c| taps.sample(|i| f64::from(photo.pixels[i][c]))))

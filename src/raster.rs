@@ -148,4 +148,11 @@ impl Bilinear {
     pub fn sample(&self, get: impl Fn(usize) -> f64) -> f64 {
         (0..4).map(|i| self.weights[i] * get(self.indices[i])).sum()
     }
+
+    /// Add a residual to the four grid nodes using the transpose of `sample`.
+    pub(crate) fn scatter(&self, out: &mut [f64], residual: f64) {
+        for (index, weight) in self.indices.into_iter().zip(self.weights) {
+            out[index] += residual * weight;
+        }
+    }
 }

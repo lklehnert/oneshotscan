@@ -43,7 +43,7 @@ the background near the edges.
 
 ## From photo to PDF in one command
 
-Grab a native build from [Releases](https://github.com/lehlud/oneshotscan/releases):
+Grab a native build from [Releases](https://github.com/lklehnert/oneshotscan/releases):
 **Linux, macOS, or Windows**, on **x86-64 or ARM64**. Or install the
 [build dependencies](tools/README.md), clone the repo and run `make` on Linux
 x86-64. The models are built into the executable. No Python, model downloads,
@@ -60,4 +60,9 @@ compression to save space; the PNG keeps every scan pixel. The terminal shows
 scan progress from 0% to 100%, and standard output prints only the output path.
 Add `--rotate 90` for a sideways page, `--jpeg-quality 95` for a higher-quality
 PDF, or `--help` for all options.
-For the same scan resolution used in the table, add `--long-edge 1200`.
+The table shows scans made at the default 2400-pixel long edge and reduced
+to 1200 pixels for display.
+
+The geometry and paper-mask models are fine-tuned on locally generated
+documents. See the [synthetic dataset guide](tools/README.md#generate-a-dataset)
+to reproduce the training split, configure the renderer, or export labeled test pages.

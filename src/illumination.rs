@@ -1,4 +1,6 @@
+mod directional;
 mod glare;
+mod print;
 
 use anyhow::{Result, ensure};
 use opencv::{
@@ -63,9 +65,11 @@ pub fn classical(
 
     let chroma: Vec<_> = eligible.iter().map(|&i| log_chroma(envelope[i])).collect();
     let center: Rgb = std::array::from_fn(|c| median(chroma.iter().map(|rgb| rgb[c]).collect()));
+    let mut bright_paper = vec![false; pixels];
     for (&i, chroma) in eligible.iter().zip(chroma) {
         let typical_color = (0..3).all(|c| (chroma[c] - center[c]).abs() <= 0.45);
         let bright = (0..3).all(|c| linear[i][c] / envelope[i][c].max(0.003) >= 0.8);
+        bright_paper[i] = bright;
         result.paper[i] = typical_color && bright;
     }
 
@@ -81,11 +85,10 @@ pub fn classical(
         center,
         deviation: if folded { 0.8 } else { 0.45 },
         step: if folded { 0.24 } else { 0.14 },
-        follow_text: folded,
     };
     let mut deep_shade =
         connected_shadow_anchors(raw, &linear, &envelope, support, color, width, dark_floor)?;
-    if folded && width.max(height) > 1200 {
+    if (folded || deep_shade.is_some()) && width.max(height) > 1200 {
         if let Some(preview) =
             preview_shadow_anchors(raw, support, color, width, height, dark_floor)?
         {
@@ -98,15 +101,30 @@ pub fn classical(
             }
         }
     }
-    let preserve_highlights = folded && deep_shade.is_some();
-    let deep_shade_distance = deep_shade
-        .as_ref()
-        .map(|shade| nearest_seeds(shade, width, height));
     if let Some(shade) = &deep_shade {
         for (anchor, &dark) in result.paper.iter_mut().zip(shade) {
             *anchor |= dark;
         }
     }
+
+    print::refine_paper(
+        &linear,
+        &envelope,
+        &mut result.paper,
+        bright_paper,
+        width,
+        height,
+    );
+    if let Some(shade) = &mut deep_shade {
+        for (dark, &paper) in shade.iter_mut().zip(&result.paper) {
+            *dark &= paper;
+        }
+    }
+    let deep_shade_distance = deep_shade
+        .as_ref()
+        .filter(|shade| shade.iter().any(|&v| v))
+        .map(|shade| nearest_seeds(shade, width, height));
+    let preserve_highlights = folded && deep_shade_distance.is_some();
 
     let nearest = nearest_seeds(&result.paper, width, height);
     let grid = LightGrid::fit(&envelope, &result.paper, width, height, (window / 3).max(2));
@@ -125,7 +143,8 @@ pub fn classical(
         // Keep the full-resolution estimate on paper and around fine print.
         // In wide gaps use the continuous field, not one seed's color or a
         // return to the uncorrected exposure in the center of the print.
-        let blend = smoothstep(distance_to(seed) / (0.75 * window as f32));
+        let paper_distance = distance_to(seed);
+        let blend = smoothstep(paper_distance / (0.75 * window as f32));
         let local = envelope[seed];
         let light = if blend > 0.0 {
             let smooth = grid.sample(x, y, width, height);
@@ -134,17 +153,33 @@ pub fn classical(
             local
         };
 
-        // Stronger gains are reserved for the vicinity of independently
-        // supported dark paper. Taper them across adjacent print, not at the
-        // edge of the anchor mask, to avoid replacing a shadow with a halo.
+        // A wide illustration may interrupt a supported deep shadow. Allow
+        // for the gap when measuring the distance back to shaded paper.
         let gain_limit = deep_shade_distance
             .as_ref()
             .map_or(BASE_GAIN_LIMIT, |nearest| {
-                let trust = 1.0 - smoothstep((distance_to(nearest[i]) / window as f32 - 0.5) / 2.0);
+                let gap = distance_to(nearest[i]) - 1.5 * paper_distance;
+                let trust = 1.0 - smoothstep((gap / window as f32 - 0.5) / 2.0);
                 BASE_GAIN_LIMIT + trust * (DEEP_SHADOW_GAIN_LIMIT - BASE_GAIN_LIMIT)
             });
 
-        let mut gain = light.map(|value| (target / value.max(1e-6)).min(gain_limit));
+        // Limit exposure once for all channels. Capping the weakest channel
+        // separately would turn paper yellow under warm light. The absolute
+        // safety limit still bounds amplification of the noisiest channel.
+        let peak = light.into_iter().fold(0.0, f32::max);
+        let floor = light.into_iter().fold(1.0, f32::min);
+        let white = target
+            .min(gain_limit * peak)
+            .min(DEEP_SHADOW_GAIN_LIMIT * floor);
+        let gain = light.map(|value| white / value.max(1e-6));
+        let mut gain = reduce_grain(
+            &linear,
+            support,
+            width,
+            i,
+            gain,
+            result.paper[i].then_some(white),
+        );
         if preserve_highlights {
             // Compress the brightest colors together before encoding, so gains
             // above the normal limit don't clip individual RGB channels.
@@ -164,6 +199,66 @@ pub fn classical(
     }
 
     Ok(result)
+}
+
+// Work in the same linear space as the illumination estimate. Applying the
+// center gain to the whole neighborhood keeps jumps in the light field out
+// of the color differences. Return the effective gain for the diagnostic map.
+fn reduce_grain(
+    linear: &[Rgb],
+    support: &[bool],
+    width: usize,
+    i: usize,
+    gain: Rgb,
+    paper_white: Option<f32>,
+) -> Rgb {
+    let level = |[r, g, b]: Rgb| (r + 2.0 * g + b) * 0.25;
+    let mut pixel: Rgb = std::array::from_fn(|c| gain[c] * linear[i][c]);
+    // Avoid unstable ratios in deep blacks and already clipped highlights.
+    if pixel.iter().any(|&v| !(0.043..1.0).contains(&v)) {
+        return gain;
+    }
+    let luma = level(pixel);
+    let x = i % width;
+    if x > 0 && x + 1 < width && i >= width && i + width < linear.len() {
+        let mut sum = [0.0; 3];
+        let mut total = 1.0;
+        let scale = 76.0 / (luma + 0.07);
+        for row in [i - width, i, i + width] {
+            for j in row - 1..=row + 1 {
+                if j == i || !support[j] {
+                    continue;
+                }
+                let delta: Rgb = std::array::from_fn(|c| gain[c] * (linear[j][c] - linear[i][c]));
+                // Project out brightness changes along the current RGB vector.
+                // Shading a saturated color must not change its hue.
+                let dl = level(delta);
+                let tint: Rgb = std::array::from_fn(|c| delta[c] - dl * pixel[c] / luma);
+                let distance = tint.iter().map(|d| d * d).sum::<f32>() + 0.49 * dl * dl;
+                let weight = (1.0 - distance * scale).max(0.0);
+                for (value, d) in sum.iter_mut().zip(tint) {
+                    *value += weight * d;
+                }
+                total += weight;
+            }
+        }
+        for (value, adjustment) in pixel.iter_mut().zip(sum) {
+            *value += adjustment / total;
+        }
+    }
+
+    // Morphological closing favors the bright tail of noisy paper. Recenter
+    // near-neutral measurements, tapering out at ink and colored details.
+    if let Some(white) = paper_white {
+        let low = pixel.into_iter().fold(1.0, f32::min);
+        let high = pixel.into_iter().fold(0.0, f32::max);
+        let strength = smoothstep((low - 0.63) / 0.19) * smoothstep((0.127 - (high - low)) / 0.09);
+        pixel = pixel.map(|v| v + strength * (0.83 * (luma - v) + 0.54 * (white - luma)));
+    }
+    std::array::from_fn(|c| {
+        (pixel[c] / linear[i][c])
+            .clamp(0.79 * gain[c], (1.18 * gain[c]).min(DEEP_SHADOW_GAIN_LIMIT))
+    })
 }
 
 fn highlight_scale(brightest: f32) -> f32 {
@@ -195,7 +290,6 @@ struct ShadowColor {
     center: Rgb,
     deviation: f32,
     step: f32,
-    follow_text: bool,
 }
 
 fn preview_shadow_anchors(
@@ -381,7 +475,7 @@ fn connected_shadow_anchors(
     }
 
     let mut coherent = coherent_shadow_regions(&cells, &visited, &strokes, cols, rows);
-    if color.follow_text && coherent.iter().any(|&confirmed| confirmed) {
+    if coherent.iter().any(|&confirmed| confirmed) {
         let text = text_rows(centers, window, cols * rows, |x, y| cell_at(y * width + x));
         follow_shadow_text(&cells, &mut coherent, &text, cols, rows);
     }
@@ -641,7 +735,27 @@ impl LightGrid {
                     *value = value.map(|v| v / n as f32);
                 }
             }
-            diffuse_light(&mut values, &fixed, cols, rows);
+            let fill = |grid: &mut [Rgb]| {
+                diffuse_light(grid, &fixed, cols, rows);
+                print::extend_profiles(grid, &fixed, cols, rows);
+            };
+            if let Some(profile) = directional::estimate(&values, &fixed, cols, rows) {
+                // Diffuse just the residual. Keep the actual paper measurements
+                // and restore the directional component only inside the gaps.
+                let mut residual: Vec<Rgb> = values
+                    .iter()
+                    .zip(&profile)
+                    .map(|(v, p)| std::array::from_fn(|c| v[c] / p[c]))
+                    .collect();
+                fill(&mut residual);
+                for (i, value) in values.iter_mut().enumerate() {
+                    if !fixed[i] {
+                        *value = std::array::from_fn(|c| residual[i][c] * profile[i][c]);
+                    }
+                }
+            } else {
+                fill(&mut values);
+            }
         }
 
         Self {
@@ -1139,6 +1253,236 @@ mod tests {
         let dark_print = 300 * width + 390;
         assert!(gain[dark_print][0] <= BASE_GAIN_LIMIT);
         assert!(result.image[dark_print][0] < 0.60);
+        Ok(())
+    }
+
+    #[test]
+    fn warm_paper_does_not_turn_yellow_at_the_exposure_limit() -> Result<()> {
+        let (width, height) = (240, 160);
+        let mut raw = Vec::new();
+        for _ in 0..height {
+            for x in 0..width {
+                let light = 0.3 - 0.17 * x as f32 / width as f32;
+                raw.push([1.0, 0.73, 0.43].map(|c| linear_to_srgb(c * light)));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
+        for [r, g, b] in result.image {
+            assert!((r - b).abs() < 0.005 && (g - b).abs() < 0.005 && b > 0.94);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn pastel_picture_keeps_its_neutral_details_under_colored_light() -> Result<()> {
+        let (width, height) = (400, 320);
+        let mut raw = Vec::new();
+        let mut expected = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                let u = x as f32 / width as f32;
+                let v = y as f32 / height as f32;
+                let light = [0.48 + 0.12 * u, 0.45 + 0.14 * v, 0.39 + 0.11 * u];
+                let ink = if (142..235).contains(&x) && (95..210).contains(&y) {
+                    [0.54; 3]
+                } else if (50..350).contains(&x) && (32..278).contains(&y) {
+                    [0.65 + 0.12 * u, 0.83, 0.97]
+                } else {
+                    [1.0; 3]
+                };
+                raw.push(std::array::from_fn(|c| linear_to_srgb(ink[c] * light[c])));
+                expected.push(ink.map(|v| linear_to_srgb(v * srgb_to_linear(0.97))));
+            }
+        }
+        let support = vec![true; raw.len()];
+        let result = classical(&raw, &support, width, height, true, false)?;
+        let gain = result.gain.unwrap();
+        for (i, &pixel) in result.image.iter().enumerate() {
+            let (x, y) = (i % width, i / width);
+            if (55..345).contains(&x) && (37..273).contains(&y) {
+                assert!(!result.paper[i]);
+            }
+            for c in 0..3 {
+                assert!(
+                    (pixel[c] - expected[i][c]).abs() < 0.015,
+                    "{x}, {y} {pixel:?}"
+                );
+                let recorded = linear_to_srgb(srgb_to_linear(raw[i][c]) * gain[i][c]);
+                assert!((pixel[c] - recorded).abs() < 1e-6);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn chart_rules_do_not_isolate_a_strip_of_shaded_paper() -> Result<()> {
+        let (width, height) = (400, 480);
+        let mut raw = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                let light = if (130..270).contains(&x) { 0.26 } else { 0.71 };
+                let ruled =
+                    (96..308).contains(&x) && ((140..156).contains(&y) || (278..294).contains(&y));
+                let ink = if ruled { [0.45, 0.15, 0.28] } else { [1.0; 3] };
+                raw.push(ink.map(|c| linear_to_srgb(c * light)));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, false, false)?;
+        assert!(result.paper[210 * width + 200]);
+        assert!(result.image[210 * width + 200][1] > 0.95);
+        assert!(result.image[148 * width + 200][1] < 0.5);
+        Ok(())
+    }
+
+    #[test]
+    fn shadow_seen_on_both_sides_of_a_picture_continues_through_it() -> Result<()> {
+        let (width, height) = (400, 480);
+        let tint = [0.20, 0.41, 0.78];
+        let mut raw = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                let offset = (x as f32 - 200.0) / 37.0;
+                let light = 0.55 - 0.28 * (-offset * offset).exp();
+                let picture = (45..355).contains(&x) && (84..396).contains(&y);
+                let color = if picture { tint } else { [1.0; 3] };
+                raw.push(color.map(|c| linear_to_srgb(c * light)));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, false, false)?;
+        let expected = tint.map(|c| linear_to_srgb(c * srgb_to_linear(0.97)));
+        for x in 60..340 {
+            let pixel = result.image[240 * width + x];
+            for (value, target) in pixel.into_iter().zip(expected) {
+                assert!((value - target).abs() < 0.04, "{x}: {pixel:?}");
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn colored_paper_noise_is_reduced_without_bleeding_into_fine_ink() -> Result<()> {
+        let (width, height) = (296, 204);
+        let mut raw = Vec::new();
+        let mut state = 17_u32;
+        let ink = [0.67, 0.13, 0.21];
+        for _ in 0..height {
+            for x in 0..width {
+                let reflectance = if x == 151 { ink } else { [1.0; 3] };
+                raw.push(std::array::from_fn(|c| {
+                    state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+                    let noise = (state as f32 / u32::MAX as f32 - 0.5) * 0.038;
+                    linear_to_srgb([0.38, 0.29, 0.24][c] * reflectance[c]) + noise
+                }));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
+        let mut spread = 0.0;
+        let mut stripe = [0.0; 3];
+        for (i, (pixel, gain)) in result.image.iter().zip(result.gain.unwrap()).enumerate() {
+            if i % width == 151 {
+                for c in 0..3 {
+                    stripe[c] += pixel[c] / height as f32;
+                }
+            } else {
+                spread += (pixel[0] - pixel[2]).abs();
+            }
+            for c in 0..3 {
+                let applied = linear_to_srgb(srgb_to_linear(raw[i][c]) * gain[c]);
+                assert!((applied - pixel[c]).abs() < 1e-6);
+            }
+        }
+        let grain = spread / raw.len() as f32;
+        assert!(grain < 0.009, "paper chroma noise {grain}");
+        for c in 0..3 {
+            let expected = linear_to_srgb(ink[c] * srgb_to_linear(0.97));
+            assert!((stripe[c] - expected).abs() < 0.045, "stripe {stripe:?}");
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn oblique_shadows_cross_a_photo_without_moving_paper_measurements() {
+        let (width, height) = (149, 174);
+        let mut paper = Vec::new();
+        let mut light = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                let u = x as f32 / width as f32;
+                let v = y as f32 / height as f32;
+                let band = (15.0 * (v - 0.41 * u)).sin();
+                let shadow = 0.74 + 0.25 * (3.0 * band).tanh();
+                light.push([0.63, 0.56, 0.42].map(|c| c * shadow * (0.25 * u).exp()));
+                paper.push(!(20..131).contains(&x) || !(30..148).contains(&y));
+            }
+        }
+        let grid = LightGrid::fit(&light, &paper, width, height, 1);
+        let mut error = 0.0;
+        let mut count = 0;
+        for (i, &known) in paper.iter().enumerate() {
+            if known {
+                assert_eq!(grid.values[i], light[i]);
+            } else {
+                for (value, target) in grid.values[i].into_iter().zip(light[i]) {
+                    error += (value / target).ln().abs();
+                    count += 1;
+                }
+            }
+        }
+        let mean = error / count as f32;
+        assert!(mean < 0.025, "relative light error inside the photo {mean}");
+    }
+
+    #[test]
+    fn edge_to_edge_illustration_retains_pigment_and_neutral_details() -> Result<()> {
+        let (width, height) = (360, 312);
+        let mut raw = Vec::new();
+        let mut expected = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                let tone = 0.55 + 0.37 * (x as f32 / 41.0 + y as f32 / 23.0).sin().powi(2);
+                let print = if !(43..273).contains(&y) {
+                    [1.0; 3]
+                } else if (90..160).contains(&x) {
+                    [0.42; 3]
+                } else {
+                    [0.17, 0.48, 0.73].map(|v| v * tone)
+                };
+                let lamp = [0.58, 0.51, 0.41];
+                raw.push(std::array::from_fn(|c| linear_to_srgb(print[c] * lamp[c])));
+                expected.push(print.map(|v| linear_to_srgb(v * srgb_to_linear(0.97))));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, false, false)?;
+        for i in 48 * width..268 * width {
+            assert!(!result.paper[i]);
+            for (value, target) in result.image[i].into_iter().zip(expected[i]) {
+                assert!(
+                    (value - target).abs() < 0.01,
+                    "pixel {i}, {value} vs {target}"
+                );
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn a_broad_cast_shadow_is_still_paper() -> Result<()> {
+        let (width, height) = (420, 312);
+        let mut raw = Vec::new();
+        for _ in 0..height {
+            for x in 0..width {
+                let light = if (81..366).contains(&x) {
+                    [0.23, 0.19, 0.16]
+                } else {
+                    [0.66; 3]
+                };
+                raw.push(light.map(linear_to_srgb));
+            }
+        }
+        let result = classical(&raw, &vec![true; raw.len()], width, height, true, false)?;
+        let i = height / 2 * width + width / 2;
+        assert!(result.paper[i]);
+        assert!(result.image[i].iter().all(|v| (v - 0.97).abs() < 0.01));
         Ok(())
     }
 
