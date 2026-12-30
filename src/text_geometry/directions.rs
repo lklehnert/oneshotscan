@@ -1,12 +1,12 @@
 //! Integrate directions measured on the print, then verify the same source rows.
 
-use anyhow::{Result, ensure};
+use crate::inference::Network;
+use anyhow::Result;
 use opencv::{
     core::{Mat, Size},
     imgproc,
     prelude::*,
 };
-use ort::{session::Session, value::Tensor};
 
 use super::{PrintComparison, PrintEvidence};
 use crate::{
@@ -74,21 +74,12 @@ fn predict(gray: &[u8], cols: usize, rows: usize) -> Result<Vec<f32>> {
         .zip(&values)
         .map(|(paper, pixel)| ((paper - pixel) / 65.0).clamp(-0.65, 2.1))
         .collect::<Vec<_>>();
-    let mut network = Session::builder()?
-        .with_intra_threads(1)?
-        .commit_from_memory(include_bytes!("../assets/print-tangent.onnx"))?;
-    let tensor = Tensor::from_array(([1, 1, height, width], ink))?;
-    let output = network.run(ort::inputs![tensor])?;
-    let (shape, channels) = output["rows"].try_extract_tensor::<f32>()?;
-    ensure!(
-        shape[..] == [1, 2, rows as i64, cols as i64],
-        "invalid print direction shape"
-    );
-    ensure!(
-        channels.iter().all(|value| value.is_finite()),
-        "nonfinite print direction"
-    );
-    Ok(channels.to_vec())
+    Network::load("print-tangent.onnx", None, 1, false)?.predict(
+        ink,
+        [1, 1, height, width],
+        "rows",
+        [1, 2, rows, cols],
+    )
 }
 
 struct Field {

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src blob: data:; script-src 'self' 'wasm-unsafe-eval'; form-action 'none'; base-uri 'none'">
+  <title>oneshotscan</title>
+  <link rel="icon" href="data:,">
+  <link rel="license" href="./LICENSE">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>oneshotscan</h1>
+    <div id="views" hidden>
+      <button id="scan" aria-controls="preview">Scan</button>
+      <button id="original" aria-controls="preview">Original</button>
+      <button id="close">Close</button>
+    </div>
+  </header>
+  <main>
+    <input hidden type="file" accept="image/jpeg,image/png">
+    <button id="choose" aria-describedby="error"><span>Choose photo</span></button>
+    <img id="preview" hidden alt="">
+  </main>
+  <p id="error" role="alert"></p>
+  <footer>
+    <div id="busy" hidden>
+      <button id="cancel">Cancel</button>
+      <progress max="100" aria-label="Scanning"></progress>
+    </div>
+    <div id="actions" hidden>
+      <button id="next" aria-describedby="error">New scan</button>
+      <div id="downloads">
+        <a id="png" download>Save PNG</a>
+        <a id="pdf" download>Save PDF</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

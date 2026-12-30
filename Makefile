@@ -37,10 +37,13 @@ NATIVE_ENV = PKG_CONFIG_LIBDIR="$(NATIVE)/opencv/lib/pkgconfig" \
 	CARGO_TARGET_DIR="$(RUST_TARGET)"
 STATIC_ENV = $(NATIVE_ENV) CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C target-feature=+crt-static"
 
-.PHONY: all train test check-native
+.PHONY: all train test check-native web
 all: oneshotscan
 
 train: $(TRAIN_OUTPUTS)
+
+web: $(TRAIN_OUTPUTS)
+	"$(PYTHON)" tools/web.py --models "$(MODEL_DIR)" --build "$(BUILD_DIR)/web" --jobs "$(JOBS)"
 
 $(BUILD_DIR)/venv/.ready: $(TRAIN_REQUIREMENTS)
 	$(PYTHON) -m venv "$(BUILD_DIR)/venv"
@@ -89,5 +92,5 @@ check-native: $(NATIVE_STAMP)
 
 test: $(NATIVE_STAMP)
 	cargo fmt --check
-	$(STATIC_ENV) cargo clippy --locked --no-default-features --all-targets --target "$(TARGET)" --jobs "$(JOBS)" -- -D warnings
-	$(STATIC_ENV) cargo test --locked --no-default-features --target "$(TARGET)" --jobs "$(JOBS)"
+	$(STATIC_ENV) cargo clippy --locked --no-default-features --features camera --all-targets --target "$(TARGET)" --jobs "$(JOBS)" -- -D warnings
+	$(STATIC_ENV) cargo test --locked --no-default-features --features camera --target "$(TARGET)" --jobs "$(JOBS)"

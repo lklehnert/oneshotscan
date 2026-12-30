@@ -22,6 +22,68 @@ an internet connection for the first build. You can copy the executable
 elsewhere and scan offline without installing libraries or model files for
 CPU use.
 
+## Build the browser scanner
+
+Use the Linux build tools above, rustup and the Emscripten SDK. The tested
+toolchain uses Rust 1.99.0, Emscripten 4.0.23, CMake 3.31 and Ninja. Run the
+following from the project root, substituting your SDK path.
+[Emscripten SDK setup](https://emscripten.org/docs/getting_started/downloads.html)
+
+```sh
+rustup toolchain install 1.99.0 --profile minimal --target wasm32-unknown-emscripten
+export RUSTUP_TOOLCHAIN=1.99.0
+/path/to/emsdk/emsdk install 4.0.23
+/path/to/emsdk/emsdk activate 4.0.23
+source /path/to/emsdk/emsdk_env.sh
+make web JOBS=4
+python3 -m http.server 8000 --bind 127.0.0.1 --directory .build/web/site
+```
+
+`make web` shares `make train`'s model pair. With existing `uvdoc.onnx` and
+`mbd.onnx`, run `python3.12 tools/web.py --models /path/to/models --jobs 4`
+in place of `make web` to skip training. If present, `training.json` is checked
+against the weights. The build downloads checksum-pinned OpenCV and ONNX
+Runtime Web, then bundles the five models with lossless gzip compression.
+
+Open `http://127.0.0.1:8000/` and choose or drop a JPEG or PNG of a single
+sheet. The scanner uses one CPU thread, EXIF orientation, a 2400-pixel
+long edge and the CLI's PDF defaults. The page accepts up to 16 megapixels.
+The first scan loads about 85 MB on demand. Subsequent requests use the
+browser's normal HTTP cache. A 12-megapixel test in desktop Chromium used
+about 1.4 GB of resident memory in the renderer process.
+
+Only serve `.build/web/site/`. All asset URLs are relative, so a subdirectory
+works. Serve `.wasm` as `application/wasm`, `.mjs` and `.js` as JavaScript,
+and `.bin` as raw bytes. The worker decompresses the model files itself.
+Keep both runtimes, their JavaScript files and the models together when
+updating the directory.
+
+The regular Rust and OpenCV pipeline calls ONNX Runtime Web in the same
+worker through JavaScript Promise Integration (JSPI). Emscripten 4.0.23
+marks JSPI as experimental. The browser needs WebAssembly SIMD, exception
+handling, JSPI, module workers and `DecompressionStream`. Cross-origin
+isolation is optional. Tested on Linux with Chromium 160 and Firefox 162.
+[Rust target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-emscripten.html) ·
+[JSPI](https://emscripten.org/docs/porting/asyncify.html) ·
+[ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/deploy.html)
+
+The worker processes files in memory and exits on completion or cancellation.
+**New scan** opens the photo picker. The previous scan stays available if
+you cancel or the next scan fails. Completing a new scan or choosing **Close**
+releases the previous preview and download URLs. The **Scan** view saves
+`photo.scan.pdf` or `photo.scan.png` for an input named `photo.jpg`.
+
+Run the optional end-to-end check in a Python environment with Playwright.
+It serves the built directory on loopback, restricts requests to static GETs,
+checks invalid input, cancellation and recovery of the previous scan, and
+downloads both outputs.
+
+```sh
+python -m pip install playwright
+python -m playwright install --only-shell chromium
+python tools/test-web.py
+```
+
 ## Train and build again
 
 An unchanged second `make` does not retrain or rebuild. `make train` produces
@@ -401,26 +463,50 @@ severe foreshortening and overlapping sheets remain difficult cases.
 Pull requests to `master` run checks. A push to `master` also starts the
 release workflow after those checks pass. A push to `deploy` starts it
 directly. Runs for the same commit are serialized and skip published tags.
-The workflow trains once and passes the same two ONNX files and training
+The workflow checks the [mobile signing secrets](../mobile/README.md#signed-builds)
+before training. It then passes the same two ONNX files and training
 receipt to six native build jobs. Each checks the model hashes, embeds the
-models, and runs PNG/PDF smoke tests before uploading its archive. Publishing
-requires all six archives and verifies their SHA-256 checksums. The release
+models, and runs PNG/PDF smoke tests before uploading its archive. In parallel,
+Android and iOS sign and verify their apps from the same commit. Publishing
+requires all eight packages and verifies their SHA-256 checksums. The release
 stays in draft until every upload succeeds. A retry resumes the draft. Release tags
 and filenames contain the first 10 commit SHA characters and the commit date
 (`YYYY-MM-DD`).
+
+After a push finishes, [Clean up builds](../.github/workflows/cleanup.yml)
+removes the Actions copies of published desktop and mobile packages and their
+training artifacts. Temporary uploads expire after one day even if publishing fails.
+After expiry, rerun the entire workflow to regenerate the models and packages.
+Successful pushes keep the three newest automatic releases by publication
+time. Cleanup preserves tags, manual releases, drafts and prereleases.
+
+To reclaim space from older runs before the next build, use Python 3.11+ and
+an authenticated GitHub CLI. Preview the selection first, then apply it:
+
+```sh
+python3 tools/prune_ci.py lklehnert/oneshotscan
+python3 tools/prune_ci.py lklehnert/oneshotscan --apply
+```
+
+Both commands target temporary release artifacts from completed runs.
+Unpublished builds qualify after one day. Add `--releases` to include older
+automatic releases. A manual run of **Clean up builds** on `master` previews
+both lists by default. Select **apply** to delete them.
 
 | Platform | Architectures | Package |
 | --- | --- | --- |
 | Linux | x86-64, ARM64 | `.tar.gz` with a statically linked executable |
 | macOS 14+ | Intel, Apple silicon | `.tar.gz` with an executable linked only to OS libraries and frameworks |
 | Windows 11 | x86-64, ARM64 | `.zip` with `oneshotscan.exe` and its app-local Microsoft C/C++ runtime |
+| Android | ARM64, x86-64 | Signed `.aab` for Google Play |
+| iOS | ARM64 | Signed `.ipa` for App Store Connect |
 
-OpenCV and ONNX Runtime are statically linked on all six targets. On Windows,
+OpenCV and ONNX Runtime are statically linked on all six desktop targets. On Windows,
 keep the runtime DLLs next to the executable. Outside Linux x86-64, current
-release builds use CPU inference. Other targets, including 32-bit builds and
-mobile platforms, are not in the release matrix.
+desktop packages use CPU inference. The mobile apps run the same Rust scan pipeline with native
+camera capture and OCR on each platform.
 
-All six targets passed the native builds and PNG/PDF smoke tests in the
+All six desktop targets passed the native builds and PNG/PDF smoke tests in the
 [validation run](https://github.com/lehlud/oneshotscan/actions/runs/45700558480).
 That run used the same previously trained model pair on every runner, without
 retraining or publishing a release.
@@ -452,11 +538,21 @@ instead of falling back. Set `--gpu-library /path/to/libonnxruntime.so` (or
 ## Output files
 
 Given a JPEG or PNG photo, the scanner saves `<image stem>.scan.pdf` beside
-the input. The PDF embeds a JPEG at quality 88 by default and has no OCR text
-layer. Use `--jpeg-quality` to adjust compression and `--dpi` to set the
+the input. The PDF embeds a JPEG at quality 88 by default. Use `--jpeg-quality`
+to adjust compression and `--dpi` to set the
 physical size without resampling. `--long-edge` controls the pixel resolution
 (default 2400). `--rotate` applies a counterclockwise reading-orientation
 adjustment after EXIF rotation.
+
+`--ocr` adds a searchable layer to the native PDF. Install `tesseract` 5 on
+`PATH` with the language data shown by `tesseract --list-langs`. Use `--ocr`
+for English, `--ocr=deu` for German or `--ocr=deu+eng` for both. The flag uses
+an equals sign for the language argument. The CLI passes the final JPEG to
+Tesseract on standard input and places the returned TSV word boxes in PDF
+coordinates. A failed OCR command stops export before the output is published.
+Pages with no detected words keep their image. The browser build produces
+image-only PDFs. The [mobile app](../mobile/README.md) supplies native OCR
+boxes to the shared writer.
 
 Use `--raw-output` to save `<image stem>.scan.png` instead, with the same
 geometry and light correction but lossless encoding. Use `--output PATH` for

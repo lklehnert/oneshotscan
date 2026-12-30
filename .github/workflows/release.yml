@@ -39,6 +39,16 @@ jobs:
           else
             echo "tag=$tag" >> "$GITHUB_OUTPUT"
           fi
+      - name: Check mobile signing configuration before training
+        if: steps.version.outputs.tag != ''
+        env:
+          ANDROID_READY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_STORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+          IOS_READY: ${{ secrets.IOS_CERTIFICATE_BASE64 != '' && secrets.IOS_CERTIFICATE_PASSWORD != '' && secrets.IOS_PROFILE_BASE64 != '' }}
+        run: |
+          if [[ "$ANDROID_READY" != true || "$IOS_READY" != true ]]; then
+            echo '::error::Configure the Android and iOS signing secrets listed in mobile/README.md.'
+            exit 1
+          fi
       - name: Train and export the models once
         if: steps.version.outputs.tag != ''
         run: make train MODEL_DIR=trained-models TRAIN_DEVICE=cpu
@@ -51,7 +61,7 @@ jobs:
             trained-models/mbd.onnx
             trained-models/training.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
 
   build:
     name: Build ${{ matrix.target }}
@@ -133,9 +143,26 @@ jobs:
           name: release-${{ matrix.target }}-${{ github.sha }}
           path: release-assets/*
           if-no-files-found: error
+          retention-days: 1
+
+  mobile:
+    needs: train
+    if: needs.train.outputs.tag != ''
+    uses: ./.github/workflows/mobile.yml
+    with:
+      tag: ${{ needs.train.outputs.tag }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+      IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+      IOS_PRIVATE_KEY_PEM: ${{ secrets.IOS_PRIVATE_KEY_PEM }}
+      IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
 
   publish:
-    needs: [train, build]
+    needs: [train, build, mobile]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -154,22 +181,25 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           cd release-assets
-          assets=()
+          packages=("oneshotscan-android-$TAG.aab" "oneshotscan-ios-$TAG.ipa")
           for platform in linux macos windows; do
             extension=tar.gz
             if [ "$platform" = windows ]; then extension=zip; fi
             for arch in x86_64 arm64; do
-              archive="oneshotscan-$platform-$arch-$TAG.$extension"
-              test -s "$archive"
-              sha256sum --check "$archive.sha256"
-              assets+=("$archive" "$archive.sha256")
+              packages+=("oneshotscan-$platform-$arch-$TAG.$extension")
             done
+          done
+          assets=()
+          for package in "${packages[@]}"; do
+            test -s "$package"
+            sha256sum --check "$package.sha256"
+            assets+=("$package" "$package.sha256")
           done
 
           if ! draft=$(gh release view "$TAG" --json isDraft --jq '.isDraft'); then
             gh release create "$TAG" --draft \
               --target "$SHA" --title "oneshotscan $TAG" \
-              --notes "Native packages for Linux, macOS and Windows (x86-64 and ARM64). Each uses the same embedded trained models. CUDA is optional on Linux x86-64."
+              --notes "Linux, macOS and Windows packages (x86-64 and ARM64) include the trained models. CUDA is optional on Linux x86-64. Signed Android App Bundle (.aab) and iOS App Store Connect package (.ipa) included. Each package has a SHA-256 checksum."
           elif [[ "$draft" != true ]]; then
             echo "Release $TAG is already published"
             exit 0

@@ -53,6 +53,7 @@ run `oneshotscan.exe` with the included runtime DLLs beside it.
 ```sh
 ./oneshotscan photo.jpg               # photo.scan.pdf
 ./oneshotscan photo.jpg --raw-output  # photo.scan.png (lossless)
+./oneshotscan letter.jpg --ocr=deu+eng  # searchable PDF, German and English
 ```
 
 Both files go beside the original photo. The image-only PDF uses JPEG
@@ -60,9 +61,52 @@ compression to save space; the PNG keeps every scan pixel. The terminal shows
 scan progress from 0% to 100%, and standard output prints only the output path.
 Add `--rotate 90` for a sideways page, `--jpeg-quality 95` for a higher-quality
 PDF, or `--help` for all options.
+
+For searchable PDFs install Tesseract 5 and the desired language packs.
+`--ocr` uses English by default. Recognition runs locally on the corrected
+page. The PDF stores the recognized words in an invisible text layer.
+
 The table shows scans made at the default 2400-pixel long edge and reduced
 to 1200 pixels for display.
 
 The geometry and paper-mask models are fine-tuned on locally generated
 documents. See the [synthetic dataset guide](tools/README.md#generate-a-dataset)
 to reproduce the training split, configure the renderer, or export labeled test pages.
+
+## Scan several pages on a phone
+
+The [React Native app](mobile/README.md) opens the camera on launch.
+A live outline follows the sheet. The full photo, including its surroundings,
+goes through the same page detection, dewarping and illumination correction
+as the CLI. Capture consecutive sheets, review the page order and share one
+searchable PDF. Android runs offline from the first scan, including on devices
+without Google Play services. It bundles German and English Tesseract models.
+
+[Releases](https://github.com/lklehnert/oneshotscan/releases) include the signed
+Android App Bundle (`.aab`) and iOS package (`.ipa`) for store distribution,
+each with a SHA-256 checksum.
+
+## Scan in a browser
+
+The [local WebAssembly build](tools/README.md#build-the-browser-scanner) runs
+the scanner in a browser worker. Pick a JPEG or PNG and save both a PDF and
+a lossless PNG from one pass. The page loads the models from the same static
+directory. The photo and scan stay on the device.
+
+```sh
+make web
+python3 -m http.server 8000 --bind 127.0.0.1 --directory .build/web/site
+```
+
+Open `http://127.0.0.1:8000/` in a browser with WebAssembly JSPI support.
+
+## License
+
+The [oneshotscan Network Copyleft License (No Anthropic), version 1.0](LICENSE)
+is a custom source-available license based on [AGPLv3](licenses/AGPL-3.0-reference.txt).
+It excludes Anthropic, its affiliates and anyone acting on their behalf.
+Independent users may choose their own tools. If you run a modified version
+as a network service, you must offer its corresponding source to eligible
+remote users free of charge.
+
+See [third-party notices](THIRD_PARTY.md) for separately licensed material.

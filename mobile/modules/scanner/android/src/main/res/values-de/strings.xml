@@ -1,0 +1,7 @@
+<resources>
+  <string name="scan_shutter">Foto aufnehmen</string>
+  <string name="scan_retake">Wiederholen</string>
+  <string name="scan_next">+ Seite</string>
+  <string name="scan_done">Fertig (%1$d)</string>
+  <string name="scan_failed">Seite konnte nicht gespeichert werden</string>
+</resources>

@@ -18,9 +18,13 @@ Release archives also contain notices for the linked runtime libraries. To
 rebuild from source, see `tools/README.md` in the repository at the release tag.
 Training captures and README photographs are not bundled in release archives.
 
-The bundled foreground-mask recovery model uses OneShotScan's synthetic
+The browser build includes gzip-compressed model files and ONNX Runtime Web.
+The static site includes the Emscripten, OpenCV, Rust crate and ONNX Runtime
+notices under `licenses/`.
+
+The bundled foreground-mask recovery model uses oneshotscan's synthetic
 documents and its own training recipe in `tools/train-foreground-mask.py`.
-OneShotScan trains the print direction and baseline models on locally
+oneshotscan trains the print direction and baseline models on locally
 rendered text. The training scripts use Noto Sans, Cantarell, Liberation
 Sans and Serif, and DejaVu Sans and Serif. The scanner embeds the resulting
 ONNX weights. Font files are separate training inputs.
@@ -28,6 +32,21 @@ ONNX weights. Font files are separate training inputs.
 The Windows packages include the app-local [Microsoft C/C++ runtime
 redistributables](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
 from Visual Studio. DirectML is provided by Windows itself.
+
+## OCR and mobile
+
+Optional CLI recognition runs the separately installed [Tesseract](https://github.com/tesseract-ocr/tesseract).
+The [mobile app](mobile/README.md) uses [React Native](https://github.com/facebook/react-native),
+[Expo](https://github.com/expo/expo), and [safe-area-context](https://github.com/AppAndFlow/react-native-safe-area-context).
+The build gathers notices from the installed dependencies and the [Expo license](mobile/Expo-LICENSE.txt).
+The mobile scanner links OpenCV and [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+Apple supplies Vision and AVFoundation on iOS. Android uses [CameraX](https://developer.android.com/media/camera/camerax)
+and [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android)
+(Copyright 2019 Adaptech s.r.o., Robert Pösel) with the German and English
+[tessdata_fast models](https://github.com/tesseract-ocr/tessdata_fast).
+Tesseract4Android includes Tesseract, Leptonica, libjpeg and libpng.
+This software is based in part on the work of the Independent JPEG Group.
+The Android package includes license texts under `assets/licenses/`.
 
 ## README photographs
 

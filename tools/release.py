@@ -55,7 +55,7 @@ def build_scanner(target, models, build, jobs, version, env):
     return binary
 
 
-def notices(native, destination, target, env):
+def opencv_notices(native, destination):
     source = native / "opencv-source"
     files = {
         "OpenCV.txt": "LICENSE",
@@ -69,6 +69,10 @@ def notices(native, destination, target, env):
     for name, path in files.items():
         shutil.copyfile(source / path, native_notices / name)
 
+
+def notices(native, destination, target, env):
+    opencv_notices(native, destination)
+    native_notices = destination / "native"
     # The static ONNX archives omit notices. These are taken from the
     # corresponding official wheel without installing or executing it.
     wheel = fetch(
@@ -86,7 +90,10 @@ def notices(native, destination, target, env):
     if target.endswith("-linux-gnu") and shutil.which("dpkg-query"):
         shutil.copyfile("/usr/share/doc/libc6/copyright", native_notices / "glibc.txt")
         shutil.copyfile("/usr/share/doc/libstdc++6/copyright", native_notices / "GCC-runtime.txt")
+    rust_notices(destination, target, env)
 
+
+def rust_notices(destination, target, env):
     metadata = json.loads(output("cargo", "metadata", "--locked", "--format-version", "1",
                                  "--filter-platform", target, env=env))
     for package in metadata["packages"]:
@@ -229,6 +236,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=build / target) as directory:
         payload = Path(directory)
         shutil.copy2(binary, payload / binary.name)
+        shutil.copy2("LICENSE", payload)
         shutil.copy2("THIRD_PARTY.md", payload)
         shutil.copy2(models / "training.json", payload)
         shutil.copytree("licenses", payload / "licenses")

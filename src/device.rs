@@ -1,8 +1,14 @@
-use std::{ffi::CStr, path::Path, sync::OnceLock};
+use std::path::Path;
+#[cfg(feature = "cuda-worker")]
+use std::{ffi::CStr, sync::OnceLock};
 
-use anyhow::{Context, Result, ensure};
+#[cfg(any(feature = "embedded-cuda-worker", feature = "cuda-worker"))]
+use anyhow::Context;
+use anyhow::{Result, ensure};
 use clap::ValueEnum;
+#[cfg(feature = "cuda-worker")]
 use libloading::Library;
+#[cfg(feature = "cuda-worker")]
 use ort::sys::{ORT_API_VERSION, OrtApi, OrtApiBase};
 
 use crate::progress::ScanProgress;
@@ -175,6 +181,7 @@ fn publish_worker_scan(
     Ok(())
 }
 
+#[cfg(any(feature = "embedded-cuda-worker", feature = "cuda-worker"))]
 fn gpu_requested(device: Device, library: Option<&Path>) -> bool {
     match device {
         Device::Cpu => false,
@@ -187,15 +194,17 @@ fn gpu_requested(device: Device, library: Option<&Path>) -> bool {
     }
 }
 
-pub fn initialize(device: Device, gpu_library: Option<&Path>) -> Result<bool> {
-    if !cfg!(feature = "cuda-worker") {
-        ensure!(
-            !matches!(device, Device::Gpu),
-            "requested GPU could not be enabled: no CUDA worker"
-        );
-        return Ok(false);
-    }
+#[cfg(not(feature = "cuda-worker"))]
+pub fn initialize(device: Device, _gpu_library: Option<&Path>) -> Result<bool> {
+    ensure!(
+        !matches!(device, Device::Gpu),
+        "requested GPU could not be enabled: no CUDA worker"
+    );
+    Ok(false)
+}
 
+#[cfg(feature = "cuda-worker")]
+pub fn initialize(device: Device, gpu_library: Option<&Path>) -> Result<bool> {
     if !gpu_requested(device, gpu_library) {
         return Ok(false);
     }
@@ -214,6 +223,7 @@ pub fn initialize(device: Device, gpu_library: Option<&Path>) -> Result<bool> {
     }
 }
 
+#[cfg(feature = "cuda-worker")]
 fn enable_cuda(path: &Path) -> Result<()> {
     static CUDA_RUNTIME: OnceLock<Library> = OnceLock::new();
 
@@ -231,6 +241,7 @@ fn enable_cuda(path: &Path) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "cuda-worker")]
 fn cuda_api(library: &Library) -> Result<OrtApi> {
     // These functions and the status lifetime follow the pinned ort-sys ABI.
     unsafe {

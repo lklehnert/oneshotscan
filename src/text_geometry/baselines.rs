@@ -8,6 +8,7 @@ mod intervals;
 mod rules;
 mod tracks;
 mod trend;
+use crate::inference::Network;
 use crate::{
     geometry::Grid,
     raster::{Bilinear, Xy},
@@ -15,7 +16,6 @@ use crate::{
 use anyhow::Result;
 use field::{Field, Resolution};
 use opencv::core::Mat;
-use ort::session::Session;
 use serde::Serialize;
 
 struct Point {
@@ -133,7 +133,7 @@ fn vertical(
     grid: &Grid,
     source: &Mat,
     dims: [usize; 2],
-    network: &mut Session,
+    network: &mut Network,
     lines: &[Line],
     ink: &[f32],
     decision: &mut BaselineCorrection,
@@ -229,9 +229,7 @@ pub(crate) fn refine(
     if dims[0].min(dims[1]) < 204 {
         return Ok(None);
     }
-    let mut network = Session::builder()?
-        .with_intra_threads(1)?
-        .commit_from_memory(include_bytes!("../assets/baselines.onnx"))?;
+    let mut network = Network::load("baselines.onnx", None, 1, false)?;
     let mut decision = BaselineCorrection {
         vertical: "none",
         width: "none",

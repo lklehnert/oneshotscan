@@ -8,7 +8,7 @@ use opencv::{
 };
 
 use crate::{
-    models::{GRID_HEIGHT, GRID_WIDTH, Models},
+    models::{GRID_HEIGHT, GRID_WIDTH, GridModel},
     raster::{Bilinear, Xy, inverse_rotation, rotate, unit_position},
 };
 
@@ -182,7 +182,7 @@ pub struct Prediction {
     pub rescue_used: bool,
 }
 
-pub fn localized(models: &mut Models, photo: &Mat, mask: &Mat) -> Result<Prediction> {
+pub fn localized(models: &mut GridModel, photo: &Mat, mask: &Mat) -> Result<Prediction> {
     let bounds = framing_box(mask)?;
     let full = Rect::new(0, 0, photo.cols(), photo.rows());
     let (anchor, recovered) = if bounds == full {
@@ -328,7 +328,7 @@ fn dominant_crop(mask: &Mat, initial: Rect) -> Result<Option<Rect>> {
 }
 
 fn consensus<T: MatTraitConst + core::ToInputArray>(
-    models: &mut Models,
+    models: &mut GridModel,
     photo: &T,
     recover_invalid: bool,
 ) -> Result<(Grid, bool)> {
@@ -504,7 +504,7 @@ struct Pose {
     departure: f64,
 }
 
-fn oriented_box(mask: &Mat) -> Result<Option<Pose>> {
+pub(crate) fn largest_contour(mask: &Mat) -> Result<Option<(Vector<Point>, f64)>> {
     let mut contours = Vector::<Vector<Point>>::new();
     imgproc::find_contours_def(
         mask,
@@ -522,7 +522,11 @@ fn oriented_box(mask: &Mat) -> Result<Option<Pose>> {
         }
     }
 
-    let Some(contour) = largest else {
+    Ok(largest.map(|contour| (contour, largest_area)))
+}
+
+fn oriented_box(mask: &Mat) -> Result<Option<Pose>> {
+    let Some((contour, largest_area)) = largest_contour(mask)? else {
         return Ok(None);
     };
     let frame = imgproc::min_area_rect(&contour)?;

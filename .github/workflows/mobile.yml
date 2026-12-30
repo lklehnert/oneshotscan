@@ -1,0 +1,170 @@
+name: Signed mobile apps
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+    secrets:
+      ANDROID_KEYSTORE_BASE64: { required: true }
+      ANDROID_STORE_PASSWORD: { required: true }
+      ANDROID_KEY_ALIAS: { required: true }
+      ANDROID_KEY_PASSWORD: { required: true }
+      IOS_CERTIFICATE_BASE64: { required: true }
+      IOS_CERTIFICATE_PASSWORD: { required: true }
+      IOS_PRIVATE_KEY_PEM: { required: false }
+      IOS_PROFILE_BASE64: { required: true }
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mobile
+    shell: bash
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+  MOBILE_SIGNING: '1'
+
+jobs:
+  models:
+    if: inputs.tag == '' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/deploy')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Train once for a standalone mobile build
+        working-directory: .
+        run: make train MODEL_DIR=trained-models TRAIN_DEVICE=cpu
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: trained-models-${{ github.sha }}
+          path: trained-models/*
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    needs: models
+    if: >-
+      !cancelled() && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/deploy') &&
+      (inputs.tag != '' || needs.models.result == 'success')
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+            extension: aab
+          - platform: ios
+            runner: macos-26
+            extension: ipa
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: trained-models-${{ github.sha }}
+          path: .build/models
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Set the same app build number for both release branches
+        if: inputs.tag != ''
+        run: |
+          # The master and deploy workflows have independent run counters.
+          # Use commit time in seconds since 2020-01-01 UTC for both platforms.
+          timestamp=$(git show -s --format=%ct HEAD)
+          echo "MOBILE_BUILD_NUMBER=$((timestamp - 1577836800))" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.2'
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check page handling and PDF export
+        run: |
+          npm ci
+          npm run check
+          cargo test --locked --manifest-path pdf/Cargo.toml
+      - name: Build unsigned Android App Bundle
+        if: matrix.platform == 'android'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev
+          sdkmanager 'ndk;27.1.12297006' 'platforms;android-36' 'build-tools;35.0.0' 'build-tools;36.0.0' 'cmake;3.22.1'
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.1.12297006"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          python3 build-scanner.py android
+          npx expo prebuild --platform android --no-install
+          cd android
+          ./gradlew :app:bundleRelease --no-daemon
+      - name: Sign and verify AAB
+        if: matrix.platform == 'android'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash ci/sign-android.sh
+      - name: Prepare iOS device build
+        if: matrix.platform == 'ios'
+        run: |
+          rustup target add aarch64-apple-ios
+          python3 build-scanner.py ios
+          npx expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+      - name: Archive, sign and verify IPA
+        if: matrix.platform == 'ios'
+        env:
+          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_PRIVATE_KEY_PEM: ${{ secrets.IOS_PRIVATE_KEY_PEM }}
+          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+        run: bash ci/sign-ios.sh
+      - name: Package the signed app for the release
+        if: inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+          PLATFORM: ${{ matrix.platform }}
+          EXTENSION: ${{ matrix.extension }}
+        run: |
+          package="oneshotscan-$PLATFORM-$TAG.$EXTENSION"
+          mkdir release-assets
+          mv "oneshotscan.$EXTENSION" "release-assets/$package"
+          cd release-assets
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            shasum -a 256 "$package" > "$package.sha256"
+          else
+            sha256sum "$package" > "$package.sha256"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: inputs.tag != ''
+        with:
+          name: release-${{ matrix.platform }}-${{ github.sha }}
+          path: mobile/release-assets/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: inputs.tag == ''
+        with:
+          name: oneshotscan-${{ matrix.platform }}-${{ github.run_number }}
+          path: mobile/oneshotscan.${{ matrix.extension }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

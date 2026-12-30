@@ -105,6 +105,15 @@ def compiler_env(target):
 
 
 def build_native(root, target, jobs, env):
+    ort = fetch(
+        f"https://cdn.pyke.io/0/pyke:ort-rs/ms@1.22.0/{target}.tgz",
+        ORT_HASHES[target], 120_000_000, root / "downloads" / f"ort-{target}.tgz",
+    )
+    extract(ort, root / "ort", "onnxruntime")
+    build_opencv(root, target, jobs, env)
+
+
+def build_opencv(root, target, jobs, env):
     source = root / "opencv-source"
     build = root / "opencv-build"
     install = root / "opencv"
@@ -115,12 +124,7 @@ def build_native(root, target, jobs, env):
         "1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d",
         150_000_000, downloads / "opencv.tar.gz",
     )
-    ort = fetch(
-        f"https://cdn.pyke.io/0/pyke:ort-rs/ms@1.22.0/{target}.tgz",
-        ORT_HASHES[target], 120_000_000, downloads / f"ort-{target}.tgz",
-    )
     extract(opencv, source, "opencv-4.13.0")
-    extract(ort, root / "ort", "onnxruntime")
 
     options = [
         "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_INSTALL_PREFIX={install.as_posix()}",
@@ -134,7 +138,15 @@ def build_native(root, target, jobs, env):
         "-DBUILD_ZLIB=ON", "-DWITH_LAPACK=OFF", "-DWITH_TBB=OFF", "-DWITH_OPENMP=OFF",
     ]
     windows = target.endswith("-windows-msvc")
-    if windows:
+    wasm = target == "wasm32-unknown-emscripten"
+    if wasm:
+        options.extend([
+            "-DCMAKE_C_FLAGS=-msimd128 -sSUPPORT_LONGJMP=wasm",
+            "-DCMAKE_CXX_FLAGS=-msimd128 -fwasm-exceptions -Wno-deprecated-declarations",
+            "-DCPU_BASELINE=", "-DCPU_DISPATCH=", "-DWITH_PTHREADS_PF=OFF",
+            "-DBUILD_opencv_js=OFF", "-DBUILD_WITH_DEBUG_INFO=OFF", "-DENABLE_LIBJPEG_TURBO_SIMD=OFF",
+        ])
+    elif windows:
         # Use the compiler installed with the selected MSVC standard library.
         # Keep LLVM for bindgen and assembly only; the runner's clang-cl can
         # be older than the STL headers support.
@@ -157,9 +169,10 @@ def build_native(root, target, jobs, env):
     if target.endswith("-apple-darwin"):
         options.append("-DWITH_APPLE_IMAGEIO=OFF")
 
-    run("cmake", "-S", source, "-B", build, "-G", "Ninja", *options, env=env)
+    configure = ["emcmake", "cmake"] if wasm else ["cmake"]
+    run(*configure, "-S", source, "-B", build, "-G", "Ninja", *options, env=env)
     run("cmake", "--build", build, "--parallel", str(jobs), env=env)
-    if not windows:
+    if not windows and not wasm:
         run("cmake", "--build", build, "--target", "gen-pkgconfig", env=env)
 
     run("cmake", "--install", build, env=env)

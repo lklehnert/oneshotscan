@@ -1,6 +1,24 @@
 use std::{env, fs, path, path::PathBuf, process::Command};
 
 fn main() {
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("emscripten") {
+        println!("cargo:rerun-if-changed=web/bridge.js");
+        for flag in [
+            "--js-library=web/bridge.js",
+            "-sMODULARIZE",
+            "-sEXPORT_ES6",
+            "-sENVIRONMENT=worker",
+            "-sINVOKE_RUN=0",
+            "-sEXPORTED_RUNTIME_METHODS=FS,ENV",
+            "-sALLOW_MEMORY_GROWTH",
+            "-sSTACK_SIZE=4MB",
+            "-sJSPI",
+            "-sJSPI_EXPORTS=scan",
+        ] {
+            println!("cargo:rustc-link-arg={flag}");
+        }
+        return;
+    }
     println!("cargo:rerun-if-env-changed=ONESHOTSCAN_MODEL_DIR");
     println!("cargo:rerun-if-env-changed=ONESHOTSCAN_CUDA_WORKER");
     println!("cargo:rerun-if-env-changed=CC");

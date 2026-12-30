@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check build retention rules
+        run: python3 tools/test_prune_ci.py
       - name: Install native build tools
         run: |
           sudo apt-get update
@@ -29,3 +31,4 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/release.yml
+    secrets: inherit

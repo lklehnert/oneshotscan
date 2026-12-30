@@ -1,16 +1,16 @@
 //! The model emits four vertical phases per column at stride four. Decode
 //! subpixel maxima, then join them using the recent slope of each track.
 use super::{Line, Point};
-use anyhow::{Result, ensure};
+use crate::inference::Network;
+use anyhow::Result;
 use opencv::{
     core::{Mat, Size},
     imgproc,
     prelude::*,
 };
-use ort::{session::Session, value::Tensor};
 
 pub(super) fn detect(
-    network: &mut Session,
+    network: &mut Network,
     gray: &[u8],
     [width, height]: [usize; 2],
 ) -> Result<(Vec<Line>, Vec<f32>)> {
@@ -28,17 +28,12 @@ pub(super) fn detect(
         .iter()
         .map(|value| (value / 65.).clamp(-0.65, 2.1))
         .collect::<Vec<_>>();
-    let tensor = Tensor::from_array(([1, 1, height, width], normalized))?;
-    let output = network.run(ort::inputs![tensor])?;
-    let (shape, logits) = output["baselines"].try_extract_tensor::<f32>()?;
-    ensure!(
-        shape[..] == [1, 4, (height / 4) as i64, (width / 4) as i64],
-        "invalid baseline dimensions"
-    );
-    ensure!(
-        logits.iter().all(|v| v.is_finite()),
-        "nonfinite baseline estimate"
-    );
+    let logits = network.predict(
+        normalized,
+        [1, 1, height, width],
+        "baselines",
+        [1, 4, height / 4, width / 4],
+    )?;
     let cols = width / 4;
     let rows = height / 4;
     let mut peaks = vec![Vec::new(); cols];
