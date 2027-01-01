@@ -1,0 +1,22 @@
+[package]
+name = "oneshotscan"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Single-photo document unwarping and classical illumination correction"
+
+[features]
+default = ["embedded-models"]
+embedded-models = []
+embedded-cuda-worker = ["embedded-models"]
+cuda-worker = ["ort/alternative-backend"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+libloading = "0.8"
+opencv = { version = "0.98.2", default-features = false, features = ["imgcodecs", "imgproc", "clang-runtime"] }
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["std", "cuda"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.20"
