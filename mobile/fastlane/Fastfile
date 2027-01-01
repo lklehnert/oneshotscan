@@ -126,7 +126,8 @@ platform :ios do
       unless group.is_internal_group && !group.has_access_to_all_builds && !group.public_link_enabled
         UI.user_error!("Expected a private internal group with manual build selection")
       end
-      members = proc { app.get_beta_testers(filter: { betaGroups: group.id }) }
+      # The app wrapper would add a second relationship filter, rejected by Apple.
+      members = proc { Spaceship::ConnectAPI::BetaTester.all(filter: { betaGroups: group.id }) }
       matches = proc { |tester| tester.email.to_s.casecmp?(email) }
       testers = members.call
       UI.user_error!("Group contains another tester") unless testers.all?(&matches)
