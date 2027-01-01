@@ -14,6 +14,7 @@ on:
           - Release run
           - Signed mobile apps
           - App Store Connect
+          - Internal TestFlight
       identifier:
         description: Release tag, run ID, Apple version/build, or version/screenshots-run-ID
         required: false
@@ -63,6 +64,7 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          TESTFLIGHT_INTERNAL_EMAIL: ${{ inputs.source == 'Internal TestFlight' && secrets.TESTFLIGHT_INTERNAL_EMAIL || '' }}
           SUBMIT_FOR_REVIEW: ${{ inputs.submit_for_review }}
           FASTLANE_SKIP_UPDATE_CHECK: '1'
           FASTLANE_OPT_OUT_USAGE: '1'

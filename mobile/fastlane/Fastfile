@@ -105,6 +105,49 @@ platform :ios do
       next
     end
     build = ENV.fetch("STORE_BUILD")
+    if ENV["STORE_INTERNAL_TEST"] == "true"
+      UI.user_error!("Internal testing cannot submit for review") unless ENV.fetch("SUBMIT_FOR_REVIEW") == "false"
+      email = ENV.delete("TESTFLIGHT_INTERNAL_EMAIL").to_s.strip
+      UI.user_error!("Set TESTFLIGHT_INTERNAL_EMAIL in app-store") if email.empty?
+      item = Spaceship::ConnectAPI::Build.all(
+        app_id: app.id, version: version, build_number: build, platform: "IOS",
+        includes: "preReleaseVersion,buildBetaDetail"
+      ).find { |b| b.version == build && b.app_version == version }
+      UI.user_error!("Build is not available yet") unless item
+      state = item.build_beta_detail&.internal_build_state
+      UI.message("Internal TestFlight #{version} (#{build}): #{item.processing_state}, #{state}")
+      unless item.processing_state == "VALID" && %w[READY_FOR_BETA_TESTING IN_BETA_TESTING].include?(state)
+        UI.user_error!("Resolve build processing or export compliance in App Store Connect first")
+      end
+
+      name = "oneshotscan internal #{version} (#{build})"
+      group = app.get_beta_groups.find { |g| g.name == name }
+      group ||= app.create_beta_group(group_name: name, is_internal_group: true, has_access_to_all_builds: false)
+      unless group.is_internal_group && !group.has_access_to_all_builds && !group.public_link_enabled
+        UI.user_error!("Expected a private internal group with manual build selection")
+      end
+      members = proc { app.get_beta_testers(filter: { betaGroups: group.id }) }
+      matches = proc { |tester| tester.email.to_s.casecmp?(email) }
+      testers = members.call
+      UI.user_error!("Group contains another tester") unless testers.all?(&matches)
+      builds = group.fetch_builds
+      UI.user_error!("Group contains a different build") unless builds.all? { |b| b.id == item.id }
+      item.add_beta_groups(beta_groups: [group]) if builds.empty?
+      if testers.empty?
+        tester = Spaceship::ConnectAPI::BetaTester.find(email: email)
+        if tester && matches.call(tester)
+          group.add_beta_testers(beta_tester_ids: [tester.id])
+        else
+          Spaceship::ConnectAPI.post_beta_tester_assignment(beta_group_ids: [group.id], attributes: { email: email })
+        end
+      end
+      tester = members.call.find(&matches)
+      unless tester && group.fetch_builds.any? { |b| b.id == item.id }
+        UI.user_error!("Internal invitation not confirmed, check TestFlight before retrying")
+      end
+      UI.success("Internal TestFlight group confirmed for #{version} (#{build}), tester status #{tester.state}")
+      next
+    end
     ipa = ENV["STORE_IPA"]
     review = ENV.fetch("SUBMIT_FOR_REVIEW") == "true"
     UI.user_error!("No IPA selected for upload") unless ipa || review

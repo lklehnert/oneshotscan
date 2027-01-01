@@ -35,6 +35,12 @@ no identifier. It does not replace Apple's submission checks.
 | Release run | Numeric run ID of a `master` push to [Check](../../.github/workflows/check.yml). Uses the signed iOS artifact directly, even if another platform blocked the release. Artifacts expire after one day and may be removed after publication. |
 | Signed mobile apps | Numeric run ID from the URL of a manual [mobile build](../../.github/workflows/mobile.yml) on `master` or `deploy`. Use the run while its artifact is available. |
 | App Store Connect | Exact version and processed build number, for example `0.1.0/123`. Select **Submit for review** to reuse this build without another upload. |
+| Internal TestFlight | Exact version and build, for example `1.0/123`. Leave **Submit for review** off. Use a valid build with export compliance resolved. |
+
+For **Internal TestFlight**, set `TESTFLIGHT_INTERNAL_EMAIL` in the `app-store`
+environment to the invited team member's Apple Account email. The workflow
+uses a separate internal group for the selected build and checks membership.
+Apple emails the invitation. No public TestFlight link is created.
 
 Leave **Submit for review** off for an upload only. After Apple processes the
 build, resolve any export compliance questions and complete the store listing,

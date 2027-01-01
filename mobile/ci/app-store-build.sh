@@ -59,8 +59,13 @@ case "$SOURCE" in
         [[ $number =~ ^[1-9][0-9]*$ ]] || fail "Expected a standalone Signed mobile apps run."
         gh run download "$IDENTIFIER" --name "oneshotscan-ios-$number"
         ;;
-    'App Store Connect')
-        [[ $SUBMIT_FOR_REVIEW == true ]] || fail "Select Submit for review for an existing Apple build."
+    'App Store Connect'|'Internal TestFlight')
+        if [[ $SOURCE == 'Internal TestFlight' ]]; then
+            [[ $SUBMIT_FOR_REVIEW == false ]] || fail "Internal testing cannot submit for review."
+            echo 'STORE_INTERNAL_TEST=true' >> "$GITHUB_ENV"
+        else
+            [[ $SUBMIT_FOR_REVIEW == true ]] || fail "Select Submit for review for an existing Apple build."
+        fi
         [[ $IDENTIFIER == */* ]] || fail "Expected version/build, e.g. 0.1.0/123."
         version=${IDENTIFIER%/*}
         build=${IDENTIFIER##*/}
@@ -74,7 +79,7 @@ if [[ $SOURCE == 'GitHub Release' || $SOURCE == 'Release run' ]]; then
     mv "$file" oneshotscan.ipa
 fi
 
-if [[ $SOURCE != 'App Store Connect' ]]; then
+if [[ $SOURCE != 'App Store Connect' && $SOURCE != 'Internal TestFlight' ]]; then
     unzip -q oneshotscan.ipa -d archive
     apps=(archive/Payload/*.app)
     [[ ${#apps[@]} == 1 && -d ${apps[0]} ]] || fail "Expected one app in the IPA."
