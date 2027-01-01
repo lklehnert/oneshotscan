@@ -1,0 +1,126 @@
+name: Validate native release packages
+
+on:
+  push:
+    branches: [ci/native-validation]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  train:
+    name: Recover previously trained fixture (no training or publishing)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: '45651641770'
+          name: oneshotscan-3d8d00efe6-2026-11-25
+          path: fixture-release
+      - name: Verify old archive and extract the trained model bytes
+        run: |
+          archive=oneshotscan-linux-x86_64-3d8d00efe6-2026-11-25.tar.gz
+          (cd fixture-release; printf '%s  %s\n' 92a57f33dde2d9a0e46af964fa61272bded85cdc0c7c81c018b5aa5e1a7ad004 "$archive" | sha256sum --check)
+          tar -xzf "fixture-release/$archive" -C fixture-release oneshotscan training.json
+          python3 tools/native-validation-fixture.py fixture-release trained-models
+      - name: Compute a validation build identifier, not a Git tag
+        id: version
+        run: |
+          short=$(git rev-parse HEAD | cut -c1-10)
+          day=$(git show -s --format=%cs HEAD)
+          printf 'tag=%s-%s\n' "$short" "$day" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trained-models-${{ github.sha }}
+          path: trained-models/
+          if-no-files-found: error
+          retention-days: 2
+
+  build:
+    name: Build ${{ matrix.target }}
+    needs: train
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - runner: macos-15
+            target: aarch64-apple-darwin
+          - runner: windows-2025
+            target: x86_64-pc-windows-msvc
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: trained-models-${{ github.sha }}
+          path: trained-models
+      - name: Install Linux build and smoke-test tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config libclang-dev g++ libc6-dev binutils poppler-utils
+      - name: Ensure pkg-config is available on macOS
+        if: runner.os == 'macOS'
+        run: command -v pkg-config || brew install pkgconf
+      - name: Install LLVM for Windows x86-64 bindings
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: pwsh
+        run: |
+          # The installed MSVC STL requires Clang 22; the runner may ship an older libclang.
+          $version = '22.1.8'
+          $installer = Join-Path $env:RUNNER_TEMP "LLVM-$version-win64.exe"
+          $prefix = Join-Path $env:RUNNER_TEMP "llvm-$version"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/LLVM-$version-win64.exe"
+          $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
+
+          curl.exe --fail --silent --show-error --location --retry 2 --max-time 240 $url --output $installer
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $installer -Algorithm SHA256).Hash -ne $sha256) {
+            throw 'LLVM download failed or did not match its checksum'
+          }
+
+          $process = Start-Process -FilePath $installer -ArgumentList "/S /D=$prefix" -Wait -PassThru
+          $bin = Join-Path $prefix 'bin'
+          if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $bin 'libclang.dll'))) {
+            throw 'LLVM installation failed'
+          }
+          "LIBCLANG_PATH=$bin" >> $env:GITHUB_ENV
+      - name: Build and smoke-test the native package
+        env:
+          TARGET: ${{ matrix.target }}
+          TAG: ${{ needs.train.outputs.tag }}
+        run: python3 tools/native-validation-run.py --target "$TARGET" --tag "$TAG" --models trained-models
+        if: runner.os != 'Windows'
+      - name: Build and smoke-test the native Windows package
+        env:
+          TARGET: ${{ matrix.target }}
+          TAG: ${{ needs.train.outputs.tag }}
+        run: python tools/native-validation-run.py --target "$env:TARGET" --tag "$env:TAG" --models trained-models
+        if: runner.os == 'Windows'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-${{ matrix.target }}-${{ github.sha }}
+          path: release-assets/*
+          if-no-files-found: error
+
