@@ -1,0 +1,12 @@
+/target/
+/.build/
+/oneshotscan
+/oneshotscan.tmp
+/models/
+/.venv/
+/artifacts/
+/data/
+/doc3d_subset/
+__pycache__/
+*.py[cod]
+.pytest_cache/
