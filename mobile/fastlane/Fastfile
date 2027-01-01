@@ -1,0 +1,157 @@
+platform :ios do
+  desc "Upload an exact IPA or submit its processed build for manual release"
+  lane :deliver_build do
+    bundle = "de.oneshotscan.app"
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].each do |name|
+      UI.user_error!("Missing GitHub secret #{name}") if ENV[name].to_s.strip.empty?
+    end
+    key = app_store_connect_api_key(
+      key_id: ENV.delete("ASC_KEY_ID").strip,
+      issuer_id: ENV.delete("ASC_ISSUER_ID").strip,
+      key_content: ENV.delete("ASC_PRIVATE_KEY"),
+      in_house: false
+    )
+    app = Spaceship::ConnectAPI::App.find(bundle)
+    UI.user_error!("No accessible App Store Connect record for #{bundle}") unless app
+    if ENV["STORE_STATUS_ONLY"] == "true"
+      UI.message("Store record https://appstoreconnect.apple.com/apps/#{app.id}")
+      draft = app.get_edit_app_store_version(platform: "IOS")
+      unless draft
+        UI.message("Store status: no editable iOS version")
+        next
+      end
+      UI.message("Store draft #{draft.version_string} (#{draft.app_version_state}), release #{draft.release_type}")
+      builds = app.get_builds(
+        filter: { "preReleaseVersion.version" => draft.version_string },
+        includes: "preReleaseVersion,buildBetaDetail", sort: "-uploadedDate", limit: 5
+      )
+      builds.each do |item|
+        next unless item.pre_release_version&.platform == "IOS"
+        state = item.build_beta_detail&.internal_build_state || "unknown"
+        UI.message("Store build #{draft.version_string} (#{item.version}): #{item.processing_state}, TestFlight #{state}")
+      end
+      UI.message("Store listing missing copyright") if draft.copyright.to_s.strip.empty?
+      draft.get_app_store_version_localizations.each do |listing|
+        missing = %i[description keywords support_url].select { |field| listing.public_send(field).to_s.strip.empty? }
+        count = listing.get_app_screenshot_sets.sum { |set| Array(set.app_screenshots).size }
+        UI.message("Store locale #{listing.locale}, screenshots #{count}, missing fields #{missing.join(', ')}")
+      end
+      info = app.fetch_edit_app_info
+      if info
+        UI.message("Store listing missing primary category") unless info.primary_category
+        UI.message("Store age rating #{info.app_store_age_rating || 'unknown'}")
+        info.get_app_info_localizations.each do |locale|
+          UI.message("Store locale #{locale.locale} missing privacy policy URL") if locale.privacy_policy_url.to_s.strip.empty?
+        end
+      end
+      # Apple returns null for a new listing, which Fastlane cannot turn into
+      # a review detail model. Never print contact details in Actions logs.
+      response = Spaceship::ConnectAPI.get_app_store_review_detail(app_store_version_id: draft.id)
+      contact = response.body.dig("data", "attributes") || {}
+      fields = %w[contactFirstName contactLastName contactPhone contactEmail]
+      if fields.any? { |field| contact[field].to_s.strip.empty? }
+        UI.message("Store review contact incomplete")
+      end
+      next
+    end
+
+    version = ENV.fetch("STORE_VERSION")
+    if ENV["STORE_LISTING"]
+      UI.user_error!("Listing preparation cannot submit for review") unless ENV.fetch("SUBMIT_FOR_REVIEW") == "false"
+      draft = app.get_edit_app_store_version(platform: "IOS")
+      unless draft&.version_string == version && draft.app_version_state == "PREPARE_FOR_SUBMISSION"
+        UI.user_error!("Expected an unsubmitted iOS #{version} draft")
+      end
+      listing = draft.get_app_store_version_localizations.find { |item| item.locale == "en-US" }
+      UI.user_error!("Expected an existing en-US listing") unless listing
+      directory = ENV.fetch("STORE_LISTING")
+      if draft.copyright.to_s.strip.empty?
+        owner = File.read(File.join(directory, "LICENSE"))[/^Copyright \(c\) (\d{4} .+)$/, 1]
+        UI.user_error!("Missing copyright in LICENSE") unless owner
+        draft.update(attributes: { copyright: owner })
+      end
+      info = app.fetch_edit_app_info
+      if info && !info.primary_category
+        info.update_categories(category_id_map: { primary_category_id: "PRODUCTIVITY" })
+      end
+      updates = {}
+      if (web = ENV["STORE_PUBLIC_DOCS"])
+        updates[:support_url] = "#{web}/SUPPORT.md" if listing.support_url.to_s.strip.empty?
+        locale = info&.get_app_info_localizations&.find { |item| item.locale == "en-US" }
+        if locale && locale.privacy_policy_url.to_s.strip.empty?
+          locale.update(attributes: { privacy_policy_url: "#{web}/PRIVACY.md" })
+        end
+      end
+      %i[description keywords].each do |field|
+        next unless listing.public_send(field).to_s.strip.empty?
+        updates[field] = File.read(File.join(directory, "#{field}.txt")).strip
+      end
+      listing.update(attributes: updates) unless updates.empty?
+      UI.message("Store listing added fields: #{updates.keys.join(', ')}") unless updates.empty?
+
+      type = "APP_IPHONE_67"
+      sets = listing.get_app_screenshot_sets
+      if sets.all? { |set| Array(set.app_screenshots).empty? }
+        target = sets.find { |set| set.screenshot_display_type == type }
+        target ||= listing.create_app_screenshot_set(attributes: { screenshotDisplayType: type })
+        %w[review.png edit.png].each do |filename|
+          result = target.upload_screenshot(path: File.join(directory, filename))
+          UI.user_error!("Apple did not confirm #{filename}") unless result.complete?
+          UI.message("Store listing added #{filename}")
+        end
+      else
+        UI.message("Store listing already has screenshots, leaving them unchanged")
+      end
+      next
+    end
+    build = ENV.fetch("STORE_BUILD")
+    ipa = ENV["STORE_IPA"]
+    review = ENV.fetch("SUBMIT_FOR_REVIEW") == "true"
+    UI.user_error!("No IPA selected for upload") unless ipa || review
+
+    if review
+      draft = app.get_edit_app_store_version(platform: "IOS")
+      unless draft && draft.version_string == version
+        UI.user_error!("Expected iOS #{version}, found #{draft&.version_string || 'no editable iOS version'} in App Store Connect")
+      end
+      # Skipping metadata also skips deliver's automatic_release setting.
+      unless draft.release_type == "MANUAL"
+        draft = draft.update(attributes: { releaseType: "MANUAL" })
+        UI.user_error!("Could not confirm manual release") unless draft.release_type == "MANUAL"
+      end
+    end
+
+    # With an IPA, deliver waits for the build number in that file on submission.
+    # An explicit build_number tells deliver to reuse a processed build instead.
+    source = ipa ? { ipa: ipa } : { build_number: build, skip_binary_upload: true }
+    upload_to_app_store(
+      **source,
+      api_key: key,
+      app_identifier: bundle,
+      app_version: version,
+      skip_app_version_update: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: review,
+      precheck_include_in_app_purchases: false,
+      force: true
+    )
+    if review
+      # A successful upload alone does not confirm a review submission.
+      accepted = %w[WAITING_FOR_REVIEW IN_REVIEW PENDING_DEVELOPER_RELEASE]
+      12.times do |attempt|
+        sleep(10) if attempt > 0
+        current = Spaceship::ConnectAPI::AppStoreVersion.get(
+          app_store_version_id: draft.id, includes: "build"
+        )
+        if current.build&.version == build && accepted.include?(current.app_version_state)
+          UI.success("Apple confirmed #{version} (#{build}) in #{current.app_version_state}")
+          break
+        end
+        if attempt == 11
+          UI.user_error!("Review status unconfirmed. Check App Store Connect before retrying.")
+        end
+      end
+    end
+  end
+end

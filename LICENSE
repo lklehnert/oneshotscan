@@ -1,0 +1,94 @@
+oneshotscan Network Copyleft License (No Anthropic), version 1.0
+SPDX-License-Identifier: LicenseRef-oneshotscan-No-Anthropic-1.0
+
+Copyright (c) 2026 the oneshotscan contributors
+
+A. Scope and grant
+
+Each rights holder grants every eligible recipient permission to run,
+copy, modify and distribute the Program, including commercially, subject
+to this License. A person or organization is eligible only to the extent
+that it is outside the exclusion in part B.
+
+The Program includes the original oneshotscan code, documentation,
+configuration, benchmarks, datasets and model weights offered under this
+License. Each rights holder licenses only the rights they control.
+Separately licensed material remains subject to its own terms. See
+THIRD_PARTY.md and the accompanying notices. Processing a document with
+oneshotscan does not by itself subject the document or scan to this License.
+
+B. Anthropic exclusion
+
+The following are Excluded Parties.
+
+  1. Anthropic, PBC, its successors and assigns, and any entity controlling,
+     controlled by or under common control with any of them. Control means
+     holding a majority of voting rights or having the power to direct
+     management or policy.
+
+  2. Any person or organization, including an employee, officer, agent or
+     contractor, when acting on behalf of or at the direction of an entity
+     in B.1.
+
+Excluded Parties receive no copyright, database, patent or other license
+under these terms, directly or indirectly. This exclusion applies to all
+covered works and all purposes. It includes acts performed for an Excluded
+Party through crawlers, services, products or automated systems, including
+Claude and Claude Code. It covers, among other uses, collection, retention,
+indexing, training, fine-tuning, distillation, evaluation, benchmarking and
+synthetic data generation.
+
+As against Excluded Parties, the rights holders expressly reserve text and
+data mining rights under Article 4(3) of Directive (EU) 2019/790 and any
+corresponding laws, to the extent those rights may be reserved.
+
+You may not knowingly supply a covered work to an Excluded Party, arrange
+for another party to do so, or exercise rights under this License on an
+Excluded Party's behalf. This condition includes covered portions in
+modified versions, datasets and model weights. General public distribution,
+including public repositories and source offers required by this License,
+is permitted and gives Excluded Parties no rights.
+
+Independent users may choose their own tools and services. Using a tool
+solely for the user's own purposes does not by itself count as supplying a
+covered work to an Excluded Party. This freedom gives an Excluded Party no
+permission to retain or reuse a covered work for its own purposes. Rights
+and exceptions that apply independently of this License remain available
+under applicable law.
+
+C. Network copyleft and distribution terms
+
+This is a single, custom license. It incorporates by reference sections
+0 through 12 and 15 through 17 of the GNU Affero General Public License,
+version 3 of 19 November 2007 (AGPLv3), subject to parts A through C of
+this document. These parts prevail in any conflict. The verbatim reference
+text is in licenses/AGPL-3.0-reference.txt. Its inclusion grants no separate
+option to use the Program under the AGPLv3.
+
+  1. In the incorporated sections, "this License" means this oneshotscan
+     license, version 1.0, including the incorporated terms. Every grant,
+     permission, automatic license, reinstatement, patent extension and
+     obligation to license or supply a work to a recipient applies only
+     to eligible recipients. This applies also to transfers of control.
+
+  2. Part B defines the scope of every grant, including for modified
+     versions. It cannot be removed under sections 7 or 10. When conveying
+     a covered work, include this document and the verbatim reference text.
+     Sections 4 through 6 govern notices, licensing of modified versions
+     as a whole and provision of Corresponding Source for object code.
+     A violation of part B triggers section 8, including its provisions
+     on cure and protection of downstream recipients.
+
+  3. If you modify the Program and your version supports remote interaction
+     over a computer network, prominently offer every eligible user who
+     interacts with that version remotely free access to its complete
+     Corresponding Source. Make the source available for copying from a
+     network server through a standard download mechanism. This obligation
+     applies even when you convey no copy of the modified version.
+
+  4. Paragraph C.3 replaces section 13 in full. This License omits that
+     section's special permission to combine with GNU GPLv3 works. Only
+     version 1.0 of this License applies. Section 14 is excluded.
+
+Sections 15 through 17 govern the disclaimer of warranty and limitation
+of liability. Anyone may reproduce this license document verbatim.

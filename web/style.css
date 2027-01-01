@@ -1,0 +1,103 @@
+:root {
+  font: 16px/1.35 Inter, system-ui, sans-serif;
+  color: #171717;
+  background: #ededed;
+  --bar: clamp(4rem, 9dvh, 5rem);
+  --paper: calc((100dvh - 2 * var(--bar)) * 210 / 297);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 1rem;
+  height: 100dvh;
+  min-height: 18rem;
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr) auto var(--bar);
+}
+
+header, footer {
+  margin: auto;
+  width: min(100%, max(23rem, var(--paper)));
+}
+
+h1 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
+
+button, a {
+  appearance: none;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+main {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+#choose {
+  width: min(100cqw, max(13rem, var(--paper)));
+  aspect-ratio: 210 / 297;
+  max-height: 100cqh;
+  background: white;
+}
+
+#preview { max-width: 100cqw; max-height: 100cqh; }
+.dragging :is(#choose, #preview) { outline: 3px solid currentColor; outline-offset: 3px; }
+
+#choose span, a { display: inline-flex; align-items: center; }
+#choose span, #pdf {
+  background: #171717;
+  color: white;
+  padding: 0 1.25rem;
+  min-height: 2.875rem;
+}
+
+#choose:hover span, #pdf:hover { background: #383838; }
+#pdf:focus-visible { outline-color: #171717; }
+
+#views, #busy, #actions, #downloads {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 1.5rem);
+}
+
+#close, #downloads { margin-left: auto; }
+#scan { min-width: 2.75rem; text-align: left; }
+[aria-pressed="false"] { color: #5e5e5e; }
+[aria-pressed="false"]:hover { color: #171717; }
+[aria-pressed="true"], #close:hover, #cancel:hover, #next:hover, #png:hover {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 2px;
+}
+
+progress {
+  appearance: none;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  background: #ccc;
+}
+progress::-webkit-progress-bar { background: #ccc; }
+progress::-webkit-progress-value { background: #171717; }
+progress::-moz-progress-bar { background: #171717; }
+
+#error { text-align: center; color: #a32119; margin: .75rem 0 0; }
+#error:empty { margin: 0; }
+
+@media (max-width: 24rem) {
+  header, footer { font-size: .9375rem; }
+  #pdf { padding: 0 .875rem; }
+}

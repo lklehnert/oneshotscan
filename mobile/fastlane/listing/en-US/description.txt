@@ -1,0 +1,13 @@
+Turn a photo of a paper document into a searchable PDF. Open oneshotscan, point your iPhone at the page, and take a picture. The outline in the camera helps you fit the whole sheet in the frame.
+
+Scan a folded letter, a receipt, or a stack of meeting notes. oneshotscan finds the edges, straightens the page, and evens out the lighting. Check the result after each shot and retake any page that needs another try.
+
+Build a document one page at a time
+• Add more pages to the same scan.
+• Tap a thumbnail to review a page.
+• Move pages into order or delete a page you no longer need.
+
+Find words in your PDF
+When you export, text recognition adds a searchable layer while keeping the page image and its layout. Tap Share PDF to save the document to Files or send it to another app.
+
+Scanning and text recognition run on your iPhone. You can scan offline without an account. Save or share the finished PDF before starting a new scan, since unsaved pages are temporary.

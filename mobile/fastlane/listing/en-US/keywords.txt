@@ -1,0 +1,1 @@
+document,scanner,pdf,ocr,receipt,paper,searchable,offline,notes,invoice,camera,multipage
